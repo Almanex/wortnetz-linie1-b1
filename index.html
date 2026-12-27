@@ -140,9 +140,14 @@
                   <option value="">Все разделы (72)</option>
                 </select>
               </div>
-              <button type="button" class="secondary-btn" id="btn-export">Экспорт JSON</button>
-              <button type="button" class="secondary-btn" id="btn-reset">Сбросить</button>
+              <div class="dict-actions">
+                <button type="button" class="secondary-btn" id="btn-export">Экспорт JSON</button>
+                <button type="button" class="secondary-btn" id="btn-import">Импорт JSON</button>
+                <input id="input-import" type="file" accept=".json,application/json" aria-label="Выбрать JSON-файл резервной копии" hidden />
+                <button type="button" class="secondary-btn" id="btn-reset">Сбросить</button>
+              </div>
             </div>
+            <div id="dict-status" class="transfer-status" hidden></div>
             <div class="dict-grid" id="dict-grid"></div>
           </div>
         </section>

@@ -103,11 +103,12 @@ export async function resetProgress(key = STATE_KEY) {
   }
 }
 
-export function exportBackupJSON(state) {
+export function exportBackupJSON(state, chapterId = "kap_01") {
   return JSON.stringify(
     {
       app: "WortNetz",
       version: 1,
+      chapterId,
       exportedAt: new Date().toISOString(),
       state
     },
@@ -116,10 +117,87 @@ export function exportBackupJSON(state) {
   );
 }
 
-export function importBackupJSON(jsonText) {
-  const parsed = JSON.parse(jsonText);
-  if (!parsed || typeof parsed !== "object" || !parsed.state || !parsed.state.progress) {
+function isPlainObject(val) {
+  return Boolean(val) && typeof val === "object" && !Array.isArray(val);
+}
+
+function clampNum(val, min, max, fallback) {
+  return Number.isFinite(val) ? Math.max(min, Math.min(max, Math.round(val))) : fallback;
+}
+
+export function importBackupJSON(jsonText, options = {}) {
+  if (typeof jsonText !== "string") {
+    throw new Error("Файл повреждён или не является корректным JSON.");
+  }
+
+  let parsed;
+  try {
+    parsed = JSON.parse(jsonText);
+  } catch {
+    throw new Error("Файл повреждён или не является корректным JSON.");
+  }
+
+  if (!isPlainObject(parsed)) {
     throw new Error("Неверный формат резервной копии WortNetz.");
   }
-  return parsed.state;
+
+  if ("app" in parsed && parsed.app !== "WortNetz") {
+    throw new Error("Этот файл не является резервной копией WortNetz.");
+  }
+
+  const { validNodeIds = null, expectedChapterId = null } = options;
+  if (expectedChapterId && parsed.chapterId && parsed.chapterId !== expectedChapterId) {
+    throw new Error("Резервная копия относится к другой главе.");
+  }
+
+  let rawState = null;
+  if (isPlainObject(parsed.state)) {
+    rawState = parsed.state;
+  } else if (isPlainObject(parsed.progress)) {
+    rawState = parsed;
+  }
+
+  if (!rawState || !isPlainObject(rawState.progress)) {
+    throw new Error("Неверный формат резервной копии WortNetz: отсутствует прогресс.");
+  }
+
+  const validSet = validNodeIds ? new Set(validNodeIds) : null;
+  const forbidden = new Set(["__proto__", "constructor", "prototype"]);
+  const rawEntries = Object.entries(rawState.progress);
+  const progress = {};
+  let importedCount = 0;
+
+  for (const [key, entry] of rawEntries) {
+    if (forbidden.has(key)) continue;
+    if (validSet && !validSet.has(key)) continue;
+    if (!isPlainObject(entry)) continue;
+
+    progress[key] = {
+      nodeId: key,
+      unlocked: Boolean(entry.unlocked),
+      strength: clampNum(entry.strength, 0, 100, 0),
+      lastSeenAt: Number.isFinite(entry.lastSeenAt) && entry.lastSeenAt >= 0 ? Math.round(entry.lastSeenAt) : 0,
+      seenCount: Number.isFinite(entry.seenCount) && entry.seenCount >= 0 ? Math.round(entry.seenCount) : 0,
+      avgResponseMs: clampNum(entry.avgResponseMs, 0, 60000, 0),
+      mistakes: Number.isFinite(entry.mistakes) && entry.mistakes >= 0 ? Math.round(entry.mistakes) : 0
+    };
+    importedCount += 1;
+  }
+
+  if (rawEntries.length > 0 && importedCount === 0) {
+    throw new Error("В файле не найдено подходящих слов для текущей главы.");
+  }
+
+  const meta = {};
+  if (isPlainObject(rawState.meta)) {
+    const m = rawState.meta;
+    if (Number.isFinite(m.bestCombo)) meta.bestCombo = clampNum(m.bestCombo, 1, 999, 1);
+    if (Number.isFinite(m.sprintsDone) && m.sprintsDone >= 0) meta.sprintsDone = Math.round(m.sprintsDone);
+    if (typeof m.bossDone === "boolean") meta.bossDone = m.bossDone;
+    if (["S", "A", "B", null].includes(m.bossBestRank)) meta.bossBestRank = m.bossBestRank;
+    if (typeof m.muted === "boolean") meta.muted = m.muted;
+    if (["auto", "light", "dark"].includes(m.theme)) meta.theme = m.theme;
+  }
+
+  return { progress, meta, importedCount };
 }

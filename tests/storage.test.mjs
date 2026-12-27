@@ -1,0 +1,171 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+import { createInitialProgress } from "../src/matchmaker.js";
+import { exportBackupJSON, importBackupJSON } from "../src/storage.js";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const pack = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../data/kapitel_01.json"), "utf8"));
+const validIds = pack.nodes.map((n) => n.id);
+
+test("exportBackupJSON and importBackupJSON round-trip preserves progress, meta, and chapterId", () => {
+  const now = 1_700_000_000_000;
+  const progress = createInitialProgress(pack, now);
+  progress.arbeitstag.strength = 78;
+  progress.arbeitstag.seenCount = 4;
+  progress.krankenversicherung.unlocked = true;
+  progress.krankenversicherung.strength = 42;
+
+  const meta = {
+    bestCombo: 4,
+    sprintsDone: 3,
+    bossDone: true,
+    bossBestRank: "A",
+    muted: true,
+    theme: "dark"
+  };
+
+  const json = exportBackupJSON({ progress, meta }, pack.id);
+  const parsedEnvelope = JSON.parse(json);
+  assert.equal(parsedEnvelope.app, "WortNetz");
+  assert.equal(parsedEnvelope.chapterId, "kap_01");
+
+  const restored = importBackupJSON(json, {
+    validNodeIds: validIds,
+    expectedChapterId: pack.id
+  });
+
+  assert.equal(restored.importedCount, 72);
+  assert.equal(restored.progress.arbeitstag.strength, 78);
+  assert.equal(restored.progress.arbeitstag.seenCount, 4);
+  assert.equal(restored.progress.krankenversicherung.unlocked, true);
+  assert.equal(restored.progress.krankenversicherung.strength, 42);
+  assert.deepEqual(restored.meta, meta);
+});
+
+test("importBackupJSON rejects malformed JSON, wrong app, missing progress, and wrong chapter", () => {
+  assert.throws(() => importBackupJSON("{broken"), /корректным JSON/i);
+  assert.throws(() => importBackupJSON("[]"), /Неверный формат/);
+  assert.throws(() => importBackupJSON(JSON.stringify({ app: "OtherApp", state: { progress: {} } })), /не является резервной копией WortNetz/);
+  assert.throws(() => importBackupJSON(JSON.stringify({ app: "WortNetz", state: {} })), /отсутствует прогресс/);
+  assert.throws(
+    () =>
+      importBackupJSON(
+        JSON.stringify({ app: "WortNetz", chapterId: "kap_02", state: { progress: {} } }),
+        { expectedChapterId: "kap_01" }
+      ),
+    /другой главе/
+  );
+  assert.throws(
+    () =>
+      importBackupJSON(
+        JSON.stringify({
+          app: "WortNetz",
+          chapterId: "kap_01",
+          state: { progress: { unknown_word: { unlocked: true, strength: 50 } } }
+        }),
+        { validNodeIds: validIds, expectedChapterId: "kap_01" }
+      ),
+    /не найдено подходящих слов/
+  );
+});
+
+test("importBackupJSON sanitizes numeric bounds, unknown keys, prototype keys, and invalid meta", () => {
+  const maliciousJson = JSON.stringify({
+    app: "WortNetz",
+    version: 1,
+    chapterId: "kap_01",
+    state: {
+      progress: {
+        arbeitstag: {
+          unlocked: 1,
+          strength: 250,
+          lastSeenAt: -50,
+          seenCount: -3,
+          avgResponseMs: 999999,
+          mistakes: "bad"
+        },
+        pausenraum: {
+          unlocked: true,
+          strength: -10,
+          lastSeenAt: 1234.6,
+          seenCount: 2.4,
+          avgResponseMs: 2500.2,
+          mistakes: 1.9
+        },
+        not_in_pack: {
+          unlocked: true,
+          strength: 80
+        },
+        ["__proto__"]: {
+          unlocked: true,
+          strength: 99
+        },
+        constructor: {
+          unlocked: true,
+          strength: 99
+        }
+      },
+      meta: {
+        bestCombo: 0,
+        sprintsDone: -5,
+        bossDone: "yes",
+        bossBestRank: "Z",
+        muted: "nope",
+        theme: "neon"
+      }
+    }
+  });
+
+  const restored = importBackupJSON(maliciousJson, {
+    validNodeIds: validIds,
+    expectedChapterId: "kap_01"
+  });
+
+  assert.equal(restored.importedCount, 2);
+  assert.deepEqual(Object.keys(restored.progress).sort(), ["arbeitstag", "pausenraum"]);
+  assert.deepEqual(restored.progress.arbeitstag, {
+    nodeId: "arbeitstag",
+    unlocked: true,
+    strength: 100,
+    lastSeenAt: 0,
+    seenCount: 0,
+    avgResponseMs: 60000,
+    mistakes: 0
+  });
+  assert.deepEqual(restored.progress.pausenraum, {
+    nodeId: "pausenraum",
+    unlocked: true,
+    strength: 0,
+    lastSeenAt: 1235,
+    seenCount: 2,
+    avgResponseMs: 2500,
+    mistakes: 2
+  });
+  assert.deepEqual(restored.meta, { bestCombo: 1 });
+});
+
+test("partial progress backup merges cleanly over createInitialProgress and accepts bare progress object", () => {
+  const bare = JSON.stringify({
+    progress: {
+      personalbogen: {
+        unlocked: true,
+        strength: 90,
+        lastSeenAt: 1_700_000_000_000,
+        seenCount: 6,
+        avgResponseMs: 2100,
+        mistakes: 0
+      }
+    }
+  });
+
+  const imported = importBackupJSON(bare, { validNodeIds: validIds, expectedChapterId: "kap_01" });
+  const merged = { ...createInitialProgress(pack, 1_700_000_000_000), ...imported.progress };
+  assert.equal(Object.keys(merged).length, 72);
+  assert.equal(merged.personalbogen.strength, 90);
+  assert.equal(merged.arbeitstag.unlocked, true);
+  assert.equal(merged.arbeitstag.strength, 25);
+});

@@ -7,7 +7,7 @@ import {
   recordAnswer,
   computeChapterStats
 } from "./matchmaker.js";
-import { loadState, saveState, resetProgress, exportBackupJSON } from "./storage.js";
+import { loadState, saveState, resetProgress, exportBackupJSON, importBackupJSON } from "./storage.js";
 import {
   setMuted,
   isMuted,
@@ -1111,19 +1111,92 @@ async function init() {
   document.getElementById("dict-search").addEventListener("input", renderDictionary);
   document.getElementById("dict-section").addEventListener("change", renderDictionary);
 
+  function showTransferStatus(message, kind = "ok") {
+    const el = document.getElementById("dict-status");
+    if (!el) return;
+    el.textContent = message;
+    el.className = `transfer-status ${kind}`;
+    el.hidden = false;
+  }
+
   document.getElementById("btn-export").addEventListener("click", () => {
-    const json = exportBackupJSON({ progress: state.progress, meta: state.meta });
+    const json = exportBackupJSON({ progress: state.progress, meta: state.meta }, state.pack.id);
     const blob = new Blob([json], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "wortnetz-kapitel-1-backup.json";
+    a.download = `wortnetz-kapitel-1-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showTransferStatus("Резервная копия JSON сохранена. Её можно загрузить на другом устройстве.", "ok");
     announce("Резервная копия прогресса экспортирована.");
   });
 
   const resetBtn = document.getElementById("btn-reset");
+  const importInput = document.getElementById("input-import");
+  document.getElementById("btn-import").addEventListener("click", () => {
+    playClick();
+    importInput.click();
+  });
+
+  importInput.addEventListener("change", async (event) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    try {
+      if (file.size > 2 * 1024 * 1024) {
+        throw new Error("Файл слишком большой для резервной копии WortNetz (максимум 2 МБ).");
+      }
+      const text = await file.text();
+      const imported = importBackupJSON(text, {
+        validNodeIds: state.nodeMap.keys(),
+        expectedChapterId: state.pack.id
+      });
+
+      if (state.resetConfirmTimer) {
+        clearTimeout(state.resetConfirmTimer);
+        state.resetConfirmTimer = null;
+        resetBtn.textContent = "Сбросить";
+      }
+
+      state.progress = { ...createInitialProgress(state.pack), ...imported.progress };
+      state.meta = {
+        bestCombo: 1,
+        sprintsDone: 0,
+        bossBestRank: null,
+        bossDone: false,
+        muted: state.meta.muted,
+        theme: state.meta.theme,
+        ...imported.meta
+      };
+
+      setMuted(Boolean(state.meta.muted));
+      updateSoundButton();
+      applyTheme(state.meta.theme || "auto");
+
+      state.sprint = null;
+      state.boss = null;
+      state.pendingRipples = [];
+
+      await persist();
+      if (state.graph) state.graph.setState({ progress: state.progress });
+      renderMapHud();
+      renderDictionary();
+
+      const stats = computeChapterStats(state.pack, state.progress);
+      const msg = `Прогресс восстановлен: открыто ${stats.unlocked} из ${stats.total} слов, узнавание ${stats.recognitionPct}%.`;
+      playUnlock();
+      showTransferStatus(msg, "ok");
+      announce(msg);
+    } catch (err) {
+      const msg = err?.message || "Не удалось прочитать файл резервной копии.";
+      playWrong();
+      showTransferStatus(msg, "err");
+      announce(msg);
+    } finally {
+      event.target.value = "";
+    }
+  });
+
   resetBtn.addEventListener("click", async () => {
     if (!state.resetConfirmTimer) {
       resetBtn.textContent = "Нажмите ещё раз!";
@@ -1147,6 +1220,7 @@ async function init() {
     if (state.graph) state.graph.setState({ progress: state.progress });
     renderMapHud();
     renderDictionary();
+    showTransferStatus("Прогресс главы сброшен.", "ok");
     announce("Прогресс главы сброшен.");
   });
 
