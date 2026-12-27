@@ -1,0 +1,3829 @@
+{
+  "id": "kap_06",
+  "number": 6,
+  "titleDe": "6. Probleme und Lösungen",
+  "titleRu": "Проблемы и решения",
+  "book": "Linie 1 Beruf B1",
+  "sections": [
+    {
+      "id": "s1",
+      "shortTitle": "1. Проблемы",
+      "titleRu": "1. Разные проблемы на работе",
+      "titleDe": "Verschiedene Probleme",
+      "colorKey": "chart-1"
+    },
+    {
+      "id": "s2",
+      "shortTitle": "2. С глазу на глаз",
+      "titleRu": "2. Разговоры с глазу на глаз",
+      "titleDe": "Gespräche unter vier Augen",
+      "colorKey": "chart-2"
+    },
+    {
+      "id": "s3",
+      "shortTitle": "3. Переспросить",
+      "titleRu": "3. Уточнять и переспрашивать",
+      "titleDe": "Nachfragen",
+      "colorKey": "chart-3"
+    },
+    {
+      "id": "s4",
+      "shortTitle": "4. Решаем вопрос",
+      "titleRu": "4. Мы этим займёмся",
+      "titleDe": "Wir kümmern uns darum.",
+      "colorKey": "chart-4"
+    },
+    {
+      "id": "s5",
+      "shortTitle": "5. Жалоба",
+      "titleRu": "5. Письмо от клиента",
+      "titleDe": "Eine Nachricht vom Kunden",
+      "colorKey": "chart-5"
+    },
+    {
+      "id": "s6",
+      "shortTitle": "6. Ответ шефа",
+      "titleRu": "6. Начальница отвечает клиенту",
+      "titleDe": "Die Chefin schreibt zurück.",
+      "colorKey": "chart-6"
+    },
+    {
+      "id": "s7",
+      "shortTitle": "7. Пример",
+      "titleRu": "7. Моя начальница — супер!",
+      "titleDe": "Meine Chefin ist toll.",
+      "colorKey": "chart-7"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "dampf",
+      "lemma": "Dampf",
+      "article": "der",
+      "plural": "¨e",
+      "pos": "noun",
+      "ru": "пар, испарение (от краски)",
+      "section": "s1",
+      "root": "schutz",
+      "example": "Die Dämpfe von der Farbe können giftig sein.",
+      "exampleRu": "Испарения от краски могут быть ядовитыми.",
+      "starter": false
+    },
+    {
+      "id": "sich_aufregen",
+      "lemma": "sich aufregen",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "волноваться, возмущаться, нервничать",
+      "section": "s1",
+      "root": "aerger",
+      "example": "Du regst dich immer gleich über kleine Fehler auf.",
+      "exampleRu": "Ты всегда сразу нервничаешь из-за мелких ошибок.",
+      "starter": false
+    },
+    {
+      "id": "typisch",
+      "lemma": "typisch",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "типичный",
+      "section": "s1",
+      "root": "beruf",
+      "example": "Janina arbeitet nicht in einem typischen Frauenberuf.",
+      "exampleRu": "Янина работает не в типично женской профессии.",
+      "starter": false
+    },
+    {
+      "id": "reden",
+      "lemma": "reden",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "разговаривать, обсуждать",
+      "section": "s1",
+      "root": "gespraech",
+      "example": "Wir müssen dringend über die Probleme im Team reden.",
+      "exampleRu": "Нам нужно срочно поговорить о проблемах в команде.",
+      "starter": false
+    },
+    {
+      "id": "zeitdruck",
+      "lemma": "Zeitdruck",
+      "article": "der",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "цейтнот, нехватка времени",
+      "section": "s1",
+      "root": "zeit",
+      "example": "Juri arbeitet oft unter Zeitdruck — die Arbeit ist kaum zu schaffen.",
+      "exampleRu": "Юри часто работает в цейтноте — объём работы едва по силам.",
+      "starter": false
+    },
+    {
+      "id": "maler",
+      "lemma": "Maler / Malerin",
+      "article": "der/die",
+      "plural": "– / -nen",
+      "pos": "noun",
+      "ru": "маляр",
+      "section": "s1",
+      "root": "maler",
+      "example": "Die Arbeit als Malerin ist körperlich manchmal anstrengend.",
+      "exampleRu": "Работа маляром физически иногда утомительна.",
+      "starter": true
+    },
+    {
+      "id": "gefaehrden",
+      "lemma": "gefährden",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "подвергать опасности, угрожать",
+      "section": "s1",
+      "root": "schutz",
+      "example": "Giftige Dämpfe können die Gesundheit gefährden.",
+      "exampleRu": "Ядовитые испарения могут угрожать здоровью.",
+      "starter": false
+    },
+    {
+      "id": "perfekt",
+      "lemma": "perfekt",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "идеальный, безупречный",
+      "section": "s1",
+      "root": "leistung",
+      "example": "Der Kunde will alles perfekt haben, deshalb passt Jana genau auf.",
+      "exampleRu": "Клиент хочет, чтобы всё было идеально, поэтому Яна очень внимательна.",
+      "starter": false
+    },
+    {
+      "id": "maennerberuf",
+      "lemma": "Männerberuf",
+      "article": "der",
+      "plural": "-e",
+      "pos": "noun",
+      "ru": "«мужская» профессия",
+      "section": "s1",
+      "root": "beruf",
+      "example": "Frauen haben es in einem Männerberuf manchmal nicht leicht.",
+      "exampleRu": "Женщинам в «мужской» профессии иногда бывает непросто.",
+      "starter": false
+    },
+    {
+      "id": "anstrengend",
+      "lemma": "anstrengend",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "утомительный, тяжёлый",
+      "section": "s1",
+      "root": "arbeit",
+      "example": "Für ältere Mitarbeitende ist das Streichen sehr anstrengend.",
+      "exampleRu": "Для старших сотрудников покраска очень утомительна.",
+      "starter": false
+    },
+    {
+      "id": "oefter",
+      "lemma": "öfter",
+      "article": null,
+      "plural": null,
+      "pos": "phrase",
+      "ru": "чаще, почаще",
+      "section": "s2",
+      "root": "zeit",
+      "example": "Herbert ist 59 Jahre alt und braucht öfter eine Pause.",
+      "exampleRu": "Херберту 59 лет, и ему нужно почаще делать паузу.",
+      "starter": false
+    },
+    {
+      "id": "leiter",
+      "lemma": "Leiter",
+      "article": "die",
+      "plural": "-n",
+      "pos": "noun",
+      "ru": "лестница, стремянка (die!)",
+      "section": "s2",
+      "root": "maler",
+      "example": "Jana klettert für Herbert auf die Leiter und streicht oben.",
+      "exampleRu": "Яна забирается за Херберта на стремянку и красит наверху.",
+      "starter": false
+    },
+    {
+      "id": "zukunft",
+      "lemma": "Zukunft",
+      "article": "die",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "будущее (in Zukunft = впредь)",
+      "section": "s2",
+      "root": "zeit",
+      "example": "In Zukunft arbeitet Bruno mit Juri zusammen.",
+      "exampleRu": "Впредь Бруно будет работать вместе с Юри.",
+      "starter": false
+    },
+    {
+      "id": "nachfragen",
+      "lemma": "nachfragen",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "переспрашивать, уточнять",
+      "section": "s2",
+      "root": "frage",
+      "example": "Jana macht Fehler, weil sie bei Unklarheiten nicht nachfragt.",
+      "exampleRu": "Яна делает ошибки, потому что не переспрашивает, когда что-то неясно.",
+      "starter": true
+    },
+    {
+      "id": "akzeptieren",
+      "lemma": "akzeptieren",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "принимать, признавать",
+      "section": "s2",
+      "root": "kritik",
+      "example": "Man muss sachliche Kritik akzeptieren und aus Fehlern lernen.",
+      "exampleRu": "Нужно принимать конструктивную критику и учиться на ошибках.",
+      "starter": false
+    },
+    {
+      "id": "sich_streiten_mit",
+      "lemma": "sich streiten mit",
+      "article": null,
+      "plural": null,
+      "pos": "phrase",
+      "ru": "ссориться, спорить с (+ Dat.)",
+      "section": "s2",
+      "root": "aerger",
+      "example": "Bruno streitet sich ständig mit seiner Kollegin Ines.",
+      "exampleRu": "Бруно постоянно ссорится со своей коллегой Инес.",
+      "starter": false
+    },
+    {
+      "id": "sich_aergern_ueber",
+      "lemma": "sich ärgern über",
+      "article": null,
+      "plural": null,
+      "pos": "phrase",
+      "ru": "злиться, досадовать на (+ Akk.)",
+      "section": "s2",
+      "root": "aerger",
+      "example": "Ich habe mich heute über den Fehler ziemlich geärgert.",
+      "exampleRu": "Я сегодня довольно сильно рассердился из-за этой ошибки.",
+      "starter": false
+    },
+    {
+      "id": "staendig",
+      "lemma": "ständig",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "постоянный, постоянно",
+      "section": "s2",
+      "root": "zeit",
+      "example": "Sie ärgert sich ständig über Brunos unhöfliche Bemerkungen.",
+      "exampleRu": "Она постоянно злится из-за невежливых замечаний Бруно.",
+      "starter": false
+    },
+    {
+      "id": "sich_bewerben_bei",
+      "lemma": "sich bewerben bei",
+      "article": null,
+      "plural": null,
+      "pos": "phrase",
+      "ru": "подавать резюме / устраиваться в (+ Dat.)",
+      "section": "s2",
+      "root": "beruf",
+      "example": "Meine Schwester möchte sich bei unserer Malerfirma bewerben.",
+      "exampleRu": "Моя сестра хочет подать резюме в нашу малярную фирму.",
+      "starter": false
+    },
+    {
+      "id": "geraet",
+      "lemma": "Gerät",
+      "article": "das",
+      "plural": "-e",
+      "pos": "noun",
+      "ru": "прибор, аппарат, устройство",
+      "section": "s3",
+      "root": "maschine",
+      "example": "Entschuldigung, kannst du mir zeigen, wie das Gerät funktioniert?",
+      "exampleRu": "Извини, можешь показать мне, как работает этот прибор?",
+      "starter": true
+    },
+    {
+      "id": "mischmaschine",
+      "lemma": "Mischmaschine",
+      "article": "die",
+      "plural": "-n",
+      "pos": "noun",
+      "ru": "смеситель (для краски), бетономешалка",
+      "section": "s3",
+      "root": "maschine",
+      "example": "Herbert zeigt Jana am Dienstag die neue Mischmaschine.",
+      "exampleRu": "Херберт покажет Яне во вторник новый смеситель для краски.",
+      "starter": false
+    },
+    {
+      "id": "tapete",
+      "lemma": "Tapete",
+      "article": "die",
+      "plural": "-n",
+      "pos": "noun",
+      "ru": "обои",
+      "section": "s4",
+      "root": "maler",
+      "example": "Beim Renovieren wurde leider die Tapete im Flur beschädigt.",
+      "exampleRu": "При ремонте, к сожалению, были повреждены обои в коридоре.",
+      "starter": false
+    },
+    {
+      "id": "beschaedigt",
+      "lemma": "beschädigt",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "повреждённый",
+      "section": "s4",
+      "root": "fehler",
+      "example": "Der Kunde hat sich beschwert, dass eine Tür beschädigt ist.",
+      "exampleRu": "Клиент пожаловался, что одна дверь повреждена.",
+      "starter": false
+    },
+    {
+      "id": "schmutz",
+      "lemma": "Schmutz",
+      "article": "der",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "грязь, мусор",
+      "section": "s4",
+      "root": "maler",
+      "example": "Nach dem Streichen darf man keinen Schmutz hinterlassen.",
+      "exampleRu": "После покраски нельзя оставлять грязь.",
+      "starter": false
+    },
+    {
+      "id": "hinterlassen",
+      "lemma": "hinterlassen",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "оставлять (после себя)",
+      "section": "s4",
+      "root": "lass",
+      "example": "Die Mitarbeiter haben leider Schmutz in der Wohnung hinterlassen.",
+      "exampleRu": "Сотрудники, к сожалению, оставили грязь в квартире.",
+      "starter": false
+    },
+    {
+      "id": "streichen",
+      "lemma": "streichen",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "красить (стены, двери)",
+      "section": "s4",
+      "root": "maler",
+      "example": "Wir streichen die Tür selbstverständlich noch diese Woche.",
+      "exampleRu": "Мы, разумеется, ещё покрасим дверь на этой неделе.",
+      "starter": true
+    },
+    {
+      "id": "gestrichen",
+      "lemma": "gestrichen",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "покрашенный (Partizip II от streichen)",
+      "section": "s4",
+      "root": "maler",
+      "example": "Gestern haben Ihre Mitarbeiter unsere Wohnung gestrichen.",
+      "exampleRu": "Вчера ваши сотрудники покрасили нашу квартиру.",
+      "starter": false
+    },
+    {
+      "id": "leistung",
+      "lemma": "Leistung",
+      "article": "die",
+      "plural": "-en",
+      "pos": "noun",
+      "ru": "работа, услуга, достижение",
+      "section": "s4",
+      "root": "leistung",
+      "example": "Es tut uns leid, dass Sie mit unserer Leistung nicht zufrieden sind.",
+      "exampleRu": "Нам жаль, что вы недовольны нашей работой.",
+      "starter": false
+    },
+    {
+      "id": "selbstverstaendlich",
+      "lemma": "selbstverständlich",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "само собой разумеющийся, конечно",
+      "section": "s4",
+      "root": "versteh",
+      "example": "Selbstverständlich kümmern wir uns sofort um das Problem.",
+      "exampleRu": "Разумеется, мы немедленно займёмся этой проблемой.",
+      "starter": false
+    },
+    {
+      "id": "bedauern",
+      "lemma": "bedauern",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "сожалеть (офиц.)",
+      "section": "s4",
+      "root": "kritik",
+      "example": "Wir bedauern sehr, dass ein Problem aufgetreten ist.",
+      "exampleRu": "Мы очень сожалеем, что возникла проблема.",
+      "starter": false
+    },
+    {
+      "id": "auftreten",
+      "lemma": "auftreten",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "возникать, появляться (о проблеме)",
+      "section": "s4",
+      "root": "fehler",
+      "example": "Ich muss Ihnen sagen, dass gestern ein Problem aufgetreten ist.",
+      "exampleRu": "Я должен вам сказать, что вчера возникла проблема.",
+      "starter": false
+    },
+    {
+      "id": "versichern",
+      "lemma": "versichern",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "заверять, гарантировать",
+      "section": "s4",
+      "root": "kritik",
+      "example": "Ich versichere Ihnen, dass wir das Problem schnell beheben.",
+      "exampleRu": "Я заверяю вас, что мы быстро устраним эту проблему.",
+      "starter": false
+    },
+    {
+      "id": "beheben",
+      "lemma": "beheben",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "устранять (ошибку, неисправность)",
+      "section": "s4",
+      "root": "fehler",
+      "example": "Wir versprechen Ihnen, dass wir den Fehler sofort beheben.",
+      "exampleRu": "Мы обещаем вам, что немедленно устраним ошибку.",
+      "starter": false
+    },
+    {
+      "id": "berufstaetig",
+      "lemma": "berufstätig",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "работающий, занятый на работе",
+      "section": "s5",
+      "root": "beruf",
+      "example": "Meine Frau und ich sind beide berufstätig und haben wenig Zeit.",
+      "exampleRu": "Мы с женой оба работаем, и у нас мало времени.",
+      "starter": false
+    },
+    {
+      "id": "verlassen",
+      "lemma": "verlassen",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "покидать, уходить (из квартиры)",
+      "section": "s5",
+      "root": "lass",
+      "example": "Wir müssen jeden Morgen um 7:30 Uhr die Wohnung verlassen.",
+      "exampleRu": "Мы должны каждое утро в 7:30 выходить из квартиры.",
+      "starter": false
+    },
+    {
+      "id": "aergerlich",
+      "lemma": "ärgerlich",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "досадный, неприятный",
+      "section": "s5",
+      "root": "aerger",
+      "example": "Wir sind zu spät zur Arbeit gekommen — das war sehr ärgerlich.",
+      "exampleRu": "Мы опоздали на работу — это было очень досадно.",
+      "starter": false
+    },
+    {
+      "id": "stellungnahme",
+      "lemma": "Stellungnahme",
+      "article": "die",
+      "plural": "-n",
+      "pos": "noun",
+      "ru": "официальный ответ, комментарий, разъяснение",
+      "section": "s5",
+      "root": "kritik",
+      "example": "Herr Rauhut schickt ein Foto und bittet um eine Stellungnahme.",
+      "exampleRu": "Херр Раухут присылает фото и просит дать разъяснение.",
+      "starter": true
+    },
+    {
+      "id": "pizza",
+      "lemma": "Pizza",
+      "article": "die",
+      "plural": "-s",
+      "pos": "noun",
+      "ru": "пицца",
+      "section": "s5",
+      "root": "fehler",
+      "example": "Weder Ines noch Bruno haben in der Wohnung Pizza gegessen.",
+      "exampleRu": "Ни Инес, ни Бруно не ели пиццу в квартире.",
+      "starter": false
+    },
+    {
+      "id": "vorkommen",
+      "lemma": "vorkommen",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "случаться, происходить",
+      "section": "s5",
+      "root": "kritik",
+      "example": "Tut mir leid, Chefin — das kommt nicht wieder vor.",
+      "exampleRu": "Простите, шеф — это больше не повторится.",
+      "starter": false
+    },
+    {
+      "id": "total",
+      "lemma": "total",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "совершенно, ужасно, полностью (разг.)",
+      "section": "s5",
+      "root": "aerger",
+      "example": "Sie haben recht — es tut mir total leid!",
+      "exampleRu": "Вы правы — мне ужасно жаль!",
+      "starter": false
+    },
+    {
+      "id": "kita",
+      "lemma": "Kita",
+      "article": "die",
+      "plural": "-s",
+      "pos": "noun",
+      "ru": "детский сад (Kindertagesstätte)",
+      "section": "s6",
+      "root": "zeit",
+      "example": "Ines musste ihr krankes Kind schnell aus der Kita abholen.",
+      "exampleRu": "Инес пришлось срочно забрать больного ребёнка из детсада.",
+      "starter": false
+    },
+    {
+      "id": "missverstaendnis",
+      "lemma": "Missverständnis",
+      "article": "das",
+      "plural": "-se",
+      "pos": "noun",
+      "ru": "недоразумение",
+      "section": "s6",
+      "root": "versteh",
+      "example": "Es gibt außerdem ein Missverständnis wegen der Pizzapackung.",
+      "exampleRu": "Кроме того, возникло недоразумение из-за коробки из-под пиццы.",
+      "starter": true
+    },
+    {
+      "id": "preisnachlass",
+      "lemma": "Preisnachlass",
+      "article": "der",
+      "plural": "¨e",
+      "pos": "noun",
+      "ru": "скидка (в качестве компенсации)",
+      "section": "s6",
+      "root": "leistung",
+      "example": "Wir schlagen vor, dass wir Ihnen einen Preisnachlass geben.",
+      "exampleRu": "Мы предлагаем предоставить вам скидку.",
+      "starter": false
+    },
+    {
+      "id": "hoffen",
+      "lemma": "hoffen",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "надеяться",
+      "section": "s6",
+      "root": "kritik",
+      "example": "Wir hoffen, dass Sie mit unserem Vorschlag einverstanden sind.",
+      "exampleRu": "Мы надеемся, что вы согласны с нашим предложением.",
+      "starter": false
+    },
+    {
+      "id": "malermeister",
+      "lemma": "Malermeister / Malermeisterin",
+      "article": "der/die",
+      "plural": "– / -nen",
+      "pos": "noun",
+      "ru": "мастер-маляр",
+      "section": "s6",
+      "root": "maler",
+      "example": "Janina Kunst ist Malermeisterin und leitet den Betrieb allein.",
+      "exampleRu": "Янина Кунст — мастер-маляр и сама руководит предприятием.",
+      "starter": false
+    },
+    {
+      "id": "nicht_nur_sondern_auch",
+      "lemma": "nicht nur, … sondern auch",
+      "article": null,
+      "plural": null,
+      "pos": "phrase",
+      "ru": "не только …, но и",
+      "section": "s6",
+      "root": "konnektor",
+      "example": "Die Chefin hat nicht nur mit Ines, sondern auch mit Bruno gesprochen.",
+      "exampleRu": "Начальница поговорила не только с Инес, но и с Бруно.",
+      "starter": false
+    },
+    {
+      "id": "weder_noch",
+      "lemma": "weder … noch",
+      "article": null,
+      "plural": null,
+      "pos": "phrase",
+      "ru": "ни … ни",
+      "section": "s6",
+      "root": "konnektor",
+      "example": "Weder der Kunde noch seine Frau sind mittags zu Hause.",
+      "exampleRu": "Ни клиент, ни его жена не бывают днём дома.",
+      "starter": false
+    },
+    {
+      "id": "busfahrer",
+      "lemma": "Busfahrer / Busfahrerin",
+      "article": "der/die",
+      "plural": "– / -nen",
+      "pos": "noun",
+      "ru": "водитель автобуса",
+      "section": "s6",
+      "root": "beruf",
+      "example": "Ich möchte weder als Verkäufer noch als Busfahrer arbeiten.",
+      "exampleRu": "Я не хочу работать ни продавцом, ни водителем автобуса.",
+      "starter": false
+    },
+    {
+      "id": "vorbild",
+      "lemma": "Vorbild",
+      "article": "das",
+      "plural": "-er",
+      "pos": "noun",
+      "ru": "пример для подражания, образец",
+      "section": "s7",
+      "root": "erfolg",
+      "example": "Janina Kunst ist für Ines und Jana ein berufliches Vorbild.",
+      "exampleRu": "Янина Кунст — профессиональный пример для Инес и Яны.",
+      "starter": true
+    },
+    {
+      "id": "modernisieren",
+      "lemma": "modernisieren",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "модернизировать",
+      "section": "s7",
+      "root": "erfolg",
+      "example": "Sie hat die Firma ihres Vaters erfolgreich modernisiert.",
+      "exampleRu": "Она успешно модернизировала фирму своего отца.",
+      "starter": false
+    },
+    {
+      "id": "motivieren",
+      "lemma": "motivieren",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "мотивировать",
+      "section": "s7",
+      "root": "gespraech",
+      "example": "Eine gute Chefin motiviert ihre Mitarbeiterinnen und Mitarbeiter.",
+      "exampleRu": "Хорошая начальница мотивирует своих сотрудников.",
+      "starter": false
+    },
+    {
+      "id": "frauenberuf",
+      "lemma": "Frauenberuf",
+      "article": "der",
+      "plural": "-e",
+      "pos": "noun",
+      "ru": "«женская» профессия",
+      "section": "s7",
+      "root": "beruf",
+      "example": "Ihre Eltern wollten, dass sie einen typischen Frauenberuf lernt.",
+      "exampleRu": "Её родители хотели, чтобы она освоила типично женскую профессию.",
+      "starter": false
+    },
+    {
+      "id": "erfolg",
+      "lemma": "Erfolg",
+      "article": "der",
+      "plural": "-e",
+      "pos": "noun",
+      "ru": "успех",
+      "section": "s7",
+      "root": "erfolg",
+      "example": "Eine Frau kann auch in einem Männerberuf großen Erfolg haben.",
+      "exampleRu": "Женщина может добиться большого успеха и в «мужской» профессии.",
+      "starter": false
+    },
+    {
+      "id": "umgehen_mit",
+      "lemma": "umgehen mit",
+      "article": null,
+      "plural": null,
+      "pos": "phrase",
+      "ru": "обращаться с, уметь ладить с (+ Dat.)",
+      "section": "s7",
+      "root": "gespraech",
+      "example": "Janina kann sehr gut mit schwierigen Kunden umgehen.",
+      "exampleRu": "Янина очень хорошо умеет общаться со сложными клиентами.",
+      "starter": false
+    },
+    {
+      "id": "kompetent",
+      "lemma": "kompetent",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "компетентный",
+      "section": "s7",
+      "root": "leistung",
+      "example": "Sie weiß genau, was sie tut — sie ist sehr kompetent.",
+      "exampleRu": "Она точно знает, что делает — она очень компетентна.",
+      "starter": false
+    },
+    {
+      "id": "kreativ",
+      "lemma": "kreativ",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "креативный, творческий",
+      "section": "s7",
+      "root": "leistung",
+      "example": "Meine Chefin hat immer tolle neue Ideen, sie ist sehr kreativ.",
+      "exampleRu": "У моей начальницы всегда отличные новые идеи, она очень креативна.",
+      "starter": false
+    },
+    {
+      "id": "erfolgreich",
+      "lemma": "erfolgreich",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "успешный",
+      "section": "s7",
+      "root": "erfolg",
+      "example": "Die Malerfirma ist unter ihrer Leitung sehr erfolgreich geworden.",
+      "exampleRu": "Под её руководством малярная фирма стала очень успешной.",
+      "starter": false
+    },
+    {
+      "id": "verstaendnisvoll",
+      "lemma": "verständnisvoll",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "понимающий, чуткий",
+      "section": "s7",
+      "root": "versteh",
+      "example": "Wenn mein Kind krank ist, ist meine Chefin immer verständnisvoll.",
+      "exampleRu": "Когда мой ребёнок болеет, начальница всегда относится с пониманием.",
+      "starter": false
+    },
+    {
+      "id": "kundenorientiert",
+      "lemma": "kundenorientiert",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "клиентоориентированный",
+      "section": "s7",
+      "root": "leistung",
+      "example": "Sie findet sofort passende Lösungen und ist total kundenorientiert.",
+      "exampleRu": "Она сразу находит подходящие решения и полностью ориентирована на клиентов.",
+      "starter": false
+    },
+    {
+      "id": "zielstrebig",
+      "lemma": "zielstrebig",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "целеустремлённый",
+      "section": "s7",
+      "root": "erfolg",
+      "example": "Sie arbeitet hart für ihre Ziele — sie ist sehr zielstrebig.",
+      "exampleRu": "Она упорно работает ради своих целей — она очень целеустремлённа.",
+      "starter": false
+    },
+    {
+      "id": "station",
+      "lemma": "Station",
+      "article": "die",
+      "plural": "-en",
+      "pos": "noun",
+      "ru": "этап (жизни/карьеры), станция",
+      "section": "s7",
+      "root": "beruf",
+      "example": "Im Steckbrief stehen die wichtigsten Stationen im Leben.",
+      "exampleRu": "В анкете указаны важнейшие этапы жизни.",
+      "starter": false
+    },
+    {
+      "id": "eigenschaft",
+      "lemma": "Eigenschaft",
+      "article": "die",
+      "plural": "-en",
+      "pos": "noun",
+      "ru": "качество, черта характера",
+      "section": "s7",
+      "root": "leistung",
+      "example": "Welche besonderen Eigenschaften bewunderst du an deinem Vorbild?",
+      "exampleRu": "Какими особыми качествами ты восхищаешься в своём кумире?",
+      "starter": false
+    },
+    {
+      "id": "bewundern",
+      "lemma": "bewundern",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "восхищаться (+ Akk.)",
+      "section": "s7",
+      "root": "erfolg",
+      "example": "Ich bewundere meine Chefin dafür, dass sie so mutig ist.",
+      "exampleRu": "Я восхищаюсь своей начальницей за то, что она такая смелая.",
+      "starter": false
+    }
+  ],
+  "edges": [
+    {
+      "source": "maler",
+      "target": "dampf",
+      "type": "scene",
+      "label": "Испарения краски у маляра"
+    },
+    {
+      "source": "maler",
+      "target": "maennerberuf",
+      "type": "scene",
+      "label": "Маляр как «мужская» профессия"
+    },
+    {
+      "source": "maler",
+      "target": "anstrengend",
+      "type": "collocation",
+      "label": "физически тяжёлая работа"
+    },
+    {
+      "source": "maler",
+      "target": "malermeister",
+      "type": "root",
+      "label": "Maler + Meister"
+    },
+    {
+      "source": "maler",
+      "target": "streichen",
+      "type": "collocation",
+      "label": "Wände streichen"
+    },
+    {
+      "source": "dampf",
+      "target": "gefaehrden",
+      "type": "collocation",
+      "label": "Dämpfe gefährden die Gesundheit"
+    },
+    {
+      "source": "sich_aufregen",
+      "target": "typisch",
+      "type": "scene",
+      "label": "„Sie regt sich gleich auf — typisch Frau!“"
+    },
+    {
+      "source": "sich_aufregen",
+      "target": "sich_aergern_ueber",
+      "type": "collocation",
+      "label": "Эмоции при конфликте"
+    },
+    {
+      "source": "typisch",
+      "target": "maennerberuf",
+      "type": "collocation",
+      "label": "typischer Männerberuf"
+    },
+    {
+      "source": "typisch",
+      "target": "frauenberuf",
+      "type": "collocation",
+      "label": "typischer Frauenberuf"
+    },
+    {
+      "source": "reden",
+      "target": "zeitdruck",
+      "type": "scene",
+      "label": "Обсудить проблемы команды"
+    },
+    {
+      "source": "reden",
+      "target": "nachfragen",
+      "type": "scene",
+      "label": "Общение на работе"
+    },
+    {
+      "source": "zeitdruck",
+      "target": "perfekt",
+      "type": "scene",
+      "label": "Давление сроков и качества"
+    },
+    {
+      "source": "zeitdruck",
+      "target": "anstrengend",
+      "type": "scene",
+      "label": "Стресс и нагрузка"
+    },
+    {
+      "source": "gefaehrden",
+      "target": "anstrengend",
+      "type": "scene",
+      "label": "Риски для здоровья"
+    },
+    {
+      "source": "perfekt",
+      "target": "leistung",
+      "type": "scene",
+      "label": "Ожидания клиента от работы"
+    },
+    {
+      "source": "maennerberuf",
+      "target": "frauenberuf",
+      "type": "root",
+      "label": "Männer- ↔ Frauenberuf"
+    },
+    {
+      "source": "oefter",
+      "target": "leiter",
+      "type": "scene",
+      "label": "Херберт устаёт на стремянке"
+    },
+    {
+      "source": "oefter",
+      "target": "staendig",
+      "type": "confusable",
+      "label": "öfter (почаще) vs ständig (постоянно)"
+    },
+    {
+      "source": "leiter",
+      "target": "maler",
+      "type": "collocation",
+      "label": "auf die Leiter klettern"
+    },
+    {
+      "source": "leiter",
+      "target": "zukunft",
+      "type": "scene",
+      "label": "Договорённость с Хербертом"
+    },
+    {
+      "source": "zukunft",
+      "target": "nachfragen",
+      "type": "collocation",
+      "label": "in Zukunft nachfragen"
+    },
+    {
+      "source": "nachfragen",
+      "target": "akzeptieren",
+      "type": "scene",
+      "label": "Разговоры с глазу на глаз"
+    },
+    {
+      "source": "nachfragen",
+      "target": "geraet",
+      "type": "collocation",
+      "label": "nach dem Gerät fragen"
+    },
+    {
+      "source": "akzeptieren",
+      "target": "sich_streiten_mit",
+      "type": "scene",
+      "label": "Принятие коллег и критики"
+    },
+    {
+      "source": "sich_streiten_mit",
+      "target": "sich_aergern_ueber",
+      "type": "collocation",
+      "label": "sich streiten & sich ärgern"
+    },
+    {
+      "source": "sich_streiten_mit",
+      "target": "staendig",
+      "type": "collocation",
+      "label": "sich ständig streiten"
+    },
+    {
+      "source": "sich_aergern_ueber",
+      "target": "aergerlich",
+      "type": "root",
+      "label": "ärgern → ärgerlich"
+    },
+    {
+      "source": "sich_bewerben_bei",
+      "target": "zukunft",
+      "type": "scene",
+      "label": "Карьера и новая работа"
+    },
+    {
+      "source": "sich_bewerben_bei",
+      "target": "maler",
+      "type": "collocation",
+      "label": "sich bei einer Firma bewerben"
+    },
+    {
+      "source": "geraet",
+      "target": "mischmaschine",
+      "type": "collocation",
+      "label": "Wie funktioniert das Gerät?"
+    },
+    {
+      "source": "mischmaschine",
+      "target": "streichen",
+      "type": "scene",
+      "label": "Смешать краску для покраски"
+    },
+    {
+      "source": "mischmaschine",
+      "target": "nachfragen",
+      "type": "scene",
+      "label": "Чат Яны и Херберта"
+    },
+    {
+      "source": "streichen",
+      "target": "gestrichen",
+      "type": "root",
+      "label": "streichen → Partizip II"
+    },
+    {
+      "source": "streichen",
+      "target": "tapete",
+      "type": "scene",
+      "label": "Покраска и обои"
+    },
+    {
+      "source": "streichen",
+      "target": "schmutz",
+      "type": "scene",
+      "label": "Уборка после покраски"
+    },
+    {
+      "source": "tapete",
+      "target": "beschaedigt",
+      "type": "collocation",
+      "label": "die Tapete ist beschädigt"
+    },
+    {
+      "source": "beschaedigt",
+      "target": "beheben",
+      "type": "collocation",
+      "label": "Schaden beheben"
+    },
+    {
+      "source": "schmutz",
+      "target": "hinterlassen",
+      "type": "collocation",
+      "label": "Schmutz hinterlassen"
+    },
+    {
+      "source": "hinterlassen",
+      "target": "verlassen",
+      "type": "confusable",
+      "label": "hinterlassen vs verlassen"
+    },
+    {
+      "source": "gestrichen",
+      "target": "leistung",
+      "type": "scene",
+      "label": "Качество покраски"
+    },
+    {
+      "source": "leistung",
+      "target": "bedauern",
+      "type": "collocation",
+      "label": "Unzufriedenheit mit der Leistung bedauern"
+    },
+    {
+      "source": "leistung",
+      "target": "selbstverstaendlich",
+      "type": "collocation",
+      "label": "selbstverständlich nachbessern"
+    },
+    {
+      "source": "selbstverstaendlich",
+      "target": "verstaendnisvoll",
+      "type": "root",
+      "label": "versteh- (понимание)"
+    },
+    {
+      "source": "bedauern",
+      "target": "auftreten",
+      "type": "collocation",
+      "label": "bedauern, dass ein Problem aufgetreten ist"
+    },
+    {
+      "source": "bedauern",
+      "target": "versichern",
+      "type": "scene",
+      "label": "Формулы извинения в письме"
+    },
+    {
+      "source": "auftreten",
+      "target": "beheben",
+      "type": "collocation",
+      "label": "Problem aufgetreten → beheben"
+    },
+    {
+      "source": "versichern",
+      "target": "beheben",
+      "type": "collocation",
+      "label": "versichern, das Problem zu beheben"
+    },
+    {
+      "source": "berufstaetig",
+      "target": "verlassen",
+      "type": "scene",
+      "label": "Семья Раухут уходит на работу в 7:30"
+    },
+    {
+      "source": "berufstaetig",
+      "target": "aergerlich",
+      "type": "scene",
+      "label": "Опоздание на работу из-за маляров"
+    },
+    {
+      "source": "verlassen",
+      "target": "stellungnahme",
+      "type": "scene",
+      "label": "Оставили квартиру грязной"
+    },
+    {
+      "source": "aergerlich",
+      "target": "stellungnahme",
+      "type": "collocation",
+      "label": "Жалоба и запрос разъяснения"
+    },
+    {
+      "source": "stellungnahme",
+      "target": "pizza",
+      "type": "scene",
+      "label": "Фото коробки из-под пиццы"
+    },
+    {
+      "source": "stellungnahme",
+      "target": "missverstaendnis",
+      "type": "scene",
+      "label": "Ответ шефа на жалобу"
+    },
+    {
+      "source": "pizza",
+      "target": "vorkommen",
+      "type": "scene",
+      "label": "Разбор полётов в офисе"
+    },
+    {
+      "source": "pizza",
+      "target": "weder_noch",
+      "type": "collocation",
+      "label": "Weder Ines noch Bruno haben Pizza gegessen"
+    },
+    {
+      "source": "vorkommen",
+      "target": "total",
+      "type": "collocation",
+      "label": "Es tut mir total leid / kommt nicht wieder vor"
+    },
+    {
+      "source": "vorkommen",
+      "target": "akzeptieren",
+      "type": "scene",
+      "label": "Принять или отвергнуть критику"
+    },
+    {
+      "source": "total",
+      "target": "aergerlich",
+      "type": "collocation",
+      "label": "total ärgerlich / total leid"
+    },
+    {
+      "source": "kita",
+      "target": "missverstaendnis",
+      "type": "scene",
+      "label": "Инес уехала в детсад к больной дочке"
+    },
+    {
+      "source": "kita",
+      "target": "verstaendnisvoll",
+      "type": "scene",
+      "label": "Понимание шефа к родителям"
+    },
+    {
+      "source": "missverstaendnis",
+      "target": "preisnachlass",
+      "type": "scene",
+      "label": "Объяснение и скидка клиенту"
+    },
+    {
+      "source": "missverstaendnis",
+      "target": "hoffen",
+      "type": "scene",
+      "label": "Завершение письма-извинения"
+    },
+    {
+      "source": "preisnachlass",
+      "target": "hoffen",
+      "type": "collocation",
+      "label": "Preisnachlass vorschlagen & hoffen"
+    },
+    {
+      "source": "preisnachlass",
+      "target": "malermeister",
+      "type": "scene",
+      "label": "Решение мастера Янины Кунст"
+    },
+    {
+      "source": "hoffen",
+      "target": "bedauern",
+      "type": "scene",
+      "label": "Официальный ответ на жалобу"
+    },
+    {
+      "source": "malermeister",
+      "target": "vorbild",
+      "type": "scene",
+      "label": "Янина Кунст — пример для подражания"
+    },
+    {
+      "source": "malermeister",
+      "target": "nicht_nur_sondern_auch",
+      "type": "scene",
+      "label": "Говорила и с Инес, и с Бруно"
+    },
+    {
+      "source": "nicht_nur_sondern_auch",
+      "target": "weder_noch",
+      "type": "confusable",
+      "label": "++ (nicht nur…sondern auch) vs -- (weder…noch)"
+    },
+    {
+      "source": "weder_noch",
+      "target": "busfahrer",
+      "type": "collocation",
+      "label": "weder Verkäufer noch Busfahrer"
+    },
+    {
+      "source": "busfahrer",
+      "target": "maennerberuf",
+      "type": "scene",
+      "label": "Примеры профессий"
+    },
+    {
+      "source": "vorbild",
+      "target": "bewundern",
+      "type": "collocation",
+      "label": "ein Vorbild bewundern"
+    },
+    {
+      "source": "vorbild",
+      "target": "eigenschaft",
+      "type": "collocation",
+      "label": "besondere Eigenschaften eines Vorbilds"
+    },
+    {
+      "source": "vorbild",
+      "target": "station",
+      "type": "collocation",
+      "label": "Stationen im Leben"
+    },
+    {
+      "source": "modernisieren",
+      "target": "motivieren",
+      "type": "scene",
+      "label": "Стиль управления Янины"
+    },
+    {
+      "source": "modernisieren",
+      "target": "erfolgreich",
+      "type": "collocation",
+      "label": "Firma modernisieren → erfolgreich"
+    },
+    {
+      "source": "motivieren",
+      "target": "verstaendnisvoll",
+      "type": "scene",
+      "label": "Поддержка команды"
+    },
+    {
+      "source": "frauenberuf",
+      "target": "erfolg",
+      "type": "scene",
+      "label": "Успех женщины в «мужской» профессии"
+    },
+    {
+      "source": "erfolg",
+      "target": "erfolgreich",
+      "type": "root",
+      "label": "Nomen → Adjektiv (-reich)"
+    },
+    {
+      "source": "erfolg",
+      "target": "zielstrebig",
+      "type": "collocation",
+      "label": "hart arbeiten → Erfolg"
+    },
+    {
+      "source": "umgehen_mit",
+      "target": "kundenorientiert",
+      "type": "collocation",
+      "label": "gut mit Kunden umgehen"
+    },
+    {
+      "source": "umgehen_mit",
+      "target": "kompetent",
+      "type": "scene",
+      "label": "Профессионализм с клиентами"
+    },
+    {
+      "source": "kompetent",
+      "target": "kreativ",
+      "type": "collocation",
+      "label": "Качества руководителя"
+    },
+    {
+      "source": "kreativ",
+      "target": "kundenorientiert",
+      "type": "collocation",
+      "label": "Новые идеи для клиентов"
+    },
+    {
+      "source": "erfolgreich",
+      "target": "zielstrebig",
+      "type": "collocation",
+      "label": "zielstrebig und erfolgreich"
+    },
+    {
+      "source": "verstaendnisvoll",
+      "target": "kundenorientiert",
+      "type": "scene",
+      "label": "Качества Янины Кунст"
+    },
+    {
+      "source": "station",
+      "target": "eigenschaft",
+      "type": "collocation",
+      "label": "Пункты анкеты (Steckbrief)"
+    },
+    {
+      "source": "eigenschaft",
+      "target": "bewundern",
+      "type": "collocation",
+      "label": "für Eigenschaften bewundern"
+    }
+  ],
+  "challenges": [
+    {
+      "id": "b01",
+      "mode": "builder",
+      "nodeIds": [
+        "zeitdruck"
+      ],
+      "contextTag": "Словообразование · S. 137",
+      "prompt": "Соберите слово «цейтнот, нехватка времени»:",
+      "before": "Zeit",
+      "after": "",
+      "options": [
+        "druck",
+        "beruf",
+        "bild",
+        "nahme"
+      ],
+      "answerIndex": 0,
+      "hint": "der Zeitdruck (Sg.) = die Zeit + der Druck (unter Zeitdruck arbeiten)."
+    },
+    {
+      "id": "b02",
+      "mode": "builder",
+      "nodeIds": [
+        "maennerberuf"
+      ],
+      "contextTag": "Словообразование · S. 137",
+      "prompt": "Соберите «мужская профессия»:",
+      "before": "Männer",
+      "after": "",
+      "options": [
+        "beruf",
+        "meister",
+        "fahrer",
+        "bild"
+      ],
+      "answerIndex": 0,
+      "hint": "der Männerberuf (-e) = Männer + der Beruf."
+    },
+    {
+      "id": "b03",
+      "mode": "builder",
+      "nodeIds": [
+        "frauenberuf"
+      ],
+      "contextTag": "Словообразование · S. 143",
+      "prompt": "Соберите «женская профессия»:",
+      "before": "Frauen",
+      "after": "",
+      "options": [
+        "beruf",
+        "meister",
+        "bild",
+        "druck"
+      ],
+      "answerIndex": 0,
+      "hint": "der Frauenberuf (-e) = Frauen + der Beruf."
+    },
+    {
+      "id": "b04",
+      "mode": "builder",
+      "nodeIds": [
+        "nachfragen"
+      ],
+      "contextTag": "Словообразование · S. 138",
+      "prompt": "Соберите глагол «переспрашивать, уточнять»:",
+      "before": "",
+      "after": "fragen",
+      "options": [
+        "nach",
+        "auf",
+        "um",
+        "be"
+      ],
+      "answerIndex": 0,
+      "hint": "nachfragen (отделяемая приставка) = переспрашивать, уточнять."
+    },
+    {
+      "id": "b05",
+      "mode": "builder",
+      "nodeIds": [
+        "mischmaschine"
+      ],
+      "contextTag": "Словообразование · S. 139",
+      "prompt": "Соберите «смеситель (для краски)»:",
+      "before": "Misch",
+      "after": "",
+      "options": [
+        "maschine",
+        "gerät",
+        "tapete",
+        "leiter"
+      ],
+      "answerIndex": 0,
+      "hint": "die Mischmaschine (-n) = mischen + die Maschine."
+    },
+    {
+      "id": "b06",
+      "mode": "builder",
+      "nodeIds": [
+        "hinterlassen"
+      ],
+      "contextTag": "Словообразование · S. 140",
+      "prompt": "Соберите глагол «оставлять после себя»:",
+      "before": "",
+      "after": "lassen",
+      "options": [
+        "hinter",
+        "ver",
+        "auf",
+        "nach"
+      ],
+      "answerIndex": 0,
+      "hint": "hinterlassen = оставлять (например, Schmutz hinterlassen)."
+    },
+    {
+      "id": "b07",
+      "mode": "builder",
+      "nodeIds": [
+        "verlassen"
+      ],
+      "contextTag": "Словообразование · S. 141",
+      "prompt": "Соберите глагол «покидать (квартиру)»:",
+      "before": "",
+      "after": "lassen",
+      "options": [
+        "ver",
+        "hinter",
+        "be",
+        "vor"
+      ],
+      "answerIndex": 0,
+      "hint": "verlassen = покидать (die Wohnung um 7:30 Uhr verlassen)."
+    },
+    {
+      "id": "b08",
+      "mode": "builder",
+      "nodeIds": [
+        "leistung"
+      ],
+      "contextTag": "Словообразование · S. 140",
+      "prompt": "Соберите существительное «работа / услуга / результат»:",
+      "before": "Leist",
+      "after": "",
+      "options": [
+        "ung",
+        "heit",
+        "keit",
+        "schaft"
+      ],
+      "answerIndex": 0,
+      "hint": "die Leistung (-en) = leisten + -ung."
+    },
+    {
+      "id": "b09",
+      "mode": "builder",
+      "nodeIds": [
+        "selbstverstaendlich"
+      ],
+      "contextTag": "Словообразование · S. 140",
+      "prompt": "Соберите «само собой разумеющийся / конечно»:",
+      "before": "selbst",
+      "after": "lich",
+      "options": [
+        "verständ",
+        "beschädig",
+        "tätig",
+        "orientier"
+      ],
+      "answerIndex": 0,
+      "hint": "selbstverständlich = selbst + verständlich."
+    },
+    {
+      "id": "b10",
+      "mode": "builder",
+      "nodeIds": [
+        "auftreten"
+      ],
+      "contextTag": "Словообразование · S. 140",
+      "prompt": "Соберите глагол «возникать (о проблеме)»:",
+      "before": "",
+      "after": "treten",
+      "options": [
+        "auf",
+        "vor",
+        "be",
+        "um"
+      ],
+      "answerIndex": 0,
+      "hint": "auftreten (ein Problem ist aufgetreten) = возникать."
+    },
+    {
+      "id": "b11",
+      "mode": "builder",
+      "nodeIds": [
+        "versichern"
+      ],
+      "contextTag": "Словообразование · S. 140",
+      "prompt": "Соберите глагол «заверять, гарантировать»:",
+      "before": "",
+      "after": "sichern",
+      "options": [
+        "ver",
+        "be",
+        "auf",
+        "nach"
+      ],
+      "answerIndex": 0,
+      "hint": "versichern = заверять (Ich versichere Ihnen, dass …)."
+    },
+    {
+      "id": "b12",
+      "mode": "builder",
+      "nodeIds": [
+        "beheben"
+      ],
+      "contextTag": "Словообразование · S. 140",
+      "prompt": "Соберите глагол «устранять (проблему)»:",
+      "before": "",
+      "after": "heben",
+      "options": [
+        "be",
+        "ver",
+        "auf",
+        "vor"
+      ],
+      "answerIndex": 0,
+      "hint": "ein Problem beheben = устранять проблему."
+    },
+    {
+      "id": "b13",
+      "mode": "builder",
+      "nodeIds": [
+        "berufstaetig"
+      ],
+      "contextTag": "Словообразование · S. 141",
+      "prompt": "Соберите «работающий, занятый на работе»:",
+      "before": "berufs",
+      "after": "",
+      "options": [
+        "tätig",
+        "orientiert",
+        "strebig",
+        "reich"
+      ],
+      "answerIndex": 0,
+      "hint": "berufstätig = der Beruf + s + tätig."
+    },
+    {
+      "id": "b14",
+      "mode": "builder",
+      "nodeIds": [
+        "aergerlich",
+        "sich_aergern_ueber"
+      ],
+      "contextTag": "Словообразование · S. 141",
+      "prompt": "Соберите прилагательное «досадный» от ärgern:",
+      "before": "ärger",
+      "after": "",
+      "options": [
+        "lich",
+        "isch",
+        "voll",
+        "reich"
+      ],
+      "answerIndex": 0,
+      "hint": "ärgerlich = der Ärger + -lich."
+    },
+    {
+      "id": "b15",
+      "mode": "builder",
+      "nodeIds": [
+        "stellungnahme"
+      ],
+      "contextTag": "Словообразование · S. 141",
+      "prompt": "Соберите «официальное разъяснение / комментарий»:",
+      "before": "Stellung",
+      "after": "",
+      "options": [
+        "nahme",
+        "druck",
+        "lass",
+        "bild"
+      ],
+      "answerIndex": 0,
+      "hint": "die Stellungnahme (-n) = die Stellung + die Nahme (um Stellungnahme bitten)."
+    },
+    {
+      "id": "b16",
+      "mode": "builder",
+      "nodeIds": [
+        "vorkommen"
+      ],
+      "contextTag": "Словообразование · S. 141",
+      "prompt": "Соберите глагол «случаться, повторяться»:",
+      "before": "",
+      "after": "kommen",
+      "options": [
+        "vor",
+        "auf",
+        "um",
+        "be"
+      ],
+      "answerIndex": 0,
+      "hint": "vorkommen: Das kommt nicht wieder vor! (Это больше не повторится!)"
+    },
+    {
+      "id": "b17",
+      "mode": "builder",
+      "nodeIds": [
+        "missverstaendnis"
+      ],
+      "contextTag": "Словообразование · S. 142",
+      "prompt": "Соберите «недоразумение»:",
+      "before": "Miss",
+      "after": "",
+      "options": [
+        "verständnis",
+        "leistung",
+        "stellung",
+        "nachlass"
+      ],
+      "answerIndex": 0,
+      "hint": "das Missverständnis (-se) = miss- + das Verständnis."
+    },
+    {
+      "id": "b18",
+      "mode": "builder",
+      "nodeIds": [
+        "preisnachlass"
+      ],
+      "contextTag": "Словообразование · S. 142",
+      "prompt": "Соберите «скидка (компенсация)»:",
+      "before": "Preis",
+      "after": "",
+      "options": [
+        "nachlass",
+        "druck",
+        "nahme",
+        "erfolg"
+      ],
+      "answerIndex": 0,
+      "hint": "der Preisnachlass (¨e) = der Preis + der Nachlass."
+    },
+    {
+      "id": "b19",
+      "mode": "builder",
+      "nodeIds": [
+        "malermeister",
+        "maler"
+      ],
+      "contextTag": "Словообразование · S. 142",
+      "prompt": "Соберите «мастер-маляр»:",
+      "before": "Maler",
+      "after": "",
+      "options": [
+        "meister",
+        "fahrer",
+        "beruf",
+        "leiter"
+      ],
+      "answerIndex": 0,
+      "hint": "der Malermeister (–) / die Malermeisterin (-nen) = der Maler + der Meister."
+    },
+    {
+      "id": "b20",
+      "mode": "builder",
+      "nodeIds": [
+        "busfahrer"
+      ],
+      "contextTag": "Словообразование · S. 142",
+      "prompt": "Соберите «водитель автобуса»:",
+      "before": "Bus",
+      "after": "",
+      "options": [
+        "fahrer",
+        "meister",
+        "maler",
+        "leiter"
+      ],
+      "answerIndex": 0,
+      "hint": "der Busfahrer (–) / die Busfahrerin (-nen) = der Bus + der Fahrer."
+    },
+    {
+      "id": "b21",
+      "mode": "builder",
+      "nodeIds": [
+        "vorbild"
+      ],
+      "contextTag": "Словообразование · S. 143",
+      "prompt": "Соберите «пример для подражания»:",
+      "before": "Vor",
+      "after": "",
+      "options": [
+        "bild",
+        "teil",
+        "wurf",
+        "schlag"
+      ],
+      "answerIndex": 0,
+      "hint": "das Vorbild (-er) = vor- + das Bild."
+    },
+    {
+      "id": "b22",
+      "mode": "builder",
+      "nodeIds": [
+        "erfolgreich",
+        "erfolg"
+      ],
+      "contextTag": "Словообразование · S. 143",
+      "prompt": "Соберите прилагательное «успешный» от der Erfolg:",
+      "before": "erfolg",
+      "after": "",
+      "options": [
+        "reich",
+        "voll",
+        "lich",
+        "bar"
+      ],
+      "answerIndex": 0,
+      "hint": "erfolgreich = der Erfolg + -reich."
+    },
+    {
+      "id": "b23",
+      "mode": "builder",
+      "nodeIds": [
+        "verstaendnisvoll"
+      ],
+      "contextTag": "Словообразование · S. 143",
+      "prompt": "Соберите прилагательное «понимающий, чуткий»:",
+      "before": "verständnis",
+      "after": "",
+      "options": [
+        "voll",
+        "reich",
+        "lich",
+        "strebig"
+      ],
+      "answerIndex": 0,
+      "hint": "verständnisvoll = das Verständnis + -voll."
+    },
+    {
+      "id": "b24",
+      "mode": "builder",
+      "nodeIds": [
+        "kundenorientiert"
+      ],
+      "contextTag": "Словообразование · S. 143",
+      "prompt": "Соберите «клиентоориентированный»:",
+      "before": "kunden",
+      "after": "",
+      "options": [
+        "orientiert",
+        "strebig",
+        "tätig",
+        "voll"
+      ],
+      "answerIndex": 0,
+      "hint": "kundenorientiert = der Kunde + n + orientiert."
+    },
+    {
+      "id": "b25",
+      "mode": "builder",
+      "nodeIds": [
+        "zielstrebig"
+      ],
+      "contextTag": "Словообразование · S. 143",
+      "prompt": "Соберите «целеустремлённый»:",
+      "before": "ziel",
+      "after": "",
+      "options": [
+        "strebig",
+        "orientiert",
+        "reich",
+        "tätig"
+      ],
+      "answerIndex": 0,
+      "hint": "zielstrebig = das Ziel + streben → целеустремлённый."
+    },
+    {
+      "id": "b26",
+      "mode": "builder",
+      "nodeIds": [
+        "eigenschaft"
+      ],
+      "contextTag": "Словообразование · S. 143",
+      "prompt": "Соберите «качество, черта характера»:",
+      "before": "Eigen",
+      "after": "",
+      "options": [
+        "schaft",
+        "heit",
+        "keit",
+        "ung"
+      ],
+      "answerIndex": 0,
+      "hint": "die Eigenschaft (-en) = eigen + -schaft (всегда женский род!)."
+    },
+    {
+      "id": "b27",
+      "mode": "builder",
+      "nodeIds": [
+        "gefaehrden"
+      ],
+      "contextTag": "Словообразование · S. 137",
+      "prompt": "Соберите глагол «подвергать опасности»:",
+      "before": "ge",
+      "after": "en",
+      "options": [
+        "fährd",
+        "strich",
+        "schädig",
+        "wunder"
+      ],
+      "answerIndex": 0,
+      "hint": "gefährden = die Gefahr → gefährden (die Gesundheit gefährden)."
+    },
+    {
+      "id": "b28",
+      "mode": "builder",
+      "nodeIds": [
+        "beschaedigt"
+      ],
+      "contextTag": "Словообразование · S. 140",
+      "prompt": "Соберите «повреждённый» от der Schaden:",
+      "before": "be",
+      "after": "t",
+      "options": [
+        "schädig",
+        "wunder",
+        "dauer",
+        "heb"
+      ],
+      "answerIndex": 0,
+      "hint": "beschädigt = beschädigen → Partizip II (без ge-!)."
+    },
+    {
+      "id": "b29",
+      "mode": "builder",
+      "nodeIds": [
+        "gestrichen",
+        "streichen"
+      ],
+      "contextTag": "Грамматика · S. 140",
+      "prompt": "Соберите Partizip II от сильного глагола streichen:",
+      "before": "ge",
+      "after": "en",
+      "options": [
+        "strich",
+        "streich",
+        "streicht",
+        "striech"
+      ],
+      "answerIndex": 0,
+      "hint": "streichen → hat gestrichen (сильный глагол, ei → i)."
+    },
+    {
+      "id": "b30",
+      "mode": "builder",
+      "nodeIds": [
+        "sich_aufregen"
+      ],
+      "contextTag": "Словообразование · S. 137",
+      "prompt": "Соберите глагол «нервничать, возмущаться» (sich …):",
+      "before": "",
+      "after": "regen",
+      "options": [
+        "auf",
+        "be",
+        "ver",
+        "nach"
+      ],
+      "answerIndex": 0,
+      "hint": "sich aufregen (über + Akk.) = волноваться, возмущаться."
+    },
+    {
+      "id": "b31",
+      "mode": "builder",
+      "nodeIds": [
+        "umgehen_mit"
+      ],
+      "contextTag": "Словообразование · S. 143",
+      "prompt": "Соберите глагол «уметь обращаться с» (… mit):",
+      "before": "",
+      "after": "gehen",
+      "options": [
+        "um",
+        "auf",
+        "vor",
+        "nach"
+      ],
+      "answerIndex": 0,
+      "hint": "umgehen mit + Dat. = уметь общаться / обращаться с кем-либо."
+    },
+    {
+      "id": "b32",
+      "mode": "builder",
+      "nodeIds": [
+        "bewundern"
+      ],
+      "contextTag": "Словообразование · S. 143",
+      "prompt": "Соберите глагол «восхищаться»:",
+      "before": "",
+      "after": "wundern",
+      "options": [
+        "be",
+        "ver",
+        "auf",
+        "vor"
+      ],
+      "answerIndex": 0,
+      "hint": "bewundern + Akk. = восхищаться кем-либо / чем-либо."
+    },
+    {
+      "id": "b33",
+      "mode": "builder",
+      "nodeIds": [
+        "bedauern"
+      ],
+      "contextTag": "Словообразование · S. 140",
+      "prompt": "Соберите официальный глагол «сожалеть»:",
+      "before": "",
+      "after": "dauern",
+      "options": [
+        "be",
+        "ver",
+        "auf",
+        "nach"
+      ],
+      "answerIndex": 0,
+      "hint": "bedauern = сожалеть (Wir bedauern sehr, dass …)."
+    },
+    {
+      "id": "b34",
+      "mode": "builder",
+      "nodeIds": [
+        "anstrengend"
+      ],
+      "contextTag": "Словообразование · S. 137",
+      "prompt": "Соберите прилагательное «утомительный»:",
+      "before": "an",
+      "after": "end",
+      "options": [
+        "streng",
+        "strich",
+        "frag",
+        "tret"
+      ],
+      "answerIndex": 0,
+      "hint": "anstrengend = sich anstrengen → утомительный, тяжёлый."
+    },
+    {
+      "id": "b35",
+      "mode": "builder",
+      "nodeIds": [
+        "modernisieren"
+      ],
+      "contextTag": "Словообразование · S. 143",
+      "prompt": "Соберите глагол «модернизировать»:",
+      "before": "modern",
+      "after": "",
+      "options": [
+        "isieren",
+        "schaft",
+        "reich",
+        "lich"
+      ],
+      "answerIndex": 0,
+      "hint": "modernisieren = modern + -isieren (Partizip II: modernisiert)."
+    },
+    {
+      "id": "b36",
+      "mode": "builder",
+      "nodeIds": [
+        "motivieren"
+      ],
+      "contextTag": "Словообразование · S. 143",
+      "prompt": "Соберите глагол «мотивировать»:",
+      "before": "motiv",
+      "after": "",
+      "options": [
+        "ieren",
+        "lich",
+        "voll",
+        "ung"
+      ],
+      "answerIndex": 0,
+      "hint": "motivieren = das Motiv + -ieren (Partizip II: motiviert)."
+    },
+    {
+      "id": "s01",
+      "mode": "sniper",
+      "nodeIds": [
+        "dampf",
+        "gefaehrden"
+      ],
+      "contextTag": "Контекст · S. 137",
+      "prompt": "Giftige ___ von der Farbe können die Gesundheit gefährden.",
+      "options": [
+        "Dämpfe",
+        "Tapeten",
+        "Stationen",
+        "Leitern"
+      ],
+      "answerIndex": 0,
+      "hint": "der Dampf (¨e) = пар, испарение."
+    },
+    {
+      "id": "s02",
+      "mode": "sniper",
+      "nodeIds": [
+        "sich_aufregen",
+        "typisch"
+      ],
+      "contextTag": "Контекст · S. 137",
+      "prompt": "Bruno sagt: „Sie ___ sich gleich auf — typisch Frau!“",
+      "options": [
+        "regt",
+        "streitet",
+        "bewirbt",
+        "bedauert"
+      ],
+      "answerIndex": 0,
+      "hint": "sich aufregen = волноваться, возмущаться."
+    },
+    {
+      "id": "s03",
+      "mode": "sniper",
+      "nodeIds": [
+        "reden"
+      ],
+      "contextTag": "Контекст · S. 137",
+      "prompt": "Die Chefin sagt: „Wir müssen mal über die Probleme ___.“",
+      "options": [
+        "reden",
+        "streichen",
+        "verlassen",
+        "bewundern"
+      ],
+      "answerIndex": 0,
+      "hint": "reden (über + Akk.) = разговаривать, обсуждать."
+    },
+    {
+      "id": "s04",
+      "mode": "sniper",
+      "nodeIds": [
+        "zeitdruck",
+        "anstrengend"
+      ],
+      "contextTag": "Контекст · S. 137",
+      "prompt": "So viel Arbeit! Man arbeitet hier ständig unter ___.",
+      "options": [
+        "Zeitdruck",
+        "Preisnachlass",
+        "Schmutz",
+        "Erfolg"
+      ],
+      "answerIndex": 0,
+      "hint": "unter Zeitdruck arbeiten = работать в цейтноте."
+    },
+    {
+      "id": "s05",
+      "mode": "sniper",
+      "nodeIds": [
+        "maler",
+        "maennerberuf"
+      ],
+      "contextTag": "Контекст · S. 137",
+      "prompt": "Ines ist ___ — sie arbeitet in einem typischen Männerberuf.",
+      "options": [
+        "Malerin",
+        "Busfahrerin",
+        "Kita",
+        "Leiter"
+      ],
+      "answerIndex": 0,
+      "hint": "der Maler / die Malerin = маляр."
+    },
+    {
+      "id": "s06",
+      "mode": "sniper",
+      "nodeIds": [
+        "perfekt",
+        "leistung"
+      ],
+      "contextTag": "Контекст · S. 137",
+      "prompt": "Der Kunde will alles ___ haben — ich will keine Fehler machen.",
+      "options": [
+        "perfekt",
+        "ärgerlich",
+        "beschädigt",
+        "berufstätig"
+      ],
+      "answerIndex": 0,
+      "hint": "perfekt = идеальный, безупречный."
+    },
+    {
+      "id": "s07",
+      "mode": "sniper",
+      "nodeIds": [
+        "oefter",
+        "anstrengend"
+      ],
+      "contextTag": "Контекст · S. 138",
+      "prompt": "Die Arbeit ist anstrengend, deshalb braucht Herbert ___ eine Pause.",
+      "options": [
+        "öfter",
+        "total",
+        "selbstverständlich",
+        "weder"
+      ],
+      "answerIndex": 0,
+      "hint": "öfter = чаще, почаще."
+    },
+    {
+      "id": "s08",
+      "mode": "sniper",
+      "nodeIds": [
+        "leiter",
+        "maler"
+      ],
+      "contextTag": "Контекст · S. 138",
+      "prompt": "Herbert ist nicht mehr so sicher auf der ___ — Jana hilft ihm.",
+      "options": [
+        "Leiter",
+        "Tapete",
+        "Mischmaschine",
+        "Station"
+      ],
+      "answerIndex": 0,
+      "hint": "die Leiter (-n) = лестница / стремянка (женского рода!)."
+    },
+    {
+      "id": "s09",
+      "mode": "sniper",
+      "nodeIds": [
+        "zukunft",
+        "nachfragen"
+      ],
+      "contextTag": "Контекст · S. 138",
+      "prompt": "In ___ soll Jana immer sofort nachfragen, wenn etwas unklar ist.",
+      "options": [
+        "Zukunft",
+        "Leistung",
+        "Stellungnahme",
+        "Kita"
+      ],
+      "answerIndex": 0,
+      "hint": "in Zukunft = в будущем, впредь."
+    },
+    {
+      "id": "s10",
+      "mode": "sniper",
+      "nodeIds": [
+        "nachfragen",
+        "geraet"
+      ],
+      "contextTag": "Контекст · S. 138",
+      "prompt": "Jana macht Fehler, weil sie bei Fragen nicht ___.",
+      "options": [
+        "nachfragt",
+        "auftritt",
+        "verlässt",
+        "bedauert"
+      ],
+      "answerIndex": 0,
+      "hint": "nachfragen = переспрашивать, уточнять."
+    },
+    {
+      "id": "s11",
+      "mode": "sniper",
+      "nodeIds": [
+        "akzeptieren"
+      ],
+      "contextTag": "Контекст · S. 138",
+      "prompt": "Bruno ___ Ines nicht, weil sie eine Frau ist.",
+      "options": [
+        "akzeptiert",
+        "modernisiert",
+        "hinterlässt",
+        "behebt"
+      ],
+      "answerIndex": 0,
+      "hint": "akzeptieren = принимать, признавать."
+    },
+    {
+      "id": "s12",
+      "mode": "sniper",
+      "nodeIds": [
+        "sich_streiten_mit",
+        "staendig"
+      ],
+      "contextTag": "Контекст · S. 138",
+      "prompt": "Bruno streitet sich ___ mit seiner Kollegin Ines.",
+      "options": [
+        "ständig",
+        "perfekt",
+        "kreativ",
+        "berufstätig"
+      ],
+      "answerIndex": 0,
+      "hint": "ständig = постоянно."
+    },
+    {
+      "id": "s13",
+      "mode": "sniper",
+      "nodeIds": [
+        "sich_aergern_ueber"
+      ],
+      "contextTag": "Контекст · S. 138",
+      "prompt": "Die Kollegen ärgern sich ___ die vielen Fehler.",
+      "options": [
+        "über",
+        "mit",
+        "bei",
+        "um"
+      ],
+      "answerIndex": 0,
+      "hint": "sich ärgern über + Akk. = злиться на что-то."
+    },
+    {
+      "id": "s14",
+      "mode": "sniper",
+      "nodeIds": [
+        "sich_streiten_mit"
+      ],
+      "contextTag": "Контекст · S. 138",
+      "prompt": "Meine Kollegin streitet sich oft ___ den Handwerkern.",
+      "options": [
+        "mit",
+        "über",
+        "bei",
+        "für"
+      ],
+      "answerIndex": 0,
+      "hint": "sich streiten mit + Dat. = ссориться с кем-то."
+    },
+    {
+      "id": "s15",
+      "mode": "sniper",
+      "nodeIds": [
+        "sich_bewerben_bei"
+      ],
+      "contextTag": "Контекст · S. 138",
+      "prompt": "Mein Mann bewirbt sich ___ einer neuen Firma.",
+      "options": [
+        "bei",
+        "über",
+        "mit",
+        "gegen"
+      ],
+      "answerIndex": 0,
+      "hint": "sich bewerben bei + Dat. = подавать резюме в компанию."
+    },
+    {
+      "id": "s16",
+      "mode": "sniper",
+      "nodeIds": [
+        "geraet",
+        "mischmaschine"
+      ],
+      "contextTag": "Контекст · S. 139",
+      "prompt": "Kannst du mir erklären, wie das ___ funktioniert?",
+      "options": [
+        "Gerät",
+        "Vorbild",
+        "Missverständnis",
+        "Dampf"
+      ],
+      "answerIndex": 0,
+      "hint": "das Gerät (-e) = прибор, устройство."
+    },
+    {
+      "id": "s17",
+      "mode": "sniper",
+      "nodeIds": [
+        "mischmaschine",
+        "geraet"
+      ],
+      "contextTag": "Контекст · S. 139",
+      "prompt": "Hallo Herbert, kannst du mir am Dienstag die ___ zeigen?",
+      "options": [
+        "Mischmaschine",
+        "Stellungnahme",
+        "Eigenschaft",
+        "Zukunft"
+      ],
+      "answerIndex": 0,
+      "hint": "die Mischmaschine (-n) = смеситель (для краски)."
+    },
+    {
+      "id": "s18",
+      "mode": "sniper",
+      "nodeIds": [
+        "tapete",
+        "beschaedigt"
+      ],
+      "contextTag": "Контекст · S. 140",
+      "prompt": "Oh nein! Beim Renovieren wurde die ___ beschädigt.",
+      "options": [
+        "Tapete",
+        "Pizza",
+        "Kita",
+        "Leiter"
+      ],
+      "answerIndex": 0,
+      "hint": "die Tapete (-n) = обои."
+    },
+    {
+      "id": "s19",
+      "mode": "sniper",
+      "nodeIds": [
+        "beschaedigt"
+      ],
+      "contextTag": "Контекст · S. 140",
+      "prompt": "Der Kunde hat sich beschwert, dass die Tür ___ ist.",
+      "options": [
+        "beschädigt",
+        "berufstätig",
+        "kompetent",
+        "zielstrebig"
+      ],
+      "answerIndex": 0,
+      "hint": "beschädigt = повреждённый."
+    },
+    {
+      "id": "s20",
+      "mode": "sniper",
+      "nodeIds": [
+        "schmutz",
+        "hinterlassen"
+      ],
+      "contextTag": "Контекст · S. 140",
+      "prompt": "Die Mitarbeiter haben leider ___ in der Wohnung hinterlassen.",
+      "options": [
+        "Schmutz",
+        "Erfolg",
+        "Zeitdruck",
+        "Preisnachlass"
+      ],
+      "answerIndex": 0,
+      "hint": "der Schmutz (Sg.) = грязь, мусор."
+    },
+    {
+      "id": "s21",
+      "mode": "sniper",
+      "nodeIds": [
+        "hinterlassen",
+        "schmutz"
+      ],
+      "contextTag": "Контекст · S. 140",
+      "prompt": "Man darf auf der Baustelle keinen Müll ___.",
+      "options": [
+        "hinterlassen",
+        "verlassen",
+        "versichern",
+        "motivieren"
+      ],
+      "answerIndex": 0,
+      "hint": "Schmutz / Müll hinterlassen = оставлять после себя грязь/мусор."
+    },
+    {
+      "id": "s22",
+      "mode": "sniper",
+      "nodeIds": [
+        "streichen",
+        "selbstverstaendlich"
+      ],
+      "contextTag": "Контекст · S. 140",
+      "prompt": "Wir ___ die Tür selbstverständlich noch in dieser Woche.",
+      "options": [
+        "streichen",
+        "bedauern",
+        "hoffen",
+        "bewundern"
+      ],
+      "answerIndex": 0,
+      "hint": "streichen = красить (стены, двери)."
+    },
+    {
+      "id": "s23",
+      "mode": "sniper",
+      "nodeIds": [
+        "gestrichen",
+        "streichen"
+      ],
+      "contextTag": "Контекст · S. 140",
+      "prompt": "Die Wände waren noch nicht richtig ___.",
+      "options": [
+        "gestrichen",
+        "aufgetreten",
+        "verlassen",
+        "beschädigt"
+      ],
+      "answerIndex": 0,
+      "hint": "streichen → Partizip II: gestrichen."
+    },
+    {
+      "id": "s24",
+      "mode": "sniper",
+      "nodeIds": [
+        "leistung",
+        "bedauern"
+      ],
+      "contextTag": "Контекст · S. 140",
+      "prompt": "Es tut uns leid, dass Sie mit unserer ___ nicht zufrieden sind.",
+      "options": [
+        "Leistung",
+        "Station",
+        "Mischmaschine",
+        "Tapete"
+      ],
+      "answerIndex": 0,
+      "hint": "die Leistung (-en) = работа, услуга."
+    },
+    {
+      "id": "s25",
+      "mode": "sniper",
+      "nodeIds": [
+        "selbstverstaendlich"
+      ],
+      "contextTag": "Контекст · S. 140",
+      "prompt": "___ beheben wir den Fehler so schnell wie möglich.",
+      "options": [
+        "Selbstverständlich",
+        "Ärgerlich",
+        "Anstrengend",
+        "Typisch"
+      ],
+      "answerIndex": 0,
+      "hint": "selbstverständlich = разумеется, само собой."
+    },
+    {
+      "id": "s26",
+      "mode": "sniper",
+      "nodeIds": [
+        "bedauern",
+        "auftreten"
+      ],
+      "contextTag": "Контекст · S. 140",
+      "prompt": "Wir ___ sehr, dass ein Problem aufgetreten ist.",
+      "options": [
+        "bedauern",
+        "streichen",
+        "bewundern",
+        "reden"
+      ],
+      "answerIndex": 0,
+      "hint": "bedauern = сожалеть (деловой стиль)."
+    },
+    {
+      "id": "s27",
+      "mode": "sniper",
+      "nodeIds": [
+        "auftreten"
+      ],
+      "contextTag": "Контекст · S. 140",
+      "prompt": "Es tut mir leid, dass gestern ein Fehler ___ ist.",
+      "options": [
+        "aufgetreten",
+        "gestrichen",
+        "beschädigt",
+        "hinterlassen"
+      ],
+      "answerIndex": 0,
+      "hint": "ein Problem / ein Fehler ist aufgetreten = возникла проблема/ошибка."
+    },
+    {
+      "id": "s28",
+      "mode": "sniper",
+      "nodeIds": [
+        "versichern",
+        "beheben"
+      ],
+      "contextTag": "Контекст · S. 140",
+      "prompt": "Ich ___ Ihnen, dass wir das Problem sofort beheben.",
+      "options": [
+        "versichere",
+        "verlasse",
+        "aufrege",
+        "streite"
+      ],
+      "answerIndex": 0,
+      "hint": "Ich versichere Ihnen, dass … = Я заверяю вас, что…"
+    },
+    {
+      "id": "s29",
+      "mode": "sniper",
+      "nodeIds": [
+        "beheben"
+      ],
+      "contextTag": "Контекст · S. 140",
+      "prompt": "Ich bin sicher, dass wir den Fehler schnell ___ können.",
+      "options": [
+        "beheben",
+        "gefährden",
+        "verlassen",
+        "vorkommen"
+      ],
+      "answerIndex": 0,
+      "hint": "einen Fehler / ein Problem beheben = устранить ошибку/проблему."
+    },
+    {
+      "id": "s30",
+      "mode": "sniper",
+      "nodeIds": [
+        "berufstaetig",
+        "verlassen"
+      ],
+      "contextTag": "Контекст · S. 141",
+      "prompt": "Meine Frau und ich sind beide ___ und müssen um 7:30 Uhr los.",
+      "options": [
+        "berufstätig",
+        "verständnisvoll",
+        "kundenorientiert",
+        "beschädigt"
+      ],
+      "answerIndex": 0,
+      "hint": "berufstätig = работающий."
+    },
+    {
+      "id": "s31",
+      "mode": "sniper",
+      "nodeIds": [
+        "verlassen"
+      ],
+      "contextTag": "Контекст · S. 141",
+      "prompt": "Sie haben unsere Wohnung leider nicht sauber ___!",
+      "options": [
+        "verlassen",
+        "aufgetreten",
+        "bewundert",
+        "gehofft"
+      ],
+      "answerIndex": 0,
+      "hint": "die Wohnung sauber verlassen = оставить квартиру чистой, уходя."
+    },
+    {
+      "id": "s32",
+      "mode": "sniper",
+      "nodeIds": [
+        "aergerlich"
+      ],
+      "contextTag": "Контекст · S. 141",
+      "prompt": "Wir sind wegen der Verspätung zu spät zur Arbeit gekommen — das war sehr ___.",
+      "options": [
+        "ärgerlich",
+        "erfolgreich",
+        "kompetent",
+        "kreativ"
+      ],
+      "answerIndex": 0,
+      "hint": "ärgerlich = досадный, неприятный."
+    },
+    {
+      "id": "s33",
+      "mode": "sniper",
+      "nodeIds": [
+        "stellungnahme"
+      ],
+      "contextTag": "Контекст · S. 141",
+      "prompt": "Anbei ein Foto von der Wohnung. Wir bitten Sie um eine ___.",
+      "options": [
+        "Stellungnahme",
+        "Leiter",
+        "Mischmaschine",
+        "Station"
+      ],
+      "answerIndex": 0,
+      "hint": "um Stellungnahme bitten = просить дать официальное разъяснение."
+    },
+    {
+      "id": "s34",
+      "mode": "sniper",
+      "nodeIds": [
+        "vorkommen",
+        "total"
+      ],
+      "contextTag": "Контекст · S. 141",
+      "prompt": "Es tut mir total leid, Chefin! Es ___ nicht wieder vor.",
+      "options": [
+        "kommt",
+        "tritt",
+        "geht",
+        "lässt"
+      ],
+      "answerIndex": 0,
+      "hint": "Es kommt nicht wieder vor = Это больше не повторится."
+    },
+    {
+      "id": "s35",
+      "mode": "sniper",
+      "nodeIds": [
+        "kita"
+      ],
+      "contextTag": "Контекст · S. 142",
+      "prompt": "Ines musste ihr krankes Kind schnell aus der ___ abholen.",
+      "options": [
+        "Kita",
+        "Tapete",
+        "Leistung",
+        "Pizza"
+      ],
+      "answerIndex": 0,
+      "hint": "die Kita (-s) = детский сад."
+    },
+    {
+      "id": "s36",
+      "mode": "sniper",
+      "nodeIds": [
+        "missverstaendnis",
+        "pizza"
+      ],
+      "contextTag": "Контекст · S. 142",
+      "prompt": "Wegen der Pizzapackung gibt es ein ___ — sie war nicht von uns.",
+      "options": [
+        "Missverständnis",
+        "Vorbild",
+        "Gerät",
+        "Zeitdruck"
+      ],
+      "answerIndex": 0,
+      "hint": "das Missverständnis (-se) = недоразумение."
+    },
+    {
+      "id": "s37",
+      "mode": "sniper",
+      "nodeIds": [
+        "preisnachlass",
+        "hoffen"
+      ],
+      "contextTag": "Контекст · S. 142",
+      "prompt": "Wir schlagen vor, dass wir Ihnen einen ___ geben.",
+      "options": [
+        "Preisnachlass",
+        "Zeitdruck",
+        "Schmutz",
+        "Dampf"
+      ],
+      "answerIndex": 0,
+      "hint": "der Preisnachlass (¨e) = скидка (компенсация клиенту)."
+    },
+    {
+      "id": "s38",
+      "mode": "sniper",
+      "nodeIds": [
+        "hoffen"
+      ],
+      "contextTag": "Контекст · S. 142",
+      "prompt": "Wir ___, dass Sie mit unserem Vorschlag einverstanden sind.",
+      "options": [
+        "hoffen",
+        "gefährden",
+        "streichen",
+        "hinterlassen"
+      ],
+      "answerIndex": 0,
+      "hint": "hoffen, dass … = надеяться, что…"
+    },
+    {
+      "id": "s39",
+      "mode": "sniper",
+      "nodeIds": [
+        "nicht_nur_sondern_auch"
+      ],
+      "contextTag": "Парные союзы · S. 142",
+      "prompt": "Die Chefin hat ___ mit Ines, sondern auch mit Bruno gesprochen.",
+      "options": [
+        "nicht nur",
+        "weder",
+        "obwohl",
+        "trotzdem"
+      ],
+      "answerIndex": 0,
+      "hint": "Парный союз (++): nicht nur …, sondern auch … (не только …, но и)."
+    },
+    {
+      "id": "s40",
+      "mode": "sniper",
+      "nodeIds": [
+        "weder_noch",
+        "busfahrer"
+      ],
+      "contextTag": "Парные союзы · S. 142",
+      "prompt": "Ich möchte ___ als Verkäufer noch als Busfahrer arbeiten.",
+      "options": [
+        "weder",
+        "nicht nur",
+        "sondern",
+        "dass"
+      ],
+      "answerIndex": 0,
+      "hint": "Парный союз (--): weder … noch … (ни …, ни …)."
+    },
+    {
+      "id": "s41",
+      "mode": "sniper",
+      "nodeIds": [
+        "vorbild",
+        "malermeister"
+      ],
+      "contextTag": "Контекст · S. 143",
+      "prompt": "Janina Kunst ist Malermeisterin und mein berufliches ___.",
+      "options": [
+        "Vorbild",
+        "Gerät",
+        "Missverständnis",
+        "Erfolg"
+      ],
+      "answerIndex": 0,
+      "hint": "das Vorbild (-er) = пример для подражания."
+    },
+    {
+      "id": "s42",
+      "mode": "sniper",
+      "nodeIds": [
+        "modernisieren",
+        "motivieren"
+      ],
+      "contextTag": "Контекст · S. 143",
+      "prompt": "Janina hat die Firma modernisiert und ___ das ganze Team.",
+      "options": [
+        "motiviert",
+        "gefährdet",
+        "verlässt",
+        "bedauert"
+      ],
+      "answerIndex": 0,
+      "hint": "motivieren = мотивировать."
+    },
+    {
+      "id": "s43",
+      "mode": "sniper",
+      "nodeIds": [
+        "umgehen_mit",
+        "kundenorientiert"
+      ],
+      "contextTag": "Контекст · S. 143",
+      "prompt": "Sie ist sehr kundenorientiert und kann gut mit Kunden ___.",
+      "options": [
+        "umgehen",
+        "auftreten",
+        "vorkommen",
+        "nachfragen"
+      ],
+      "answerIndex": 0,
+      "hint": "gut mit Kunden umgehen = уметь отлично общаться с клиентами."
+    },
+    {
+      "id": "s44",
+      "mode": "sniper",
+      "nodeIds": [
+        "kompetent",
+        "kreativ"
+      ],
+      "contextTag": "Контекст · S. 143",
+      "prompt": "Sie weiß genau, was sie tut — sie ist eine sehr ___ Handwerkerin.",
+      "options": [
+        "kompetente",
+        "ärgerliche",
+        "beschädigte",
+        "anstrengende"
+      ],
+      "answerIndex": 0,
+      "hint": "kompetent = компетентный."
+    },
+    {
+      "id": "s45",
+      "mode": "sniper",
+      "nodeIds": [
+        "verstaendnisvoll",
+        "zielstrebig"
+      ],
+      "contextTag": "Контекст · S. 143",
+      "prompt": "Wenn mein Kind krank ist, reagiert die Chefin immer ___.",
+      "options": [
+        "verständnisvoll",
+        "beschädigt",
+        "berufstätig",
+        "typisch"
+      ],
+      "answerIndex": 0,
+      "hint": "verständnisvoll = понимающий, чуткий."
+    },
+    {
+      "id": "s46",
+      "mode": "sniper",
+      "nodeIds": [
+        "station",
+        "eigenschaft",
+        "bewundern"
+      ],
+      "contextTag": "Контекст · S. 143",
+      "prompt": "Ich ___ meine Chefin für ihre besonderen Eigenschaften.",
+      "options": [
+        "bewundere",
+        "bedauere",
+        "versichere",
+        "behebe"
+      ],
+      "answerIndex": 0,
+      "hint": "bewundern (für + Akk.) = восхищаться за что-то."
+    },
+    {
+      "id": "h01",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "sich_aergern_ueber"
+      ],
+      "contextTag": "Ловушка · Reflexivpronomen (ich → mich)",
+      "tokens": [
+        "Ich",
+        "ärgere",
+        "sich",
+        "heute",
+        "über",
+        "einen",
+        "Fehler."
+      ],
+      "bugTokenIndex": 2,
+      "correction": "mich",
+      "hint": "С ich всегда используется возвратное местоимение mich: Ich ärgere mich."
+    },
+    {
+      "id": "h02",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "sich_aufregen"
+      ],
+      "contextTag": "Ловушка · Reflexivpronomen (du → dich)",
+      "tokens": [
+        "Du",
+        "regst",
+        "mich",
+        "immer",
+        "so",
+        "schnell",
+        "auf!"
+      ],
+      "bugTokenIndex": 2,
+      "correction": "dich",
+      "hint": "С du всегда используется dich: Du regst dich … auf!"
+    },
+    {
+      "id": "h03",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "sich_streiten_mit"
+      ],
+      "contextTag": "Ловушка · Reflexivpronomen (wir → uns)",
+      "tokens": [
+        "Wir",
+        "streiten",
+        "sich",
+        "nie",
+        "mit",
+        "den",
+        "Kollegen."
+      ],
+      "bugTokenIndex": 2,
+      "correction": "uns",
+      "hint": "С wir всегда используется uns: Wir streiten uns."
+    },
+    {
+      "id": "h04",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "sich_bewerben_bei"
+      ],
+      "contextTag": "Ловушка · Reflexivpronomen (ihr → euch)",
+      "tokens": [
+        "Warum",
+        "bewerbt",
+        "ihr",
+        "sich",
+        "nicht",
+        "bei",
+        "dieser",
+        "Firma?"
+      ],
+      "bugTokenIndex": 3,
+      "correction": "euch",
+      "hint": "С ihr всегда используется euch: bewerbt ihr euch."
+    },
+    {
+      "id": "h05",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "sich_aergern_ueber"
+      ],
+      "contextTag": "Ловушка · Предлог (sich ärgern über)",
+      "tokens": [
+        "Ines",
+        "ärgert",
+        "sich",
+        "ständig",
+        "auf",
+        "Bruno."
+      ],
+      "bugTokenIndex": 4,
+      "correction": "über",
+      "hint": "Устойчивое управление: sich ärgern über + Akk. (злиться на)."
+    },
+    {
+      "id": "h06",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "sich_streiten_mit"
+      ],
+      "contextTag": "Ловушка · Предлог (sich streiten mit)",
+      "tokens": [
+        "Bruno",
+        "streitet",
+        "sich",
+        "oft",
+        "bei",
+        "seiner",
+        "Kollegin."
+      ],
+      "bugTokenIndex": 4,
+      "correction": "mit",
+      "hint": "Устойчивое управление: sich streiten mit + Dat. (ссориться с)."
+    },
+    {
+      "id": "h07",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "sich_bewerben_bei"
+      ],
+      "contextTag": "Ловушка · Предлог (sich bewerben bei)",
+      "tokens": [
+        "Meine",
+        "Schwester",
+        "bewirbt",
+        "sich",
+        "über",
+        "unserer",
+        "Firma."
+      ],
+      "bugTokenIndex": 4,
+      "correction": "bei",
+      "hint": "Устойчивое управление: sich bewerben bei + Dat. (подавать резюме в фирму)."
+    },
+    {
+      "id": "h08",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "umgehen_mit"
+      ],
+      "contextTag": "Ловушка · Предлог (umgehen mit)",
+      "tokens": [
+        "Die",
+        "Chefin",
+        "kann",
+        "sehr",
+        "gut",
+        "über",
+        "Kunden",
+        "umgehen."
+      ],
+      "bugTokenIndex": 5,
+      "correction": "mit",
+      "hint": "Устойчивое управление: umgehen mit + Dat. (обращаться / ладить с)."
+    },
+    {
+      "id": "h09",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "bedauern",
+        "leistung"
+      ],
+      "contextTag": "Ловушка · dass vs das",
+      "tokens": [
+        "Es",
+        "tut",
+        "uns",
+        "leid,",
+        "das",
+        "Sie",
+        "nicht",
+        "zufrieden",
+        "sind."
+      ],
+      "bugTokenIndex": 4,
+      "correction": "dass",
+      "hint": "Союз «что» в придаточном всегда пишется с двойной s: dass!"
+    },
+    {
+      "id": "h10",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "auftreten",
+        "bedauern"
+      ],
+      "contextTag": "Ловушка · Perfekt с sein (auftreten)",
+      "tokens": [
+        "Wir",
+        "bedauern",
+        "sehr,",
+        "dass",
+        "ein",
+        "Problem",
+        "aufgetreten",
+        "hat."
+      ],
+      "bugTokenIndex": 7,
+      "correction": "ist.",
+      "hint": "auftreten образует Perfekt с sein: ein Problem ist aufgetreten!"
+    },
+    {
+      "id": "h11",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "hoffen"
+      ],
+      "contextTag": "Ловушка · dass vs weil (смысл)",
+      "tokens": [
+        "Wir",
+        "hoffen,",
+        "weil",
+        "Sie",
+        "mit",
+        "dem",
+        "Vorschlag",
+        "einverstanden",
+        "sind."
+      ],
+      "bugTokenIndex": 2,
+      "correction": "dass",
+      "hint": "После hoffen («надеяться, что») нужен союз dass, а не weil!"
+    },
+    {
+      "id": "h12",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "versichern",
+        "beheben"
+      ],
+      "contextTag": "Ловушка · dass vs ob (уверенность)",
+      "tokens": [
+        "Ich",
+        "versichere",
+        "Ihnen,",
+        "ob",
+        "wir",
+        "das",
+        "Problem",
+        "schnell",
+        "beheben."
+      ],
+      "bugTokenIndex": 3,
+      "correction": "dass",
+      "hint": "После versichern («заверять, что») используется союз dass, а не ob."
+    },
+    {
+      "id": "h13",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "nicht_nur_sondern_auch"
+      ],
+      "contextTag": "Ловушка · nicht nur …, sondern auch",
+      "tokens": [
+        "Sie",
+        "hat",
+        "nicht",
+        "nur",
+        "mit",
+        "Ines,",
+        "aber",
+        "auch",
+        "mit",
+        "Bruno",
+        "gesprochen."
+      ],
+      "bugTokenIndex": 6,
+      "correction": "sondern",
+      "hint": "Парный союз фиксирован: nicht nur …, sondern auch (НЕ aber auch!)."
+    },
+    {
+      "id": "h14",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "weder_noch",
+        "pizza"
+      ],
+      "contextTag": "Ловушка · weder … noch",
+      "tokens": [
+        "Weder",
+        "Ines",
+        "oder",
+        "Bruno",
+        "haben",
+        "in",
+        "der",
+        "Wohnung",
+        "Pizza",
+        "gegessen."
+      ],
+      "bugTokenIndex": 2,
+      "correction": "noch",
+      "hint": "Парный союз отрицания: weder … noch (НЕ oder!)."
+    },
+    {
+      "id": "h15",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "weder_noch",
+        "busfahrer"
+      ],
+      "contextTag": "Ловушка · weder … noch (без nicht!)",
+      "tokens": [
+        "Ich",
+        "möchte",
+        "nicht",
+        "als",
+        "Verkäufer",
+        "noch",
+        "als",
+        "Busfahrer",
+        "arbeiten."
+      ],
+      "bugTokenIndex": 2,
+      "correction": "weder",
+      "hint": "С noch в паре всегда стоит weder: weder … noch."
+    },
+    {
+      "id": "h16",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "leiter"
+      ],
+      "contextTag": "Ловушка · Артикль (die Leiter = стремянка!)",
+      "tokens": [
+        "Jana",
+        "klettert",
+        "für",
+        "Herbert",
+        "auf",
+        "den",
+        "Leiter."
+      ],
+      "bugTokenIndex": 5,
+      "correction": "die",
+      "hint": "Осторожно! die Leiter = стремянка (ж. р.), а der Leiter = руководитель (м. р.)!"
+    },
+    {
+      "id": "h17",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "geraet"
+      ],
+      "contextTag": "Ловушка · Артикль (das Gerät)",
+      "tokens": [
+        "Kannst",
+        "du",
+        "mir",
+        "zeigen,",
+        "wie",
+        "der",
+        "Gerät",
+        "funktioniert?"
+      ],
+      "bugTokenIndex": 5,
+      "correction": "das",
+      "hint": "das Gerät среднего рода → das Gerät!"
+    },
+    {
+      "id": "h18",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "missverstaendnis"
+      ],
+      "contextTag": "Ловушка · Артикль (das Missverständnis)",
+      "tokens": [
+        "Es",
+        "gibt",
+        "leider",
+        "eine",
+        "Missverständnis",
+        "wegen",
+        "der",
+        "Pizza."
+      ],
+      "bugTokenIndex": 3,
+      "correction": "ein",
+      "hint": "das Missverständnis среднего рода → ein Missverständnis!"
+    },
+    {
+      "id": "h19",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "vorbild"
+      ],
+      "contextTag": "Ловушка · Артикль (das Vorbild)",
+      "tokens": [
+        "Janina",
+        "Kunst",
+        "ist",
+        "mein",
+        "beruflicher",
+        "Vorbild."
+      ],
+      "bugTokenIndex": 4,
+      "correction": "berufliches",
+      "hint": "das Vorbild среднего рода → mein berufliches Vorbild!"
+    },
+    {
+      "id": "h20",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "zeitdruck"
+      ],
+      "contextTag": "Ловушка · Артикль (der Zeitdruck)",
+      "tokens": [
+        "Die",
+        "Zeitdruck",
+        "auf",
+        "der",
+        "Baustelle",
+        "ist",
+        "oft",
+        "sehr",
+        "groß."
+      ],
+      "bugTokenIndex": 0,
+      "correction": "Der",
+      "hint": "der Zeitdruck мужского рода → Der Zeitdruck!"
+    },
+    {
+      "id": "h21",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "schmutz"
+      ],
+      "contextTag": "Ловушка · Артикль (der Schmutz)",
+      "tokens": [
+        "Die",
+        "Mitarbeiter",
+        "haben",
+        "das",
+        "Schmutz",
+        "nicht",
+        "weggemacht."
+      ],
+      "bugTokenIndex": 3,
+      "correction": "den",
+      "hint": "der Schmutz мужского рода → Akkusativ: den Schmutz!"
+    },
+    {
+      "id": "h22",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "preisnachlass"
+      ],
+      "contextTag": "Ловушка · Артикль (der Preisnachlass)",
+      "tokens": [
+        "Wir",
+        "geben",
+        "Ihnen",
+        "gerne",
+        "eine",
+        "Preisnachlass."
+      ],
+      "bugTokenIndex": 4,
+      "correction": "einen",
+      "hint": "der Preisnachlass мужского рода → Akkusativ: einen Preisnachlass!"
+    },
+    {
+      "id": "h23",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "erfolg"
+      ],
+      "contextTag": "Ловушка · Артикль (der Erfolg)",
+      "tokens": [
+        "Die",
+        "Malermeisterin",
+        "hat",
+        "ein",
+        "Erfolg",
+        "nach",
+        "dem",
+        "anderen."
+      ],
+      "bugTokenIndex": 3,
+      "correction": "einen",
+      "hint": "der Erfolg мужского рода → Akkusativ: einen Erfolg!"
+    },
+    {
+      "id": "h24",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "dampf"
+      ],
+      "contextTag": "Ловушка · Артикль (der Dampf)",
+      "tokens": [
+        "Das",
+        "Dampf",
+        "von",
+        "der",
+        "Farbe",
+        "riecht",
+        "sehr",
+        "stark."
+      ],
+      "bugTokenIndex": 0,
+      "correction": "Der",
+      "hint": "der Dampf мужского рода → Der Dampf!"
+    },
+    {
+      "id": "h25",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "stellungnahme"
+      ],
+      "contextTag": "Ловушка · Артикль (die Stellungnahme)",
+      "tokens": [
+        "Der",
+        "Kunde",
+        "bittet",
+        "um",
+        "einen",
+        "Stellungnahme."
+      ],
+      "bugTokenIndex": 4,
+      "correction": "eine",
+      "hint": "die Stellungnahme женского рода → eine Stellungnahme!"
+    },
+    {
+      "id": "h26",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "eigenschaft"
+      ],
+      "contextTag": "Ловушка · Артикль (die -schaft)",
+      "tokens": [
+        "Zuverlässigkeit",
+        "ist",
+        "ein",
+        "sehr",
+        "wichtige",
+        "Eigenschaft."
+      ],
+      "bugTokenIndex": 2,
+      "correction": "eine",
+      "hint": "Все слова на -schaft женского рода → eine sehr wichtige Eigenschaft!"
+    },
+    {
+      "id": "h27",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "leistung"
+      ],
+      "contextTag": "Ловушка · Артикль (die -ung)",
+      "tokens": [
+        "Sie",
+        "sind",
+        "mit",
+        "unserem",
+        "Leistung",
+        "leider",
+        "nicht",
+        "zufrieden."
+      ],
+      "bugTokenIndex": 3,
+      "correction": "unserer",
+      "hint": "die Leistung (-ung) женского рода → Dativ: mit unserer Leistung!"
+    },
+    {
+      "id": "h28",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "tapete"
+      ],
+      "contextTag": "Ловушка · Артикль (die Tapete)",
+      "tokens": [
+        "Der",
+        "Tapete",
+        "im",
+        "Wohnzimmer",
+        "ist",
+        "leider",
+        "beschädigt."
+      ],
+      "bugTokenIndex": 0,
+      "correction": "Die",
+      "hint": "die Tapete женского рода → Die Tapete!"
+    },
+    {
+      "id": "h29",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "gestrichen",
+        "streichen"
+      ],
+      "contextTag": "Ловушка · Partizip II (gestrichen)",
+      "tokens": [
+        "Gestern",
+        "haben",
+        "die",
+        "Maler",
+        "unsere",
+        "Wohnung",
+        "gestreicht."
+      ],
+      "bugTokenIndex": 6,
+      "correction": "gestrichen.",
+      "hint": "streichen — сильный глагол! Partizip II: gestrichen (НЕ gestreicht!)."
+    },
+    {
+      "id": "h30",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "verlassen"
+      ],
+      "contextTag": "Ловушка · Partizip II (без ge- на ver-)",
+      "tokens": [
+        "Die",
+        "Mitarbeiter",
+        "haben",
+        "die",
+        "Wohnung",
+        "sauber",
+        "geverlassen."
+      ],
+      "bugTokenIndex": 6,
+      "correction": "verlassen.",
+      "hint": "У глаголов с неотделяемой приставкой ver- НЕТ ge-: verlassen!"
+    },
+    {
+      "id": "h31",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "akzeptieren"
+      ],
+      "contextTag": "Ловушка · Partizip II (без ge- на -ieren)",
+      "tokens": [
+        "Alle",
+        "Kunden",
+        "haben",
+        "die",
+        "Chefin",
+        "sofort",
+        "geakzeptiert."
+      ],
+      "bugTokenIndex": 6,
+      "correction": "akzeptiert.",
+      "hint": "У глаголов на -ieren никогда НЕТ ge-: akzeptiert!"
+    },
+    {
+      "id": "h32",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "modernisieren",
+        "motivieren"
+      ],
+      "contextTag": "Ловушка · Partizip II (без ge- на -ieren)",
+      "tokens": [
+        "Janina",
+        "hat",
+        "den",
+        "Betrieb",
+        "komplett",
+        "gemodernisiert."
+      ],
+      "bugTokenIndex": 5,
+      "correction": "modernisiert.",
+      "hint": "Глаголы на -ieren образуют Partizip II без ge-: modernisiert!"
+    }
+  ],
+  "boss": {
+    "title": "Жалоба клиента в мастерской Janina Kunst",
+    "subtitle": "4 сцены · 12 решений: разговоры с глазу на глаз, вопросы на объекте, загадка пиццы и ответ с dass / weder … noch",
+    "victoryTitle": "Все конфликты в мастерской Janina Kunst решены!",
+    "victorySummary": "Вы отлично владеете возвратными глаголами, придаточными с dass, парными союзами и деловым разбором жалоб — вся лексика 6-й главы освоена!",
+    "scenes": [
+      {
+        "id": "sc1",
+        "title": "Сцена 1 · Разговоры с глазу на глаз",
+        "setting": "Офис Янины Кунст · утренние беседы с командой",
+        "steps": [
+          {
+            "id": "boss6_01",
+            "speaker": "Янина Кунст → Херберт",
+            "prompt": "„Ich sehe, dass du nicht mehr so sicher auf der ___ bist — Jana hilft dir oben.“",
+            "options": [
+              "Leiter",
+              "Tapete",
+              "Kita",
+              "Pizza"
+            ],
+            "answerIndex": 0,
+            "hint": "die Leiter (-n) = стремянка, лестница.",
+            "nodeIds": [
+              "leiter",
+              "oefter",
+              "anstrengend"
+            ]
+          },
+          {
+            "id": "boss6_02",
+            "speaker": "Янина Кунст → Яна",
+            "prompt": "„In ___ musst du sofort nachfragen, wenn du etwas nicht verstehst!“",
+            "options": [
+              "Zukunft",
+              "Leistung",
+              "Station",
+              "Stellungnahme"
+            ],
+            "answerIndex": 0,
+            "hint": "in Zukunft = в будущем, впредь.",
+            "nodeIds": [
+              "zukunft",
+              "nachfragen"
+            ]
+          },
+          {
+            "id": "boss6_03",
+            "speaker": "Янина Кунст → Бруно",
+            "prompt": "„Du streitest ___ ständig mit Ines — das akzeptiere ich nicht mehr!“",
+            "options": [
+              "dich",
+              "mich",
+              "sich",
+              "euch"
+            ],
+            "answerIndex": 0,
+            "hint": "Возвратный глагол с du → dich: Du streitest dich ständig mit Ines.",
+            "nodeIds": [
+              "sich_streiten_mit",
+              "staendig",
+              "akzeptieren"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sc2",
+        "title": "Сцена 2 · Вопросы на объекте и письмо клиента",
+        "setting": "Объект на Müllerstraße · 11:30",
+        "steps": [
+          {
+            "id": "boss6_04",
+            "speaker": "Яна → Херберт",
+            "prompt": "„Kannst du mir zeigen, wie das ___ funktioniert? Ich kenne die Mischmaschine noch nicht.“",
+            "options": [
+              "Gerät",
+              "Vorbild",
+              "Missverständnis",
+              "Dampf"
+            ],
+            "answerIndex": 0,
+            "hint": "das Gerät (-e) = прибор, аппарат.",
+            "nodeIds": [
+              "geraet",
+              "mischmaschine"
+            ]
+          },
+          {
+            "id": "boss6_05",
+            "speaker": "Херр Йорг Раухут (E-Mail)",
+            "prompt": "„Ihre Mitarbeiter haben unsere Wohnung nicht sauber ___! Anbei ein Foto.“",
+            "options": [
+              "verlassen",
+              "aufgetreten",
+              "beheben",
+              "bewundert"
+            ],
+            "answerIndex": 0,
+            "hint": "die Wohnung sauber verlassen = оставить квартиру чистой (Partizip II без ge-).",
+            "nodeIds": [
+              "verlassen",
+              "schmutz",
+              "hinterlassen"
+            ]
+          },
+          {
+            "id": "boss6_06",
+            "speaker": "Херр Йорг Раухут (E-Mail)",
+            "prompt": "„Wir sind beide berufstätig — das war sehr ärgerlich. Wir bitten um eine ___.“",
+            "options": [
+              "Stellungnahme",
+              "Tapete",
+              "Eigenschaft",
+              "Leiter"
+            ],
+            "answerIndex": 0,
+            "hint": "um eine Stellungnahme bitten = просить дать официальное разъяснение.",
+            "nodeIds": [
+              "berufstaetig",
+              "aergerlich",
+              "stellungnahme"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sc3",
+        "title": "Сцена 3 · Разбор полётов и коробка от пиццы",
+        "setting": "Офис мастерской · Инес, Бруно и Янина",
+        "steps": [
+          {
+            "id": "boss6_07",
+            "speaker": "Инес",
+            "prompt": "„Sie haben recht, Chefin. Es tut mir total leid — es ___ nicht wieder vor!“",
+            "options": [
+              "kommt",
+              "tritt",
+              "geht",
+              "lässt"
+            ],
+            "answerIndex": 0,
+            "hint": "Принятие критики: Es kommt nicht wieder vor (Это больше не повторится).",
+            "nodeIds": [
+              "vorkommen",
+              "total"
+            ]
+          },
+          {
+            "id": "boss6_08",
+            "speaker": "Янина Кунст",
+            "prompt": "„Ines musste ihr krankes Kind aus der ___ abholen — aber wer hat Pizza gegessen?“",
+            "options": [
+              "Kita",
+              "Station",
+              "Tapete",
+              "Mischmaschine"
+            ],
+            "answerIndex": 0,
+            "hint": "die Kita (-s) = детский сад.",
+            "nodeIds": [
+              "kita",
+              "pizza"
+            ]
+          },
+          {
+            "id": "boss6_09",
+            "speaker": "Бруно",
+            "prompt": "„Das ist ein Missverständnis! ___ Ines noch ich haben dort Pizza gegessen.“",
+            "options": [
+              "Weder",
+              "Nicht nur",
+              "Obwohl",
+              "Trotzdem"
+            ],
+            "answerIndex": 0,
+            "hint": "Двойное отрицание: Weder … noch … (Ни Инес, ни я…).",
+            "nodeIds": [
+              "missverstaendnis",
+              "weder_noch"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sc4",
+        "title": "Сцена 4 · Ответ клиенту и пример для подражания",
+        "setting": "Мастерская Janina Kunst · письмо отправлено",
+        "steps": [
+          {
+            "id": "boss6_10",
+            "speaker": "Янина Кунст (ответ клиенту)",
+            "prompt": "„Wir ___ sehr, dass Sie mit unserer Leistung nicht zufrieden sind.“",
+            "options": [
+              "bedauern",
+              "bewundern",
+              "streichen",
+              "gefährden"
+            ],
+            "answerIndex": 0,
+            "hint": "Wir bedauern sehr, dass … = Мы очень сожалеем, что…",
+            "nodeIds": [
+              "bedauern",
+              "leistung",
+              "auftreten"
+            ]
+          },
+          {
+            "id": "boss6_11",
+            "speaker": "Янина Кунст (ответ клиенту)",
+            "prompt": "„Ich versichere Ihnen, dass wir das Problem beheben und Ihnen einen ___ geben.“",
+            "options": [
+              "Preisnachlass",
+              "Zeitdruck",
+              "Schmutz",
+              "Männerberuf"
+            ],
+            "answerIndex": 0,
+            "hint": "der Preisnachlass (¨e) = скидка в качестве компенсации.",
+            "nodeIds": [
+              "versichern",
+              "beheben",
+              "preisnachlass",
+              "hoffen"
+            ]
+          },
+          {
+            "id": "boss6_12",
+            "speaker": "Инес и Яна",
+            "prompt": "„Janina ist nicht nur kompetent, ___ auch total verständnisvoll — unser Vorbild!“",
+            "options": [
+              "sondern",
+              "aber",
+              "noch",
+              "weil"
+            ],
+            "answerIndex": 0,
+            "hint": "Парный союз: nicht nur …, sondern auch … (не только …, но и).",
+            "nodeIds": [
+              "nicht_nur_sondern_auch",
+              "kompetent",
+              "verstaendnisvoll",
+              "vorbild",
+              "bewundern"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

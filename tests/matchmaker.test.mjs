@@ -267,3 +267,43 @@ test("kapitel_05 pack initializes 7 starters across 7 sections and handles s1, s
   const res = recordAnswer(progress, ch, pack5, { correct: true, responseMs: 2400, nowMs: now });
   assert.ok(res.newlyUnlockedIds.length >= 1);
 });
+
+test("kapitel_06 pack initializes 7 starters across 7 sections and handles s3, s4, s7 filters", () => {
+  const pack6 = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../data/kapitel_06.json"), "utf8"));
+  const now = 1_700_000_000_000;
+  const progress = createInitialProgress(pack6, now);
+  const stats = computeChapterStats(pack6, progress, now);
+
+  assert.equal(pack6.sections.length, 7);
+  assert.equal(stats.total, 63);
+  assert.equal(stats.unlocked, 7);
+  assert.equal(stats.unlocked + stats.frontier + stats.fog, 63);
+
+  let seed = 505;
+  const rng = () => {
+    seed = (seed * 1664525 + 1013904223) % 4294967296;
+    return seed / 4294967296;
+  };
+
+  const sprint = buildSprint(pack6, progress, { count: 10, nowMs: now, rng });
+  assert.equal(sprint.length, 10);
+  assert.equal(new Set(sprint.map((c) => c.id)).size, 10);
+  assert.ok(new Set(sprint.map((c) => c.mode)).size >= 2);
+
+  const nodeMap = new Map(pack6.nodes.map((n) => [n.id, n]));
+  const s3Sprint = buildSprint(pack6, progress, { count: 5, sectionFilter: "s3", nowMs: now, rng });
+  assert.equal(s3Sprint.length, 5);
+  assert.ok(s3Sprint.every((c) => c.nodeIds.some((nid) => nodeMap.get(nid).section === "s3")));
+
+  const s4Sprint = buildSprint(pack6, progress, { count: 10, sectionFilter: "s4", nowMs: now, rng });
+  assert.equal(s4Sprint.length, 10);
+  assert.ok(s4Sprint.every((c) => c.nodeIds.some((nid) => nodeMap.get(nid).section === "s4")));
+
+  const s7Sprint = buildSprint(pack6, progress, { count: 10, sectionFilter: "s7", nowMs: now, rng });
+  assert.equal(s7Sprint.length, 10);
+  assert.ok(s7Sprint.every((c) => c.nodeIds.some((nid) => nodeMap.get(nid).section === "s7")));
+
+  const ch = pack6.challenges.find((c) => c.nodeIds.includes("maler"));
+  const res = recordAnswer(progress, ch, pack6, { correct: true, responseMs: 2400, nowMs: now });
+  assert.ok(res.newlyUnlockedIds.length >= 1);
+});

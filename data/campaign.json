@@ -64,8 +64,9 @@
       "titleRu": "Проблемы и решения",
       "kursbuchPage": 137,
       "lernwortschatzPage": 150,
-      "wordCount": null,
-      "status": "upcoming"
+      "wordCount": 63,
+      "file": "kapitel_06.json",
+      "status": "active"
     },
     {
       "id": "kap_07",
