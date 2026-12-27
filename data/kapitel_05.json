@@ -1,0 +1,4550 @@
+{
+  "id": "kap_05",
+  "number": 5,
+  "titleDe": "5. Beruflich weiterkommen",
+  "titleRu": "Профессиональный рост",
+  "book": "Linie 1 Beruf B1",
+  "sections": [
+    {
+      "id": "s1",
+      "shortTitle": "1. Больница",
+      "titleRu": "1. Без нас никак — работа в больнице",
+      "titleDe": "Ohne uns geht gar nichts – Jobs im Krankenhaus",
+      "colorKey": "chart-1"
+    },
+    {
+      "id": "s2",
+      "shortTitle": "2. Мнения",
+      "titleRu": "2. Разные мнения о работе",
+      "titleDe": "Unterschiedliche Meinungen",
+      "colorKey": "chart-2"
+    },
+    {
+      "id": "s3",
+      "shortTitle": "3. Мечты",
+      "titleRu": "3. Мариэла мечтает… (Konjunktiv II)",
+      "titleDe": "Mariela träumt …",
+      "colorKey": "chart-3"
+    },
+    {
+      "id": "s4",
+      "shortTitle": "4. Вакансии",
+      "titleRu": "4. Мариэла читает вакансии",
+      "titleDe": "Mariela liest Stellenanzeigen",
+      "colorKey": "chart-4"
+    },
+    {
+      "id": "s5",
+      "shortTitle": "5. Поиск работы",
+      "titleRu": "5. Читаем и понимаем вакансии",
+      "titleDe": "Stellenanzeigen lesen und verstehen",
+      "colorKey": "chart-5"
+    },
+    {
+      "id": "s6",
+      "shortTitle": "6. Обучение",
+      "titleRu": "6. Профессиональная перспектива",
+      "titleDe": "Eine berufliche Perspektive",
+      "colorKey": "chart-6"
+    },
+    {
+      "id": "s7",
+      "shortTitle": "7. Мой выбор",
+      "titleRu": "7. Это правильная профессия для меня!",
+      "titleDe": "Das ist der richtige Beruf für mich!",
+      "colorKey": "chart-7"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "kuechenhilfe",
+      "lemma": "Küchenhilfe",
+      "article": "die",
+      "plural": "-n",
+      "pos": "noun",
+      "ru": "помощник / помощница на кухне",
+      "section": "s1",
+      "root": "hilfe",
+      "example": "Eine Küchenhilfe hilft beim Kochen und bei der Essensausgabe.",
+      "exampleRu": "Помощник на кухне помогает готовить и раздавать еду.",
+      "starter": false
+    },
+    {
+      "id": "helfer",
+      "lemma": "Helfer / Helferin",
+      "article": "der/die",
+      "plural": "– / -nen",
+      "pos": "noun",
+      "ru": "помощник / помощница",
+      "section": "s1",
+      "root": "hilfe",
+      "example": "Sie unterstützen den Bereich Patientenversorgung als Helfer.",
+      "exampleRu": "Вы поддерживаете отдел обеспечения пациентов в качестве помощника.",
+      "starter": false
+    },
+    {
+      "id": "patiententransportdienst",
+      "lemma": "Patiententransportdienst",
+      "article": "der",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "служба транспортировки пациентов",
+      "section": "s1",
+      "root": "dienst",
+      "example": "Xuan arbeitet als Helfer im Patiententransportdienst.",
+      "exampleRu": "Сюань работает помощником в службе транспортировки пациентов.",
+      "starter": false
+    },
+    {
+      "id": "pflegehelfer",
+      "lemma": "Pflegehelfer / Pflegehelferin",
+      "article": "der/die",
+      "plural": "– / -nen",
+      "pos": "noun",
+      "ru": "помощник по уходу, санитар / санитарка",
+      "section": "s1",
+      "root": "pflege",
+      "example": "Ein Pflegehelfer unterstützt Patienten beim Waschen und Essen.",
+      "exampleRu": "Помощник по уходу поддерживает пациентов при умывании и еде.",
+      "starter": false
+    },
+    {
+      "id": "waescherei",
+      "lemma": "Wäscherei",
+      "article": "die",
+      "plural": "-en",
+      "pos": "noun",
+      "ru": "прачечная",
+      "section": "s1",
+      "root": "waesche",
+      "example": "Frau Bäcker fängt nächste Woche in der Wäscherei an.",
+      "exampleRu": "Фрау Бекер начинает на следующей неделе работать в прачечной.",
+      "starter": false
+    },
+    {
+      "id": "sicherheitsdienst",
+      "lemma": "Sicherheitsdienst",
+      "article": "der",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "служба безопасности, охрана",
+      "section": "s1",
+      "root": "dienst",
+      "example": "Ein Mitarbeiter im Sicherheitsdienst überwacht die Regeln am Eingang.",
+      "exampleRu": "Сотрудник службы безопасности следит за соблюдением правил на входе.",
+      "starter": false
+    },
+    {
+      "id": "pflege",
+      "lemma": "Pflege",
+      "article": "die",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "уход (за больными / поверхностями)",
+      "section": "s1",
+      "root": "pflege",
+      "example": "Mariela möchte sehr gerne in der Pflege arbeiten.",
+      "exampleRu": "Мариэла очень хочет работать в сфере ухода.",
+      "starter": true
+    },
+    {
+      "id": "arbeitsflaeche",
+      "lemma": "Arbeitsfläche",
+      "article": "die",
+      "plural": "-n",
+      "pos": "noun",
+      "ru": "рабочая поверхность",
+      "section": "s1",
+      "root": "flaeche",
+      "example": "Reinigungskräfte reinigen Arbeitsflächen und Sanitäranlagen.",
+      "exampleRu": "Уборщики чистят рабочие поверхности и санузлы.",
+      "starter": false
+    },
+    {
+      "id": "sanitaeranlage",
+      "lemma": "Sanitäranlage",
+      "article": "die",
+      "plural": "-n",
+      "pos": "noun",
+      "ru": "санузел, сантехническое оборудование",
+      "section": "s1",
+      "root": "hygiene",
+      "example": "Die Pflege von Sanitäranlagen ist im Krankenhaus sehr wichtig.",
+      "exampleRu": "Уход за санузлами в больнице очень важен.",
+      "starter": false
+    },
+    {
+      "id": "patientenzimmer",
+      "lemma": "Patientenzimmer",
+      "article": "das",
+      "plural": "–",
+      "pos": "noun",
+      "ru": "больничная палата",
+      "section": "s1",
+      "root": "patient",
+      "example": "Jeden Morgen werden alle Patientenzimmer gründlich gereinigt.",
+      "exampleRu": "Каждое утро все больничные палаты тщательно убираются.",
+      "starter": false
+    },
+    {
+      "id": "unterstuetzen",
+      "lemma": "unterstützen",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "поддерживать, помогать",
+      "section": "s1",
+      "root": "stuetz",
+      "example": "Pflegehelfer unterstützen das Team auf der Station.",
+      "exampleRu": "Помощники по уходу поддерживают команду в отделении.",
+      "starter": false
+    },
+    {
+      "id": "versorgung",
+      "lemma": "Versorgung",
+      "article": "die",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "обеспечение, снабжение, уход",
+      "section": "s1",
+      "root": "sorg",
+      "example": "Der Dienst kümmert sich um die Patienten- und Materialversorgung.",
+      "exampleRu": "Служба занимается обеспечением пациентов и снабжением материалами.",
+      "starter": false
+    },
+    {
+      "id": "essensausgabe",
+      "lemma": "Essensausgabe",
+      "article": "die",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "раздача еды",
+      "section": "s1",
+      "root": "kueche",
+      "example": "Die Küchenhilfe hilft mittags bei der Essensausgabe.",
+      "exampleRu": "Помощница на кухне помогает в обед на раздаче еды.",
+      "starter": false
+    },
+    {
+      "id": "pflegerisch",
+      "lemma": "pflegerisch",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "относящийся к уходу (за больными)",
+      "section": "s1",
+      "root": "pflege",
+      "example": "Pflegehelfer übernehmen unterstützende pflegerische Tätigkeiten.",
+      "exampleRu": "Помощники по уходу выполняют вспомогательные задачи по уходу.",
+      "starter": false
+    },
+    {
+      "id": "patient",
+      "lemma": "Patient / Patientin",
+      "article": "der/die",
+      "plural": "-en / -nen",
+      "pos": "noun",
+      "ru": "пациент / пациентка",
+      "section": "s1",
+      "root": "patient",
+      "example": "Wir helfen den Patienten bei der Körperpflege und beim Essen.",
+      "exampleRu": "Мы помогаем пациентам с гигиеной и приёмом пищи.",
+      "starter": false
+    },
+    {
+      "id": "sauberkeit",
+      "lemma": "Sauberkeit",
+      "article": "die",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "чистота",
+      "section": "s1",
+      "root": "hygiene",
+      "example": "Eine Reinigungskraft sorgt im Krankenhaus für Sauberkeit.",
+      "exampleRu": "Сотрудник по уборке обеспечивает чистоту в больнице.",
+      "starter": false
+    },
+    {
+      "id": "hygiene",
+      "lemma": "Hygiene",
+      "article": "die",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "гигиена",
+      "section": "s1",
+      "root": "hygiene",
+      "example": "Sauberkeit und Hygiene sind in einer Klinik besonders wichtig.",
+      "exampleRu": "Чистота и гигиена особенно важны в клинике.",
+      "starter": false
+    },
+    {
+      "id": "bedienen",
+      "lemma": "bedienen",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "обслуживать (машину, оборудование)",
+      "section": "s1",
+      "root": "dienst",
+      "example": "Eine Mitarbeiterin in der Wäscherei bedient die Waschmaschinen.",
+      "exampleRu": "Сотрудница прачечной обслуживает стиральные машины.",
+      "starter": false
+    },
+    {
+      "id": "sortieren",
+      "lemma": "sortieren",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "сортировать",
+      "section": "s1",
+      "root": "waesche",
+      "example": "In der Wäscherei wird die Wäsche sortiert und bearbeitet.",
+      "exampleRu": "В прачечной бельё сортируют и обрабатывают.",
+      "starter": false
+    },
+    {
+      "id": "bearbeiten",
+      "lemma": "bearbeiten",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "обрабатывать",
+      "section": "s1",
+      "root": "arbeit",
+      "example": "Die Mitarbeitenden sortieren und bearbeiten täglich viel Wäsche.",
+      "exampleRu": "Сотрудники ежедневно сортируют и обрабатывают много белья.",
+      "starter": false
+    },
+    {
+      "id": "ueberwachen",
+      "lemma": "überwachen",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "контролировать, следить за соблюдением",
+      "section": "s1",
+      "root": "sicher",
+      "example": "Der Sicherheitsdienst überwacht die Einhaltung von Regeln.",
+      "exampleRu": "Служба безопасности контролирует соблюдение правил.",
+      "starter": false
+    },
+    {
+      "id": "sorgen_fuer",
+      "lemma": "sorgen für",
+      "article": null,
+      "plural": null,
+      "pos": "phrase",
+      "ru": "заботиться о, обеспечивать (+ Akk.)",
+      "section": "s1",
+      "root": "sorg",
+      "example": "Eine Reinigungskraft sorgt für Sauberkeit und Hygiene.",
+      "exampleRu": "Уборщица обеспечивает чистоту и гигиену.",
+      "starter": false
+    },
+    {
+      "id": "unterschiedlich",
+      "lemma": "unterschiedlich",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "разный, различный",
+      "section": "s2",
+      "root": "meinung",
+      "example": "Mariela, Liu und Olivia haben unterschiedliche Meinungen.",
+      "exampleRu": "У Мариэлы, Лю и Оливии разные мнения.",
+      "starter": false
+    },
+    {
+      "id": "arbeitsbedingung",
+      "lemma": "Arbeitsbedingung",
+      "article": "die",
+      "plural": "-en",
+      "pos": "noun",
+      "ru": "условие труда",
+      "section": "s2",
+      "root": "arbeit",
+      "example": "Die Arbeitsbedingungen gefallen mir nicht, aber der Beruf ist okay.",
+      "exampleRu": "Условия труда мне не нравятся, но сама профессия нормальная.",
+      "starter": true
+    },
+    {
+      "id": "woanders",
+      "lemma": "woanders",
+      "article": null,
+      "plural": null,
+      "pos": "phrase",
+      "ru": "в другом месте",
+      "section": "s2",
+      "root": "ort",
+      "example": "Olivia ist froh über ihre Stelle und will nicht woanders arbeiten.",
+      "exampleRu": "Оливия рада своему месту и не хочет работать в другом месте.",
+      "starter": false
+    },
+    {
+      "id": "pflegekraft",
+      "lemma": "Pflegekraft",
+      "article": "die",
+      "plural": "¨e",
+      "pos": "noun",
+      "ru": "специалист по уходу, медработник",
+      "section": "s3",
+      "root": "pflege",
+      "example": "Ich putze, aber ich wäre gerne Pflegekraft.",
+      "exampleRu": "Я убираю, но хотела бы быть специалистом по уходу.",
+      "starter": true
+    },
+    {
+      "id": "verbessern",
+      "lemma": "verbessern",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "улучшать",
+      "section": "s3",
+      "root": "besser",
+      "example": "Ich würde gerne mein Deutsch verbessern und eine Ausbildung machen.",
+      "exampleRu": "Я бы хотела улучшить свой немецкий и получить профессию.",
+      "starter": false
+    },
+    {
+      "id": "vollzeitstelle",
+      "lemma": "Vollzeitstelle",
+      "article": "die",
+      "plural": "-n",
+      "pos": "noun",
+      "ru": "работа на полную ставку",
+      "section": "s4",
+      "root": "stelle",
+      "example": "Mariela sucht eine Vollzeitstelle im Krankenhaus.",
+      "exampleRu": "Мариэла ищет работу на полную ставку в больнице.",
+      "starter": true
+    },
+    {
+      "id": "schichtarbeit",
+      "lemma": "Schichtarbeit",
+      "article": "die",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "сменная работа",
+      "section": "s4",
+      "root": "arbeit",
+      "example": "Schichtarbeit ist für Mariela überhaupt kein Problem.",
+      "exampleRu": "Сменная работа для Мариэлы вообще не проблема.",
+      "starter": false
+    },
+    {
+      "id": "pflegefachkraft",
+      "lemma": "Pflegefachkraft",
+      "article": "die",
+      "plural": "¨e",
+      "pos": "noun",
+      "ru": "дипломированный специалист по уходу",
+      "section": "s4",
+      "root": "pflege",
+      "example": "Die Klinik sucht eine Pflegefachkraft mit abgeschlossener Ausbildung.",
+      "exampleRu": "Клиника ищет дипломированного специалиста по уходу с законченным образованием.",
+      "starter": false
+    },
+    {
+      "id": "betreuung",
+      "lemma": "Betreuung",
+      "article": "die",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "уход, присмотр, сопровождение",
+      "section": "s4",
+      "root": "betreu",
+      "example": "Wir suchen Personal zur Betreuung von Patienten in unserer Klinik.",
+      "exampleRu": "Мы ищем персонал для ухода за пациентами в нашей клинике.",
+      "starter": false
+    },
+    {
+      "id": "klinik",
+      "lemma": "Klinik",
+      "article": "die",
+      "plural": "-en",
+      "pos": "noun",
+      "ru": "клиника",
+      "section": "s4",
+      "root": "klinik",
+      "example": "Die Stelle ist in einer großen Klinik in der Stadt.",
+      "exampleRu": "Вакансия в крупной клинике в городе.",
+      "starter": false
+    },
+    {
+      "id": "abgeschlossen",
+      "lemma": "abgeschlossen",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "законченный, завершённый",
+      "section": "s4",
+      "root": "schluss",
+      "example": "Für diesen Job braucht man eine abgeschlossene Ausbildung.",
+      "exampleRu": "Для этой работы нужно законченное профессиональное образование.",
+      "starter": false
+    },
+    {
+      "id": "altenpflege",
+      "lemma": "Altenpflege",
+      "article": "die",
+      "plural": "–",
+      "pos": "noun",
+      "ru": "уход за пожилыми людьми",
+      "section": "s4",
+      "root": "pflege",
+      "example": "Sie interessiert sich für eine Ausbildung in der Altenpflege.",
+      "exampleRu": "Она интересуется обучением в сфере ухода за пожилыми.",
+      "starter": false
+    },
+    {
+      "id": "erwarten",
+      "lemma": "erwarten",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "ожидать, требовать (от кандидата)",
+      "section": "s4",
+      "root": "forder",
+      "example": "Wir erwarten Zuverlässigkeit und fließende Deutschkenntnisse.",
+      "exampleRu": "Мы ожидаем надёжности и свободного владения немецким.",
+      "starter": false
+    },
+    {
+      "id": "zuverlaessigkeit",
+      "lemma": "Zuverlässigkeit",
+      "article": "die",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "надёжность, пунктуальность",
+      "section": "s4",
+      "root": "zuverlaessig",
+      "example": "Zuverlässigkeit und Teamgeist stehen in fast jeder Stellenanzeige.",
+      "exampleRu": "Надёжность и командный дух указаны почти в каждой вакансии.",
+      "starter": false
+    },
+    {
+      "id": "zuverlaessig_sein",
+      "lemma": "zuverlässig sein",
+      "article": null,
+      "plural": null,
+      "pos": "phrase",
+      "ru": "быть надёжным",
+      "section": "s4",
+      "root": "zuverlaessig",
+      "example": "Im Krankenhaus muss man immer pünktlich und zuverlässig sein.",
+      "exampleRu": "В больнице нужно всегда быть пунктуальным и надёжным.",
+      "starter": false
+    },
+    {
+      "id": "einsatzbereitschaft",
+      "lemma": "Einsatzbereitschaft",
+      "article": "die",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "готовность к работе / самоотдача",
+      "section": "s4",
+      "root": "arbeit",
+      "example": "Die Klinik erwartet Einsatzbereitschaft auch nachts.",
+      "exampleRu": "Клиника ожидает готовности к работе в том числе ночью.",
+      "starter": false
+    },
+    {
+      "id": "fliessend",
+      "lemma": "fließend",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "свободный, беглый (о языке)",
+      "section": "s4",
+      "root": "sprache",
+      "example": "Für die Stelle als Pflegefachkraft braucht man fließende Deutschkenntnisse.",
+      "exampleRu": "Для вакансии дипломированного специалиста нужен свободный немецкий.",
+      "starter": false
+    },
+    {
+      "id": "haushaltshilfe",
+      "lemma": "Haushaltshilfe",
+      "article": "die",
+      "plural": "-n",
+      "pos": "noun",
+      "ru": "помощник / помощница по хозяйству",
+      "section": "s4",
+      "root": "hilfe",
+      "example": "Der Pflegedienst sucht eine Haushaltshilfe vormittags.",
+      "exampleRu": "Служба ухода ищет помощницу по хозяйству на первую половину дня.",
+      "starter": false
+    },
+    {
+      "id": "ambulant",
+      "lemma": "ambulant",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "амбулаторный, выездной (на дому)",
+      "section": "s4",
+      "root": "pflege",
+      "example": "Sie möchte bei einem ambulanten Pflegedienst arbeiten.",
+      "exampleRu": "Она хочет работать в выездной службе ухода на дому.",
+      "starter": false
+    },
+    {
+      "id": "pflegedienst",
+      "lemma": "Pflegedienst",
+      "article": "der",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "служба ухода (за больными/пожилыми)",
+      "section": "s4",
+      "root": "dienst",
+      "example": "Macius würde am liebsten seinen eigenen Pflegedienst gründen.",
+      "exampleRu": "Мациуш охотнее всего основал бы собственную службу ухода.",
+      "starter": false
+    },
+    {
+      "id": "benoetigen",
+      "lemma": "benötigen",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "нуждаться, требовать (офиц.)",
+      "section": "s4",
+      "root": "forder",
+      "example": "Zur Verstärkung unseres Teams benötigen wir eine Haushaltshilfe.",
+      "exampleRu": "Для усиления нашей команды нам требуется помощница по хозяйству.",
+      "starter": false
+    },
+    {
+      "id": "hauswirtschaftlich",
+      "lemma": "hauswirtschaftlich",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "хозяйственно-бытовой",
+      "section": "s4",
+      "root": "hilfe",
+      "example": "Zu den Aufgaben gehören allgemeine hauswirtschaftliche Tätigkeiten.",
+      "exampleRu": "В обязанности входят общие хозяйственно-бытовые задачи.",
+      "starter": false
+    },
+    {
+      "id": "verstaendnis",
+      "lemma": "Verständnis",
+      "article": "das",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "понимание",
+      "section": "s4",
+      "root": "hygiene",
+      "example": "Wir erwarten Verständnis von Hygiene, Sauberkeit und Ordnung.",
+      "exampleRu": "Мы ожидаем понимания вопросов гигиены, чистоты и порядка.",
+      "starter": false
+    },
+    {
+      "id": "ausgebildet",
+      "lemma": "ausgebildet",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "обученный, квалифицированный",
+      "section": "s5",
+      "root": "bildung",
+      "example": "Ali Yüksel ist ausgebildeter Elektromeister.",
+      "exampleRu": "Али Юксель — квалифицированный мастер-электрик.",
+      "starter": false
+    },
+    {
+      "id": "kraft",
+      "lemma": "Kraft",
+      "article": "die",
+      "plural": "¨e",
+      "pos": "noun",
+      "ru": "работник, специалист; сила",
+      "section": "s5",
+      "root": "kraft",
+      "example": "Die Firma sucht eine ausgebildete Kraft für die Werkstatt.",
+      "exampleRu": "Фирма ищет обученного специалиста в мастерскую.",
+      "starter": false
+    },
+    {
+      "id": "berufserfahrung",
+      "lemma": "Berufserfahrung",
+      "article": "die",
+      "plural": "-en",
+      "pos": "noun",
+      "ru": "опыт работы (по профессии)",
+      "section": "s5",
+      "root": "beruf",
+      "example": "Berufserfahrung als Kurier ist bei dieser Stelle von Vorteil.",
+      "exampleRu": "Опыт работы курьером будет преимуществом для этой вакансии.",
+      "starter": true
+    },
+    {
+      "id": "elektromeister",
+      "lemma": "Elektromeister / Elektromeisterin",
+      "article": "der/die",
+      "plural": "– / -nen",
+      "pos": "noun",
+      "ru": "мастер-электрик",
+      "section": "s5",
+      "root": "elektro",
+      "example": "Ali ist Elektromeister und sucht eine Stelle als Führungskraft.",
+      "exampleRu": "Али — мастер-электрик и ищет должность руководителя.",
+      "starter": false
+    },
+    {
+      "id": "fuehrungskraft",
+      "lemma": "Führungskraft",
+      "article": "die",
+      "plural": "¨e",
+      "pos": "noun",
+      "ru": "руководитель, руководящий сотрудник",
+      "section": "s5",
+      "root": "kraft",
+      "example": "Er hat Erfahrung im Team und möchte als Führungskraft arbeiten.",
+      "exampleRu": "У него есть опыт в команде, и он хочет работать руководителем.",
+      "starter": false
+    },
+    {
+      "id": "kurier",
+      "lemma": "Kurier",
+      "article": "der",
+      "plural": "-e",
+      "pos": "noun",
+      "ru": "курьер",
+      "section": "s5",
+      "root": "dienst",
+      "example": "Mario Donez hat früher schon als Kurier gearbeitet.",
+      "exampleRu": "Марио Донец раньше уже работал курьером.",
+      "starter": false
+    },
+    {
+      "id": "bezahlung",
+      "lemma": "Bezahlung",
+      "article": "die",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "оплата труда",
+      "section": "s5",
+      "root": "lohn",
+      "example": "Der Friseursalon bietet eine überdurchschnittliche Bezahlung.",
+      "exampleRu": "Парикмахерская предлагает оплату выше средней.",
+      "starter": false
+    },
+    {
+      "id": "elektrotechnik",
+      "lemma": "Elektrotechnik",
+      "article": "die",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "электротехника",
+      "section": "s5",
+      "root": "elektro",
+      "example": "Die Firma Elektrotechnik Schneider GmbH sucht einen Fahrer.",
+      "exampleRu": "Фирма Elektrotechnik Schneider GmbH ищет водителя.",
+      "starter": false
+    },
+    {
+      "id": "voraussetzung",
+      "lemma": "Voraussetzung",
+      "article": "die",
+      "plural": "-en",
+      "pos": "noun",
+      "ru": "требование, предпосылка, условие",
+      "section": "s5",
+      "root": "forder",
+      "example": "Voraussetzung für die Stelle sind gute Deutschkenntnisse.",
+      "exampleRu": "Обязательным условием для вакансии является хорошее знание немецкого.",
+      "starter": false
+    },
+    {
+      "id": "vorteil",
+      "lemma": "Vorteil",
+      "article": "der",
+      "plural": "-e",
+      "pos": "noun",
+      "ru": "преимущество, плюс",
+      "section": "s5",
+      "root": "beruf",
+      "example": "Erfahrung im Verkauf ist von Vorteil, aber auch Anfänger sind willkommen.",
+      "exampleRu": "Опыт в продажах — преимущество, но новичкам тоже рады.",
+      "starter": false
+    },
+    {
+      "id": "teamleiter",
+      "lemma": "Teamleiter / Teamleiterin",
+      "article": "der/die",
+      "plural": "– / -nen",
+      "pos": "noun",
+      "ru": "руководитель команды, тимлид",
+      "section": "s5",
+      "root": "kraft",
+      "example": "Für das Projektteam suchen wir einen erfahrenen Teamleiter.",
+      "exampleRu": "В проектную команду мы ищем опытного руководителя группы.",
+      "starter": false
+    },
+    {
+      "id": "umgang",
+      "lemma": "Umgang",
+      "article": "der",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "обращение, общение (с клиентами)",
+      "section": "s5",
+      "root": "kunde",
+      "example": "Wir erwarten Erfahrung im Umgang mit Kunden.",
+      "exampleRu": "Мы ожидаем опыта в общении с клиентами.",
+      "starter": false
+    },
+    {
+      "id": "kundenbetreuung",
+      "lemma": "Kundenbetreuung",
+      "article": "die",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "обслуживание и сопровождение клиентов",
+      "section": "s5",
+      "root": "betreu",
+      "example": "Zu Ihren Aufgaben gehören Projektleitung und Kundenbetreuung.",
+      "exampleRu": "В ваши обязанности входят руководство проектом и работа с клиентами.",
+      "starter": false
+    },
+    {
+      "id": "hausmeisterservice",
+      "lemma": "Hausmeisterservice",
+      "article": "der",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "служба хаусмайстера / хозобслуживания",
+      "section": "s5",
+      "root": "dienst",
+      "example": "Ein Hausmeisterservice sucht Unterstützung für vier Abende pro Woche.",
+      "exampleRu": "Служба хозобслуживания ищет помощника на четыре вечера в неделю.",
+      "starter": false
+    },
+    {
+      "id": "unterstuetzung",
+      "lemma": "Unterstützung",
+      "article": "die",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "поддержка, помощь",
+      "section": "s5",
+      "root": "stuetz",
+      "example": "Für unser Büro in München suchen wir Unterstützung.",
+      "exampleRu": "Для нашего офиса в Мюнхене мы ищем помощника (поддержку).",
+      "starter": false
+    },
+    {
+      "id": "verkaufsflaeche",
+      "lemma": "Verkaufsfläche",
+      "article": "die",
+      "plural": "-n",
+      "pos": "noun",
+      "ru": "торговая площадь",
+      "section": "s5",
+      "root": "flaeche",
+      "example": "Nicoleta reinigt abends Büro- und Verkaufsflächen.",
+      "exampleRu": "Николета по вечерам убирает офисные и торговые площади.",
+      "starter": false
+    },
+    {
+      "id": "intensiv",
+      "lemma": "intensiv",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "интенсивный",
+      "section": "s5",
+      "root": "bildung",
+      "example": "Pinar lernt intensiv Deutsch für ihren neuen Beruf.",
+      "exampleRu": "Пинар интенсивно учит немецкий для своей новой профессии.",
+      "starter": false
+    },
+    {
+      "id": "einarbeitung",
+      "lemma": "Einarbeitung",
+      "article": "die",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "введение в должность, стажировка на месте",
+      "section": "s5",
+      "root": "arbeit",
+      "example": "Wir bieten eine intensive Einarbeitung im Team.",
+      "exampleRu": "Мы предлагаем интенсивное введение в должность в команде.",
+      "starter": false
+    },
+    {
+      "id": "stellenanzeige",
+      "lemma": "Stellenanzeige",
+      "article": "die",
+      "plural": "-n",
+      "pos": "noun",
+      "ru": "объявление о вакансии",
+      "section": "s6",
+      "root": "stelle",
+      "example": "Das ist keine Stellenanzeige, sondern ein Ausbildungsangebot.",
+      "exampleRu": "Это не вакансия, а предложение по профессиональному обучению.",
+      "starter": true
+    },
+    {
+      "id": "altenpflegehilfe",
+      "lemma": "Altenpflegehilfe",
+      "article": "die",
+      "plural": "–",
+      "pos": "noun",
+      "ru": "помощь в уходе за пожилыми (направление)",
+      "section": "s6",
+      "root": "pflege",
+      "example": "Die Ausbildung in der Altenpflegehilfe dauert zwei Jahre.",
+      "exampleRu": "Обучение на помощника по уходу за пожилыми длится два года.",
+      "starter": false
+    },
+    {
+      "id": "vermitteln",
+      "lemma": "vermitteln",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "передавать (знания), обучать; подбирать",
+      "section": "s6",
+      "root": "bildung",
+      "example": "Die Ausbildung vermittelt berufliche und sprachliche Kenntnisse.",
+      "exampleRu": "Обучение даёт профессиональные и языковые знания.",
+      "starter": false
+    },
+    {
+      "id": "qualifiziert",
+      "lemma": "qualifiziert",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "квалифицированный",
+      "section": "s6",
+      "root": "bildung",
+      "example": "Sie lernen alles für eine qualifizierte Mithilfe in der Pflege.",
+      "exampleRu": "Вы изучите всё для квалифицированной помощи в уходе.",
+      "starter": false
+    },
+    {
+      "id": "theoretisch",
+      "lemma": "theoretisch",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "теоретический",
+      "section": "s6",
+      "root": "schule",
+      "example": "An zwei Tagen gibt es theoretischen Unterricht in der Schule.",
+      "exampleRu": "Два дня в неделю проходят теоретические занятия в школе.",
+      "starter": false
+    },
+    {
+      "id": "fachpraktisch",
+      "lemma": "fachpraktisch",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "профессионально-практический",
+      "section": "s6",
+      "root": "schule",
+      "example": "Das Lernprogramm hat einen theoretischen und einen fachpraktischen Teil.",
+      "exampleRu": "Учебная программа включает теоретическую и практическую части.",
+      "starter": false
+    },
+    {
+      "id": "gleichwertig",
+      "lemma": "gleichwertig",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "равноценный, эквивалентный",
+      "section": "s6",
+      "root": "schluss",
+      "example": "Sie brauchen den Hauptschulabschluss oder einen gleichwertigen Abschluss.",
+      "exampleRu": "Вам нужен аттестат Hauptschule или равноценный диплом.",
+      "starter": false
+    },
+    {
+      "id": "abschluss",
+      "lemma": "Abschluss",
+      "article": "der",
+      "plural": "¨e",
+      "pos": "noun",
+      "ru": "аттестат, диплом, окончание (учёбы)",
+      "section": "s6",
+      "root": "schluss",
+      "example": "Mit einem anerkannten Abschluss findet man schneller eine gute Stelle.",
+      "exampleRu": "С признанным дипломом быстрее найти хорошую работу.",
+      "starter": false
+    },
+    {
+      "id": "hauptschulabschluss",
+      "lemma": "Hauptschulabschluss",
+      "article": "der",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "аттестат об основном школьном образовании",
+      "section": "s6",
+      "root": "schluss",
+      "example": "Für diese Ausbildung reicht der Hauptschulabschluss und Deutsch A2.",
+      "exampleRu": "Для этого обучения достаточно аттестата Hauptschule и немецкого A2.",
+      "starter": false
+    },
+    {
+      "id": "verkuerzt",
+      "lemma": "verkürzt",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "сокращённый, ускоренный",
+      "section": "s7",
+      "root": "bildung",
+      "example": "Später kann man eine verkürzte Ausbildung zur Altenpflegerin machen.",
+      "exampleRu": "Позже можно пройти сокращённое обучение на специалиста по уходу за пожилыми.",
+      "starter": false
+    },
+    {
+      "id": "organisieren",
+      "lemma": "organisieren",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "организовывать",
+      "section": "s7",
+      "root": "arbeit",
+      "example": "Altenpflegehelfer organisieren auch die Freizeit für Senioren.",
+      "exampleRu": "Помощники по уходу за пожилыми также организуют досуг для пенсионеров.",
+      "starter": false
+    },
+    {
+      "id": "altenwohnheim",
+      "lemma": "Altenwohnheim",
+      "article": "das",
+      "plural": "-e",
+      "pos": "noun",
+      "ru": "дом престарелых, пансионат для пожилых",
+      "section": "s7",
+      "root": "pflege",
+      "example": "Mit dieser Ausbildung kann ich im Altenwohnheim arbeiten.",
+      "exampleRu": "С этим образованием я смогу работать в доме престарелых.",
+      "starter": false
+    },
+    {
+      "id": "obwohl",
+      "lemma": "obwohl",
+      "article": null,
+      "plural": null,
+      "pos": "phrase",
+      "ru": "хотя (придаточное, глагол в конце!)",
+      "section": "s7",
+      "root": "kontrast",
+      "example": "Obwohl mein Deutsch noch nicht so gut ist, mache ich eine Ausbildung.",
+      "exampleRu": "Хотя мой немецкий ещё не так хорош, я иду учиться.",
+      "starter": false
+    },
+    {
+      "id": "trotzdem",
+      "lemma": "trotzdem",
+      "article": null,
+      "plural": null,
+      "pos": "phrase",
+      "ru": "тем не менее, всё равно (инверсия!)",
+      "section": "s7",
+      "root": "kontrast",
+      "example": "Mein Deutsch ist noch nicht so gut, trotzdem mache ich eine Ausbildung.",
+      "exampleRu": "Мой немецкий ещё не так хорош, но я всё равно иду учиться.",
+      "starter": false
+    },
+    {
+      "id": "buerokauffrau",
+      "lemma": "Bürokauffrau / Bürokaufleute",
+      "article": "die",
+      "plural": "-en / (Pl.)",
+      "pos": "noun",
+      "ru": "офис-менеджер, специалист по офисному делу",
+      "section": "s7",
+      "root": "beruf",
+      "example": "Obwohl Liu Bürokauffrau ist, arbeitet sie als Reinigungskraft.",
+      "exampleRu": "Хотя Лю по образованию офис-менеджер, она работает уборщицей.",
+      "starter": false
+    },
+    {
+      "id": "anforderung",
+      "lemma": "Anforderung",
+      "article": "die",
+      "plural": "-en",
+      "pos": "noun",
+      "ru": "требование (к профессии/кандидату)",
+      "section": "s7",
+      "root": "forder",
+      "example": "Welche Anforderungen hat der Beruf Altenpflegehelferin?",
+      "exampleRu": "Какие требования предъявляются к профессии помощника по уходу?",
+      "starter": false
+    },
+    {
+      "id": "perspektive",
+      "lemma": "Perspektive",
+      "article": "die",
+      "plural": "-n",
+      "pos": "noun",
+      "ru": "перспектива",
+      "section": "s7",
+      "root": "beruf",
+      "example": "Eine Ausbildung in der Pflege bietet gute berufliche Perspektiven.",
+      "exampleRu": "Обучение в сфере ухода открывает хорошие карьерные перспективы.",
+      "starter": true
+    }
+  ],
+  "edges": [
+    {
+      "source": "pflege",
+      "target": "pflegehelfer",
+      "type": "root",
+      "label": "Pflege + Helfer"
+    },
+    {
+      "source": "pflege",
+      "target": "pflegerisch",
+      "type": "root",
+      "label": "Nomen → Adjektiv"
+    },
+    {
+      "source": "pflege",
+      "target": "pflegekraft",
+      "type": "root",
+      "label": "Pflege + Kraft"
+    },
+    {
+      "source": "pflege",
+      "target": "pflegefachkraft",
+      "type": "root",
+      "label": "Pflege + Fachkraft"
+    },
+    {
+      "source": "pflege",
+      "target": "altenpflege",
+      "type": "root",
+      "label": "Alten + Pflege"
+    },
+    {
+      "source": "pflege",
+      "target": "pflegedienst",
+      "type": "root",
+      "label": "Pflege + Dienst"
+    },
+    {
+      "source": "helfer",
+      "target": "kuechenhilfe",
+      "type": "root",
+      "label": "Helfer ↔ Hilfe"
+    },
+    {
+      "source": "helfer",
+      "target": "pflegehelfer",
+      "type": "root",
+      "label": "Pflege + Helfer"
+    },
+    {
+      "source": "helfer",
+      "target": "patiententransportdienst",
+      "type": "collocation",
+      "label": "Helfer im Transportdienst"
+    },
+    {
+      "source": "kuechenhilfe",
+      "target": "essensausgabe",
+      "type": "collocation",
+      "label": "bei der Essensausgabe helfen"
+    },
+    {
+      "source": "kuechenhilfe",
+      "target": "haushaltshilfe",
+      "type": "root",
+      "label": "-hilfe (помощник)"
+    },
+    {
+      "source": "patiententransportdienst",
+      "target": "patient",
+      "type": "root",
+      "label": "Patient + Transport"
+    },
+    {
+      "source": "patiententransportdienst",
+      "target": "sicherheitsdienst",
+      "type": "root",
+      "label": "-dienst (служба)"
+    },
+    {
+      "source": "patiententransportdienst",
+      "target": "versorgung",
+      "type": "collocation",
+      "label": "Patienten- und Materialversorgung"
+    },
+    {
+      "source": "pflegehelfer",
+      "target": "unterstuetzen",
+      "type": "collocation",
+      "label": "Patienten unterstützen"
+    },
+    {
+      "source": "pflegehelfer",
+      "target": "patient",
+      "type": "collocation",
+      "label": "Patienten betreuen"
+    },
+    {
+      "source": "pflegehelfer",
+      "target": "pflegerisch",
+      "type": "collocation",
+      "label": "pflegerische Tätigkeiten"
+    },
+    {
+      "source": "waescherei",
+      "target": "bedienen",
+      "type": "collocation",
+      "label": "Waschmaschinen bedienen"
+    },
+    {
+      "source": "waescherei",
+      "target": "sortieren",
+      "type": "collocation",
+      "label": "Wäsche sortieren"
+    },
+    {
+      "source": "waescherei",
+      "target": "bearbeiten",
+      "type": "collocation",
+      "label": "Wäsche bearbeiten"
+    },
+    {
+      "source": "sortieren",
+      "target": "bearbeiten",
+      "type": "collocation",
+      "label": "sortieren und bearbeiten"
+    },
+    {
+      "source": "sicherheitsdienst",
+      "target": "ueberwachen",
+      "type": "collocation",
+      "label": "Regeln überwachen"
+    },
+    {
+      "source": "sicherheitsdienst",
+      "target": "pflegedienst",
+      "type": "root",
+      "label": "-dienst (служба)"
+    },
+    {
+      "source": "arbeitsflaeche",
+      "target": "sanitaeranlage",
+      "type": "collocation",
+      "label": "Arbeitsflächen & Sanitäranlagen"
+    },
+    {
+      "source": "arbeitsflaeche",
+      "target": "patientenzimmer",
+      "type": "collocation",
+      "label": "im Krankenhaus reinigen"
+    },
+    {
+      "source": "arbeitsflaeche",
+      "target": "verkaufsflaeche",
+      "type": "root",
+      "label": "-fläche (поверхность/площадь)"
+    },
+    {
+      "source": "sanitaeranlage",
+      "target": "hygiene",
+      "type": "collocation",
+      "label": "Hygiene im Bad"
+    },
+    {
+      "source": "sanitaeranlage",
+      "target": "sauberkeit",
+      "type": "collocation",
+      "label": "für Sauberkeit sorgen"
+    },
+    {
+      "source": "patientenzimmer",
+      "target": "patient",
+      "type": "root",
+      "label": "Patient + Zimmer"
+    },
+    {
+      "source": "patientenzimmer",
+      "target": "klinik",
+      "type": "scene",
+      "label": "Палата в клинике"
+    },
+    {
+      "source": "unterstuetzen",
+      "target": "unterstuetzung",
+      "type": "root",
+      "label": "Verb → Nomen (-ung)"
+    },
+    {
+      "source": "unterstuetzen",
+      "target": "versorgung",
+      "type": "collocation",
+      "label": "die Versorgung unterstützen"
+    },
+    {
+      "source": "versorgung",
+      "target": "sorgen_fuer",
+      "type": "root",
+      "label": "sorgen → Versorgung"
+    },
+    {
+      "source": "essensausgabe",
+      "target": "patient",
+      "type": "scene",
+      "label": "Питание пациентов"
+    },
+    {
+      "source": "pflegerisch",
+      "target": "hygiene",
+      "type": "collocation",
+      "label": "Hygiene & Körperpflege"
+    },
+    {
+      "source": "sauberkeit",
+      "target": "hygiene",
+      "type": "collocation",
+      "label": "Sauberkeit und Hygiene"
+    },
+    {
+      "source": "sauberkeit",
+      "target": "sorgen_fuer",
+      "type": "collocation",
+      "label": "für Sauberkeit sorgen"
+    },
+    {
+      "source": "hygiene",
+      "target": "verstaendnis",
+      "type": "collocation",
+      "label": "Verständnis von Hygiene"
+    },
+    {
+      "source": "bedienen",
+      "target": "sicherheitsdienst",
+      "type": "scene",
+      "label": "Службы больницы"
+    },
+    {
+      "source": "ueberwachen",
+      "target": "sorgen_fuer",
+      "type": "scene",
+      "label": "Безопасность и порядок"
+    },
+    {
+      "source": "unterschiedlich",
+      "target": "arbeitsbedingung",
+      "type": "collocation",
+      "label": "unterschiedliche Bedingungen"
+    },
+    {
+      "source": "unterschiedlich",
+      "target": "woanders",
+      "type": "scene",
+      "label": "Сравнение условий работы"
+    },
+    {
+      "source": "arbeitsbedingung",
+      "target": "woanders",
+      "type": "collocation",
+      "label": "woanders arbeiten wollen"
+    },
+    {
+      "source": "arbeitsbedingung",
+      "target": "schichtarbeit",
+      "type": "scene",
+      "label": "Условия труда и смены"
+    },
+    {
+      "source": "arbeitsbedingung",
+      "target": "bezahlung",
+      "type": "scene",
+      "label": "Условия труда и зарплата"
+    },
+    {
+      "source": "arbeitsbedingung",
+      "target": "pflege",
+      "type": "scene",
+      "label": "Работа в больнице"
+    },
+    {
+      "source": "pflegekraft",
+      "target": "verbessern",
+      "type": "collocation",
+      "label": "Deutsch verbessern → Pflegekraft"
+    },
+    {
+      "source": "pflegekraft",
+      "target": "pflegefachkraft",
+      "type": "confusable",
+      "label": "Pflegekraft vs Pflegefachkraft"
+    },
+    {
+      "source": "pflegekraft",
+      "target": "kraft",
+      "type": "root",
+      "label": "Pflege + Kraft"
+    },
+    {
+      "source": "pflegekraft",
+      "target": "pflegehelfer",
+      "type": "scene",
+      "label": "Карьерный рост в уходе"
+    },
+    {
+      "source": "verbessern",
+      "target": "fliessend",
+      "type": "scene",
+      "label": "Улучшить язык до беглого"
+    },
+    {
+      "source": "verbessern",
+      "target": "perspektive",
+      "type": "scene",
+      "label": "Улучшить перспективы"
+    },
+    {
+      "source": "vollzeitstelle",
+      "target": "schichtarbeit",
+      "type": "collocation",
+      "label": "Vollzeit + Schichtarbeit"
+    },
+    {
+      "source": "vollzeitstelle",
+      "target": "stellenanzeige",
+      "type": "root",
+      "label": "Stelle (место/вакансия)"
+    },
+    {
+      "source": "vollzeitstelle",
+      "target": "klinik",
+      "type": "collocation",
+      "label": "Vollzeitstelle in der Klinik"
+    },
+    {
+      "source": "schichtarbeit",
+      "target": "einsatzbereitschaft",
+      "type": "collocation",
+      "label": "Einsatzbereitschaft auch nachts"
+    },
+    {
+      "source": "pflegefachkraft",
+      "target": "abgeschlossen",
+      "type": "collocation",
+      "label": "abgeschlossene Ausbildung"
+    },
+    {
+      "source": "pflegefachkraft",
+      "target": "betreuung",
+      "type": "collocation",
+      "label": "Betreuung von Patienten"
+    },
+    {
+      "source": "pflegefachkraft",
+      "target": "klinik",
+      "type": "collocation",
+      "label": "Pflegefachkraft in der Klinik"
+    },
+    {
+      "source": "betreuung",
+      "target": "kundenbetreuung",
+      "type": "root",
+      "label": "Betreuung (уход/сопровождение)"
+    },
+    {
+      "source": "betreuung",
+      "target": "altenpflege",
+      "type": "collocation",
+      "label": "Betreuung älterer Menschen"
+    },
+    {
+      "source": "klinik",
+      "target": "altenpflege",
+      "type": "scene",
+      "label": "Места работы в медицине"
+    },
+    {
+      "source": "abgeschlossen",
+      "target": "abschluss",
+      "type": "root",
+      "label": "abschließen → Abschluss"
+    },
+    {
+      "source": "abgeschlossen",
+      "target": "ausgebildet",
+      "type": "scene",
+      "label": "Законченное обучение"
+    },
+    {
+      "source": "altenpflege",
+      "target": "altenpflegehilfe",
+      "type": "root",
+      "label": "Altenpflege + Hilfe"
+    },
+    {
+      "source": "altenpflege",
+      "target": "altenwohnheim",
+      "type": "root",
+      "label": "Alten- (пожилые)"
+    },
+    {
+      "source": "erwarten",
+      "target": "zuverlaessigkeit",
+      "type": "collocation",
+      "label": "Zuverlässigkeit erwarten"
+    },
+    {
+      "source": "erwarten",
+      "target": "einsatzbereitschaft",
+      "type": "collocation",
+      "label": "Einsatzbereitschaft erwarten"
+    },
+    {
+      "source": "erwarten",
+      "target": "benoetigen",
+      "type": "scene",
+      "label": "Язык вакансий"
+    },
+    {
+      "source": "zuverlaessigkeit",
+      "target": "zuverlaessig_sein",
+      "type": "root",
+      "label": "Nomen ↔ Adjektiv"
+    },
+    {
+      "source": "zuverlaessig_sein",
+      "target": "einsatzbereitschaft",
+      "type": "collocation",
+      "label": "Личные качества в вакансии"
+    },
+    {
+      "source": "fliessend",
+      "target": "erwarten",
+      "type": "collocation",
+      "label": "fließende Deutschkenntnisse"
+    },
+    {
+      "source": "haushaltshilfe",
+      "target": "hauswirtschaftlich",
+      "type": "collocation",
+      "label": "hauswirtschaftliche Tätigkeiten"
+    },
+    {
+      "source": "haushaltshilfe",
+      "target": "pflegedienst",
+      "type": "collocation",
+      "label": "Haushaltshilfe im Pflegedienst"
+    },
+    {
+      "source": "ambulant",
+      "target": "pflegedienst",
+      "type": "collocation",
+      "label": "ambulanter Pflegedienst"
+    },
+    {
+      "source": "ambulant",
+      "target": "altenwohnheim",
+      "type": "scene",
+      "label": "Места работы в уходе"
+    },
+    {
+      "source": "pflegedienst",
+      "target": "benoetigen",
+      "type": "collocation",
+      "label": "wir benötigen eine Hilfe"
+    },
+    {
+      "source": "benoetigen",
+      "target": "verstaendnis",
+      "type": "collocation",
+      "label": "Verständnis erwarten/benötigen"
+    },
+    {
+      "source": "hauswirtschaftlich",
+      "target": "verstaendnis",
+      "type": "scene",
+      "label": "Работа по дому и гигиена"
+    },
+    {
+      "source": "ausgebildet",
+      "target": "kraft",
+      "type": "collocation",
+      "label": "ausgebildete Kraft"
+    },
+    {
+      "source": "ausgebildet",
+      "target": "elektromeister",
+      "type": "collocation",
+      "label": "ausgebildeter Elektromeister"
+    },
+    {
+      "source": "kraft",
+      "target": "fuehrungskraft",
+      "type": "root",
+      "label": "Führung + Kraft"
+    },
+    {
+      "source": "berufserfahrung",
+      "target": "vorteil",
+      "type": "collocation",
+      "label": "Berufserfahrung von Vorteil"
+    },
+    {
+      "source": "berufserfahrung",
+      "target": "voraussetzung",
+      "type": "collocation",
+      "label": "Требования в резюме"
+    },
+    {
+      "source": "berufserfahrung",
+      "target": "kurier",
+      "type": "collocation",
+      "label": "Erfahrung als Kurier"
+    },
+    {
+      "source": "berufserfahrung",
+      "target": "stellenanzeige",
+      "type": "scene",
+      "label": "Ключевые слова вакансий"
+    },
+    {
+      "source": "elektromeister",
+      "target": "elektrotechnik",
+      "type": "root",
+      "label": "Elektro- (электрика)"
+    },
+    {
+      "source": "elektromeister",
+      "target": "fuehrungskraft",
+      "type": "collocation",
+      "label": "Stelle als Führungskraft"
+    },
+    {
+      "source": "fuehrungskraft",
+      "target": "teamleiter",
+      "type": "scene",
+      "label": "Руководящие позиции"
+    },
+    {
+      "source": "kurier",
+      "target": "bezahlung",
+      "type": "scene",
+      "label": "Условия работы курьером"
+    },
+    {
+      "source": "kurier",
+      "target": "elektrotechnik",
+      "type": "scene",
+      "label": "Водитель в Elektrotechnik Schneider"
+    },
+    {
+      "source": "bezahlung",
+      "target": "vorteil",
+      "type": "scene",
+      "label": "Условия и плюсы вакансии"
+    },
+    {
+      "source": "elektrotechnik",
+      "target": "teamleiter",
+      "type": "collocation",
+      "label": "Teamleiter Elektrotechnik"
+    },
+    {
+      "source": "voraussetzung",
+      "target": "anforderung",
+      "type": "confusable",
+      "label": "Voraussetzung vs Anforderung"
+    },
+    {
+      "source": "voraussetzung",
+      "target": "vorteil",
+      "type": "collocation",
+      "label": "Voraussetzung vs von Vorteil"
+    },
+    {
+      "source": "teamleiter",
+      "target": "umgang",
+      "type": "collocation",
+      "label": "Umgang mit Kunden"
+    },
+    {
+      "source": "teamleiter",
+      "target": "kundenbetreuung",
+      "type": "collocation",
+      "label": "Projektleitung & Kundenbetreuung"
+    },
+    {
+      "source": "umgang",
+      "target": "kundenbetreuung",
+      "type": "collocation",
+      "label": "Umgang mit Kunden"
+    },
+    {
+      "source": "hausmeisterservice",
+      "target": "unterstuetzung",
+      "type": "collocation",
+      "label": "Hausmeisterservice sucht Unterstützung"
+    },
+    {
+      "source": "hausmeisterservice",
+      "target": "verkaufsflaeche",
+      "type": "collocation",
+      "label": "Büro- und Verkaufsflächen reinigen"
+    },
+    {
+      "source": "unterstuetzung",
+      "target": "einarbeitung",
+      "type": "collocation",
+      "label": "intensive Einarbeitung"
+    },
+    {
+      "source": "verkaufsflaeche",
+      "target": "intensiv",
+      "type": "scene",
+      "label": "Вакансия в Hausmeisterservice"
+    },
+    {
+      "source": "intensiv",
+      "target": "einarbeitung",
+      "type": "collocation",
+      "label": "intensive Einarbeitung"
+    },
+    {
+      "source": "intensiv",
+      "target": "verbessern",
+      "type": "collocation",
+      "label": "intensiv Deutsch lernen"
+    },
+    {
+      "source": "stellenanzeige",
+      "target": "altenpflegehilfe",
+      "type": "scene",
+      "label": "Вакансия vs программа обучения"
+    },
+    {
+      "source": "altenpflegehilfe",
+      "target": "vermitteln",
+      "type": "collocation",
+      "label": "Kenntnisse vermitteln"
+    },
+    {
+      "source": "altenpflegehilfe",
+      "target": "qualifiziert",
+      "type": "collocation",
+      "label": "qualifizierte Mithilfe"
+    },
+    {
+      "source": "vermitteln",
+      "target": "qualifiziert",
+      "type": "collocation",
+      "label": "qualifizierte Kenntnisse"
+    },
+    {
+      "source": "vermitteln",
+      "target": "theoretisch",
+      "type": "scene",
+      "label": "Учебная программа"
+    },
+    {
+      "source": "qualifiziert",
+      "target": "ausgebildet",
+      "type": "scene",
+      "label": "Квалификация"
+    },
+    {
+      "source": "theoretisch",
+      "target": "fachpraktisch",
+      "type": "collocation",
+      "label": "theoretisch und fachpraktisch"
+    },
+    {
+      "source": "fachpraktisch",
+      "target": "abschluss",
+      "type": "scene",
+      "label": "Практика и диплом"
+    },
+    {
+      "source": "gleichwertig",
+      "target": "abschluss",
+      "type": "collocation",
+      "label": "gleichwertiger Abschluss"
+    },
+    {
+      "source": "gleichwertig",
+      "target": "hauptschulabschluss",
+      "type": "collocation",
+      "label": "Hauptschulabschluss oder gleichwertig"
+    },
+    {
+      "source": "abschluss",
+      "target": "hauptschulabschluss",
+      "type": "root",
+      "label": "Hauptschule + Abschluss"
+    },
+    {
+      "source": "hauptschulabschluss",
+      "target": "voraussetzung",
+      "type": "collocation",
+      "label": "Условие поступления"
+    },
+    {
+      "source": "verkuerzt",
+      "target": "altenpflegehilfe",
+      "type": "scene",
+      "label": "Ускоренное продолжение учёбы"
+    },
+    {
+      "source": "verkuerzt",
+      "target": "perspektive",
+      "type": "collocation",
+      "label": "Перспектива после учёбы"
+    },
+    {
+      "source": "organisieren",
+      "target": "altenwohnheim",
+      "type": "collocation",
+      "label": "Freizeit im Altenwohnheim"
+    },
+    {
+      "source": "organisieren",
+      "target": "anforderung",
+      "type": "scene",
+      "label": "Обязанности в профессии"
+    },
+    {
+      "source": "altenwohnheim",
+      "target": "pflege",
+      "type": "scene",
+      "label": "Работа с пожилыми"
+    },
+    {
+      "source": "obwohl",
+      "target": "trotzdem",
+      "type": "confusable",
+      "label": "obwohl (NS) vs trotzdem (HS)"
+    },
+    {
+      "source": "obwohl",
+      "target": "buerokauffrau",
+      "type": "collocation",
+      "label": "Obwohl Liu Bürokauffrau ist…"
+    },
+    {
+      "source": "trotzdem",
+      "target": "perspektive",
+      "type": "collocation",
+      "label": "…trotzdem mache ich eine Ausbildung"
+    },
+    {
+      "source": "buerokauffrau",
+      "target": "anforderung",
+      "type": "scene",
+      "label": "Описание профессий"
+    },
+    {
+      "source": "buerokauffrau",
+      "target": "berufserfahrung",
+      "type": "scene",
+      "label": "Смена профессии"
+    },
+    {
+      "source": "anforderung",
+      "target": "perspektive",
+      "type": "collocation",
+      "label": "Анкета профессии (S. 119)"
+    }
+  ],
+  "challenges": [
+    {
+      "id": "b01",
+      "mode": "builder",
+      "nodeIds": [
+        "kuechenhilfe",
+        "helfer"
+      ],
+      "contextTag": "Словообразование · S. 113",
+      "prompt": "Соберите слово «помощница на кухне»:",
+      "before": "Küchen",
+      "after": "",
+      "options": [
+        "hilfe",
+        "kraft",
+        "dienst",
+        "fläche"
+      ],
+      "answerIndex": 0,
+      "hint": "die Küchenhilfe (-n) = die Küche + die Hilfe."
+    },
+    {
+      "id": "b02",
+      "mode": "builder",
+      "nodeIds": [
+        "patiententransportdienst",
+        "patient"
+      ],
+      "contextTag": "Словообразование · S. 113",
+      "prompt": "Соберите «служба транспортировки пациентов»:",
+      "before": "Patiententransport",
+      "after": "",
+      "options": [
+        "dienst",
+        "hilfe",
+        "zimmer",
+        "anlage"
+      ],
+      "answerIndex": 0,
+      "hint": "der Patiententransportdienst (Sg.) = der Patient + Transport + der Dienst."
+    },
+    {
+      "id": "b03",
+      "mode": "builder",
+      "nodeIds": [
+        "pflegehelfer",
+        "pflege"
+      ],
+      "contextTag": "Словообразование · S. 113",
+      "prompt": "Соберите «помощник по уходу (санитар)»:",
+      "before": "Pflege",
+      "after": "",
+      "options": [
+        "helfer",
+        "dienst",
+        "zimmer",
+        "ausgabe"
+      ],
+      "answerIndex": 0,
+      "hint": "der Pflegehelfer (–) / die Pflegehelferin (-nen) = die Pflege + der Helfer."
+    },
+    {
+      "id": "b04",
+      "mode": "builder",
+      "nodeIds": [
+        "sicherheitsdienst"
+      ],
+      "contextTag": "Словообразование · S. 113",
+      "prompt": "Соберите «служба безопасности»:",
+      "before": "Sicherheits",
+      "after": "",
+      "options": [
+        "dienst",
+        "hilfe",
+        "kraft",
+        "arbeit"
+      ],
+      "answerIndex": 0,
+      "hint": "der Sicherheitsdienst (Sg.) = die Sicherheit + s + der Dienst."
+    },
+    {
+      "id": "b05",
+      "mode": "builder",
+      "nodeIds": [
+        "arbeitsflaeche",
+        "verkaufsflaeche"
+      ],
+      "contextTag": "Словообразование · S. 113",
+      "prompt": "Соберите «рабочая поверхность»:",
+      "before": "Arbeits",
+      "after": "",
+      "options": [
+        "fläche",
+        "zimmer",
+        "anlage",
+        "stelle"
+      ],
+      "answerIndex": 0,
+      "hint": "die Arbeitsfläche (-n) = die Arbeit + s + die Fläche."
+    },
+    {
+      "id": "b06",
+      "mode": "builder",
+      "nodeIds": [
+        "sanitaeranlage"
+      ],
+      "contextTag": "Словообразование · S. 113",
+      "prompt": "Соберите «санузел / сантехническое оборудование»:",
+      "before": "Sanitär",
+      "after": "",
+      "options": [
+        "anlage",
+        "fläche",
+        "ausgabe",
+        "pflege"
+      ],
+      "answerIndex": 0,
+      "hint": "die Sanitäranlage (-n) = sanitär + die Anlage."
+    },
+    {
+      "id": "b07",
+      "mode": "builder",
+      "nodeIds": [
+        "patientenzimmer",
+        "patient"
+      ],
+      "contextTag": "Словообразование · S. 113",
+      "prompt": "Соберите «больничная палата»:",
+      "before": "Patienten",
+      "after": "",
+      "options": [
+        "zimmer",
+        "dienst",
+        "hilfe",
+        "pflege"
+      ],
+      "answerIndex": 0,
+      "hint": "das Patientenzimmer (–) = der Patient + en + das Zimmer."
+    },
+    {
+      "id": "b08",
+      "mode": "builder",
+      "nodeIds": [
+        "essensausgabe",
+        "kuechenhilfe"
+      ],
+      "contextTag": "Словообразование · S. 113",
+      "prompt": "Соберите «раздача еды»:",
+      "before": "Essens",
+      "after": "",
+      "options": [
+        "ausgabe",
+        "pflege",
+        "anlage",
+        "arbeit"
+      ],
+      "answerIndex": 0,
+      "hint": "die Essensausgabe (Sg.) = das Essen + s + die Ausgabe."
+    },
+    {
+      "id": "b09",
+      "mode": "builder",
+      "nodeIds": [
+        "waescherei"
+      ],
+      "contextTag": "Словообразование · S. 113",
+      "prompt": "Соберите «прачечная» от die Wäsche:",
+      "before": "Wäsch",
+      "after": "",
+      "options": [
+        "erei",
+        "ung",
+        "heit",
+        "keit"
+      ],
+      "answerIndex": 0,
+      "hint": "die Wäscherei (-en) — суффикс -erei часто обозначает мастерскую/предприятие."
+    },
+    {
+      "id": "b10",
+      "mode": "builder",
+      "nodeIds": [
+        "sauberkeit"
+      ],
+      "contextTag": "Словообразование · S. 113",
+      "prompt": "Соберите существительное «чистота» от sauber:",
+      "before": "Sauber",
+      "after": "",
+      "options": [
+        "keit",
+        "ung",
+        "schaft",
+        "heit"
+      ],
+      "answerIndex": 0,
+      "hint": "die Sauberkeit (Sg.) = sauber + -keit (всегда женский род!)."
+    },
+    {
+      "id": "b11",
+      "mode": "builder",
+      "nodeIds": [
+        "versorgung",
+        "sorgen_fuer"
+      ],
+      "contextTag": "Словообразование · S. 113",
+      "prompt": "Соберите существительное «обеспечение» от versorgen:",
+      "before": "Versorg",
+      "after": "",
+      "options": [
+        "ung",
+        "heit",
+        "keit",
+        "schaft"
+      ],
+      "answerIndex": 0,
+      "hint": "die Versorgung (Sg.) = versorgen → die Versorgung."
+    },
+    {
+      "id": "b12",
+      "mode": "builder",
+      "nodeIds": [
+        "pflegerisch",
+        "pflege"
+      ],
+      "contextTag": "Словообразование · S. 113",
+      "prompt": "Соберите прилагательное «относящийся к уходу»:",
+      "before": "pfleger",
+      "after": "",
+      "options": [
+        "isch",
+        "lich",
+        "bar",
+        "ig"
+      ],
+      "answerIndex": 0,
+      "hint": "pflegerisch (pflegerische Tätigkeit) — образовано от Pfleger + -isch."
+    },
+    {
+      "id": "b13",
+      "mode": "builder",
+      "nodeIds": [
+        "arbeitsbedingung"
+      ],
+      "contextTag": "Словообразование · S. 114",
+      "prompt": "Соберите «условие труда»:",
+      "before": "Arbeits",
+      "after": "",
+      "options": [
+        "bedingung",
+        "fläche",
+        "zeit",
+        "platz"
+      ],
+      "answerIndex": 0,
+      "hint": "die Arbeitsbedingung (-en) = die Arbeit + s + die Bedingung."
+    },
+    {
+      "id": "b14",
+      "mode": "builder",
+      "nodeIds": [
+        "pflegekraft",
+        "kraft"
+      ],
+      "contextTag": "Словообразование · S. 115",
+      "prompt": "Соберите «специалист по уходу»:",
+      "before": "Pflege",
+      "after": "",
+      "options": [
+        "kraft",
+        "dienst",
+        "zimmer",
+        "stelle"
+      ],
+      "answerIndex": 0,
+      "hint": "die Pflegekraft (¨e) = die Pflege + die Kraft."
+    },
+    {
+      "id": "b15",
+      "mode": "builder",
+      "nodeIds": [
+        "vollzeitstelle"
+      ],
+      "contextTag": "Словообразование · S. 116",
+      "prompt": "Соберите «работа на полную ставку»:",
+      "before": "Vollzeit",
+      "after": "",
+      "options": [
+        "stelle",
+        "arbeit",
+        "kraft",
+        "dienst"
+      ],
+      "answerIndex": 0,
+      "hint": "die Vollzeitstelle (-n) = Vollzeit + die Stelle."
+    },
+    {
+      "id": "b16",
+      "mode": "builder",
+      "nodeIds": [
+        "schichtarbeit"
+      ],
+      "contextTag": "Словообразование · S. 116",
+      "prompt": "Соберите «сменная работа»:",
+      "before": "Schicht",
+      "after": "",
+      "options": [
+        "arbeit",
+        "stelle",
+        "dienst",
+        "pflege"
+      ],
+      "answerIndex": 0,
+      "hint": "die Schichtarbeit (Sg.) = die Schicht + die Arbeit."
+    },
+    {
+      "id": "b17",
+      "mode": "builder",
+      "nodeIds": [
+        "pflegefachkraft",
+        "pflegekraft"
+      ],
+      "contextTag": "Словообразование · S. 116",
+      "prompt": "Соберите «дипломированный специалист по уходу»:",
+      "before": "Pflege",
+      "after": "kraft",
+      "options": [
+        "fach",
+        "voll",
+        "haupt",
+        "team"
+      ],
+      "answerIndex": 0,
+      "hint": "die Pflegefachkraft (¨e) — специалист с законченным профобразованием (Fach-)."
+    },
+    {
+      "id": "b18",
+      "mode": "builder",
+      "nodeIds": [
+        "altenpflege",
+        "pflege"
+      ],
+      "contextTag": "Словообразование · S. 116",
+      "prompt": "Соберите «уход за пожилыми»:",
+      "before": "Alten",
+      "after": "",
+      "options": [
+        "pflege",
+        "hilfe",
+        "dienst",
+        "heim"
+      ],
+      "answerIndex": 0,
+      "hint": "die Altenpflege (–) = alt (Alten) + die Pflege."
+    },
+    {
+      "id": "b19",
+      "mode": "builder",
+      "nodeIds": [
+        "zuverlaessigkeit",
+        "zuverlaessig_sein"
+      ],
+      "contextTag": "Словообразование · S. 116",
+      "prompt": "Соберите существительное «надёжность» от zuverlässig:",
+      "before": "Zuverlässig",
+      "after": "",
+      "options": [
+        "keit",
+        "heit",
+        "ung",
+        "schaft"
+      ],
+      "answerIndex": 0,
+      "hint": "die Zuverlässigkeit (Sg.) = zuverlässig + -keit."
+    },
+    {
+      "id": "b20",
+      "mode": "builder",
+      "nodeIds": [
+        "einsatzbereitschaft"
+      ],
+      "contextTag": "Словообразование · S. 116",
+      "prompt": "Соберите «готовность к работе / самоотдача»:",
+      "before": "Einsatz",
+      "after": "",
+      "options": [
+        "bereitschaft",
+        "bedingung",
+        "betreuung",
+        "bezahlung"
+      ],
+      "answerIndex": 0,
+      "hint": "die Einsatzbereitschaft (Sg.) = der Einsatz + die Bereitschaft."
+    },
+    {
+      "id": "b21",
+      "mode": "builder",
+      "nodeIds": [
+        "haushaltshilfe",
+        "helfer"
+      ],
+      "contextTag": "Словообразование · S. 116",
+      "prompt": "Соберите «помощница по хозяйству»:",
+      "before": "Haushalts",
+      "after": "",
+      "options": [
+        "hilfe",
+        "kraft",
+        "dienst",
+        "pflege"
+      ],
+      "answerIndex": 0,
+      "hint": "die Haushaltshilfe (-n) = der Haushalt + s + die Hilfe."
+    },
+    {
+      "id": "b22",
+      "mode": "builder",
+      "nodeIds": [
+        "pflegedienst",
+        "pflege"
+      ],
+      "contextTag": "Словообразование · S. 116",
+      "prompt": "Соберите «служба ухода»:",
+      "before": "Pflege",
+      "after": "",
+      "options": [
+        "dienst",
+        "stelle",
+        "fläche",
+        "anzeige"
+      ],
+      "answerIndex": 0,
+      "hint": "der Pflegedienst (Sg.) = die Pflege + der Dienst."
+    },
+    {
+      "id": "b23",
+      "mode": "builder",
+      "nodeIds": [
+        "hauswirtschaftlich"
+      ],
+      "contextTag": "Словообразование · S. 116",
+      "prompt": "Соберите прилагательное «хозяйственно-бытовой»:",
+      "before": "hauswirtschaft",
+      "after": "",
+      "options": [
+        "lich",
+        "isch",
+        "ig",
+        "bar"
+      ],
+      "answerIndex": 0,
+      "hint": "hauswirtschaftlich = die Hauswirtschaft + -lich."
+    },
+    {
+      "id": "b24",
+      "mode": "builder",
+      "nodeIds": [
+        "betreuung"
+      ],
+      "contextTag": "Словообразование · S. 116",
+      "prompt": "Соберите «уход, сопровождение» от betreuen:",
+      "before": "Betreu",
+      "after": "",
+      "options": [
+        "ung",
+        "heit",
+        "keit",
+        "schaft"
+      ],
+      "answerIndex": 0,
+      "hint": "die Betreuung (Sg.) = betreuen + -ung."
+    },
+    {
+      "id": "b25",
+      "mode": "builder",
+      "nodeIds": [
+        "berufserfahrung"
+      ],
+      "contextTag": "Словообразование · S. 117",
+      "prompt": "Соберите «опыт работы по профессии»:",
+      "before": "Berufs",
+      "after": "",
+      "options": [
+        "erfahrung",
+        "ausbildung",
+        "beratung",
+        "bewerbung"
+      ],
+      "answerIndex": 0,
+      "hint": "die Berufserfahrung (-en) = der Beruf + s + die Erfahrung."
+    },
+    {
+      "id": "b26",
+      "mode": "builder",
+      "nodeIds": [
+        "elektromeister",
+        "elektrotechnik"
+      ],
+      "contextTag": "Словообразование · S. 117",
+      "prompt": "Соберите «мастер-электрик»:",
+      "before": "Elektro",
+      "after": "",
+      "options": [
+        "meister",
+        "leiter",
+        "helfer",
+        "kurier"
+      ],
+      "answerIndex": 0,
+      "hint": "der Elektromeister (–) = Elektro- + der Meister."
+    },
+    {
+      "id": "b27",
+      "mode": "builder",
+      "nodeIds": [
+        "fuehrungskraft",
+        "kraft"
+      ],
+      "contextTag": "Словообразование · S. 117",
+      "prompt": "Соберите «руководитель / руководящий кадр»:",
+      "before": "Führungs",
+      "after": "",
+      "options": [
+        "kraft",
+        "stelle",
+        "hilfe",
+        "dienst"
+      ],
+      "answerIndex": 0,
+      "hint": "die Führungskraft (¨e) = die Führung + s + die Kraft."
+    },
+    {
+      "id": "b28",
+      "mode": "builder",
+      "nodeIds": [
+        "elektrotechnik"
+      ],
+      "contextTag": "Словообразование · S. 117",
+      "prompt": "Соберите «электротехника»:",
+      "before": "Elektro",
+      "after": "",
+      "options": [
+        "technik",
+        "service",
+        "pflege",
+        "arbeit"
+      ],
+      "answerIndex": 0,
+      "hint": "die Elektrotechnik (Sg.) = Elektro- + die Technik."
+    },
+    {
+      "id": "b29",
+      "mode": "builder",
+      "nodeIds": [
+        "teamleiter"
+      ],
+      "contextTag": "Словообразование · S. 117",
+      "prompt": "Соберите «руководитель команды (тимлид)»:",
+      "before": "Team",
+      "after": "",
+      "options": [
+        "leiter",
+        "helfer",
+        "meister",
+        "kurier"
+      ],
+      "answerIndex": 0,
+      "hint": "der Teamleiter (–) = das Team + der Leiter."
+    },
+    {
+      "id": "b30",
+      "mode": "builder",
+      "nodeIds": [
+        "kundenbetreuung",
+        "betreuung"
+      ],
+      "contextTag": "Словообразование · S. 117",
+      "prompt": "Соберите «обслуживание клиентов»:",
+      "before": "Kunden",
+      "after": "",
+      "options": [
+        "betreuung",
+        "bezahlung",
+        "bedingung",
+        "erfahrung"
+      ],
+      "answerIndex": 0,
+      "hint": "die Kundenbetreuung (Sg.) = der Kunde + n + die Betreuung."
+    },
+    {
+      "id": "b31",
+      "mode": "builder",
+      "nodeIds": [
+        "hausmeisterservice"
+      ],
+      "contextTag": "Словообразование · S. 117",
+      "prompt": "Соберите «служба хаусмайстера»:",
+      "before": "Hausmeister",
+      "after": "",
+      "options": [
+        "service",
+        "technik",
+        "pflege",
+        "anlage"
+      ],
+      "answerIndex": 0,
+      "hint": "der Hausmeisterservice (Sg.) = der Hausmeister + der Service."
+    },
+    {
+      "id": "b32",
+      "mode": "builder",
+      "nodeIds": [
+        "unterstuetzung",
+        "unterstuetzen"
+      ],
+      "contextTag": "Словообразование · S. 117",
+      "prompt": "Соберите существительное «поддержка» от unterstützen:",
+      "before": "Unterstütz",
+      "after": "",
+      "options": [
+        "ung",
+        "keit",
+        "heit",
+        "schaft"
+      ],
+      "answerIndex": 0,
+      "hint": "die Unterstützung (Sg.) = unterstützen → die Unterstützung."
+    },
+    {
+      "id": "b33",
+      "mode": "builder",
+      "nodeIds": [
+        "verkaufsflaeche",
+        "arbeitsflaeche"
+      ],
+      "contextTag": "Словообразование · S. 117",
+      "prompt": "Соберите «торговая площадь»:",
+      "before": "Verkaufs",
+      "after": "",
+      "options": [
+        "fläche",
+        "stelle",
+        "anlage",
+        "anzeige"
+      ],
+      "answerIndex": 0,
+      "hint": "die Verkaufsfläche (-n) = der Verkauf + s + die Fläche."
+    },
+    {
+      "id": "b34",
+      "mode": "builder",
+      "nodeIds": [
+        "einarbeitung"
+      ],
+      "contextTag": "Словообразование · S. 117",
+      "prompt": "Соберите «введение в должность» от einarbeiten:",
+      "before": "Einarbeit",
+      "after": "",
+      "options": [
+        "ung",
+        "heit",
+        "keit",
+        "schaft"
+      ],
+      "answerIndex": 0,
+      "hint": "die Einarbeitung (Sg.) = einarbeiten → die Einarbeitung."
+    },
+    {
+      "id": "b35",
+      "mode": "builder",
+      "nodeIds": [
+        "bezahlung"
+      ],
+      "contextTag": "Словообразование · S. 117",
+      "prompt": "Соберите «оплата труда» от bezahlen:",
+      "before": "Bezahl",
+      "after": "",
+      "options": [
+        "ung",
+        "heit",
+        "keit",
+        "nis"
+      ],
+      "answerIndex": 0,
+      "hint": "die Bezahlung (Sg.) = bezahlen → die Bezahlung."
+    },
+    {
+      "id": "b36",
+      "mode": "builder",
+      "nodeIds": [
+        "stellenanzeige"
+      ],
+      "contextTag": "Словообразование · S. 118",
+      "prompt": "Соберите «объявление о вакансии»:",
+      "before": "Stellen",
+      "after": "",
+      "options": [
+        "anzeige",
+        "ausgabe",
+        "anlage",
+        "arbeit"
+      ],
+      "answerIndex": 0,
+      "hint": "die Stellenanzeige (-n) = die Stelle + n + die Anzeige."
+    },
+    {
+      "id": "b37",
+      "mode": "builder",
+      "nodeIds": [
+        "altenpflegehilfe",
+        "altenpflege"
+      ],
+      "contextTag": "Словообразование · S. 118",
+      "prompt": "Соберите «помощь в уходе за пожилыми»:",
+      "before": "Altenpflege",
+      "after": "",
+      "options": [
+        "hilfe",
+        "heim",
+        "dienst",
+        "kraft"
+      ],
+      "answerIndex": 0,
+      "hint": "die Altenpflegehilfe (–) = die Altenpflege + die Hilfe."
+    },
+    {
+      "id": "b38",
+      "mode": "builder",
+      "nodeIds": [
+        "hauptschulabschluss",
+        "abschluss"
+      ],
+      "contextTag": "Словообразование · S. 118",
+      "prompt": "Соберите «аттестат Hauptschule»:",
+      "before": "Hauptschul",
+      "after": "",
+      "options": [
+        "abschluss",
+        "anzeige",
+        "angebot",
+        "arbeit"
+      ],
+      "answerIndex": 0,
+      "hint": "der Hauptschulabschluss (Sg.) = die Hauptschule + der Abschluss."
+    },
+    {
+      "id": "b39",
+      "mode": "builder",
+      "nodeIds": [
+        "altenwohnheim"
+      ],
+      "contextTag": "Словообразование · S. 119",
+      "prompt": "Соберите «дом престарелых»:",
+      "before": "Altenwohn",
+      "after": "",
+      "options": [
+        "heim",
+        "haus",
+        "zimmer",
+        "klinik"
+      ],
+      "answerIndex": 0,
+      "hint": "das Altenwohnheim (-e) = Alten- + wohnen + das Heim."
+    },
+    {
+      "id": "b40",
+      "mode": "builder",
+      "nodeIds": [
+        "buerokauffrau"
+      ],
+      "contextTag": "Словообразование · S. 119",
+      "prompt": "Соберите «офис-менеджер (жен.)»:",
+      "before": "Büro",
+      "after": "",
+      "options": [
+        "kauffrau",
+        "kraft",
+        "hilfe",
+        "leiterin"
+      ],
+      "answerIndex": 0,
+      "hint": "die Bürokauffrau (-en) / Pl.: die Bürokaufleute."
+    },
+    {
+      "id": "s01",
+      "mode": "sniper",
+      "nodeIds": [
+        "kuechenhilfe",
+        "essensausgabe"
+      ],
+      "contextTag": "Контекст · S. 113",
+      "prompt": "Eine ___ hilft beim Kochen und bei der Essensausgabe.",
+      "options": [
+        "Küchenhilfe",
+        "Wäscherei",
+        "Klinik",
+        "Voraussetzung"
+      ],
+      "answerIndex": 0,
+      "hint": "die Küchenhilfe = помощник на кухне."
+    },
+    {
+      "id": "s02",
+      "mode": "sniper",
+      "nodeIds": [
+        "helfer",
+        "patiententransportdienst"
+      ],
+      "contextTag": "Контекст · S. 113",
+      "prompt": "Er arbeitet als ___ im Patiententransportdienst.",
+      "options": [
+        "Helfer",
+        "Kurier",
+        "Elektromeister",
+        "Abschluss"
+      ],
+      "answerIndex": 0,
+      "hint": "der Helfer / die Helferin = помощник / помощница."
+    },
+    {
+      "id": "s03",
+      "mode": "sniper",
+      "nodeIds": [
+        "patiententransportdienst",
+        "versorgung"
+      ],
+      "contextTag": "Контекст · S. 113",
+      "prompt": "Der ___ bringt Patienten sicher zu Untersuchungen.",
+      "options": [
+        "Patiententransportdienst",
+        "Sicherheitsdienst",
+        "Hausmeisterservice",
+        "Hauptschulabschluss"
+      ],
+      "answerIndex": 0,
+      "hint": "der Patiententransportdienst = служба транспортировки пациентов."
+    },
+    {
+      "id": "s04",
+      "mode": "sniper",
+      "nodeIds": [
+        "pflegehelfer",
+        "unterstuetzen"
+      ],
+      "contextTag": "Контекст · S. 113",
+      "prompt": "Ein ___ unterstützt Patienten beim Waschen und Essen.",
+      "options": [
+        "Pflegehelfer",
+        "Teamleiter",
+        "Kurier",
+        "Elektromeister"
+      ],
+      "answerIndex": 0,
+      "hint": "der Pflegehelfer = помощник по уходу."
+    },
+    {
+      "id": "s05",
+      "mode": "sniper",
+      "nodeIds": [
+        "waescherei",
+        "bedienen"
+      ],
+      "contextTag": "Контекст · S. 113",
+      "prompt": "In der ___ bedient Frau Bäcker große Waschmaschinen.",
+      "options": [
+        "Wäscherei",
+        "Essensausgabe",
+        "Betreuung",
+        "Bezahlung"
+      ],
+      "answerIndex": 0,
+      "hint": "die Wäscherei (-en) = прачечная."
+    },
+    {
+      "id": "s06",
+      "mode": "sniper",
+      "nodeIds": [
+        "sicherheitsdienst",
+        "ueberwachen"
+      ],
+      "contextTag": "Контекст · S. 113",
+      "prompt": "Der ___ überwacht am Eingang die Einhaltung von Regeln.",
+      "options": [
+        "Sicherheitsdienst",
+        "Pflegedienst",
+        "Patiententransportdienst",
+        "Hausmeisterservice"
+      ],
+      "answerIndex": 0,
+      "hint": "der Sicherheitsdienst = служба безопасности."
+    },
+    {
+      "id": "s07",
+      "mode": "sniper",
+      "nodeIds": [
+        "pflege",
+        "pflegerisch"
+      ],
+      "contextTag": "Контекст · S. 113",
+      "prompt": "Mariela möchte nicht mehr putzen, sie möchte in der ___ arbeiten.",
+      "options": [
+        "Pflege",
+        "Wäscherei",
+        "Elektrotechnik",
+        "Essensausgabe"
+      ],
+      "answerIndex": 0,
+      "hint": "die Pflege (Sg.) = уход (за больными / пожилыми)."
+    },
+    {
+      "id": "s08",
+      "mode": "sniper",
+      "nodeIds": [
+        "arbeitsflaeche",
+        "sanitaeranlage"
+      ],
+      "contextTag": "Контекст · S. 113",
+      "prompt": "Die Reinigungskraft reinigt ___ und Sanitäranlagen.",
+      "options": [
+        "Arbeitsflächen",
+        "Stellenanzeigen",
+        "Perspektiven",
+        "Anforderungen"
+      ],
+      "answerIndex": 0,
+      "hint": "die Arbeitsfläche (-n) = рабочая поверхность."
+    },
+    {
+      "id": "s09",
+      "mode": "sniper",
+      "nodeIds": [
+        "patientenzimmer",
+        "hygiene"
+      ],
+      "contextTag": "Контекст · S. 113",
+      "prompt": "Sauberkeit im ___ ist für kranke Menschen sehr wichtig.",
+      "options": [
+        "Patientenzimmer",
+        "Altenwohnheim",
+        "Hausmeisterservice",
+        "Hauptschulabschluss"
+      ],
+      "answerIndex": 0,
+      "hint": "das Patientenzimmer (–) = больничная палата."
+    },
+    {
+      "id": "s10",
+      "mode": "sniper",
+      "nodeIds": [
+        "unterstuetzen",
+        "versorgung"
+      ],
+      "contextTag": "Контекст · S. 113",
+      "prompt": "Sie ___ den Bereich Patienten- und Materialversorgung.",
+      "options": [
+        "unterstützen",
+        "überwachen",
+        "sortieren",
+        "vermitteln"
+      ],
+      "answerIndex": 0,
+      "hint": "unterstützen = поддерживать, помогать."
+    },
+    {
+      "id": "s11",
+      "mode": "sniper",
+      "nodeIds": [
+        "bedienen",
+        "sortieren"
+      ],
+      "contextTag": "Контекст · S. 113",
+      "prompt": "Mitarbeiterinnen in der Wäscherei ___ die Maschinen.",
+      "options": [
+        "bedienen",
+        "erwarten",
+        "benötigen",
+        "verbessern"
+      ],
+      "answerIndex": 0,
+      "hint": "eine Maschine bedienen = обслуживать машину / станок."
+    },
+    {
+      "id": "s12",
+      "mode": "sniper",
+      "nodeIds": [
+        "sortieren",
+        "bearbeiten"
+      ],
+      "contextTag": "Контекст · S. 113",
+      "prompt": "Zuerst muss man die Wäsche ___ und danach bearbeiten.",
+      "options": [
+        "sortieren",
+        "organisieren",
+        "überwachen",
+        "erwarten"
+      ],
+      "answerIndex": 0,
+      "hint": "sortieren = сортировать."
+    },
+    {
+      "id": "s13",
+      "mode": "sniper",
+      "nodeIds": [
+        "bearbeiten",
+        "waescherei"
+      ],
+      "contextTag": "Контекст · S. 113",
+      "prompt": "Die Mitarbeitenden sortieren und ___ die Krankenhauswäsche.",
+      "options": [
+        "bearbeiten",
+        "benötigen",
+        "vermitteln",
+        "verbessern"
+      ],
+      "answerIndex": 0,
+      "hint": "bearbeiten = обрабатывать."
+    },
+    {
+      "id": "s14",
+      "mode": "sniper",
+      "nodeIds": [
+        "ueberwachen",
+        "sicherheitsdienst"
+      ],
+      "contextTag": "Контекст · S. 113",
+      "prompt": "Die Sicherheitskräfte ___ die Regeln bei den Besuchern.",
+      "options": [
+        "überwachen",
+        "bedienen",
+        "sortieren",
+        "verbessern"
+      ],
+      "answerIndex": 0,
+      "hint": "überwachen = контролировать, наблюдать за соблюдением."
+    },
+    {
+      "id": "s15",
+      "mode": "sniper",
+      "nodeIds": [
+        "sorgen_fuer",
+        "sauberkeit",
+        "hygiene"
+      ],
+      "contextTag": "Контекст · S. 113",
+      "prompt": "Eine Reinigungskraft ___ Sauberkeit und Hygiene.",
+      "options": [
+        "sorgt für",
+        "erwartet auf",
+        "benötigt an",
+        "vermittelt über"
+      ],
+      "answerIndex": 0,
+      "hint": "sorgen für + Akk. = заботиться о, обеспечивать."
+    },
+    {
+      "id": "s16",
+      "mode": "sniper",
+      "nodeIds": [
+        "unterschiedlich",
+        "arbeitsbedingung"
+      ],
+      "contextTag": "Контекст · S. 114",
+      "prompt": "Mariela, Liu und Olivia haben ___ Meinungen zu ihrem Job.",
+      "options": [
+        "unterschiedliche",
+        "fließende",
+        "ambulante",
+        "verkürzte"
+      ],
+      "answerIndex": 0,
+      "hint": "unterschiedlich = разный, различный."
+    },
+    {
+      "id": "s17",
+      "mode": "sniper",
+      "nodeIds": [
+        "arbeitsbedingung"
+      ],
+      "contextTag": "Контекст · S. 114",
+      "prompt": "Liu sagt: „Die ___ gefallen mir nicht — wir bekommen nur den Mindestlohn.“",
+      "options": [
+        "Arbeitsbedingungen",
+        "Verkaufsflächen",
+        "Sanitäranlagen",
+        "Essensausgaben"
+      ],
+      "answerIndex": 0,
+      "hint": "die Arbeitsbedingung (-en) = условие труда."
+    },
+    {
+      "id": "s18",
+      "mode": "sniper",
+      "nodeIds": [
+        "woanders"
+      ],
+      "contextTag": "Контекст · S. 114",
+      "prompt": "Olivia ist zufrieden mit ihrer Stelle und will nicht ___ arbeiten.",
+      "options": [
+        "woanders",
+        "trotzdem",
+        "obwohl",
+        "intensiv"
+      ],
+      "answerIndex": 0,
+      "hint": "woanders = в другом месте."
+    },
+    {
+      "id": "s19",
+      "mode": "sniper",
+      "nodeIds": [
+        "unterschiedlich",
+        "arbeitsbedingung"
+      ],
+      "contextTag": "Мнение · S. 114",
+      "prompt": "___ Meinung nach ist der Mindestlohn zu wenig.",
+      "options": [
+        "Meiner",
+        "Meine",
+        "Mein",
+        "Meinen"
+      ],
+      "answerIndex": 0,
+      "hint": "Устойчивое выражение: Meiner Meinung nach (+ глагол на 2-м месте!)."
+    },
+    {
+      "id": "s20",
+      "mode": "sniper",
+      "nodeIds": [
+        "pflegekraft",
+        "verbessern"
+      ],
+      "contextTag": "Konjunktiv II · S. 115",
+      "prompt": "Mariela putzt jetzt, aber sie ___ gerne Pflegekraft.",
+      "options": [
+        "wäre",
+        "hätte",
+        "könnte",
+        "müsste"
+      ],
+      "answerIndex": 0,
+      "hint": "Konjunktiv II от sein: sie ist → sie wäre gerne Pflegekraft."
+    },
+    {
+      "id": "s21",
+      "mode": "sniper",
+      "nodeIds": [
+        "verbessern",
+        "pflegekraft"
+      ],
+      "contextTag": "Konjunktiv II · S. 115",
+      "prompt": "Mariela möchte ihr Deutsch ___ — dann könnte sie eine Ausbildung machen.",
+      "options": [
+        "verbessern",
+        "überwachen",
+        "sortieren",
+        "bedienen"
+      ],
+      "answerIndex": 0,
+      "hint": "verbessern = улучшать."
+    },
+    {
+      "id": "s22",
+      "mode": "sniper",
+      "nodeIds": [
+        "pflegekraft",
+        "vollzeitstelle"
+      ],
+      "contextTag": "Konjunktiv II · S. 115",
+      "prompt": "Sie ___ gerne eine feste Stelle und mehr Geld.",
+      "options": [
+        "hätte",
+        "wäre",
+        "würde",
+        "müsste"
+      ],
+      "answerIndex": 0,
+      "hint": "Konjunktiv II от haben: sie hat → sie hätte gerne eine feste Stelle."
+    },
+    {
+      "id": "s23",
+      "mode": "sniper",
+      "nodeIds": [
+        "pflegekraft",
+        "arbeitsbedingung"
+      ],
+      "contextTag": "Konjunktiv II · S. 115",
+      "prompt": "Mit einer neuen Stelle ___ sie nicht mehr putzen gehen.",
+      "options": [
+        "müsste",
+        "hätte",
+        "wäre",
+        "würde"
+      ],
+      "answerIndex": 0,
+      "hint": "Konjunktiv II от müssen: sie muss → sie müsste nicht mehr putzen gehen."
+    },
+    {
+      "id": "s24",
+      "mode": "sniper",
+      "nodeIds": [
+        "vollzeitstelle",
+        "schichtarbeit"
+      ],
+      "contextTag": "Контекст · S. 116",
+      "prompt": "Mariela sucht eine ___ mit 40 Stunden pro Woche.",
+      "options": [
+        "Vollzeitstelle",
+        "Haushaltshilfe",
+        "Wäscherei",
+        "Einarbeitung"
+      ],
+      "answerIndex": 0,
+      "hint": "die Vollzeitstelle (-n) = работа на полную ставку."
+    },
+    {
+      "id": "s25",
+      "mode": "sniper",
+      "nodeIds": [
+        "schichtarbeit",
+        "einsatzbereitschaft"
+      ],
+      "contextTag": "Контекст · S. 116",
+      "prompt": "Früh, spät oder nachts arbeiten — ___ ist für Mariela kein Problem.",
+      "options": [
+        "Schichtarbeit",
+        "Kundenbetreuung",
+        "Bezahlung",
+        "Sauberkeit"
+      ],
+      "answerIndex": 0,
+      "hint": "die Schichtarbeit (Sg.) = сменная работа."
+    },
+    {
+      "id": "s26",
+      "mode": "sniper",
+      "nodeIds": [
+        "pflegefachkraft",
+        "abgeschlossen"
+      ],
+      "contextTag": "Контекст · S. 116",
+      "prompt": "Die Klinik sucht eine Pflegefachkraft mit ___ Ausbildung.",
+      "options": [
+        "abgeschlossener",
+        "verkürzter",
+        "ambulanter",
+        "hauswirtschaftlicher"
+      ],
+      "answerIndex": 0,
+      "hint": "mit abgeschlossener Ausbildung = с законченным образованием."
+    },
+    {
+      "id": "s27",
+      "mode": "sniper",
+      "nodeIds": [
+        "betreuung",
+        "klinik"
+      ],
+      "contextTag": "Контекст · S. 116",
+      "prompt": "Wir suchen Personal zur ___ von Patienten in unserer Klinik.",
+      "options": [
+        "Betreuung",
+        "Bezahlung",
+        "Einarbeitung",
+        "Essensausgabe"
+      ],
+      "answerIndex": 0,
+      "hint": "die Betreuung (Sg.) = уход, присмотр, сопровождение."
+    },
+    {
+      "id": "s28",
+      "mode": "sniper",
+      "nodeIds": [
+        "erwarten",
+        "zuverlaessigkeit"
+      ],
+      "contextTag": "Контекст · S. 116",
+      "prompt": "In der Anzeige steht: „Wir ___ Zuverlässigkeit und Teamgeist.“",
+      "options": [
+        "erwarten",
+        "bedienen",
+        "sortieren",
+        "organisieren"
+      ],
+      "answerIndex": 0,
+      "hint": "erwarten = ожидать, требовать (в тексте вакансии)."
+    },
+    {
+      "id": "s29",
+      "mode": "sniper",
+      "nodeIds": [
+        "zuverlaessig_sein",
+        "zuverlaessigkeit"
+      ],
+      "contextTag": "Контекст · S. 116",
+      "prompt": "Im Pflegeberuf muss man sehr ___ sein.",
+      "options": [
+        "zuverlässig",
+        "ambulant",
+        "theoretisch",
+        "gleichwertig"
+      ],
+      "answerIndex": 0,
+      "hint": "zuverlässig sein = быть надёжным."
+    },
+    {
+      "id": "s30",
+      "mode": "sniper",
+      "nodeIds": [
+        "fliessend",
+        "pflegefachkraft"
+      ],
+      "contextTag": "Контекст · S. 116",
+      "prompt": "Für die Stelle als Pflegefachkraft braucht man ___ Deutschkenntnisse.",
+      "options": [
+        "fließende",
+        "hauswirtschaftliche",
+        "verkürzte",
+        "unterschiedliche"
+      ],
+      "answerIndex": 0,
+      "hint": "fließende Deutschkenntnisse = свободное владение немецким."
+    },
+    {
+      "id": "s31",
+      "mode": "sniper",
+      "nodeIds": [
+        "ambulant",
+        "pflegedienst"
+      ],
+      "contextTag": "Контекст · S. 116",
+      "prompt": "Die Haushaltshilfe arbeitet bei einem ___ Pflegedienst.",
+      "options": [
+        "ambulanten",
+        "theoretischen",
+        "gleichwertigen",
+        "abgeschlossenen"
+      ],
+      "answerIndex": 0,
+      "hint": "der ambulante Pflegedienst = выездная служба ухода на дому."
+    },
+    {
+      "id": "s32",
+      "mode": "sniper",
+      "nodeIds": [
+        "benoetigen",
+        "haushaltshilfe"
+      ],
+      "contextTag": "Контекст · S. 116",
+      "prompt": "Zur Verstärkung unseres Teams ___ wir eine Haushaltshilfe.",
+      "options": [
+        "benötigen",
+        "überwachen",
+        "bearbeiten",
+        "verbessern"
+      ],
+      "answerIndex": 0,
+      "hint": "benötigen = нуждаться, требовать (деловой синоним brauchen)."
+    },
+    {
+      "id": "s33",
+      "mode": "sniper",
+      "nodeIds": [
+        "hauswirtschaftlich",
+        "haushaltshilfe"
+      ],
+      "contextTag": "Контекст · S. 116",
+      "prompt": "Einkaufen und Wäschepflege sind ___ Tätigkeiten.",
+      "options": [
+        "hauswirtschaftliche",
+        "fachpraktische",
+        "fließende",
+        "verkürzte"
+      ],
+      "answerIndex": 0,
+      "hint": "hauswirtschaftlich = хозяйственно-бытовой."
+    },
+    {
+      "id": "s34",
+      "mode": "sniper",
+      "nodeIds": [
+        "verstaendnis",
+        "hygiene"
+      ],
+      "contextTag": "Контекст · S. 116",
+      "prompt": "Wir erwarten ___ von Hygiene, Sauberkeit und Ordnung.",
+      "options": [
+        "Verständnis",
+        "Vorteil",
+        "Umgang",
+        "Abschluss"
+      ],
+      "answerIndex": 0,
+      "hint": "das Verständnis (Sg.) = понимание."
+    },
+    {
+      "id": "s35",
+      "mode": "sniper",
+      "nodeIds": [
+        "ausgebildet",
+        "kraft"
+      ],
+      "contextTag": "Контекст · S. 117",
+      "prompt": "Ali Yüksel ist eine ___ Kraft im Bereich Elektrotechnik.",
+      "options": [
+        "ausgebildete",
+        "ambulante",
+        "fließende",
+        "verkürzte"
+      ],
+      "answerIndex": 0,
+      "hint": "eine ausgebildete Kraft = обученный, квалифицированный специалист."
+    },
+    {
+      "id": "s36",
+      "mode": "sniper",
+      "nodeIds": [
+        "berufserfahrung",
+        "vorteil"
+      ],
+      "contextTag": "Контекст · S. 117",
+      "prompt": "___ als Fahrer ist von Vorteil, aber auch Anfänger sind willkommen.",
+      "options": [
+        "Berufserfahrung",
+        "Schichtarbeit",
+        "Essensausgabe",
+        "Altenpflege"
+      ],
+      "answerIndex": 0,
+      "hint": "die Berufserfahrung (-en) = опыт работы по профессии."
+    },
+    {
+      "id": "s37",
+      "mode": "sniper",
+      "nodeIds": [
+        "elektromeister",
+        "fuehrungskraft"
+      ],
+      "contextTag": "Контекст · S. 117",
+      "prompt": "Ali ist ___ und sucht eine Stelle als Führungskraft.",
+      "options": [
+        "Elektromeister",
+        "Kurier",
+        "Pflegehelfer",
+        "Patient"
+      ],
+      "answerIndex": 0,
+      "hint": "der Elektromeister = мастер-электрик."
+    },
+    {
+      "id": "s38",
+      "mode": "sniper",
+      "nodeIds": [
+        "kurier",
+        "berufserfahrung"
+      ],
+      "contextTag": "Контекст · S. 117",
+      "prompt": "Mario Donez hat früher schon als ___ Pakete ausgefahren.",
+      "options": [
+        "Kurier",
+        "Teamleiter",
+        "Elektromeister",
+        "Pflegehelfer"
+      ],
+      "answerIndex": 0,
+      "hint": "der Kurier (-e) = курьер."
+    },
+    {
+      "id": "s39",
+      "mode": "sniper",
+      "nodeIds": [
+        "bezahlung"
+      ],
+      "contextTag": "Контекст · S. 117",
+      "prompt": "Der Salon bietet eine überdurchschnittliche ___.",
+      "options": [
+        "Bezahlung",
+        "Hygiene",
+        "Wäscherei",
+        "Einarbeitung"
+      ],
+      "answerIndex": 0,
+      "hint": "die Bezahlung (Sg.) = оплата труда."
+    },
+    {
+      "id": "s40",
+      "mode": "sniper",
+      "nodeIds": [
+        "voraussetzung",
+        "vorteil"
+      ],
+      "contextTag": "Контекст · S. 117",
+      "prompt": "___ für den Job als Fahrer ist der Führerschein Klasse B.",
+      "options": [
+        "Voraussetzung",
+        "Unterstützung",
+        "Versorgung",
+        "Betreuung"
+      ],
+      "answerIndex": 0,
+      "hint": "die Voraussetzung (-en) = обязательное условие, требование."
+    },
+    {
+      "id": "s41",
+      "mode": "sniper",
+      "nodeIds": [
+        "vorteil",
+        "berufserfahrung"
+      ],
+      "contextTag": "Контекст · S. 117",
+      "prompt": "Erfahrung im Verkauf ist bei dieser Stelle von ___.",
+      "options": [
+        "Vorteil",
+        "Umgang",
+        "Abschluss",
+        "Verständnis"
+      ],
+      "answerIndex": 0,
+      "hint": "von Vorteil sein = быть преимуществом."
+    },
+    {
+      "id": "s42",
+      "mode": "sniper",
+      "nodeIds": [
+        "teamleiter",
+        "umgang",
+        "kundenbetreuung"
+      ],
+      "contextTag": "Контекст · S. 117",
+      "prompt": "Der ___ braucht Erfahrung im Umgang mit Kunden.",
+      "options": [
+        "Teamleiter",
+        "Hausmeisterservice",
+        "Sicherheitsdienst",
+        "Patient"
+      ],
+      "answerIndex": 0,
+      "hint": "der Teamleiter = руководитель команды."
+    },
+    {
+      "id": "s43",
+      "mode": "sniper",
+      "nodeIds": [
+        "umgang",
+        "kundenbetreuung"
+      ],
+      "contextTag": "Контекст · S. 117",
+      "prompt": "Wichtig für den Job ist der freundliche ___ mit Kunden.",
+      "options": [
+        "Umgang",
+        "Vorteil",
+        "Abschluss",
+        "Kurier"
+      ],
+      "answerIndex": 0,
+      "hint": "der Umgang mit Kunden = общение / работа с клиентами."
+    },
+    {
+      "id": "s44",
+      "mode": "sniper",
+      "nodeIds": [
+        "intensiv",
+        "einarbeitung",
+        "hausmeisterservice"
+      ],
+      "contextTag": "Контекст · S. 117",
+      "prompt": "Der Hausmeisterservice bietet eine ___ Einarbeitung.",
+      "options": [
+        "intensive",
+        "ambulante",
+        "gleichwertige",
+        "verkürzte"
+      ],
+      "answerIndex": 0,
+      "hint": "eine intensive Einarbeitung = интенсивное введение в должность."
+    },
+    {
+      "id": "s45",
+      "mode": "sniper",
+      "nodeIds": [
+        "stellenanzeige",
+        "altenpflegehilfe"
+      ],
+      "contextTag": "Контекст · S. 118",
+      "prompt": "Das ist keine ___, sondern eine Information über eine Ausbildung.",
+      "options": [
+        "Stellenanzeige",
+        "Arbeitsfläche",
+        "Sanitäranlage",
+        "Küchenhilfe"
+      ],
+      "answerIndex": 0,
+      "hint": "die Stellenanzeige (-n) = объявление о вакансии."
+    },
+    {
+      "id": "s46",
+      "mode": "sniper",
+      "nodeIds": [
+        "vermitteln",
+        "qualifiziert"
+      ],
+      "contextTag": "Контекст · S. 118",
+      "prompt": "Die Ausbildung ___ berufliche und sprachliche Kenntnisse.",
+      "options": [
+        "vermittelt",
+        "überwacht",
+        "bedient",
+        "sortiert"
+      ],
+      "answerIndex": 0,
+      "hint": "Kenntnisse vermitteln = передавать знания, обучать."
+    },
+    {
+      "id": "s47",
+      "mode": "sniper",
+      "nodeIds": [
+        "theoretisch",
+        "fachpraktisch"
+      ],
+      "contextTag": "Контекст · S. 118",
+      "prompt": "Es gibt ___ Unterricht in der Schule und fachpraktischen in der Klinik.",
+      "options": [
+        "theoretischen",
+        "ambulanten",
+        "fließenden",
+        "hauswirtschaftlichen"
+      ],
+      "answerIndex": 0,
+      "hint": "theoretisch + fachpraktisch = теоретический и профессионально-практический."
+    },
+    {
+      "id": "s48",
+      "mode": "sniper",
+      "nodeIds": [
+        "gleichwertig",
+        "hauptschulabschluss",
+        "abschluss"
+      ],
+      "contextTag": "Контекст · S. 118",
+      "prompt": "Sie brauchen den Hauptschulabschluss oder einen ___ Schulabschluss.",
+      "options": [
+        "gleichwertigen",
+        "verkürzten",
+        "intensiven",
+        "pflegerischen"
+      ],
+      "answerIndex": 0,
+      "hint": "gleichwertig = равноценный, эквивалентный."
+    },
+    {
+      "id": "s49",
+      "mode": "sniper",
+      "nodeIds": [
+        "verkuerzt",
+        "perspektive"
+      ],
+      "contextTag": "Контекст · S. 119",
+      "prompt": "Nach der Ausbildung kann man eine ___ Ausbildung zur Altenpflegerin machen.",
+      "options": [
+        "verkürzte",
+        "ambulante",
+        "unterschiedliche",
+        "fließende"
+      ],
+      "answerIndex": 0,
+      "hint": "eine verkürzte Ausbildung = сокращённое (ускоренное) обучение."
+    },
+    {
+      "id": "s50",
+      "mode": "sniper",
+      "nodeIds": [
+        "organisieren",
+        "altenwohnheim"
+      ],
+      "contextTag": "Контекст · S. 119",
+      "prompt": "Im Altenwohnheim ___ Pflegehelfer auch die Freizeit für Senioren.",
+      "options": [
+        "organisieren",
+        "überwachen",
+        "erwarten",
+        "benötigen"
+      ],
+      "answerIndex": 0,
+      "hint": "die Freizeit organisieren = организовывать досуг."
+    },
+    {
+      "id": "s51",
+      "mode": "sniper",
+      "nodeIds": [
+        "obwohl",
+        "trotzdem"
+      ],
+      "contextTag": "Грамматика · S. 119",
+      "prompt": "___ mein Deutsch noch nicht so gut ist, kann ich die Ausbildung machen.",
+      "options": [
+        "Obwohl",
+        "Trotzdem",
+        "Deshalb",
+        "Weil"
+      ],
+      "answerIndex": 0,
+      "hint": "obwohl вводит придаточное с уступкой («хотя») и отправляет глагол в конец."
+    },
+    {
+      "id": "s52",
+      "mode": "sniper",
+      "nodeIds": [
+        "trotzdem",
+        "obwohl",
+        "anforderung",
+        "perspektive"
+      ],
+      "contextTag": "Грамматика · S. 119",
+      "prompt": "Olivia hat keine Berufserfahrung, ___ hat sie eine gute Stelle gefunden.",
+      "options": [
+        "trotzdem",
+        "obwohl",
+        "weil",
+        "dass"
+      ],
+      "answerIndex": 0,
+      "hint": "trotzdem связывает два главных предложения («тем не менее») и требует инверсии (глагол сразу после trotzdem)."
+    },
+    {
+      "id": "h01",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "obwohl"
+      ],
+      "contextTag": "Ловушка · obwohl vs trotzdem (глагол в конце!)",
+      "tokens": [
+        "Trotzdem",
+        "mein",
+        "Deutsch",
+        "noch",
+        "nicht",
+        "gut",
+        "ist,",
+        "mache",
+        "ich",
+        "die",
+        "Ausbildung."
+      ],
+      "bugTokenIndex": 0,
+      "correction": "Obwohl",
+      "hint": "Глагол ist стоит в конце придаточного — значит нужен союз obwohl («хотя»), а не trotzdem!"
+    },
+    {
+      "id": "h02",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "obwohl",
+        "buerokauffrau"
+      ],
+      "contextTag": "Ловушка · obwohl vs weil (смысл)",
+      "tokens": [
+        "Liu",
+        "arbeitet",
+        "als",
+        "Reinigungskraft,",
+        "weil",
+        "sie",
+        "gelernte",
+        "Bürokauffrau",
+        "ist."
+      ],
+      "bugTokenIndex": 4,
+      "correction": "obwohl",
+      "hint": "Здесь противоречие (уступка): работает уборщицей, ХОТЯ по профессии офис-менеджер → obwohl!"
+    },
+    {
+      "id": "h03",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "trotzdem"
+      ],
+      "contextTag": "Ловушка · trotzdem vs obwohl (инверсия!)",
+      "tokens": [
+        "Mein",
+        "Deutsch",
+        "ist",
+        "noch",
+        "nicht",
+        "gut,",
+        "obwohl",
+        "mache",
+        "ich",
+        "eine",
+        "Ausbildung."
+      ],
+      "bugTokenIndex": 6,
+      "correction": "trotzdem",
+      "hint": "Глагол mache стоит сразу на 2-м месте (инверсия) — значит нужно наречие trotzdem, а не obwohl!"
+    },
+    {
+      "id": "h04",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "trotzdem",
+        "berufserfahrung"
+      ],
+      "contextTag": "Ловушка · trotzdem vs weil (инверсия!)",
+      "tokens": [
+        "Olivia",
+        "hat",
+        "keine",
+        "Berufserfahrung,",
+        "weil",
+        "hat",
+        "sie",
+        "eine",
+        "gute",
+        "Stelle",
+        "gefunden."
+      ],
+      "bugTokenIndex": 4,
+      "correction": "trotzdem",
+      "hint": "Уступка + глагол hat сразу на 2-м месте (инверсия) → trotzdem hat sie eine gute Stelle gefunden."
+    },
+    {
+      "id": "h05",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "obwohl",
+        "vollzeitstelle"
+      ],
+      "contextTag": "Ловушка · obwohl vs trotzdem",
+      "tokens": [
+        "Trotzdem",
+        "Mara",
+        "gerne",
+        "eine",
+        "Vollzeitstelle",
+        "hätte,",
+        "arbeitet",
+        "sie",
+        "in",
+        "Teilzeit."
+      ],
+      "bugTokenIndex": 0,
+      "correction": "Obwohl",
+      "hint": "Глагол hätte стоит в конце придаточного — значит нужен союз obwohl, а не trotzdem!"
+    },
+    {
+      "id": "h06",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "pflegekraft"
+      ],
+      "contextTag": "Ловушка · Konjunktiv II (wäre)",
+      "tokens": [
+        "Mariela",
+        "putzt,",
+        "aber",
+        "sie",
+        "war",
+        "gerne",
+        "Pflegekraft."
+      ],
+      "bugTokenIndex": 4,
+      "correction": "wäre",
+      "hint": "Для нереального желания нужен Konjunktiv II с умлаутом: sie wäre gerne Pflegekraft (не Präteritum war!)."
+    },
+    {
+      "id": "h07",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "vollzeitstelle"
+      ],
+      "contextTag": "Ловушка · Konjunktiv II (hätte)",
+      "tokens": [
+        "Sie",
+        "hatte",
+        "gerne",
+        "eine",
+        "feste",
+        "Vollzeitstelle",
+        "im",
+        "Krankenhaus."
+      ],
+      "bugTokenIndex": 1,
+      "correction": "hätte",
+      "hint": "Для желания нужен Konjunktiv II с умлаутом: Sie hätte gerne (не Präteritum hatte!)."
+    },
+    {
+      "id": "h08",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "verbessern"
+      ],
+      "contextTag": "Ловушка · Konjunktiv II (würde + Infinitiv)",
+      "tokens": [
+        "Ich",
+        "wurde",
+        "gerne",
+        "mein",
+        "Deutsch",
+        "verbessern."
+      ],
+      "bugTokenIndex": 1,
+      "correction": "würde",
+      "hint": "Konjunktiv II от werden — würde (с умлаутом ü!): Ich würde gerne … verbessern."
+    },
+    {
+      "id": "h09",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "pflegekraft"
+      ],
+      "contextTag": "Ловушка · Konjunktiv II (könnte)",
+      "tokens": [
+        "Als",
+        "Pflegekraft",
+        "konnte",
+        "sie",
+        "jeden",
+        "Tag",
+        "mit",
+        "Menschen",
+        "arbeiten."
+      ],
+      "bugTokenIndex": 2,
+      "correction": "könnte",
+      "hint": "В мечтах/желаниях нужен Konjunktiv II с умлаутом: könnte (могла бы), а не konnte."
+    },
+    {
+      "id": "h10",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "arbeitsbedingung"
+      ],
+      "contextTag": "Ловушка · Konjunktiv II (müsste)",
+      "tokens": [
+        "Bei",
+        "der",
+        "neuen",
+        "Stelle",
+        "musste",
+        "sie",
+        "nicht",
+        "mehr",
+        "putzen",
+        "gehen."
+      ],
+      "bugTokenIndex": 4,
+      "correction": "müsste",
+      "hint": "Нереальное условие требует Konjunktiv II с умлаутом: müsste (не пришлось бы), а не musste."
+    },
+    {
+      "id": "h11",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "unterschiedlich",
+        "arbeitsbedingung"
+      ],
+      "contextTag": "Ловушка · Meiner Meinung nach (Dativ)",
+      "tokens": [
+        "Meine",
+        "Meinung",
+        "nach",
+        "ist",
+        "der",
+        "Mindestlohn",
+        "zu",
+        "wenig."
+      ],
+      "bugTokenIndex": 0,
+      "correction": "Meiner",
+      "hint": "Устойчивое выражение в Dativ: Meiner Meinung nach ist der Mindestlohn zu wenig."
+    },
+    {
+      "id": "h12",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "arbeitsbedingung"
+      ],
+      "contextTag": "Ловушка · Ich bin der Meinung, dass",
+      "tokens": [
+        "Ich",
+        "bin",
+        "die",
+        "Meinung,",
+        "dass",
+        "Hausfrau",
+        "auch",
+        "ein",
+        "Beruf",
+        "ist."
+      ],
+      "bugTokenIndex": 2,
+      "correction": "der",
+      "hint": "Устойчивое выражение в Genitiv: Ich bin der Meinung, dass …"
+    },
+    {
+      "id": "h13",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "patient",
+        "unterstuetzen"
+      ],
+      "contextTag": "Ловушка · n-Deklination (Patient)",
+      "tokens": [
+        "Der",
+        "Pflegehelfer",
+        "hilft",
+        "dem",
+        "Patient",
+        "beim",
+        "Essen."
+      ],
+      "bugTokenIndex": 4,
+      "correction": "Patienten",
+      "hint": "der Patient относится к n-Deklination → в Dativ/Akkusativ: dem Patienten / den Patienten."
+    },
+    {
+      "id": "h14",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "sorgen_fuer",
+        "sauberkeit"
+      ],
+      "contextTag": "Ловушка · sorgen für + Akkusativ",
+      "tokens": [
+        "Die",
+        "Reinigungskraft",
+        "sorgt",
+        "auf",
+        "Sauberkeit",
+        "und",
+        "Hygiene."
+      ],
+      "bugTokenIndex": 3,
+      "correction": "für",
+      "hint": "Устойчивое управление: sorgen für + Akk. (обеспечивать что-либо / заботиться о)."
+    },
+    {
+      "id": "h15",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "verstaendnis",
+        "hygiene"
+      ],
+      "contextTag": "Ловушка · Артикль (das Verständnis)",
+      "tokens": [
+        "Wir",
+        "erwarten",
+        "eine",
+        "Verständnis",
+        "von",
+        "Hygiene",
+        "und",
+        "Ordnung."
+      ],
+      "bugTokenIndex": 2,
+      "correction": "ein",
+      "hint": "das Verständnis среднего рода! Правильно: ein Verständnis (или без артикля)."
+    },
+    {
+      "id": "h16",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "patientenzimmer"
+      ],
+      "contextTag": "Ловушка · Артикль (das Patientenzimmer)",
+      "tokens": [
+        "Sie",
+        "reinigt",
+        "jeden",
+        "Morgen",
+        "den",
+        "Patientenzimmer."
+      ],
+      "bugTokenIndex": 4,
+      "correction": "das",
+      "hint": "das Patientenzimmer среднего рода (по последнему слову das Zimmer) → das Patientenzimmer."
+    },
+    {
+      "id": "h17",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "altenwohnheim"
+      ],
+      "contextTag": "Ловушка · Артикль (das Altenwohnheim)",
+      "tokens": [
+        "Mariela",
+        "möchte",
+        "später",
+        "in",
+        "der",
+        "Altenwohnheim",
+        "arbeiten."
+      ],
+      "bugTokenIndex": 4,
+      "correction": "dem",
+      "hint": "das Altenwohnheim среднего рода → Dativ: in dem (im) Altenwohnheim."
+    },
+    {
+      "id": "h18",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "sicherheitsdienst"
+      ],
+      "contextTag": "Ловушка · Артикль (der Sicherheitsdienst)",
+      "tokens": [
+        "Die",
+        "Sicherheitsdienst",
+        "überwacht",
+        "die",
+        "Regeln",
+        "am",
+        "Eingang."
+      ],
+      "bugTokenIndex": 0,
+      "correction": "Der",
+      "hint": "der Sicherheitsdienst мужского рода (по слову der Dienst)!"
+    },
+    {
+      "id": "h19",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "pflegedienst",
+        "ambulant"
+      ],
+      "contextTag": "Ловушка · Артикль (der Pflegedienst)",
+      "tokens": [
+        "Sie",
+        "arbeitet",
+        "bei",
+        "einer",
+        "ambulanten",
+        "Pflegedienst."
+      ],
+      "bugTokenIndex": 3,
+      "correction": "einem",
+      "hint": "der Pflegedienst мужского рода → Dativ: bei einem ambulanten Pflegedienst."
+    },
+    {
+      "id": "h20",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "patiententransportdienst"
+      ],
+      "contextTag": "Ловушка · Артикль (der -dienst)",
+      "tokens": [
+        "Er",
+        "arbeitet",
+        "in",
+        "der",
+        "Patiententransportdienst."
+      ],
+      "bugTokenIndex": 3,
+      "correction": "dem",
+      "hint": "der Patiententransportdienst мужского рода → Dativ: in dem (im) Patiententransportdienst."
+    },
+    {
+      "id": "h21",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "abschluss"
+      ],
+      "contextTag": "Ловушка · Артикль (der Abschluss)",
+      "tokens": [
+        "Mit",
+        "einer",
+        "anerkannten",
+        "Abschluss",
+        "findet",
+        "man",
+        "bessere",
+        "Jobs."
+      ],
+      "bugTokenIndex": 1,
+      "correction": "einem",
+      "hint": "der Abschluss мужского рода → Dativ: mit einem anerkannten Abschluss."
+    },
+    {
+      "id": "h22",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "hauptschulabschluss"
+      ],
+      "contextTag": "Ловушка · Артикль (der -abschluss)",
+      "tokens": [
+        "Für",
+        "die",
+        "Ausbildung",
+        "braucht",
+        "man",
+        "das",
+        "Hauptschulabschluss."
+      ],
+      "bugTokenIndex": 5,
+      "correction": "den",
+      "hint": "der Hauptschulabschluss мужского рода → Akkusativ: den Hauptschulabschluss."
+    },
+    {
+      "id": "h23",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "vorteil"
+      ],
+      "contextTag": "Ловушка · Артикль (der Vorteil)",
+      "tokens": [
+        "Gute",
+        "Deutschkenntnisse",
+        "sind",
+        "ein",
+        "große",
+        "Vorteil."
+      ],
+      "bugTokenIndex": 4,
+      "correction": "großer",
+      "hint": "der Vorteil мужского рода → ein großer Vorteil."
+    },
+    {
+      "id": "h24",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "umgang",
+        "kundenbetreuung"
+      ],
+      "contextTag": "Ловушка · Артикль (der Umgang)",
+      "tokens": [
+        "Wir",
+        "erwarten",
+        "Erfahrung",
+        "in",
+        "die",
+        "Umgang",
+        "mit",
+        "Kunden."
+      ],
+      "bugTokenIndex": 4,
+      "correction": "dem",
+      "hint": "der Umgang мужского рода → Dativ: in dem (im) Umgang mit Kunden."
+    },
+    {
+      "id": "h25",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "hausmeisterservice"
+      ],
+      "contextTag": "Ловушка · Артикль (der Service)",
+      "tokens": [
+        "Das",
+        "Hausmeisterservice",
+        "sucht",
+        "Unterstützung",
+        "am",
+        "Abend."
+      ],
+      "bugTokenIndex": 0,
+      "correction": "Der",
+      "hint": "der Hausmeisterservice мужского рода (der Service)!"
+    },
+    {
+      "id": "h26",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "kraft",
+        "ausgebildet"
+      ],
+      "contextTag": "Ловушка · Артикль (die Kraft)",
+      "tokens": [
+        "Die",
+        "Firma",
+        "sucht",
+        "eine",
+        "ausgebildeten",
+        "Kraft."
+      ],
+      "bugTokenIndex": 4,
+      "correction": "ausgebildete",
+      "hint": "die Kraft женского рода → eine ausgebildete Kraft!"
+    },
+    {
+      "id": "h27",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "fuehrungskraft"
+      ],
+      "contextTag": "Ловушка · Артикль (die Führungskraft)",
+      "tokens": [
+        "Ali",
+        "sucht",
+        "eine",
+        "Stelle",
+        "als",
+        "erfahrener",
+        "Führungskraft."
+      ],
+      "bugTokenIndex": 5,
+      "correction": "erfahrene",
+      "hint": "die Führungskraft женского рода (по слову die Kraft) → erfahrene Führungskraft."
+    },
+    {
+      "id": "h28",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "voraussetzung"
+      ],
+      "contextTag": "Ловушка · Артикль (die -ung)",
+      "tokens": [
+        "Was",
+        "ist",
+        "der",
+        "Voraussetzung",
+        "für",
+        "diese",
+        "Stelle?"
+      ],
+      "bugTokenIndex": 2,
+      "correction": "die",
+      "hint": "Все слова на -ung женского рода → die Voraussetzung!"
+    },
+    {
+      "id": "h29",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "anforderung"
+      ],
+      "contextTag": "Ловушка · Артикль (die -ung)",
+      "tokens": [
+        "Das",
+        "ist",
+        "der",
+        "wichtigste",
+        "Anforderung",
+        "in",
+        "diesem",
+        "Beruf."
+      ],
+      "bugTokenIndex": 2,
+      "correction": "die",
+      "hint": "die Anforderung (-ung) женского рода → die wichtigste Anforderung."
+    },
+    {
+      "id": "h30",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "perspektive"
+      ],
+      "contextTag": "Ловушка · Артикль (die Perspektive)",
+      "tokens": [
+        "Dieser",
+        "Beruf",
+        "bietet",
+        "eine",
+        "guten",
+        "Perspektive."
+      ],
+      "bugTokenIndex": 4,
+      "correction": "gute",
+      "hint": "die Perspektive женского рода → eine gute Perspektive."
+    },
+    {
+      "id": "h31",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "klinik"
+      ],
+      "contextTag": "Ловушка · Артикль (die Klinik)",
+      "tokens": [
+        "Sie",
+        "arbeitet",
+        "in",
+        "einem",
+        "großen",
+        "Klinik."
+      ],
+      "bugTokenIndex": 3,
+      "correction": "einer",
+      "hint": "die Klinik женского рода → Dativ: in einer großen Klinik."
+    },
+    {
+      "id": "h32",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "pflege"
+      ],
+      "contextTag": "Ловушка · Артикль (die Pflege)",
+      "tokens": [
+        "Mariela",
+        "möchte",
+        "gerne",
+        "in",
+        "dem",
+        "Pflege",
+        "arbeiten."
+      ],
+      "bugTokenIndex": 4,
+      "correction": "der",
+      "hint": "die Pflege женского рода → Dativ: in der Pflege."
+    },
+    {
+      "id": "h33",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "bedienen",
+        "waescherei"
+      ],
+      "contextTag": "Ловушка · Partizip II (без ge- на be-)",
+      "tokens": [
+        "Sie",
+        "hat",
+        "die",
+        "Waschmaschinen",
+        "allein",
+        "gebedient."
+      ],
+      "bugTokenIndex": 5,
+      "correction": "bedient.",
+      "hint": "У глаголов с неотделяемой приставкой be- НЕТ ge-: bedient."
+    },
+    {
+      "id": "h34",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "organisieren",
+        "sortieren"
+      ],
+      "contextTag": "Ловушка · Partizip II (без ge- на -ieren)",
+      "tokens": [
+        "Die",
+        "Helfer",
+        "haben",
+        "die",
+        "Freizeit",
+        "für",
+        "Senioren",
+        "georganisiert."
+      ],
+      "bugTokenIndex": 7,
+      "correction": "organisiert.",
+      "hint": "У глаголов на -ieren никогда НЕТ ge-: organisiert."
+    }
+  ],
+  "boss": {
+    "title": "Путь Мариэлы к новой профессии",
+    "subtitle": "4 сцены · 12 решений: смена в больнице, мечты в Konjunktiv II, разбор вакансий и обучение с obwohl/trotzdem",
+    "victoryTitle": "Карьерный маршрут Мариэлы пройден!",
+    "victorySummary": "Вы уверенно ориентируетесь в профессиях, вакансиях, Konjunktiv II и связках obwohl/trotzdem — вся лексика 5-й главы освоена!",
+    "scenes": [
+      {
+        "id": "sc1",
+        "title": "Сцена 1 · Смена в больнице",
+        "setting": "Городская клиника · утро перед сменой",
+        "steps": [
+          {
+            "id": "boss5_01",
+            "speaker": "Координатор клиники",
+            "prompt": "„Eine Reinigungskraft ___ im Krankenhaus für Sauberkeit und Hygiene.“",
+            "options": [
+              "sorgt",
+              "erwartet",
+              "bedient",
+              "vermittelt"
+            ],
+            "answerIndex": 0,
+            "hint": "Устойчивая связка: sorgen für + Akk. (обеспечивать чистоту и гигиену).",
+            "nodeIds": [
+              "sorgen_fuer",
+              "sauberkeit",
+              "hygiene"
+            ]
+          },
+          {
+            "id": "boss5_02",
+            "speaker": "Координатор клиники",
+            "prompt": "„Und die Mitarbeiter im Sicherheitsdienst ___ die Einhaltung von Regeln.“",
+            "options": [
+              "überwachen",
+              "sortieren",
+              "verbessern",
+              "organisieren"
+            ],
+            "answerIndex": 0,
+            "hint": "überwachen = контролировать, следить за соблюдением правил.",
+            "nodeIds": [
+              "sicherheitsdienst",
+              "ueberwachen"
+            ]
+          },
+          {
+            "id": "boss5_03",
+            "speaker": "Координатор клиники",
+            "prompt": "„Unsere Pflegehelfer ___ die Patienten beim Waschen und bei der Essensausgabe.“",
+            "options": [
+              "unterstützen",
+              "bearbeiten",
+              "benötigen",
+              "erwarten"
+            ],
+            "answerIndex": 0,
+            "hint": "unterstützen = поддерживать, помогать пациентам.",
+            "nodeIds": [
+              "pflegehelfer",
+              "unterstuetzen",
+              "patient",
+              "essensausgabe"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sc2",
+        "title": "Сцена 2 · Разговор коллег и мечты (Konjunktiv II)",
+        "setting": "Комната отдыха · Мариэла, Лю и Оливия",
+        "steps": [
+          {
+            "id": "boss5_04",
+            "speaker": "Лю",
+            "prompt": "„Die ___ gefallen mir nicht — meiner Meinung nach ist der Mindestlohn zu wenig.“",
+            "options": [
+              "Arbeitsbedingungen",
+              "Verkaufsflächen",
+              "Sanitäranlagen",
+              "Patientenzimmer"
+            ],
+            "answerIndex": 0,
+            "hint": "die Arbeitsbedingung (-en) = условие труда.",
+            "nodeIds": [
+              "arbeitsbedingung",
+              "unterschiedlich",
+              "bezahlung"
+            ]
+          },
+          {
+            "id": "boss5_05",
+            "speaker": "Мариэла",
+            "prompt": "„Ich putze jetzt, aber ich ___ so gerne Pflegekraft!“",
+            "options": [
+              "wäre",
+              "war",
+              "hätte",
+              "bin"
+            ],
+            "answerIndex": 0,
+            "hint": "Нереальное желание с sein → Konjunktiv II: ich wäre gerne Pflegekraft.",
+            "nodeIds": [
+              "pflegekraft",
+              "pflege"
+            ]
+          },
+          {
+            "id": "boss5_06",
+            "speaker": "Мариэла",
+            "prompt": "„Ich würde gerne mein Deutsch ___ — dann müsste ich nicht mehr putzen gehen.“",
+            "options": [
+              "verbessern",
+              "bedienen",
+              "sortieren",
+              "überwachen"
+            ],
+            "answerIndex": 0,
+            "hint": "mein Deutsch verbessern = улучшить мой немецкий.",
+            "nodeIds": [
+              "verbessern",
+              "fliessend"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sc3",
+        "title": "Сцена 3 · Разбор вакансий",
+        "setting": "Вечер за ноутбуком · портал вакансий",
+        "steps": [
+          {
+            "id": "boss5_07",
+            "speaker": "Объявление клиники",
+            "prompt": "„Wir suchen eine Pflegefachkraft mit ___ Ausbildung in Vollzeit.“",
+            "options": [
+              "abgeschlossener",
+              "ambulanter",
+              "verkürzter",
+              "hauswirtschaftlicher"
+            ],
+            "answerIndex": 0,
+            "hint": "mit abgeschlossener Ausbildung = с законченным профобразованием.",
+            "nodeIds": [
+              "pflegefachkraft",
+              "abgeschlossen",
+              "vollzeitstelle"
+            ]
+          },
+          {
+            "id": "boss5_08",
+            "speaker": "Вакансия для Али и Марио",
+            "prompt": "„___ für die Stelle sind Deutschkenntnisse; Berufserfahrung ist von Vorteil.“",
+            "options": [
+              "Voraussetzung",
+              "Wäscherei",
+              "Versorgung",
+              "Sauberkeit"
+            ],
+            "answerIndex": 0,
+            "hint": "die Voraussetzung (-en) = обязательное условие; von Vorteil = преимущество.",
+            "nodeIds": [
+              "voraussetzung",
+              "berufserfahrung",
+              "vorteil"
+            ]
+          },
+          {
+            "id": "boss5_09",
+            "speaker": "Вакансия Hausmeisterservice",
+            "prompt": "„Auch Anfänger sind willkommen — wir bieten eine intensive ___.“",
+            "options": [
+              "Einarbeitung",
+              "Schichtarbeit",
+              "Essensausgabe",
+              "Klinik"
+            ],
+            "answerIndex": 0,
+            "hint": "die Einarbeitung (Sg.) = введение в должность.",
+            "nodeIds": [
+              "intensiv",
+              "einarbeitung",
+              "hausmeisterservice"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sc4",
+        "title": "Сцена 4 · Программа обучения (obwohl & trotzdem)",
+        "setting": "Консультация по обучению · Altenpflegehilfe",
+        "steps": [
+          {
+            "id": "boss5_10",
+            "speaker": "Консультант",
+            "prompt": "„Für die Altenpflegehilfe brauchen Sie den ___ oder einen gleichwertigen Abschluss.“",
+            "options": [
+              "Hauptschulabschluss",
+              "Patiententransportdienst",
+              "Hausmeisterservice",
+              "Sicherheitsdienst"
+            ],
+            "answerIndex": 0,
+            "hint": "der Hauptschulabschluss = аттестат об основном школьном образовании.",
+            "nodeIds": [
+              "hauptschulabschluss",
+              "gleichwertig",
+              "abschluss",
+              "altenpflegehilfe"
+            ]
+          },
+          {
+            "id": "boss5_11",
+            "speaker": "Мариэла",
+            "prompt": "„___ mein Deutsch noch nicht so gut ist, kann ich eine Ausbildung machen!“",
+            "options": [
+              "Obwohl",
+              "Trotzdem",
+              "Deshalb",
+              "Aber"
+            ],
+            "answerIndex": 0,
+            "hint": "Глагол ist стоит в конце придаточного → союз уступки Obwohl.",
+            "nodeIds": [
+              "obwohl",
+              "perspektive"
+            ]
+          },
+          {
+            "id": "boss5_12",
+            "speaker": "Мариэла",
+            "prompt": "„Mein Deutsch ist erst auf A2-Niveau, ___ fange ich im September an!“",
+            "options": [
+              "trotzdem",
+              "obwohl",
+              "weil",
+              "dass"
+            ],
+            "answerIndex": 0,
+            "hint": "Сразу после пропуска стоит глагол fange (инверсия) → trotzdem!",
+            "nodeIds": [
+              "trotzdem",
+              "altenwohnheim",
+              "anforderung",
+              "verkuerzt"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

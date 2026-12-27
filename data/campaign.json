@@ -53,8 +53,9 @@
       "titleRu": "Профессиональный рост",
       "kursbuchPage": 113,
       "lernwortschatzPage": 126,
-      "wordCount": null,
-      "status": "upcoming"
+      "wordCount": 80,
+      "file": "kapitel_05.json",
+      "status": "active"
     },
     {
       "id": "kap_06",

@@ -1,4 +1,4 @@
-const CACHE_NAME = "wortnetz-v5";
+const CACHE_NAME = "wortnetz-v6";
 const ASSETS = [
   "./",
   "./index.html",
@@ -13,7 +13,8 @@ const ASSETS = [
   "./data/kapitel_01.json",
   "./data/kapitel_02.json",
   "./data/kapitel_03.json",
-  "./data/kapitel_04.json"
+  "./data/kapitel_04.json",
+  "./data/kapitel_05.json"
 ];
 
 self.addEventListener("install", (event) => {

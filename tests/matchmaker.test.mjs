@@ -223,3 +223,47 @@ test("kapitel_04 pack initializes 6 starters across 6 sections and handles s2, s
   const res = recordAnswer(progress, ch, pack4, { correct: true, responseMs: 2400, nowMs: now });
   assert.ok(res.newlyUnlockedIds.length >= 1);
 });
+
+test("kapitel_05 pack initializes 7 starters across 7 sections and handles s1, s2, s3, s7 filters", () => {
+  const pack5 = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../data/kapitel_05.json"), "utf8"));
+  const now = 1_700_000_000_000;
+  const progress = createInitialProgress(pack5, now);
+  const stats = computeChapterStats(pack5, progress, now);
+
+  assert.equal(pack5.sections.length, 7);
+  assert.equal(stats.total, 80);
+  assert.equal(stats.unlocked, 7);
+  assert.equal(stats.unlocked + stats.frontier + stats.fog, 80);
+
+  let seed = 404;
+  const rng = () => {
+    seed = (seed * 1664525 + 1013904223) % 4294967296;
+    return seed / 4294967296;
+  };
+
+  const sprint = buildSprint(pack5, progress, { count: 10, nowMs: now, rng });
+  assert.equal(sprint.length, 10);
+  assert.equal(new Set(sprint.map((c) => c.id)).size, 10);
+  assert.ok(new Set(sprint.map((c) => c.mode)).size >= 2);
+
+  const nodeMap = new Map(pack5.nodes.map((n) => [n.id, n]));
+  const s1Sprint = buildSprint(pack5, progress, { count: 10, sectionFilter: "s1", nowMs: now, rng });
+  assert.equal(s1Sprint.length, 10);
+  assert.ok(s1Sprint.every((c) => c.nodeIds.some((nid) => nodeMap.get(nid).section === "s1")));
+
+  const s2Sprint = buildSprint(pack5, progress, { count: 5, sectionFilter: "s2", nowMs: now, rng });
+  assert.equal(s2Sprint.length, 5);
+  assert.ok(s2Sprint.every((c) => c.nodeIds.some((nid) => nodeMap.get(nid).section === "s2")));
+
+  const s3Sprint = buildSprint(pack5, progress, { count: 5, sectionFilter: "s3", nowMs: now, rng });
+  assert.equal(s3Sprint.length, 5);
+  assert.ok(s3Sprint.every((c) => c.nodeIds.some((nid) => nodeMap.get(nid).section === "s3")));
+
+  const s7Sprint = buildSprint(pack5, progress, { count: 6, sectionFilter: "s7", nowMs: now, rng });
+  assert.equal(s7Sprint.length, 6);
+  assert.ok(s7Sprint.every((c) => c.nodeIds.some((nid) => nodeMap.get(nid).section === "s7")));
+
+  const ch = pack5.challenges.find((c) => c.nodeIds.includes("pflege"));
+  const res = recordAnswer(progress, ch, pack5, { correct: true, responseMs: 2400, nowMs: now });
+  assert.ok(res.newlyUnlockedIds.length >= 1);
+});
