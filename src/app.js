@@ -281,6 +281,20 @@ function updateChapterChrome() {
     }
     secSelect.value = "";
   }
+
+  const dictSearch = document.getElementById("dict-search");
+  if (dictSearch) {
+    const starters = pack.nodes.filter((n) => n.starter);
+    const first = starters[0] || pack.nodes[0];
+    const second = starters[1] || pack.nodes[1];
+    if (first) {
+      const firstRu = String(first.ru || "").split(",")[0].trim();
+      const hintParts = [first.lemma];
+      if (firstRu) hintParts.push(firstRu);
+      if (second?.lemma) hintParts.push(second.lemma);
+      dictSearch.placeholder = `Например: ${hintParts.join(", ")}...`;
+    }
+  }
 }
 
 async function activateChapter(chapterId, { persistPref = true, resetView = false } = {}) {

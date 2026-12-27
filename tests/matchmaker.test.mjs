@@ -147,3 +147,39 @@ test("kapitel_02 pack initializes 6 starters across 7 sections and builds mixed 
   const res = recordAnswer(progress, ch, pack2, { correct: true, responseMs: 2400, nowMs: now });
   assert.ok(res.newlyUnlockedIds.length >= 1);
 });
+
+test("kapitel_03 pack initializes 6 starters across 7 sections and handles large and small section filters", () => {
+  const pack3 = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../data/kapitel_03.json"), "utf8"));
+  const now = 1_700_000_000_000;
+  const progress = createInitialProgress(pack3, now);
+  const stats = computeChapterStats(pack3, progress, now);
+
+  assert.equal(pack3.sections.length, 7);
+  assert.equal(stats.total, 73);
+  assert.equal(stats.unlocked, 6);
+  assert.equal(stats.unlocked + stats.frontier + stats.fog, 73);
+
+  let seed = 202;
+  const rng = () => {
+    seed = (seed * 1664525 + 1013904223) % 4294967296;
+    return seed / 4294967296;
+  };
+
+  const sprint = buildSprint(pack3, progress, { count: 10, nowMs: now, rng });
+  assert.equal(sprint.length, 10);
+  assert.equal(new Set(sprint.map((c) => c.id)).size, 10);
+  assert.ok(new Set(sprint.map((c) => c.mode)).size >= 2);
+
+  const nodeMap = new Map(pack3.nodes.map((n) => [n.id, n]));
+  const s4Sprint = buildSprint(pack3, progress, { count: 10, sectionFilter: "s4", nowMs: now, rng });
+  assert.equal(s4Sprint.length, 10);
+  assert.ok(s4Sprint.every((c) => c.nodeIds.some((nid) => nodeMap.get(nid).section === "s4")));
+
+  const s7Sprint = buildSprint(pack3, progress, { count: 5, sectionFilter: "s7", nowMs: now, rng });
+  assert.equal(s7Sprint.length, 5);
+  assert.ok(s7Sprint.every((c) => c.nodeIds.some((nid) => nodeMap.get(nid).section === "s7")));
+
+  const ch = pack3.challenges.find((c) => c.nodeIds.includes("arbeitsvertrag"));
+  const res = recordAnswer(progress, ch, pack3, { correct: true, responseMs: 2400, nowMs: now });
+  assert.ok(res.newlyUnlockedIds.length >= 1);
+});

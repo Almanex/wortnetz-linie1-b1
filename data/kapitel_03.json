@@ -1,0 +1,4381 @@
+{
+  "id": "kap_03",
+  "number": 3,
+  "bookTitle": "Linie 1 Beruf B1",
+  "titleDe": "3. Rechte und Pflichten",
+  "titleRu": "Права и обязанности",
+  "sourcePages": "KB S. 61–75 · Lernwortschatz S. 74",
+  "sections": [
+    {
+      "id": "s1",
+      "shortTitle": "1. Темы на работе",
+      "titleRu": "1. Темы и отрасли на работе",
+      "titleDe": "Themen bei der Arbeit",
+      "colorKey": "chart-1"
+    },
+    {
+      "id": "s2",
+      "shortTitle": "2. Трудовой договор",
+      "titleRu": "2. Трудовой договор Мии",
+      "titleDe": "Mias Arbeitsvertrag",
+      "colorKey": "chart-2"
+    },
+    {
+      "id": "s3",
+      "shortTitle": "3. Вопросы Мии",
+      "titleRu": "3. Вопросы Мии о правилах",
+      "titleDe": "Mias Fragen",
+      "colorKey": "chart-3"
+    },
+    {
+      "id": "s4",
+      "shortTitle": "4. Защитная одежда",
+      "titleRu": "4. Защитная одежда и склад",
+      "titleDe": "Schutzkleidung",
+      "colorKey": "chart-4"
+    },
+    {
+      "id": "s5",
+      "shortTitle": "5. Больничный и ЧП",
+      "titleRu": "5. Если вы заболели / ЧП",
+      "titleDe": "Wenn Sie krank sind",
+      "colorKey": "chart-5"
+    },
+    {
+      "id": "s6",
+      "shortTitle": "6. Визит в больницу",
+      "titleRu": "6. Планируем визит к коллеге",
+      "titleDe": "Wir planen einen Besuch im Krankenhaus",
+      "colorKey": "chart-6"
+    },
+    {
+      "id": "s7",
+      "shortTitle": "7. Разговоры в паузе",
+      "titleRu": "7. Как тебе…? (в перерыве)",
+      "titleDe": "Wie findest du …?",
+      "colorKey": "chart-7"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "recht",
+      "lemma": "Recht",
+      "article": "das",
+      "plural": "-e",
+      "pos": "noun",
+      "ru": "право",
+      "section": "s1",
+      "root": "recht",
+      "example": "Jeder Arbeitnehmer hat Rechte und Pflichten.",
+      "exampleRu": "У каждого работника есть права и обязанности.",
+      "starter": false
+    },
+    {
+      "id": "pflicht",
+      "lemma": "Pflicht",
+      "article": "die",
+      "plural": "-en",
+      "pos": "noun",
+      "ru": "обязанность",
+      "section": "s1",
+      "root": "pflicht",
+      "example": "Pünktlich kommen ist eine Pflicht im Betrieb.",
+      "exampleRu": "Приходить вовремя — обязанность на предприятии.",
+      "starter": false
+    },
+    {
+      "id": "krankmeldung",
+      "lemma": "Krankmeldung",
+      "article": "die",
+      "plural": "-en",
+      "pos": "noun",
+      "ru": "сообщение о болезни, больничный",
+      "section": "s1",
+      "root": "krank",
+      "example": "Elmar hat angerufen: Seine Krankmeldung ist im Büro.",
+      "exampleRu": "Эльмар позвонил: его сообщение о болезни уже в офисе.",
+      "starter": false
+    },
+    {
+      "id": "gastronomie",
+      "lemma": "Gastronomie",
+      "article": "die",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "гастрономия, сфера общепита",
+      "section": "s1",
+      "root": "branche",
+      "example": "In der Gastronomie arbeitet man oft auch abends.",
+      "exampleRu": "В сфере общепита часто работают и по вечерам.",
+      "starter": false
+    },
+    {
+      "id": "bau",
+      "lemma": "Bau",
+      "article": "der",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "строительство, стройка (отрасль)",
+      "section": "s1",
+      "root": "branche",
+      "example": "Auf dem Bau gibt es strenge Regeln zum Arbeitsschutz.",
+      "exampleRu": "В строительстве действуют строгие правила охраны труда.",
+      "starter": false
+    },
+    {
+      "id": "logistik",
+      "lemma": "Logistik",
+      "article": "die",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "логистика",
+      "section": "s1",
+      "root": "branche",
+      "example": "Mia arbeitet jetzt in der Logistik bei Spedition Große.",
+      "exampleRu": "Мия теперь работает в логистике в экспедиции Große.",
+      "starter": false
+    },
+    {
+      "id": "elektro",
+      "lemma": "Elektro (Elektrobranche)",
+      "article": null,
+      "plural": null,
+      "pos": "noun",
+      "ru": "электротехника (электроотрасль)",
+      "section": "s1",
+      "root": "branche",
+      "example": "Mein Bruder macht eine Ausbildung im Bereich Elektro.",
+      "exampleRu": "Мой брат проходит обучение в сфере электротехники.",
+      "starter": false
+    },
+    {
+      "id": "it_computer",
+      "lemma": "IT/Computer (IT/Computerbranche)",
+      "article": null,
+      "plural": null,
+      "pos": "noun",
+      "ru": "ИТ / компьютерная отрасль",
+      "section": "s1",
+      "root": "branche",
+      "example": "In der IT/Computerbranche gibt es viele Bürojobs.",
+      "exampleRu": "В ИТ-отрасли много офисной работы.",
+      "starter": false
+    },
+    {
+      "id": "arbeitsvertrag",
+      "lemma": "Arbeitsvertrag",
+      "article": "der",
+      "plural": "¨e",
+      "pos": "noun",
+      "ru": "трудовой договор",
+      "section": "s1",
+      "root": "arbeit",
+      "example": "Hast du deinen Arbeitsvertrag schon unterschrieben?",
+      "exampleRu": "Ты уже подписала свой трудовой договор?",
+      "starter": true
+    },
+    {
+      "id": "beginn",
+      "lemma": "Beginn",
+      "article": "der",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "начало",
+      "section": "s2",
+      "root": "start",
+      "example": "Der Beginn des Arbeitsverhältnisses ist am 1. Juni.",
+      "exampleRu": "Начало трудовых отношений — 1 июня.",
+      "starter": false
+    },
+    {
+      "id": "probezeit",
+      "lemma": "Probezeit",
+      "article": "die",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "испытательный срок",
+      "section": "s2",
+      "root": "zeit",
+      "example": "Die Probezeit dauert sechs Monate.",
+      "exampleRu": "Испытательный срок длится шесть месяцев.",
+      "starter": true
+    },
+    {
+      "id": "kuendigung",
+      "lemma": "Kündigung",
+      "article": "die",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "увольнение, расторжение договора",
+      "section": "s2",
+      "root": "kuend",
+      "example": "Nach der Probezeit beträgt die Frist für eine Kündigung vier Wochen.",
+      "exampleRu": "После испытательного срока срок уведомления об увольнении составляет четыре недели.",
+      "starter": false
+    },
+    {
+      "id": "verdienst",
+      "lemma": "Verdienst",
+      "article": "der",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "заработок, оплата труда",
+      "section": "s2",
+      "root": "geld",
+      "example": "Unter dem Punkt Verdienst steht, wie viel man verdient.",
+      "exampleRu": "В пункте «Заработок» указано, сколько человек получает.",
+      "starter": false
+    },
+    {
+      "id": "spedition",
+      "lemma": "Spedition",
+      "article": "die",
+      "plural": "-en",
+      "pos": "noun",
+      "ru": "транспортно-экспедиционная компания",
+      "section": "s2",
+      "root": "logistik",
+      "example": "Die Spedition Große GmbH hat ein großes Lager.",
+      "exampleRu": "У экспедиционной компании Große GmbH большой склад.",
+      "starter": false
+    },
+    {
+      "id": "arbeitnehmer",
+      "lemma": "Arbeitnehmer / Arbeitnehmerin",
+      "article": "der/die",
+      "plural": "– / -nen",
+      "pos": "noun",
+      "ru": "работник / работница",
+      "section": "s2",
+      "root": "arbeit",
+      "example": "Mia Atume ist die Arbeitnehmerin im Vertrag.",
+      "exampleRu": "Мия Атуме — работница в договоре.",
+      "starter": false
+    },
+    {
+      "id": "folgend",
+      "lemma": "folgend",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "следующий, нижеследующий",
+      "section": "s2",
+      "root": "vertrag",
+      "example": "Es wird folgender Arbeitsvertrag geschlossen.",
+      "exampleRu": "Заключается следующий трудовой договор.",
+      "starter": false
+    },
+    {
+      "id": "schliessen",
+      "lemma": "schließen (einen Vertrag schließen)",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "заключать (договор)",
+      "section": "s2",
+      "root": "vertrag",
+      "example": "Die Firma und Mia schließen einen Arbeitsvertrag.",
+      "exampleRu": "Фирма и Мия заключают трудовой договор.",
+      "starter": false
+    },
+    {
+      "id": "lagerist",
+      "lemma": "Lagerist / Lageristin",
+      "article": "der/die",
+      "plural": "-en / -nen",
+      "pos": "noun",
+      "ru": "кладовщик / кладовщица",
+      "section": "s2",
+      "root": "lager",
+      "example": "Die Arbeitnehmerin wird als Lageristin eingestellt.",
+      "exampleRu": "Работницу принимают на должность кладовщицы.",
+      "starter": false
+    },
+    {
+      "id": "einstellen",
+      "lemma": "einstellen",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "принимать на работу",
+      "section": "s2",
+      "root": "vertrag",
+      "example": "Die Spedition stellt neue Fahrer und Lageristen ein.",
+      "exampleRu": "Экспедиция нанимает новых водителей и кладовщиков.",
+      "starter": false
+    },
+    {
+      "id": "frist",
+      "lemma": "Frist",
+      "article": "die",
+      "plural": "-en",
+      "pos": "noun",
+      "ru": "срок (установленный)",
+      "section": "s2",
+      "root": "zeit",
+      "example": "In der Probezeit gilt eine Frist von zwei Wochen.",
+      "exampleRu": "На испытательном сроке действует срок в две недели.",
+      "starter": false
+    },
+    {
+      "id": "waehrend",
+      "lemma": "während",
+      "article": null,
+      "plural": null,
+      "pos": "phrase",
+      "ru": "во время, в течение",
+      "section": "s2",
+      "root": "zeit",
+      "example": "Während der Probezeit darf man auch ohne Grund kündigen.",
+      "exampleRu": "Во время испытательного срока можно уволиться и без причины.",
+      "starter": false
+    },
+    {
+      "id": "kuendigen",
+      "lemma": "kündigen",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "увольнять(ся), расторгать договор",
+      "section": "s2",
+      "root": "kuend",
+      "example": "Man kann immer vier Wochen zum Monatsende kündigen.",
+      "exampleRu": "Можно уволиться за четыре недели до конца месяца.",
+      "starter": false
+    },
+    {
+      "id": "sich_richten_nach",
+      "lemma": "sich richten nach + D",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "руководствоваться чем-л., зависеть от чего-л.",
+      "section": "s2",
+      "root": "plan",
+      "example": "Die tägliche Arbeitszeit richtet sich nach der Einteilung.",
+      "exampleRu": "Ежедневное рабочее время зависит от графика распределения.",
+      "starter": false
+    },
+    {
+      "id": "betrieblich",
+      "lemma": "betrieblich",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "производственный, внутренний (на предприятии)",
+      "section": "s2",
+      "root": "betrieb",
+      "example": "Das richtet sich nach der betrieblichen Einteilung.",
+      "exampleRu": "Это зависит от производственного распределения.",
+      "starter": false
+    },
+    {
+      "id": "einteilung",
+      "lemma": "Einteilung",
+      "article": "die",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "распределение, график смен",
+      "section": "s2",
+      "root": "plan",
+      "example": "Der Meister macht die Einteilung für das Lager.",
+      "exampleRu": "Мастер составляет распределение смен для склада.",
+      "starter": false
+    },
+    {
+      "id": "ablauf",
+      "lemma": "Ablauf",
+      "article": "der",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "истечение (срока); ход, процесс",
+      "section": "s2",
+      "root": "zeit",
+      "example": "Nach Ablauf der Probezeit hat man eine längere Frist.",
+      "exampleRu": "По истечении испытательного срока действует более длинный срок.",
+      "starter": false
+    },
+    {
+      "id": "urlaubsantrag",
+      "lemma": "Urlaubsantrag",
+      "article": "der",
+      "plural": "¨e",
+      "pos": "noun",
+      "ru": "заявление на отпуск",
+      "section": "s3",
+      "root": "urlaub",
+      "example": "Alle Mitarbeiter müssen einen Urlaubsantrag schreiben.",
+      "exampleRu": "Все сотрудники должны написать заявление на отпуск.",
+      "starter": true
+    },
+    {
+      "id": "grund",
+      "lemma": "Grund",
+      "article": "der",
+      "plural": "¨e",
+      "pos": "noun",
+      "ru": "причина, основание",
+      "section": "s3",
+      "root": "recht",
+      "example": "In der Probezeit darf man ohne Grund kündigen.",
+      "exampleRu": "На испытательном сроке можно уволить без причины.",
+      "starter": false
+    },
+    {
+      "id": "firmengelaende",
+      "lemma": "Firmengelände",
+      "article": "das",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "территория предприятия",
+      "section": "s3",
+      "root": "firma",
+      "example": "Die Angestellten dürfen nicht auf dem Firmengelände parken.",
+      "exampleRu": "Сотрудникам нельзя парковаться на территории предприятия.",
+      "starter": false
+    },
+    {
+      "id": "kantine",
+      "lemma": "Kantine",
+      "article": "die",
+      "plural": "-n",
+      "pos": "noun",
+      "ru": "столовая (на предприятии)",
+      "section": "s3",
+      "root": "pause",
+      "example": "In der Mittagspause essen alle Kollegen in der Kantine.",
+      "exampleRu": "В обеденный перерыв все коллеги едят в столовой.",
+      "starter": false
+    },
+    {
+      "id": "firmenparkplatz",
+      "lemma": "Firmenparkplatz",
+      "article": "der",
+      "plural": "¨e",
+      "pos": "noun",
+      "ru": "служебная парковка",
+      "section": "s3",
+      "root": "firma",
+      "example": "Nur der Chef darf auf dem Firmenparkplatz parken.",
+      "exampleRu": "Только начальник может парковаться на служебной парковке.",
+      "starter": false
+    },
+    {
+      "id": "ausweis",
+      "lemma": "Ausweis",
+      "article": "der",
+      "plural": "-e",
+      "pos": "noun",
+      "ru": "удостоверение, пропуск",
+      "section": "s3",
+      "root": "firma",
+      "example": "Denken Sie an Ihren Ausweis, wenn Sie das Gelände betreten.",
+      "exampleRu": "Не забудьте свой пропуск, когда заходите на территорию.",
+      "starter": false
+    },
+    {
+      "id": "tankstelle",
+      "lemma": "Tankstelle",
+      "article": "die",
+      "plural": "-n",
+      "pos": "noun",
+      "ru": "заправочная станция (АЗС)",
+      "section": "s3",
+      "root": "weg",
+      "example": "Ich arbeite nachts an einer Tankstelle.",
+      "exampleRu": "Я работаю по ночам на заправке.",
+      "starter": false
+    },
+    {
+      "id": "schutzkleidung",
+      "lemma": "Schutzkleidung",
+      "article": "die",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "защитная одежда, спецодежда",
+      "section": "s4",
+      "root": "schutz",
+      "example": "Im Transport und im Lager müssen Sie Schutzkleidung tragen.",
+      "exampleRu": "При перевозках и на складе вы обязаны носить защитную одежду.",
+      "starter": true
+    },
+    {
+      "id": "freizeitkleidung",
+      "lemma": "Freizeitkleidung",
+      "article": "die",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "повседневная одежда",
+      "section": "s4",
+      "root": "kleidung",
+      "example": "Zuhause und im Alltag trägt man Freizeitkleidung.",
+      "exampleRu": "Дома и в повседневной жизни носят обычную одежду.",
+      "starter": false
+    },
+    {
+      "id": "schuetzen_vor",
+      "lemma": "schützen vor + D",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "защищать от чего-л.",
+      "section": "s4",
+      "root": "schutz",
+      "example": "Schutzkleidung schützt vor Verletzungen bei der Arbeit.",
+      "exampleRu": "Защитная одежда защищает от травм на работе.",
+      "starter": false
+    },
+    {
+      "id": "verletzung",
+      "lemma": "Verletzung",
+      "article": "die",
+      "plural": "-en",
+      "pos": "noun",
+      "ru": "травма, ранение",
+      "section": "s4",
+      "root": "gefahr",
+      "example": "Renata hatte eine schlimme Verletzung an der Hand.",
+      "exampleRu": "У Ренаты была серьёзная травма руки.",
+      "starter": false
+    },
+    {
+      "id": "gefahr",
+      "lemma": "Gefahr",
+      "article": "die",
+      "plural": "-en",
+      "pos": "noun",
+      "ru": "опасность",
+      "section": "s4",
+      "root": "gefahr",
+      "example": "Diese Kleidung schützt vor Gefahren für die Gesundheit.",
+      "exampleRu": "Эта одежда защищает от опасностей для здоровья.",
+      "starter": false
+    },
+    {
+      "id": "bequem",
+      "lemma": "bequem",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "удобный",
+      "section": "s4",
+      "root": "kleidung",
+      "example": "Im Büro können Sie bequeme Kleidung tragen.",
+      "exampleRu": "В офисе можно носить удобную одежду.",
+      "starter": false
+    },
+    {
+      "id": "achten_auf",
+      "lemma": "achten auf + A",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "обращать внимание на, следить за",
+      "section": "s4",
+      "root": "pflege",
+      "example": "Achten Sie allgemein auf ein gepflegtes Aussehen.",
+      "exampleRu": "Следите в целом за опрятным внешним видом.",
+      "starter": false
+    },
+    {
+      "id": "gepflegt",
+      "lemma": "gepflegt",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "опрятный, ухоженный",
+      "section": "s4",
+      "root": "pflege",
+      "example": "Bei Kundenkontakt ist ein gepflegtes Aussehen wichtig.",
+      "exampleRu": "При общении с клиентами важен опрятный внешний вид.",
+      "starter": false
+    },
+    {
+      "id": "aussehen",
+      "lemma": "Aussehen",
+      "article": "das",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "внешний вид",
+      "section": "s4",
+      "root": "pflege",
+      "example": "Im Betrieb achten alle auf ein sauberes Aussehen.",
+      "exampleRu": "На предприятии все следят за аккуратным внешним видом.",
+      "starter": false
+    },
+    {
+      "id": "lager",
+      "lemma": "Lager",
+      "article": "das",
+      "plural": "–",
+      "pos": "noun",
+      "ru": "склад",
+      "section": "s4",
+      "root": "lager",
+      "example": "Im Lager gilt strenge Helmpflicht.",
+      "exampleRu": "На складе действует строгое требование носить каску.",
+      "starter": false
+    },
+    {
+      "id": "transport",
+      "lemma": "Transport",
+      "article": "der",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "транспортировка, перевозка",
+      "section": "s4",
+      "root": "logistik",
+      "example": "Tragen Sie beim Transport immer Schutzkleidung.",
+      "exampleRu": "При транспортировке всегда носите защитную одежду.",
+      "starter": false
+    },
+    {
+      "id": "verfuegung",
+      "lemma": "Verfügung (jdm. etw. zur Verfügung stellen)",
+      "article": "die",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "распоряжение (предоставлять в распоряжение)",
+      "section": "s4",
+      "root": "firma",
+      "example": "Wir stellen Ihnen die Schutzkleidung zur Verfügung.",
+      "exampleRu": "Мы предоставляем вам защитную одежду.",
+      "starter": false
+    },
+    {
+      "id": "warnkleidung",
+      "lemma": "Warnkleidung",
+      "article": "die",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "сигнальная одежда",
+      "section": "s4",
+      "root": "warn",
+      "example": "Auf der Straße muss man Warnkleidung tragen.",
+      "exampleRu": "На дороге нужно носить сигнальную одежду.",
+      "starter": false
+    },
+    {
+      "id": "warnweste",
+      "lemma": "Warnweste",
+      "article": "die",
+      "plural": "-n",
+      "pos": "noun",
+      "ru": "сигнальный жилет",
+      "section": "s4",
+      "root": "warn",
+      "example": "Im LKW muss immer eine Warnweste liegen.",
+      "exampleRu": "В грузовике всегда должен быть сигнальный жилет.",
+      "starter": false
+    },
+    {
+      "id": "warnjacke",
+      "lemma": "Warnjacke",
+      "article": "die",
+      "plural": "-n",
+      "pos": "noun",
+      "ru": "сигнальная куртка",
+      "section": "s4",
+      "root": "warn",
+      "example": "Wenn es kalt ist, trägt Olga eine dicke Warnjacke.",
+      "exampleRu": "Когда холодно, Ольга надевает тёплую сигнальную куртку.",
+      "starter": false
+    },
+    {
+      "id": "kittel",
+      "lemma": "Kittel",
+      "article": "der",
+      "plural": "–",
+      "pos": "noun",
+      "ru": "халат (рабочий)",
+      "section": "s4",
+      "root": "kleidung",
+      "example": "Der Zahnarzt trägt bei der Arbeit einen weißen Kittel.",
+      "exampleRu": "Стоматолог носит на работе белый халат.",
+      "starter": false
+    },
+    {
+      "id": "helm",
+      "lemma": "Helm",
+      "article": "der",
+      "plural": "-e",
+      "pos": "noun",
+      "ru": "шлем, каска",
+      "section": "s4",
+      "root": "helm",
+      "example": "Vergessen Sie Ihren Helm im Lager nicht!",
+      "exampleRu": "Не забывайте свою каску на складе!",
+      "starter": false
+    },
+    {
+      "id": "schutzhelm",
+      "lemma": "Schutzhelm",
+      "article": "der",
+      "plural": "-e",
+      "pos": "noun",
+      "ru": "защитная каска",
+      "section": "s4",
+      "root": "helm",
+      "example": "Ein Schutzhelm schützt den Kopf vor fallenden Kartons.",
+      "exampleRu": "Защитная каска бережёт голову от падающих коробок.",
+      "starter": false
+    },
+    {
+      "id": "helmpflicht",
+      "lemma": "Helmpflicht",
+      "article": "die",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "обязательность ношения каски",
+      "section": "s4",
+      "root": "helm",
+      "example": "Im Lager haben wir Helmpflicht für alle Mitarbeiter.",
+      "exampleRu": "На складе у нас обязательное ношение касок для всех сотрудников.",
+      "starter": false
+    },
+    {
+      "id": "karton",
+      "lemma": "Karton",
+      "article": "der",
+      "plural": "-s",
+      "pos": "noun",
+      "ru": "коробка (картонная)",
+      "section": "s4",
+      "root": "lager",
+      "example": "Ein schwerer Karton ist aus dem Regal heruntergefallen.",
+      "exampleRu": "Тяжёлая коробка упала с полки.",
+      "starter": false
+    },
+    {
+      "id": "herunterfallen",
+      "lemma": "herunterfallen",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "падать сверху, сваливаться",
+      "section": "s4",
+      "root": "gefahr",
+      "example": "Vorsicht, die Kiste könnte vom Regal herunterfallen!",
+      "exampleRu": "Осторожно, ящик может упасть с полки!",
+      "starter": false
+    },
+    {
+      "id": "handschuh",
+      "lemma": "Handschuh",
+      "article": "der",
+      "plural": "-e",
+      "pos": "noun",
+      "ru": "перчатка",
+      "section": "s4",
+      "root": "hand",
+      "example": "Im Winter trage ich warme Handschuhe.",
+      "exampleRu": "Зимой я ношу тёплые перчатки.",
+      "starter": false
+    },
+    {
+      "id": "schutzhandschuh",
+      "lemma": "Schutzhandschuh",
+      "article": "der",
+      "plural": "-e",
+      "pos": "noun",
+      "ru": "защитная перчатка",
+      "section": "s4",
+      "root": "hand",
+      "example": "Tragen Sie Schutzhandschuhe bei scharfen Kanten.",
+      "exampleRu": "Надевайте защитные перчатки при работе с острыми краями.",
+      "starter": false
+    },
+    {
+      "id": "palette",
+      "lemma": "Palette",
+      "article": "die",
+      "plural": "-n",
+      "pos": "noun",
+      "ru": "палета, поддон",
+      "section": "s4",
+      "root": "lager",
+      "example": "Wenn man Paletten trägt, muss man Handschuhe anziehen.",
+      "exampleRu": "Когда переносишь поддоны, нужно надевать перчатки.",
+      "starter": false
+    },
+    {
+      "id": "kante",
+      "lemma": "Kante",
+      "article": "die",
+      "plural": "-n",
+      "pos": "noun",
+      "ru": "край, грань",
+      "section": "s4",
+      "root": "gefahr",
+      "example": "Die Gegenstände haben scharfe Kanten.",
+      "exampleRu": "У предметов острые края.",
+      "starter": false
+    },
+    {
+      "id": "eigentum",
+      "lemma": "Eigentum",
+      "article": "das",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "собственность",
+      "section": "s4",
+      "root": "firma",
+      "example": "Die Schutzkleidung ist Eigentum der Firma.",
+      "exampleRu": "Защитная одежда является собственностью фирмы.",
+      "starter": false
+    },
+    {
+      "id": "reinigung",
+      "lemma": "Reinigung",
+      "article": "die",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "чистка, химчистка",
+      "section": "s4",
+      "root": "pflege",
+      "example": "Geben Sie die schmutzige Kleidung in die Reinigung.",
+      "exampleRu": "Сдайте грязную одежду в химчистку.",
+      "starter": false
+    },
+    {
+      "id": "reinigen",
+      "lemma": "reinigen",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "чистить, очищать",
+      "section": "s4",
+      "root": "pflege",
+      "example": "Die Firma lässt die Arbeitskleidung professionell reinigen.",
+      "exampleRu": "Фирма отдаёт рабочую одежду в профессиональную чистку.",
+      "starter": false
+    },
+    {
+      "id": "arbeitsunfall",
+      "lemma": "Arbeitsunfall",
+      "article": "der",
+      "plural": "¨e",
+      "pos": "noun",
+      "ru": "несчастный случай на производстве",
+      "section": "s5",
+      "root": "arbeit",
+      "example": "Renata hatte einen Arbeitsunfall, weil sie keine Handschuhe trug.",
+      "exampleRu": "У Ренаты случился несчастный случай на работе, потому что она не носила перчатки.",
+      "starter": true
+    },
+    {
+      "id": "bescheinigung",
+      "lemma": "Bescheinigung",
+      "article": "die",
+      "plural": "-en",
+      "pos": "noun",
+      "ru": "справка (в т.ч. от врача)",
+      "section": "s5",
+      "root": "krank",
+      "example": "Nach zwei Tagen braucht der Arbeitgeber eine Bescheinigung.",
+      "exampleRu": "Через два дня работодателю нужна справка от врача.",
+      "starter": false
+    },
+    {
+      "id": "informieren",
+      "lemma": "informieren",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "информировать, уведомлять",
+      "section": "s5",
+      "root": "krank",
+      "example": "Wenn man krank ist, muss man sofort den Chef informieren.",
+      "exampleRu": "Если заболел, нужно сразу уведомить начальника.",
+      "starter": false
+    },
+    {
+      "id": "arbeitsschutz",
+      "lemma": "Arbeitsschutz",
+      "article": "der",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "охрана труда",
+      "section": "s5",
+      "root": "schutz",
+      "example": "Wenn die Schutzkleidung kaputt ist, gibt es keinen Arbeitsschutz.",
+      "exampleRu": "Если защитная одежда сломана, охраны труда нет.",
+      "starter": false
+    },
+    {
+      "id": "blumenstrauss",
+      "lemma": "Blumenstrauß",
+      "article": "der",
+      "plural": "¨e",
+      "pos": "noun",
+      "ru": "букет цветов",
+      "section": "s6",
+      "root": "geschenk",
+      "example": "Wollen wir Renata einen Blumenstrauß schenken?",
+      "exampleRu": "Подарим Ренате букет цветов?",
+      "starter": false
+    },
+    {
+      "id": "praline",
+      "lemma": "Praline",
+      "article": "die",
+      "plural": "-n",
+      "pos": "noun",
+      "ru": "шоколадная конфета, пралине",
+      "section": "s6",
+      "root": "geschenk",
+      "example": "Sie liebt Schokolade — ich kaufe Pralinen und eine Karte.",
+      "exampleRu": "Она обожает шоколад — я куплю конфеты и открытку.",
+      "starter": false
+    },
+    {
+      "id": "vorschlag",
+      "lemma": "Vorschlag",
+      "article": "der",
+      "plural": "¨e",
+      "pos": "noun",
+      "ru": "предложение (идея)",
+      "section": "s6",
+      "root": "plan",
+      "example": "Ich habe einen anderen Vorschlag für den Besuch.",
+      "exampleRu": "У меня есть другое предложение насчёт визита.",
+      "starter": true
+    },
+    {
+      "id": "zustimmen",
+      "lemma": "zustimmen",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "соглашаться (с предложением)",
+      "section": "s6",
+      "root": "plan",
+      "example": "Viele Kollegen stimmen dem Vorschlag zu.",
+      "exampleRu": "Многие коллеги соглашаются с этим предложением.",
+      "starter": false
+    },
+    {
+      "id": "einverstanden",
+      "lemma": "einverstanden",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "согласен / согласна",
+      "section": "s6",
+      "root": "plan",
+      "example": "Einverstanden! Dann treffen wir uns um 17:30 Uhr.",
+      "exampleRu": "Договорились! Тогда встречаемся в 17:30.",
+      "starter": false
+    },
+    {
+      "id": "ablehnen",
+      "lemma": "ablehnen",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "отклонять, отказываться",
+      "section": "s6",
+      "root": "plan",
+      "example": "Marion lehnt die Idee mit den Blumen ab.",
+      "exampleRu": "Марион отклоняет идею с цветами.",
+      "starter": false
+    },
+    {
+      "id": "nebenjob",
+      "lemma": "Nebenjob",
+      "article": "der",
+      "plural": "-s",
+      "pos": "noun",
+      "ru": "подработка, дополнительная работа",
+      "section": "s7",
+      "root": "arbeit",
+      "example": "Er arbeitet nachts im Lager als Nebenjob.",
+      "exampleRu": "Он работает ночью на складе на подработке.",
+      "starter": false
+    },
+    {
+      "id": "arbeitsweg",
+      "lemma": "Arbeitsweg",
+      "article": "der",
+      "plural": "-e",
+      "pos": "noun",
+      "ru": "дорога на работу",
+      "section": "s7",
+      "root": "weg",
+      "example": "Wie lange dauert dein Arbeitsweg mit dem Bus?",
+      "exampleRu": "Сколько длится твоя дорога на работу на автобусе?",
+      "starter": false
+    }
+  ],
+  "edges": [
+    {
+      "source": "recht",
+      "target": "pflicht",
+      "type": "confusable",
+      "label": "права vs обязанности"
+    },
+    {
+      "source": "recht",
+      "target": "arbeitsvertrag",
+      "type": "scene",
+      "label": "права прописаны в договоре"
+    },
+    {
+      "source": "pflicht",
+      "target": "arbeitsvertrag",
+      "type": "scene",
+      "label": "обязанности по договору"
+    },
+    {
+      "source": "pflicht",
+      "target": "krankmeldung",
+      "type": "scene",
+      "label": "обязанность предупредить"
+    },
+    {
+      "source": "krankmeldung",
+      "target": "recht",
+      "type": "scene",
+      "label": "право на больничный"
+    },
+    {
+      "source": "gastronomie",
+      "target": "bau",
+      "type": "scene",
+      "label": "отрасли работы"
+    },
+    {
+      "source": "bau",
+      "target": "logistik",
+      "type": "scene",
+      "label": "отрасли работы"
+    },
+    {
+      "source": "logistik",
+      "target": "elektro",
+      "type": "scene",
+      "label": "отрасли работы"
+    },
+    {
+      "source": "elektro",
+      "target": "it_computer",
+      "type": "scene",
+      "label": "отрасли работы"
+    },
+    {
+      "source": "it_computer",
+      "target": "gastronomie",
+      "type": "scene",
+      "label": "отрасли работы"
+    },
+    {
+      "source": "logistik",
+      "target": "arbeitsvertrag",
+      "type": "scene",
+      "label": "договор Мии в логистике"
+    },
+    {
+      "source": "probezeit",
+      "target": "beginn",
+      "type": "scene",
+      "label": "испытательный срок с начала"
+    },
+    {
+      "source": "probezeit",
+      "target": "kuendigung",
+      "type": "scene",
+      "label": "увольнение на испытательном сроке"
+    },
+    {
+      "source": "probezeit",
+      "target": "frist",
+      "type": "collocation",
+      "label": "срок 2 недели в Probezeit"
+    },
+    {
+      "source": "probezeit",
+      "target": "waehrend",
+      "type": "collocation",
+      "label": "während der Probezeit"
+    },
+    {
+      "source": "probezeit",
+      "target": "ablauf",
+      "type": "collocation",
+      "label": "nach Ablauf der Probezeit"
+    },
+    {
+      "source": "beginn",
+      "target": "folgend",
+      "type": "scene",
+      "label": "пункты договора"
+    },
+    {
+      "source": "beginn",
+      "target": "verdienst",
+      "type": "scene",
+      "label": "разделы договора (§2 и §6)"
+    },
+    {
+      "source": "kuendigung",
+      "target": "kuendigen",
+      "type": "root",
+      "label": "корень kündig-"
+    },
+    {
+      "source": "kuendigung",
+      "target": "frist",
+      "type": "collocation",
+      "label": "Kündigungsfrist"
+    },
+    {
+      "source": "kuendigen",
+      "target": "frist",
+      "type": "collocation",
+      "label": "mit einer Frist kündigen"
+    },
+    {
+      "source": "kuendigen",
+      "target": "waehrend",
+      "type": "scene",
+      "label": "правила расторжения"
+    },
+    {
+      "source": "spedition",
+      "target": "lagerist",
+      "type": "scene",
+      "label": "профессия в экспедиции"
+    },
+    {
+      "source": "spedition",
+      "target": "einstellen",
+      "type": "collocation",
+      "label": "компания нанимает"
+    },
+    {
+      "source": "arbeitnehmer",
+      "target": "lagerist",
+      "type": "scene",
+      "label": "должность работника"
+    },
+    {
+      "source": "arbeitnehmer",
+      "target": "schliessen",
+      "type": "collocation",
+      "label": "работник заключает договор"
+    },
+    {
+      "source": "folgend",
+      "target": "schliessen",
+      "type": "collocation",
+      "label": "folgender Vertrag geschlossen"
+    },
+    {
+      "source": "einstellen",
+      "target": "arbeitnehmer",
+      "type": "collocation",
+      "label": "нанимать работника"
+    },
+    {
+      "source": "sich_richten_nach",
+      "target": "betrieblich",
+      "type": "collocation",
+      "label": "зависит от графика фирмы"
+    },
+    {
+      "source": "betrieblich",
+      "target": "einteilung",
+      "type": "collocation",
+      "label": "betriebliche Einteilung"
+    },
+    {
+      "source": "sich_richten_nach",
+      "target": "einteilung",
+      "type": "collocation",
+      "label": "ориентироваться на график"
+    },
+    {
+      "source": "einteilung",
+      "target": "ablauf",
+      "type": "scene",
+      "label": "процесс и график"
+    },
+    {
+      "source": "verdienst",
+      "target": "ablauf",
+      "type": "scene",
+      "label": "условия договора"
+    },
+    {
+      "source": "urlaubsantrag",
+      "target": "grund",
+      "type": "scene",
+      "label": "вопросы Мии Сергею"
+    },
+    {
+      "source": "urlaubsantrag",
+      "target": "kantine",
+      "type": "scene",
+      "label": "порядок в фирме"
+    },
+    {
+      "source": "firmengelaende",
+      "target": "firmenparkplatz",
+      "type": "root",
+      "label": "корень Firmen-"
+    },
+    {
+      "source": "firmengelaende",
+      "target": "ausweis",
+      "type": "collocation",
+      "label": "пропуск на территорию"
+    },
+    {
+      "source": "firmenparkplatz",
+      "target": "ausweis",
+      "type": "scene",
+      "label": "въезд и доступ"
+    },
+    {
+      "source": "kantine",
+      "target": "firmengelaende",
+      "type": "scene",
+      "label": "столовая на территории"
+    },
+    {
+      "source": "grund",
+      "target": "tankstelle",
+      "type": "scene",
+      "label": "рабочие ситуации"
+    },
+    {
+      "source": "tankstelle",
+      "target": "firmenparkplatz",
+      "type": "scene",
+      "label": "автомобиль и смены"
+    },
+    {
+      "source": "schutzkleidung",
+      "target": "freizeitkleidung",
+      "type": "confusable",
+      "label": "спецодежда vs обычная"
+    },
+    {
+      "source": "schutzkleidung",
+      "target": "schuetzen_vor",
+      "type": "root",
+      "label": "корень schütz-/Schutz-"
+    },
+    {
+      "source": "schutzkleidung",
+      "target": "warnkleidung",
+      "type": "root",
+      "label": "корень -kleidung"
+    },
+    {
+      "source": "schutzkleidung",
+      "target": "eigentum",
+      "type": "scene",
+      "label": "собственность компании"
+    },
+    {
+      "source": "schuetzen_vor",
+      "target": "verletzung",
+      "type": "collocation",
+      "label": "защищать от травм"
+    },
+    {
+      "source": "schuetzen_vor",
+      "target": "gefahr",
+      "type": "collocation",
+      "label": "защищать от опасности"
+    },
+    {
+      "source": "verletzung",
+      "target": "gefahr",
+      "type": "scene",
+      "label": "травмы и опасности"
+    },
+    {
+      "source": "freizeitkleidung",
+      "target": "bequem",
+      "type": "collocation",
+      "label": "удобная одежда"
+    },
+    {
+      "source": "bequem",
+      "target": "kittel",
+      "type": "scene",
+      "label": "виды одежды"
+    },
+    {
+      "source": "achten_auf",
+      "target": "aussehen",
+      "type": "collocation",
+      "label": "следить за внешним видом"
+    },
+    {
+      "source": "gepflegt",
+      "target": "aussehen",
+      "type": "collocation",
+      "label": "gepflegtes Aussehen"
+    },
+    {
+      "source": "achten_auf",
+      "target": "gepflegt",
+      "type": "collocation",
+      "label": "опрятный вид"
+    },
+    {
+      "source": "lager",
+      "target": "transport",
+      "type": "scene",
+      "label": "зоны работы экспедиции"
+    },
+    {
+      "source": "lager",
+      "target": "helmpflicht",
+      "type": "collocation",
+      "label": "на складе обязательна каска"
+    },
+    {
+      "source": "lager",
+      "target": "karton",
+      "type": "scene",
+      "label": "коробки на полках склада"
+    },
+    {
+      "source": "lager",
+      "target": "palette",
+      "type": "scene",
+      "label": "палеты на складе"
+    },
+    {
+      "source": "transport",
+      "target": "verfuegung",
+      "type": "scene",
+      "label": "выдача формы для перевозки"
+    },
+    {
+      "source": "verfuegung",
+      "target": "eigentum",
+      "type": "scene",
+      "label": "выдаётся фирмой, её собственность"
+    },
+    {
+      "source": "warnkleidung",
+      "target": "warnweste",
+      "type": "root",
+      "label": "корень Warn-"
+    },
+    {
+      "source": "warnkleidung",
+      "target": "warnjacke",
+      "type": "root",
+      "label": "корень Warn-"
+    },
+    {
+      "source": "warnweste",
+      "target": "warnjacke",
+      "type": "root",
+      "label": "корень Warn-"
+    },
+    {
+      "source": "helm",
+      "target": "schutzhelm",
+      "type": "root",
+      "label": "корень Helm"
+    },
+    {
+      "source": "schutzhelm",
+      "target": "helmpflicht",
+      "type": "root",
+      "label": "корень Helm"
+    },
+    {
+      "source": "helm",
+      "target": "helmpflicht",
+      "type": "root",
+      "label": "корень Helm"
+    },
+    {
+      "source": "karton",
+      "target": "herunterfallen",
+      "type": "collocation",
+      "label": "коробка падает сверху"
+    },
+    {
+      "source": "herunterfallen",
+      "target": "schutzhelm",
+      "type": "scene",
+      "label": "защита головы от падения"
+    },
+    {
+      "source": "handschuh",
+      "target": "schutzhandschuh",
+      "type": "root",
+      "label": "корень Handschuh"
+    },
+    {
+      "source": "schutzhandschuh",
+      "target": "palette",
+      "type": "scene",
+      "label": "перчатки для переноски палет"
+    },
+    {
+      "source": "palette",
+      "target": "kante",
+      "type": "scene",
+      "label": "острые края предметов"
+    },
+    {
+      "source": "kante",
+      "target": "schutzhandschuh",
+      "type": "collocation",
+      "label": "защита от острых краёв"
+    },
+    {
+      "source": "eigentum",
+      "target": "reinigung",
+      "type": "scene",
+      "label": "сдавать форму фирмы в чистку"
+    },
+    {
+      "source": "reinigung",
+      "target": "reinigen",
+      "type": "root",
+      "label": "корень reinig-"
+    },
+    {
+      "source": "kittel",
+      "target": "reinigen",
+      "type": "scene",
+      "label": "чистка рабочего халата"
+    },
+    {
+      "source": "arbeitsunfall",
+      "target": "arbeitsschutz",
+      "type": "root",
+      "label": "корень Arbeit(s)-"
+    },
+    {
+      "source": "arbeitsunfall",
+      "target": "bescheinigung",
+      "type": "scene",
+      "label": "справка после травмы"
+    },
+    {
+      "source": "arbeitsunfall",
+      "target": "informieren",
+      "type": "collocation",
+      "label": "немедленно сообщить шефу"
+    },
+    {
+      "source": "bescheinigung",
+      "target": "informieren",
+      "type": "scene",
+      "label": "процедура при болезни"
+    },
+    {
+      "source": "informieren",
+      "target": "arbeitsschutz",
+      "type": "scene",
+      "label": "правила безопасности"
+    },
+    {
+      "source": "blumenstrauss",
+      "target": "praline",
+      "type": "scene",
+      "label": "подарки в больницу"
+    },
+    {
+      "source": "blumenstrauss",
+      "target": "vorschlag",
+      "type": "scene",
+      "label": "предложить подарить цветы"
+    },
+    {
+      "source": "praline",
+      "target": "einverstanden",
+      "type": "scene",
+      "label": "одобрить покупку конфет"
+    },
+    {
+      "source": "vorschlag",
+      "target": "zustimmen",
+      "type": "collocation",
+      "label": "поддержать предложение"
+    },
+    {
+      "source": "vorschlag",
+      "target": "ablehnen",
+      "type": "collocation",
+      "label": "отклонить предложение"
+    },
+    {
+      "source": "zustimmen",
+      "target": "ablehnen",
+      "type": "confusable",
+      "label": "согласиться vs отклонить"
+    },
+    {
+      "source": "zustimmen",
+      "target": "einverstanden",
+      "type": "collocation",
+      "label": "синоним согласия"
+    },
+    {
+      "source": "einverstanden",
+      "target": "ablehnen",
+      "type": "confusable",
+      "label": "согласен vs против"
+    },
+    {
+      "source": "nebenjob",
+      "target": "arbeitsweg",
+      "type": "scene",
+      "label": "темы разговора в паузе"
+    },
+    {
+      "source": "arbeitsvertrag",
+      "target": "schliessen",
+      "type": "collocation",
+      "label": "einen Arbeitsvertrag schließen"
+    },
+    {
+      "source": "arbeitsvertrag",
+      "target": "arbeitnehmer",
+      "type": "scene",
+      "label": "сторона договора"
+    },
+    {
+      "source": "arbeitsvertrag",
+      "target": "beginn",
+      "type": "scene",
+      "label": "§2 Начало работы"
+    },
+    {
+      "source": "arbeitsvertrag",
+      "target": "probezeit",
+      "type": "scene",
+      "label": "§3 Испытательный срок"
+    },
+    {
+      "source": "arbeitsvertrag",
+      "target": "verdienst",
+      "type": "scene",
+      "label": "§6 Заработок"
+    },
+    {
+      "source": "arbeitsvertrag",
+      "target": "urlaubsantrag",
+      "type": "scene",
+      "label": "вопросы по договору и отпуску"
+    },
+    {
+      "source": "arbeitsvertrag",
+      "target": "nebenjob",
+      "type": "scene",
+      "label": "нужно согласовать подработку"
+    },
+    {
+      "source": "pflicht",
+      "target": "helmpflicht",
+      "type": "root",
+      "label": "корень Pflicht"
+    },
+    {
+      "source": "pflicht",
+      "target": "schutzkleidung",
+      "type": "scene",
+      "label": "обязанность носить форму"
+    },
+    {
+      "source": "krankmeldung",
+      "target": "informieren",
+      "type": "collocation",
+      "label": "сообщить о болезни"
+    },
+    {
+      "source": "krankmeldung",
+      "target": "bescheinigung",
+      "type": "collocation",
+      "label": "справка к больничному"
+    },
+    {
+      "source": "krankmeldung",
+      "target": "urlaubsantrag",
+      "type": "confusable",
+      "label": "больничный vs заявление на отпуск"
+    },
+    {
+      "source": "logistik",
+      "target": "spedition",
+      "type": "scene",
+      "label": "логистическая компания"
+    },
+    {
+      "source": "logistik",
+      "target": "transport",
+      "type": "scene",
+      "label": "логистика и перевозки"
+    },
+    {
+      "source": "bau",
+      "target": "schutzhelm",
+      "type": "scene",
+      "label": "каска на стройке"
+    },
+    {
+      "source": "gastronomie",
+      "target": "kantine",
+      "type": "scene",
+      "label": "общепит и столовая"
+    },
+    {
+      "source": "spedition",
+      "target": "lager",
+      "type": "scene",
+      "label": "склад экспедиции"
+    },
+    {
+      "source": "lagerist",
+      "target": "lager",
+      "type": "root",
+      "label": "корень Lager-"
+    },
+    {
+      "source": "probezeit",
+      "target": "urlaubsantrag",
+      "type": "scene",
+      "label": "отпуск на испытательном сроке"
+    },
+    {
+      "source": "kuendigen",
+      "target": "grund",
+      "type": "collocation",
+      "label": "ohne Grund kündigen"
+    },
+    {
+      "source": "grund",
+      "target": "vorschlag",
+      "type": "scene",
+      "label": "аргументы и идеи"
+    },
+    {
+      "source": "firmenparkplatz",
+      "target": "arbeitsweg",
+      "type": "scene",
+      "label": "парковка и дорога на работу"
+    },
+    {
+      "source": "tankstelle",
+      "target": "arbeitsweg",
+      "type": "scene",
+      "label": "дорога и смены"
+    },
+    {
+      "source": "tankstelle",
+      "target": "warnweste",
+      "type": "scene",
+      "label": "жилет в машине / на АЗС"
+    },
+    {
+      "source": "kantine",
+      "target": "arbeitsweg",
+      "type": "scene",
+      "label": "общение в обед"
+    },
+    {
+      "source": "verdienst",
+      "target": "nebenjob",
+      "type": "scene",
+      "label": "дополнительный заработок"
+    },
+    {
+      "source": "verletzung",
+      "target": "arbeitsunfall",
+      "type": "scene",
+      "label": "травма при несчастном случае"
+    },
+    {
+      "source": "gefahr",
+      "target": "arbeitsschutz",
+      "type": "scene",
+      "label": "защита от опасностей"
+    },
+    {
+      "source": "schutzkleidung",
+      "target": "arbeitsschutz",
+      "type": "root",
+      "label": "корень Schutz-"
+    },
+    {
+      "source": "schutzhandschuh",
+      "target": "arbeitsunfall",
+      "type": "scene",
+      "label": "Рената без перчаток"
+    },
+    {
+      "source": "arbeitsunfall",
+      "target": "blumenstrauss",
+      "type": "scene",
+      "label": "визит к Ренате в больницу"
+    },
+    {
+      "source": "arbeitsunfall",
+      "target": "praline",
+      "type": "scene",
+      "label": "подарок коллеге в больнице"
+    },
+    {
+      "source": "reinigung",
+      "target": "betrieblich",
+      "type": "scene",
+      "label": "порядок на предприятии"
+    },
+    {
+      "source": "handschuh",
+      "target": "warnjacke",
+      "type": "scene",
+      "label": "зимняя защитная экипировка"
+    },
+    {
+      "source": "gepflegt",
+      "target": "freizeitkleidung",
+      "type": "scene",
+      "label": "опрятный вид и одежда"
+    },
+    {
+      "source": "achten_auf",
+      "target": "eigentum",
+      "type": "collocation",
+      "label": "беречь имущество фирмы"
+    },
+    {
+      "source": "aussehen",
+      "target": "kittel",
+      "type": "scene",
+      "label": "опрятный вид в рабочей форме"
+    },
+    {
+      "source": "it_computer",
+      "target": "ausweis",
+      "type": "scene",
+      "label": "электронный пропуск"
+    },
+    {
+      "source": "elektro",
+      "target": "warnkleidung",
+      "type": "scene",
+      "label": "безопасность техников"
+    },
+    {
+      "source": "schliessen",
+      "target": "ausweis",
+      "type": "scene",
+      "label": "оформление при найме"
+    },
+    {
+      "source": "einstellen",
+      "target": "nebenjob",
+      "type": "scene",
+      "label": "устроиться на подработку"
+    }
+  ],
+  "challenges": [
+    {
+      "id": "b01",
+      "mode": "builder",
+      "nodeIds": [
+        "arbeitsvertrag"
+      ],
+      "contextTag": "Словообразование · Arbeit-",
+      "prompt": "«Трудовой договор» — соберите слово:",
+      "before": "der Arbeits",
+      "after": "",
+      "options": [
+        "vertrag",
+        "weg",
+        "unfall",
+        "schutz"
+      ],
+      "answerIndex": 0,
+      "hint": "die Arbeit + s + Vertrag → der Arbeitsvertrag (¨e)."
+    },
+    {
+      "id": "b02",
+      "mode": "builder",
+      "nodeIds": [
+        "krankmeldung"
+      ],
+      "contextTag": "Словообразование · -ung",
+      "prompt": "«Сообщение о болезни / больничный»:",
+      "before": "die ",
+      "after": "meldung",
+      "options": [
+        "Krank",
+        "Urlaubs",
+        "Arbeits",
+        "Warn"
+      ],
+      "answerIndex": 0,
+      "hint": "die Krankmeldung (-en) — ударение на первый корень Krank-."
+    },
+    {
+      "id": "b03",
+      "mode": "builder",
+      "nodeIds": [
+        "probezeit"
+      ],
+      "contextTag": "Словообразование · -zeit",
+      "prompt": "«Испытательный срок»:",
+      "before": "die ",
+      "after": "zeit",
+      "options": [
+        "Probe",
+        "Frei",
+        "Warn",
+        "Schutz"
+      ],
+      "answerIndex": 0,
+      "hint": "die Probezeit (Sg.) — обычно длится 6 месяцев."
+    },
+    {
+      "id": "b04",
+      "mode": "builder",
+      "nodeIds": [
+        "kuendigung"
+      ],
+      "contextTag": "Глагол → имя · -ung",
+      "prompt": "«Увольнение» (от kündigen):",
+      "before": "die ",
+      "after": "ung",
+      "options": [
+        "Kündig",
+        "Reinig",
+        "Verletz",
+        "Einteil"
+      ],
+      "answerIndex": 0,
+      "hint": "kündigen → die Kündigung (Sg.), всегда женского рода."
+    },
+    {
+      "id": "b05",
+      "mode": "builder",
+      "nodeIds": [
+        "verdienst"
+      ],
+      "contextTag": "Глагол → имя · verdienen",
+      "prompt": "«Заработок» (от verdienen):",
+      "before": "der ",
+      "after": "dienst",
+      "options": [
+        "Ver",
+        "Be",
+        "Er",
+        "Ein"
+      ],
+      "answerIndex": 0,
+      "hint": "verdienen → der Verdienst (Sg.), мужского рода."
+    },
+    {
+      "id": "b06",
+      "mode": "builder",
+      "nodeIds": [
+        "arbeitnehmer"
+      ],
+      "contextTag": "Словообразование · Arbeit-",
+      "prompt": "«Работник» (сторона договора):",
+      "before": "der Arbeit",
+      "after": "",
+      "options": [
+        "nehmer",
+        "geber",
+        "schutz",
+        "weg"
+      ],
+      "answerIndex": 0,
+      "hint": "der Arbeitnehmer (–) = работник; der Arbeitgeber = работодатель."
+    },
+    {
+      "id": "b07",
+      "mode": "builder",
+      "nodeIds": [
+        "einstellen"
+      ],
+      "contextTag": "Отделяемая приставка · ein-",
+      "prompt": "«Принимать на работу»:",
+      "before": "",
+      "after": "stellen",
+      "options": [
+        "ein",
+        "vor",
+        "ab",
+        "ver"
+      ],
+      "answerIndex": 0,
+      "hint": "einstellen — ударение на ein-: Die Firma stellt Mia ein."
+    },
+    {
+      "id": "b08",
+      "mode": "builder",
+      "nodeIds": [
+        "betrieblich"
+      ],
+      "contextTag": "Суффикс · -lich",
+      "prompt": "«Производственный» (от der Betrieb):",
+      "before": "betrieb",
+      "after": "",
+      "options": [
+        "lich",
+        "ig",
+        "ung",
+        "heit"
+      ],
+      "answerIndex": 0,
+      "hint": "der Betrieb → betrieblich (betriebliche Einteilung)."
+    },
+    {
+      "id": "b09",
+      "mode": "builder",
+      "nodeIds": [
+        "einteilung"
+      ],
+      "contextTag": "Глагол → имя · -ung",
+      "prompt": "«Распределение, график» (от einteilen):",
+      "before": "die ",
+      "after": "teilung",
+      "options": [
+        "Ein",
+        "Aus",
+        "Ab",
+        "Ver"
+      ],
+      "answerIndex": 0,
+      "hint": "einteilen → die Einteilung (Sg.)."
+    },
+    {
+      "id": "b10",
+      "mode": "builder",
+      "nodeIds": [
+        "ablauf"
+      ],
+      "contextTag": "Отглагольное имя · ab-",
+      "prompt": "«Истечение (срока)» (от ablaufen):",
+      "before": "der ",
+      "after": "lauf",
+      "options": [
+        "Ab",
+        "Ein",
+        "Aus",
+        "Vor"
+      ],
+      "answerIndex": 0,
+      "hint": "ablaufen → der Ablauf: nach Ablauf der Probezeit."
+    },
+    {
+      "id": "b11",
+      "mode": "builder",
+      "nodeIds": [
+        "urlaubsantrag"
+      ],
+      "contextTag": "Словообразование · Antrag",
+      "prompt": "«Заявление на отпуск»:",
+      "before": "der ",
+      "after": "antrag",
+      "options": [
+        "Urlaubs",
+        "Arbeits",
+        "Firmen",
+        "Helm"
+      ],
+      "answerIndex": 0,
+      "hint": "der Urlaub + s + Antrag → der Urlaubsantrag (¨e)."
+    },
+    {
+      "id": "b12",
+      "mode": "builder",
+      "nodeIds": [
+        "firmengelaende"
+      ],
+      "contextTag": "Словообразование · Firmen-",
+      "prompt": "«Территория предприятия»:",
+      "before": "das Firmen",
+      "after": "",
+      "options": [
+        "gelände",
+        "parkplatz",
+        "ausweis",
+        "lager"
+      ],
+      "answerIndex": 0,
+      "hint": "das Firmengelände (Sg.) — среднего рода."
+    },
+    {
+      "id": "b13",
+      "mode": "builder",
+      "nodeIds": [
+        "firmenparkplatz"
+      ],
+      "contextTag": "Словообразование · Firmen-",
+      "prompt": "«Служебная парковка»:",
+      "before": "der Firmen",
+      "after": "",
+      "options": [
+        "parkplatz",
+        "gelände",
+        "kantine",
+        "vertrag"
+      ],
+      "answerIndex": 0,
+      "hint": "der Firmenparkplatz (¨e) — мужского рода."
+    },
+    {
+      "id": "b14",
+      "mode": "builder",
+      "nodeIds": [
+        "ausweis"
+      ],
+      "contextTag": "Словообразование · aus-",
+      "prompt": "«Пропуск, удостоверение»:",
+      "before": "der ",
+      "after": "weis",
+      "options": [
+        "Aus",
+        "Ein",
+        "Ab",
+        "Vor"
+      ],
+      "answerIndex": 0,
+      "hint": "der Ausweis (-e) — всегда показывать на входе."
+    },
+    {
+      "id": "b15",
+      "mode": "builder",
+      "nodeIds": [
+        "tankstelle"
+      ],
+      "contextTag": "Словообразование · -stelle",
+      "prompt": "«Заправочная станция (АЗС)»:",
+      "before": "die ",
+      "after": "stelle",
+      "options": [
+        "Tank",
+        "Warn",
+        "Schutz",
+        "Bau"
+      ],
+      "answerIndex": 0,
+      "hint": "die Tankstelle (-n)."
+    },
+    {
+      "id": "b16",
+      "mode": "builder",
+      "nodeIds": [
+        "schutzkleidung"
+      ],
+      "contextTag": "Словообразование · Schutz-",
+      "prompt": "«Защитная одежда»:",
+      "before": "die Schutz",
+      "after": "",
+      "options": [
+        "kleidung",
+        "weste",
+        "jacke",
+        "pflicht"
+      ],
+      "answerIndex": 0,
+      "hint": "die Schutzkleidung (Sg.) защищает от травм."
+    },
+    {
+      "id": "b17",
+      "mode": "builder",
+      "nodeIds": [
+        "freizeitkleidung"
+      ],
+      "contextTag": "Словообразование · -kleidung",
+      "prompt": "«Повседневная одежда»:",
+      "before": "die ",
+      "after": "kleidung",
+      "options": [
+        "Freizeit",
+        "Warn",
+        "Schutz",
+        "Arbeits"
+      ],
+      "answerIndex": 0,
+      "hint": "die Freizeitkleidung (Sg.) — одежда для дома и отдыха."
+    },
+    {
+      "id": "b18",
+      "mode": "builder",
+      "nodeIds": [
+        "verletzung"
+      ],
+      "contextTag": "Глагол → имя · -ung",
+      "prompt": "«Травма» (от verletzen):",
+      "before": "die ",
+      "after": "ung",
+      "options": [
+        "Verletz",
+        "Reinig",
+        "Bescheinig",
+        "Kündig"
+      ],
+      "answerIndex": 0,
+      "hint": "verletzen → die Verletzung (-en)."
+    },
+    {
+      "id": "b19",
+      "mode": "builder",
+      "nodeIds": [
+        "aussehen"
+      ],
+      "contextTag": "Субстантивация · das",
+      "prompt": "«Внешний вид»:",
+      "before": "das ",
+      "after": "sehen",
+      "options": [
+        "Aus",
+        "Ein",
+        "Vor",
+        "Ab"
+      ],
+      "answerIndex": 0,
+      "hint": "aussehen → das Aussehen (Sg.), среднего рода."
+    },
+    {
+      "id": "b20",
+      "mode": "builder",
+      "nodeIds": [
+        "verfuegung"
+      ],
+      "contextTag": "Выражение · zur … stellen",
+      "prompt": "«Распоряжение» (предоставлять в распоряжение):",
+      "before": "die Ver",
+      "after": "",
+      "options": [
+        "fügung",
+        "letzung",
+        "bindung",
+        "antwortung"
+      ],
+      "answerIndex": 0,
+      "hint": "jemandem etwas zur Verfügung stellen."
+    },
+    {
+      "id": "b21",
+      "mode": "builder",
+      "nodeIds": [
+        "warnkleidung"
+      ],
+      "contextTag": "Словообразование · Warn-",
+      "prompt": "«Сигнальная одежда»:",
+      "before": "die ",
+      "after": "kleidung",
+      "options": [
+        "Warn",
+        "Freizeit",
+        "Schutz",
+        "Kühl"
+      ],
+      "answerIndex": 0,
+      "hint": "die Warnkleidung (Sg.) делает сотрудника заметным."
+    },
+    {
+      "id": "b22",
+      "mode": "builder",
+      "nodeIds": [
+        "warnweste"
+      ],
+      "contextTag": "Словообразование · Warn-",
+      "prompt": "«Сигнальный жилет» (обязателен в грузовике):",
+      "before": "die Warn",
+      "after": "",
+      "options": [
+        "weste",
+        "jacke",
+        "hose",
+        "kappe"
+      ],
+      "answerIndex": 0,
+      "hint": "die Warnweste (-n)."
+    },
+    {
+      "id": "b23",
+      "mode": "builder",
+      "nodeIds": [
+        "warnjacke"
+      ],
+      "contextTag": "Словообразование · Warn-",
+      "prompt": "«Сигнальная куртка»:",
+      "before": "die Warn",
+      "after": "",
+      "options": [
+        "jacke",
+        "weste",
+        "brille",
+        "kleidung"
+      ],
+      "answerIndex": 0,
+      "hint": "die Warnjacke (-n) — тёплая для улицы."
+    },
+    {
+      "id": "b24",
+      "mode": "builder",
+      "nodeIds": [
+        "schutzhelm"
+      ],
+      "contextTag": "Словообразование · Schutz-",
+      "prompt": "«Защитная каска»:",
+      "before": "der ",
+      "after": "helm",
+      "options": [
+        "Schutz",
+        "Warn",
+        "Bau",
+        "Lager"
+      ],
+      "answerIndex": 0,
+      "hint": "der Schutzhelm (-e)."
+    },
+    {
+      "id": "b25",
+      "mode": "builder",
+      "nodeIds": [
+        "helmpflicht"
+      ],
+      "contextTag": "Словообразование · -pflicht",
+      "prompt": "«Обязательность ношения каски»:",
+      "before": "die Helm",
+      "after": "",
+      "options": [
+        "pflicht",
+        "schutz",
+        "kante",
+        "gefahr"
+      ],
+      "answerIndex": 0,
+      "hint": "der Helm + die Pflicht → die Helmpflicht (Sg.)."
+    },
+    {
+      "id": "b26",
+      "mode": "builder",
+      "nodeIds": [
+        "herunterfallen"
+      ],
+      "contextTag": "Отделяемая приставка · herunter-",
+      "prompt": "«Падать сверху» (например, с полки):",
+      "before": "",
+      "after": "fallen",
+      "options": [
+        "herunter",
+        "vor",
+        "ab",
+        "ein"
+      ],
+      "answerIndex": 0,
+      "hint": "herunterfallen: Ein Karton fällt aus dem Regal herunter."
+    },
+    {
+      "id": "b27",
+      "mode": "builder",
+      "nodeIds": [
+        "handschuh"
+      ],
+      "contextTag": "Словообразование · Hand-",
+      "prompt": "«Перчатка»:",
+      "before": "der Hand",
+      "after": "",
+      "options": [
+        "schuh",
+        "helm",
+        "kittel",
+        "weste"
+      ],
+      "answerIndex": 0,
+      "hint": "die Hand + der Schuh → der Handschuh (-e)."
+    },
+    {
+      "id": "b28",
+      "mode": "builder",
+      "nodeIds": [
+        "schutzhandschuh"
+      ],
+      "contextTag": "Словообразование · 3 корня",
+      "prompt": "«Защитная перчатка»:",
+      "before": "der ",
+      "after": "handschuh",
+      "options": [
+        "Schutz",
+        "Warn",
+        "Freizeit",
+        "Arbeits"
+      ],
+      "answerIndex": 0,
+      "hint": "der Schutzhandschuh (-e) — от острых краёв."
+    },
+    {
+      "id": "b29",
+      "mode": "builder",
+      "nodeIds": [
+        "eigentum"
+      ],
+      "contextTag": "Суффикс · -tum",
+      "prompt": "«Собственность» (фирмы):",
+      "before": "das Eigen",
+      "after": "",
+      "options": [
+        "tum",
+        "heit",
+        "ung",
+        "keit"
+      ],
+      "answerIndex": 0,
+      "hint": "das Eigentum (Sg.) — среднего рода!"
+    },
+    {
+      "id": "b30",
+      "mode": "builder",
+      "nodeIds": [
+        "reinigung"
+      ],
+      "contextTag": "Глагол → имя · -ung",
+      "prompt": "«Чистка, химчистка»:",
+      "before": "die ",
+      "after": "ung",
+      "options": [
+        "Reinig",
+        "Kündig",
+        "Einteil",
+        "Verfüg"
+      ],
+      "answerIndex": 0,
+      "hint": "reinigen → die Reinigung (Sg.)."
+    },
+    {
+      "id": "b31",
+      "mode": "builder",
+      "nodeIds": [
+        "arbeitsunfall"
+      ],
+      "contextTag": "Словообразование · Arbeit-",
+      "prompt": "«Несчастный случай на производстве»:",
+      "before": "der Arbeits",
+      "after": "",
+      "options": [
+        "unfall",
+        "schutz",
+        "weg",
+        "vertrag"
+      ],
+      "answerIndex": 0,
+      "hint": "der Arbeitsunfall (¨e)."
+    },
+    {
+      "id": "b32",
+      "mode": "builder",
+      "nodeIds": [
+        "bescheinigung"
+      ],
+      "contextTag": "Неотделяемая приставка · be-",
+      "prompt": "«Справка» (от врача):",
+      "before": "die ",
+      "after": "scheinigung",
+      "options": [
+        "Be",
+        "Ver",
+        "Er",
+        "Ent"
+      ],
+      "answerIndex": 0,
+      "hint": "die Bescheinigung (-en) — нужна после 2 дней болезни."
+    },
+    {
+      "id": "b33",
+      "mode": "builder",
+      "nodeIds": [
+        "arbeitsschutz"
+      ],
+      "contextTag": "Словообразование · Arbeit-",
+      "prompt": "«Охрана труда»:",
+      "before": "der Arbeits",
+      "after": "",
+      "options": [
+        "schutz",
+        "weg",
+        "vertrag",
+        "unfall"
+      ],
+      "answerIndex": 0,
+      "hint": "der Arbeitsschutz (Sg.) — безопасность на рабочем месте."
+    },
+    {
+      "id": "b34",
+      "mode": "builder",
+      "nodeIds": [
+        "blumenstrauss"
+      ],
+      "contextTag": "Словообразование · Blumen-",
+      "prompt": "«Букет цветов»:",
+      "before": "der ",
+      "after": "strauß",
+      "options": [
+        "Blumen",
+        "Geschenk",
+        "Karten",
+        "Pralinen"
+      ],
+      "answerIndex": 0,
+      "hint": "der Blumenstrauß (¨e)."
+    },
+    {
+      "id": "b35",
+      "mode": "builder",
+      "nodeIds": [
+        "vorschlag"
+      ],
+      "contextTag": "Словообразование · vor-",
+      "prompt": "«Предложение, идея»:",
+      "before": "der ",
+      "after": "schlag",
+      "options": [
+        "Vor",
+        "Ab",
+        "Ein",
+        "Aus"
+      ],
+      "answerIndex": 0,
+      "hint": "vorschlagen → der Vorschlag (¨e)."
+    },
+    {
+      "id": "b36",
+      "mode": "builder",
+      "nodeIds": [
+        "zustimmen"
+      ],
+      "contextTag": "Отделяемая приставка · zu-",
+      "prompt": "«Соглашаться (с идеей)»:",
+      "before": "",
+      "after": "stimmen",
+      "options": [
+        "zu",
+        "ab",
+        "ein",
+        "vor"
+      ],
+      "answerIndex": 0,
+      "hint": "zustimmen (отделяемая): Ich stimme dem Vorschlag zu."
+    },
+    {
+      "id": "b37",
+      "mode": "builder",
+      "nodeIds": [
+        "einverstanden"
+      ],
+      "contextTag": "Словообразование · ein-",
+      "prompt": "«Согласен / согласна»:",
+      "before": "",
+      "after": "verstanden",
+      "options": [
+        "ein",
+        "ab",
+        "zu",
+        "vor"
+      ],
+      "answerIndex": 0,
+      "hint": "einverstanden! — отличная реакция на предложение."
+    },
+    {
+      "id": "b38",
+      "mode": "builder",
+      "nodeIds": [
+        "ablehnen"
+      ],
+      "contextTag": "Отделяемая приставка · ab-",
+      "prompt": "«Отклонять (предложение)»:",
+      "before": "",
+      "after": "lehnen",
+      "options": [
+        "ab",
+        "zu",
+        "ein",
+        "auf"
+      ],
+      "answerIndex": 0,
+      "hint": "ablehnen (отделяемая): Sie lehnt die Blumen ab."
+    },
+    {
+      "id": "b39",
+      "mode": "builder",
+      "nodeIds": [
+        "nebenjob"
+      ],
+      "contextTag": "Словообразование · Neben-",
+      "prompt": "«Подработка»:",
+      "before": "der ",
+      "after": "job",
+      "options": [
+        "Neben",
+        "Voll",
+        "Teil",
+        "Haupt"
+      ],
+      "answerIndex": 0,
+      "hint": "der Nebenjob (-s) — вторая / дополнительная работа."
+    },
+    {
+      "id": "b40",
+      "mode": "builder",
+      "nodeIds": [
+        "arbeitsweg"
+      ],
+      "contextTag": "Словообразование · Arbeit-",
+      "prompt": "«Дорога на работу»:",
+      "before": "der Arbeits",
+      "after": "",
+      "options": [
+        "weg",
+        "vertrag",
+        "schutz",
+        "unfall"
+      ],
+      "answerIndex": 0,
+      "hint": "der Arbeitsweg (-e) — путь из дома на фирму."
+    },
+    {
+      "id": "b41",
+      "mode": "builder",
+      "nodeIds": [
+        "lagerist"
+      ],
+      "contextTag": "Суффикс · -ist",
+      "prompt": "«Кладовщик»:",
+      "before": "der Lager",
+      "after": "",
+      "options": [
+        "ist",
+        "ant",
+        "ner",
+        "iker"
+      ],
+      "answerIndex": 0,
+      "hint": "das Lager → der Lagerist (-en) / die Lageristin (-nen)."
+    },
+    {
+      "id": "b42",
+      "mode": "builder",
+      "nodeIds": [
+        "gastronomie"
+      ],
+      "contextTag": "Отрасль · Gastro-",
+      "prompt": "«Гастрономия, общепит»:",
+      "before": "die ",
+      "after": "nomie",
+      "options": [
+        "Gastro",
+        "Logi",
+        "Elektro",
+        "Bau"
+      ],
+      "answerIndex": 0,
+      "hint": "die Gastronomie (Sg.)."
+    },
+    {
+      "id": "b43",
+      "mode": "builder",
+      "nodeIds": [
+        "logistik"
+      ],
+      "contextTag": "Отрасль · -istik",
+      "prompt": "«Логистика»:",
+      "before": "die ",
+      "after": "istik",
+      "options": [
+        "Log",
+        "Elektr",
+        "Gastr",
+        "Techn"
+      ],
+      "answerIndex": 0,
+      "hint": "die Logistik (Sg.) — сфера Spedition Große."
+    },
+    {
+      "id": "b44",
+      "mode": "builder",
+      "nodeIds": [
+        "it_computer"
+      ],
+      "contextTag": "Отрасль · IT",
+      "prompt": "«ИТ / компьютерная отрасль»:",
+      "before": "die ",
+      "after": "branche",
+      "options": [
+        "IT/Computer",
+        "Bau",
+        "Elektro",
+        "Logistik"
+      ],
+      "answerIndex": 0,
+      "hint": "IT/Computer (IT/Computerbranche)."
+    },
+    {
+      "id": "s01",
+      "mode": "sniper",
+      "nodeIds": [
+        "recht",
+        "pflicht"
+      ],
+      "contextTag": "Контекст · S. 61",
+      "prompt": "Jeder Mitarbeiter hat im Betrieb bestimmte ___ und Pflichten.",
+      "options": [
+        "Rechte",
+        "Kartons",
+        "Kittel",
+        "Pralinen"
+      ],
+      "answerIndex": 0,
+      "hint": "das Recht (-e) — право; die Pflicht (-en) — обязанность."
+    },
+    {
+      "id": "s02",
+      "mode": "sniper",
+      "nodeIds": [
+        "pflicht",
+        "helmpflicht"
+      ],
+      "contextTag": "Контекст · S. 63",
+      "prompt": "Pünktlich zur Arbeit kommen ist eine ___.",
+      "options": [
+        "Pflicht",
+        "Gefahr",
+        "Praline",
+        "Kantine"
+      ],
+      "answerIndex": 0,
+      "hint": "eine Pflicht = обязанность (man muss)."
+    },
+    {
+      "id": "s03",
+      "mode": "sniper",
+      "nodeIds": [
+        "krankmeldung"
+      ],
+      "contextTag": "Контекст · S. 61",
+      "prompt": "Elmar kommt heute nicht. Seine ___ liegt schon im Büro.",
+      "options": [
+        "Krankmeldung",
+        "Warnweste",
+        "Palette",
+        "Kante"
+      ],
+      "answerIndex": 0,
+      "hint": "die Krankmeldung (-en) = сообщение о болезни."
+    },
+    {
+      "id": "s04",
+      "mode": "sniper",
+      "nodeIds": [
+        "bau",
+        "elektro"
+      ],
+      "contextTag": "Контекст · S. 61",
+      "prompt": "Mein Onkel arbeitet auf dem ___ und baut Häuser.",
+      "options": [
+        "Bau",
+        "Weg",
+        "Kittel",
+        "Helm"
+      ],
+      "answerIndex": 0,
+      "hint": "der Bau (Sg.) = строительная отрасль."
+    },
+    {
+      "id": "s05",
+      "mode": "sniper",
+      "nodeIds": [
+        "elektro"
+      ],
+      "contextTag": "Контекст · S. 61",
+      "prompt": "Sie repariert Anlagen in der ___-Branche.",
+      "options": [
+        "Elektro",
+        "Bau",
+        "Gastro",
+        "Kantine"
+      ],
+      "answerIndex": 0,
+      "hint": "Elektro (Elektrobranche) = электротехника."
+    },
+    {
+      "id": "s06",
+      "mode": "sniper",
+      "nodeIds": [
+        "spedition",
+        "lagerist"
+      ],
+      "contextTag": "Контекст · S. 62",
+      "prompt": "Mia fängt bei der ___ Große GmbH im Lager an.",
+      "options": [
+        "Spedition",
+        "Tankstelle",
+        "Kantine",
+        "Reinigung"
+      ],
+      "answerIndex": 0,
+      "hint": "die Spedition (-en) = транспортно-экспедиционная компания."
+    },
+    {
+      "id": "s07",
+      "mode": "sniper",
+      "nodeIds": [
+        "folgend",
+        "schliessen"
+      ],
+      "contextTag": "Контекст · S. 62",
+      "prompt": "Zwischen Arbeitgeber und Arbeitnehmerin wird ___ Vertrag geschlossen.",
+      "options": [
+        "folgender",
+        "bequemer",
+        "gepflegter",
+        "betrieblicher"
+      ],
+      "answerIndex": 0,
+      "hint": "folgend = следующий (далее по тексту договора)."
+    },
+    {
+      "id": "s08",
+      "mode": "sniper",
+      "nodeIds": [
+        "schliessen",
+        "arbeitsvertrag"
+      ],
+      "contextTag": "Контекст · S. 62",
+      "prompt": "Beide Seiten ___ heute einen Arbeitsvertrag.",
+      "options": [
+        "schließen",
+        "reinigen",
+        "informieren",
+        "ablehnen"
+      ],
+      "answerIndex": 0,
+      "hint": "einen Vertrag schließen = заключить договор."
+    },
+    {
+      "id": "s09",
+      "mode": "sniper",
+      "nodeIds": [
+        "beginn",
+        "probezeit"
+      ],
+      "contextTag": "Контекст · S. 62",
+      "prompt": "§2 ___: Das Arbeitsverhältnis fängt am 01.06. an.",
+      "options": [
+        "Beginn",
+        "Ablauf",
+        "Grund",
+        "Verdienst"
+      ],
+      "answerIndex": 0,
+      "hint": "der Beginn (Sg.) = начало (первый рабочий день)."
+    },
+    {
+      "id": "s10",
+      "mode": "sniper",
+      "nodeIds": [
+        "verdienst",
+        "nebenjob"
+      ],
+      "contextTag": "Контекст · S. 62",
+      "prompt": "§6 ___: Hier steht, wie viel Geld Mia jeden Monat bekommt.",
+      "options": [
+        "Verdienst",
+        "Ausweis",
+        "Karton",
+        "Vorschlag"
+      ],
+      "answerIndex": 0,
+      "hint": "der Verdienst (Sg.) = заработок."
+    },
+    {
+      "id": "s11",
+      "mode": "sniper",
+      "nodeIds": [
+        "frist",
+        "kuendigung"
+      ],
+      "contextTag": "Контекст · S. 62",
+      "prompt": "In der Probezeit gilt eine ___ von zwei Wochen.",
+      "options": [
+        "Frist",
+        "Kante",
+        "Palette",
+        "Gefahr"
+      ],
+      "answerIndex": 0,
+      "hint": "die Frist (-en) = установленный срок."
+    },
+    {
+      "id": "s12",
+      "mode": "sniper",
+      "nodeIds": [
+        "waehrend",
+        "probezeit"
+      ],
+      "contextTag": "Контекст · S. 62",
+      "prompt": "___ der Probezeit kann man schneller kündigen.",
+      "options": [
+        "Während",
+        "Ohne",
+        "Nach",
+        "Vor"
+      ],
+      "answerIndex": 0,
+      "hint": "während + Genitiv = во время / в течение."
+    },
+    {
+      "id": "s13",
+      "mode": "sniper",
+      "nodeIds": [
+        "kuendigen",
+        "grund"
+      ],
+      "contextTag": "Контекст · S. 63",
+      "prompt": "Darf der Arbeitgeber mir in der Probezeit ohne ___ kündigen?",
+      "options": [
+        "Grund",
+        "Helm",
+        "Ausweis",
+        "Weg"
+      ],
+      "answerIndex": 0,
+      "hint": "ohne Grund kündigen = уволить без причины."
+    },
+    {
+      "id": "s14",
+      "mode": "sniper",
+      "nodeIds": [
+        "sich_richten_nach",
+        "betrieblich"
+      ],
+      "contextTag": "Контекст · S. 62",
+      "prompt": "Die Arbeitszeit ___ sich nach der betrieblichen Einteilung.",
+      "options": [
+        "richtet",
+        "schützt",
+        "achtet",
+        "lehnt"
+      ],
+      "answerIndex": 0,
+      "hint": "sich richten nach + D = зависеть от / руководствоваться."
+    },
+    {
+      "id": "s15",
+      "mode": "sniper",
+      "nodeIds": [
+        "einteilung",
+        "betrieblich"
+      ],
+      "contextTag": "Контекст · S. 62",
+      "prompt": "Der Meister plant die wöchentliche ___ der Schichten.",
+      "options": [
+        "Einteilung",
+        "Bescheinigung",
+        "Reinigung",
+        "Verletzung"
+      ],
+      "answerIndex": 0,
+      "hint": "die Einteilung (Sg.) = распределение смен."
+    },
+    {
+      "id": "s16",
+      "mode": "sniper",
+      "nodeIds": [
+        "ablauf",
+        "frist"
+      ],
+      "contextTag": "Контекст · S. 62",
+      "prompt": "Nach ___ der Probezeit beträgt die Kündigungsfrist vier Wochen.",
+      "options": [
+        "Ablauf",
+        "Beginn",
+        "Transport",
+        "Grund"
+      ],
+      "answerIndex": 0,
+      "hint": "nach Ablauf = по истечении срока."
+    },
+    {
+      "id": "s17",
+      "mode": "sniper",
+      "nodeIds": [
+        "urlaubsantrag"
+      ],
+      "contextTag": "Контекст · S. 63",
+      "prompt": "Möchten Sie frei haben? Dann schreiben Sie bitte einen ___.",
+      "options": [
+        "Urlaubsantrag",
+        "Arbeitsunfall",
+        "Blumenstrauß",
+        "Karton"
+      ],
+      "answerIndex": 0,
+      "hint": "einen Urlaubsantrag schreiben / stellen."
+    },
+    {
+      "id": "s18",
+      "mode": "sniper",
+      "nodeIds": [
+        "kantine"
+      ],
+      "contextTag": "Контекст · S. 63",
+      "prompt": "In der Pause essen wir zusammen warmes Mittagessen in der ___.",
+      "options": [
+        "Kantine",
+        "Tankstelle",
+        "Palette",
+        "Reinigung"
+      ],
+      "answerIndex": 0,
+      "hint": "die Kantine (-n) = столовая на предприятии."
+    },
+    {
+      "id": "s19",
+      "mode": "sniper",
+      "nodeIds": [
+        "firmenparkplatz",
+        "firmengelaende"
+      ],
+      "contextTag": "Контекст · S. 63",
+      "prompt": "Nur die Geschäftsleitung darf auf dem ___ parken.",
+      "options": [
+        "Firmenparkplatz",
+        "Lager",
+        "Kittel",
+        "Karton"
+      ],
+      "answerIndex": 0,
+      "hint": "der Firmenparkplatz (¨e) = служебная парковка."
+    },
+    {
+      "id": "s20",
+      "mode": "sniper",
+      "nodeIds": [
+        "ausweis",
+        "firmengelaende"
+      ],
+      "contextTag": "Контекст · S. 72",
+      "prompt": "Zeigen Sie bitte Ihren ___, wenn Sie das Gelände betreten.",
+      "options": [
+        "Ausweis",
+        "Helm",
+        "Verdienst",
+        "Vorschlag"
+      ],
+      "answerIndex": 0,
+      "hint": "der Ausweis (-e) = пропуск / удостоверение."
+    },
+    {
+      "id": "s21",
+      "mode": "sniper",
+      "nodeIds": [
+        "tankstelle"
+      ],
+      "contextTag": "Контекст · S. 63",
+      "prompt": "Er arbeitet nachts an einer ___ und verkauft Benzin.",
+      "options": [
+        "Tankstelle",
+        "Spedition",
+        "Kantine",
+        "Reinigung"
+      ],
+      "answerIndex": 0,
+      "hint": "die Tankstelle (-n) = АЗС."
+    },
+    {
+      "id": "s22",
+      "mode": "sniper",
+      "nodeIds": [
+        "schuetzen_vor",
+        "gefahr"
+      ],
+      "contextTag": "Контекст · S. 64",
+      "prompt": "Gute Schutzkleidung ___ Menschen vor Verletzungen.",
+      "options": [
+        "schützt",
+        "achtet",
+        "richtet",
+        "reinigt"
+      ],
+      "answerIndex": 0,
+      "hint": "schützen vor + Dativ = защищать от чего-л."
+    },
+    {
+      "id": "s23",
+      "mode": "sniper",
+      "nodeIds": [
+        "gefahr",
+        "arbeitsschutz"
+      ],
+      "contextTag": "Контекст · S. 64",
+      "prompt": "Im Lager gibt es viele ___ für die Gesundheit.",
+      "options": [
+        "Gefahren",
+        "Pralinen",
+        "Ausweise",
+        "Kantinen"
+      ],
+      "answerIndex": 0,
+      "hint": "die Gefahr (-en) = опасность."
+    },
+    {
+      "id": "s24",
+      "mode": "sniper",
+      "nodeIds": [
+        "bequem",
+        "freizeitkleidung"
+      ],
+      "contextTag": "Контекст · S. 71",
+      "prompt": "Zuhause trägt man Freizeitkleidung, weil sie ___ ist.",
+      "options": [
+        "bequem",
+        "betrieblich",
+        "folgend",
+        "einverstanden"
+      ],
+      "answerIndex": 0,
+      "hint": "bequem = удобный."
+    },
+    {
+      "id": "s25",
+      "mode": "sniper",
+      "nodeIds": [
+        "achten_auf",
+        "gepflegt"
+      ],
+      "contextTag": "Контекст · S. 64",
+      "prompt": "Im Büro müssen alle auf ein ___ Aussehen achten.",
+      "options": [
+        "gepflegtes",
+        "bequemes",
+        "folgendes",
+        "einverstandenes"
+      ],
+      "answerIndex": 0,
+      "hint": "gepflegt = опрятный, ухоженный."
+    },
+    {
+      "id": "s26",
+      "mode": "sniper",
+      "nodeIds": [
+        "lager",
+        "karton"
+      ],
+      "contextTag": "Контекст · S. 64",
+      "prompt": "Ein schwerer ___ kann aus einem hohen Regal herunterfallen.",
+      "options": [
+        "Karton",
+        "Ausweis",
+        "Vorschlag",
+        "Grund"
+      ],
+      "answerIndex": 0,
+      "hint": "der Karton (-s) = картонная коробка."
+    },
+    {
+      "id": "s27",
+      "mode": "sniper",
+      "nodeIds": [
+        "transport",
+        "verfuegung"
+      ],
+      "contextTag": "Контекст · S. 64",
+      "prompt": "Die Firma stellt den Fahrern die Kleidung für den ___ zur Verfügung.",
+      "options": [
+        "Transport",
+        "Verdienst",
+        "Ablauf",
+        "Beginn"
+      ],
+      "answerIndex": 0,
+      "hint": "der Transport (Sg.) = перевозка, транспортировка."
+    },
+    {
+      "id": "s28",
+      "mode": "sniper",
+      "nodeIds": [
+        "warnweste"
+      ],
+      "contextTag": "Контекст · S. 64",
+      "prompt": "Bitte nicht vergessen: Eine ___ muss immer im LKW liegen!",
+      "options": [
+        "Warnweste",
+        "Praline",
+        "Kantine",
+        "Palette"
+      ],
+      "answerIndex": 0,
+      "hint": "die Warnweste (-n) = сигнальный жилет."
+    },
+    {
+      "id": "s29",
+      "mode": "sniper",
+      "nodeIds": [
+        "warnjacke"
+      ],
+      "contextTag": "Контекст · S. 72",
+      "prompt": "Wenn es draußen kalt ist, trägt Olga eine dicke ___.",
+      "options": [
+        "Warnjacke",
+        "Bescheinigung",
+        "Kante",
+        "Frist"
+      ],
+      "answerIndex": 0,
+      "hint": "die Warnjacke (-n) = сигнальная куртка."
+    },
+    {
+      "id": "s30",
+      "mode": "sniper",
+      "nodeIds": [
+        "kittel"
+      ],
+      "contextTag": "Контекст · S. 64",
+      "prompt": "Der Arzt und die Laborantin tragen einen weißen ___.",
+      "options": [
+        "Kittel",
+        "Helm",
+        "Karton",
+        "Ausweis"
+      ],
+      "answerIndex": 0,
+      "hint": "der Kittel (–) = рабочий халат."
+    },
+    {
+      "id": "s31",
+      "mode": "sniper",
+      "nodeIds": [
+        "helm",
+        "helmpflicht"
+      ],
+      "contextTag": "Контекст · S. 64",
+      "prompt": "Im Lager ist Ihr Kopf mit einem ___ gut geschützt.",
+      "options": [
+        "Helm",
+        "Kittel",
+        "Handschuh",
+        "Ausweis"
+      ],
+      "answerIndex": 0,
+      "hint": "der Helm (-e) = защитная каска."
+    },
+    {
+      "id": "s32",
+      "mode": "sniper",
+      "nodeIds": [
+        "palette",
+        "kante"
+      ],
+      "contextTag": "Контекст · S. 64",
+      "prompt": "Tragen Sie Handschuhe bei ___ mit scharfen Kanten!",
+      "options": [
+        "Paletten",
+        "Pralinen",
+        "Kantinen",
+        "Fristen"
+      ],
+      "answerIndex": 0,
+      "hint": "die Palette (-n) = поддон, палета."
+    },
+    {
+      "id": "s33",
+      "mode": "sniper",
+      "nodeIds": [
+        "kante",
+        "schutzhandschuh"
+      ],
+      "contextTag": "Контекст · S. 64",
+      "prompt": "Vorsicht! Dieser Metallkarton hat sehr scharfe ___.",
+      "options": [
+        "Kanten",
+        "Fristen",
+        "Rechte",
+        "Pausen"
+      ],
+      "answerIndex": 0,
+      "hint": "die Kante (-n) = острый край, грань."
+    },
+    {
+      "id": "s34",
+      "mode": "sniper",
+      "nodeIds": [
+        "reinigen",
+        "eigentum"
+      ],
+      "contextTag": "Контекст · S. 64",
+      "prompt": "Die Kleidung gehört der Firma — lassen Sie sie bitte ___.",
+      "options": [
+        "reinigen",
+        "kündigen",
+        "ablehnen",
+        "informieren"
+      ],
+      "answerIndex": 0,
+      "hint": "reinigen = чистить (in die Reinigung geben)."
+    },
+    {
+      "id": "s35",
+      "mode": "sniper",
+      "nodeIds": [
+        "arbeitsunfall",
+        "verletzung"
+      ],
+      "contextTag": "Контекст · S. 65",
+      "prompt": "Renata liegt im Krankenhaus. Sie hatte einen ___ im Lager.",
+      "options": [
+        "Arbeitsunfall",
+        "Urlaubsantrag",
+        "Nebenjob",
+        "Arbeitsweg"
+      ],
+      "answerIndex": 0,
+      "hint": "der Arbeitsunfall (¨e) = производственная травма / ЧП."
+    },
+    {
+      "id": "s36",
+      "mode": "sniper",
+      "nodeIds": [
+        "bescheinigung",
+        "krankmeldung"
+      ],
+      "contextTag": "Контекст · S. 65",
+      "prompt": "Nach zwei Tagen braucht der Chef eine ___ vom Arzt.",
+      "options": [
+        "Bescheinigung",
+        "Warnkleidung",
+        "Einteilung",
+        "Reinigung"
+      ],
+      "answerIndex": 0,
+      "hint": "die Bescheinigung (-en) = официальная справка."
+    },
+    {
+      "id": "s37",
+      "mode": "sniper",
+      "nodeIds": [
+        "informieren"
+      ],
+      "contextTag": "Контекст · S. 65",
+      "prompt": "Wenn Sie krank sind, müssen Sie sofort die Firma ___.",
+      "options": [
+        "informieren",
+        "reinigen",
+        "herunterfallen",
+        "einstellen"
+      ],
+      "answerIndex": 0,
+      "hint": "informieren = уведомлять, сообщать."
+    },
+    {
+      "id": "s38",
+      "mode": "sniper",
+      "nodeIds": [
+        "blumenstrauss"
+      ],
+      "contextTag": "Контекст · S. 66",
+      "prompt": "Sie mag keine Blumen — lieber keinen ___ kaufen.",
+      "options": [
+        "Blumenstrauß",
+        "Schutzhelm",
+        "Urlaubsantrag",
+        "Ausweis"
+      ],
+      "answerIndex": 0,
+      "hint": "der Blumenstrauß (¨e) = букет цветов."
+    },
+    {
+      "id": "s39",
+      "mode": "sniper",
+      "nodeIds": [
+        "praline"
+      ],
+      "contextTag": "Контекст · S. 66",
+      "prompt": "Renata liebt Schokolade. Ich besorge ___ und eine Karte.",
+      "options": [
+        "Pralinen",
+        "Paletten",
+        "Kartons",
+        "Kanten"
+      ],
+      "answerIndex": 0,
+      "hint": "die Praline (-n) = шоколадная конфета."
+    },
+    {
+      "id": "s40",
+      "mode": "sniper",
+      "nodeIds": [
+        "vorschlag",
+        "zustimmen"
+      ],
+      "contextTag": "Контекст · S. 66",
+      "prompt": "„Super Idee!“ — Marion stimmt dem ___ sofort zu.",
+      "options": [
+        "Vorschlag",
+        "Ablauf",
+        "Beginn",
+        "Verdienst"
+      ],
+      "answerIndex": 0,
+      "hint": "einem Vorschlag zustimmen = согласиться с предложением."
+    },
+    {
+      "id": "s41",
+      "mode": "sniper",
+      "nodeIds": [
+        "nebenjob",
+        "verdienst"
+      ],
+      "contextTag": "Контекст · S. 67",
+      "prompt": "Der Lohn reicht nicht. Ich brauche vielleicht einen ___.",
+      "options": [
+        "Nebenjob",
+        "Arbeitsunfall",
+        "Kittel",
+        "Karton"
+      ],
+      "answerIndex": 0,
+      "hint": "der Nebenjob (-s) = дополнительная работа."
+    },
+    {
+      "id": "s42",
+      "mode": "sniper",
+      "nodeIds": [
+        "nebenjob",
+        "informieren"
+      ],
+      "contextTag": "Контекст · S. 67",
+      "prompt": "Bevor du einen ___ anfängst, musst du den Chef fragen.",
+      "options": [
+        "Nebenjob",
+        "Blumenstrauß",
+        "Ausweis",
+        "Grund"
+      ],
+      "answerIndex": 0,
+      "hint": "о подработке (Nebenjob) нужно спросить начальника."
+    },
+    {
+      "id": "s43",
+      "mode": "sniper",
+      "nodeIds": [
+        "arbeitsweg"
+      ],
+      "contextTag": "Контекст · S. 67",
+      "prompt": "Ich fahre 40 Minuten — mein ___ ist ziemlich lang.",
+      "options": [
+        "Arbeitsweg",
+        "Arbeitsschutz",
+        "Arbeitsvertrag",
+        "Ablauf"
+      ],
+      "answerIndex": 0,
+      "hint": "der Arbeitsweg (-e) = дорога на работу."
+    },
+    {
+      "id": "s44",
+      "mode": "sniper",
+      "nodeIds": [
+        "arbeitsweg",
+        "firmengelaende"
+      ],
+      "contextTag": "Контекст · S. 75",
+      "prompt": "In der Pause sprechen die Kollegen über den ___ mit dem Bus.",
+      "options": [
+        "Arbeitsweg",
+        "Karton",
+        "Verdienst",
+        "Blumenstrauß"
+      ],
+      "answerIndex": 0,
+      "hint": "в перерыве обсуждают дорогу на работу (Arbeitsweg)."
+    },
+    {
+      "id": "h01",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "recht",
+        "pflicht"
+      ],
+      "contextTag": "Ловушка · darf nicht (запрет)",
+      "tokens": [
+        "Man",
+        "muss",
+        "nicht",
+        "länger",
+        "als",
+        "6",
+        "Stunden",
+        "ohne",
+        "Pause",
+        "arbeiten."
+      ],
+      "bugTokenIndex": 1,
+      "correction": "darf",
+      "hint": "Запрет по закону — это man darf nicht (а man muss nicht значит «не обязан»)."
+    },
+    {
+      "id": "h02",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "firmengelaende"
+      ],
+      "contextTag": "Ловушка · darf nicht (запрет)",
+      "tokens": [
+        "Die",
+        "Mitarbeiter",
+        "müssen",
+        "nicht",
+        "auf",
+        "dem",
+        "Firmengelände",
+        "parken."
+      ],
+      "bugTokenIndex": 2,
+      "correction": "dürfen",
+      "hint": "Парковаться на территории ЗАПРЕЩЕНО → dürfen nicht."
+    },
+    {
+      "id": "h03",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "urlaubsantrag"
+      ],
+      "contextTag": "Ловушка · müssen (обязанность)",
+      "tokens": [
+        "Alle",
+        "Mitarbeiter",
+        "dürfen",
+        "einen",
+        "Urlaubsantrag",
+        "schreiben."
+      ],
+      "bugTokenIndex": 2,
+      "correction": "müssen",
+      "hint": "Заявление на отпуск обязательно для всех → müssen."
+    },
+    {
+      "id": "h04",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "ausweis"
+      ],
+      "contextTag": "Ловушка · müssen + Infinitiv",
+      "tokens": [
+        "Mia",
+        "müsst",
+        "immer",
+        "ihren",
+        "Ausweis",
+        "zeigen."
+      ],
+      "bugTokenIndex": 1,
+      "correction": "muss",
+      "hint": "Форма 3-го лица ед. ч. (er/sie/es) от müssen — muss (без умлаута)."
+    },
+    {
+      "id": "h05",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "firmenparkplatz"
+      ],
+      "contextTag": "Ловушка · dürfen (er/sie)",
+      "tokens": [
+        "Der",
+        "Chef",
+        "dürft",
+        "auf",
+        "dem",
+        "Firmenparkplatz",
+        "parken."
+      ],
+      "bugTokenIndex": 2,
+      "correction": "darf",
+      "hint": "Форма er/sie/es от dürfen — darf (без умлаута)."
+    },
+    {
+      "id": "h06",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "krankmeldung",
+        "informieren"
+      ],
+      "contextTag": "Ловушка · если… (wenn + глагол)",
+      "tokens": [
+        "Weil",
+        "man",
+        "krank",
+        "ist,",
+        "muss",
+        "man",
+        "sofort",
+        "eine",
+        "Krankmeldung",
+        "schicken."
+      ],
+      "bugTokenIndex": 0,
+      "correction": "Wenn",
+      "hint": "Для условия «если заболел» нужен союз wenn (а не weil — «потому что»)."
+    },
+    {
+      "id": "h07",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "schutzkleidung"
+      ],
+      "contextTag": "Ловушка · порядок слов после wenn",
+      "tokens": [
+        "Wenn",
+        "man",
+        "Schutzkleidung",
+        "trägt,",
+        "hat",
+        "man",
+        "einen",
+        "guten",
+        "Arbeitsunfall."
+      ],
+      "bugTokenIndex": 8,
+      "correction": "Arbeitsschutz.",
+      "hint": "Смысл: при ношении спецодежды обеспечена охрана труда (Arbeitsschutz), а не травма!"
+    },
+    {
+      "id": "h08",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "schuetzen_vor",
+        "verletzung"
+      ],
+      "contextTag": "Ловушка · schützen vor + D",
+      "tokens": [
+        "Der",
+        "Helm",
+        "schützt",
+        "gegenüber",
+        "Verletzungen",
+        "am",
+        "Kopf."
+      ],
+      "bugTokenIndex": 3,
+      "correction": "vor",
+      "hint": "Устойчивое управление: schützen vor + Dativ (от травм)."
+    },
+    {
+      "id": "h09",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "achten_auf",
+        "aussehen"
+      ],
+      "contextTag": "Ловушка · achten auf + A",
+      "tokens": [
+        "Achten",
+        "Sie",
+        "bitte",
+        "über",
+        "ein",
+        "gepflegtes",
+        "Aussehen."
+      ],
+      "bugTokenIndex": 3,
+      "correction": "auf",
+      "hint": "Устойчивое управление: achten auf + Akkusativ."
+    },
+    {
+      "id": "h10",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "sich_richten_nach",
+        "einteilung"
+      ],
+      "contextTag": "Ловушка · richten nach + D",
+      "tokens": [
+        "Die",
+        "Arbeitszeit",
+        "richtet",
+        "sich",
+        "zu",
+        "der",
+        "Einteilung."
+      ],
+      "bugTokenIndex": 4,
+      "correction": "nach",
+      "hint": "Устойчивое управление: sich richten nach + Dativ."
+    },
+    {
+      "id": "h11",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "verfuegung"
+      ],
+      "contextTag": "Ловушка · zur Verfügung stellen",
+      "tokens": [
+        "Wir",
+        "stellen",
+        "Ihnen",
+        "die",
+        "Kleidung",
+        "in",
+        "Verfügung."
+      ],
+      "bugTokenIndex": 5,
+      "correction": "zur",
+      "hint": "Устойчивое выражение: jemandem etwas zur Verfügung stellen."
+    },
+    {
+      "id": "h12",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "arbeitsvertrag"
+      ],
+      "contextTag": "Ловушка · Артикль (der)",
+      "tokens": [
+        "Mia",
+        "hat",
+        "ihre",
+        "Arbeitsvertrag",
+        "schon",
+        "unterschrieben."
+      ],
+      "bugTokenIndex": 2,
+      "correction": "ihren",
+      "hint": "der Arbeitsvertrag мужского рода → Akkusativ: ihren Arbeitsvertrag."
+    },
+    {
+      "id": "h13",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "probezeit"
+      ],
+      "contextTag": "Ловушка · Артикль (die)",
+      "tokens": [
+        "Während",
+        "des",
+        "Probezeit",
+        "gilt",
+        "eine",
+        "kurze",
+        "Frist."
+      ],
+      "bugTokenIndex": 1,
+      "correction": "der",
+      "hint": "die Probezeit женского рода → Genitiv: während der Probezeit."
+    },
+    {
+      "id": "h14",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "kuendigung"
+      ],
+      "contextTag": "Ловушка · Артикль (die -ung)",
+      "tokens": [
+        "Er",
+        "hat",
+        "gestern",
+        "den",
+        "Kündigung",
+        "bekommen."
+      ],
+      "bugTokenIndex": 3,
+      "correction": "die",
+      "hint": "Слова на -ung всегда женского рода → die Kündigung."
+    },
+    {
+      "id": "h15",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "einteilung"
+      ],
+      "contextTag": "Ловушка · Артикль (die -ung)",
+      "tokens": [
+        "Die",
+        "Zeiten",
+        "hängen",
+        "von",
+        "dem",
+        "Einteilung",
+        "ab."
+      ],
+      "bugTokenIndex": 4,
+      "correction": "der",
+      "hint": "die Einteilung женского рода → Dativ: von der Einteilung."
+    },
+    {
+      "id": "h16",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "bescheinigung"
+      ],
+      "contextTag": "Ловушка · Артикль (die -ung)",
+      "tokens": [
+        "Der",
+        "Arbeitgeber",
+        "braucht",
+        "einen",
+        "Bescheinigung",
+        "vom",
+        "Arzt."
+      ],
+      "bugTokenIndex": 3,
+      "correction": "eine",
+      "hint": "die Bescheinigung (-ung) → Akkusativ: eine Bescheinigung."
+    },
+    {
+      "id": "h17",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "reinigung"
+      ],
+      "contextTag": "Ловушка · Артикль (die -ung)",
+      "tokens": [
+        "Geben",
+        "Sie",
+        "die",
+        "Warnjacke",
+        "in",
+        "den",
+        "Reinigung."
+      ],
+      "bugTokenIndex": 5,
+      "correction": "die",
+      "hint": "die Reinigung женского рода → in die Reinigung."
+    },
+    {
+      "id": "h18",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "eigentum"
+      ],
+      "contextTag": "Ловушка · Артикль (das)",
+      "tokens": [
+        "Die",
+        "Schutzkleidung",
+        "ist",
+        "der",
+        "Eigentum",
+        "der",
+        "Firma."
+      ],
+      "bugTokenIndex": 3,
+      "correction": "das",
+      "hint": "das Eigentum среднего рода!"
+    },
+    {
+      "id": "h19",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "aussehen"
+      ],
+      "contextTag": "Ловушка · Артикль (das)",
+      "tokens": [
+        "Er",
+        "achtet",
+        "auf",
+        "einen",
+        "gepflegtes",
+        "Aussehen."
+      ],
+      "bugTokenIndex": 3,
+      "correction": "ein",
+      "hint": "das Aussehen среднего рода → Akkusativ: ein gepflegtes Aussehen."
+    },
+    {
+      "id": "h20",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "lager"
+      ],
+      "contextTag": "Ловушка · Артикль (das Lager)",
+      "tokens": [
+        "In",
+        "der",
+        "Lager",
+        "gilt",
+        "immer",
+        "Helmpflicht."
+      ],
+      "bugTokenIndex": 1,
+      "correction": "dem",
+      "hint": "das Lager среднего рода → Dativ: in dem (im) Lager."
+    },
+    {
+      "id": "h21",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "firmengelaende"
+      ],
+      "contextTag": "Ловушка · Артикль (das)",
+      "tokens": [
+        "Auf",
+        "der",
+        "Firmengelände",
+        "ist",
+        "das",
+        "Parken",
+        "verboten."
+      ],
+      "bugTokenIndex": 1,
+      "correction": "dem",
+      "hint": "das Firmengelände среднего рода → auf dem Firmengelände."
+    },
+    {
+      "id": "h22",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "kantine"
+      ],
+      "contextTag": "Ловушка · Артикль (die)",
+      "tokens": [
+        "Wir",
+        "treffen",
+        "uns",
+        "in",
+        "dem",
+        "Kantine."
+      ],
+      "bugTokenIndex": 4,
+      "correction": "der",
+      "hint": "die Kantine женского рода → Dativ: in der Kantine."
+    },
+    {
+      "id": "h23",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "warnweste"
+      ],
+      "contextTag": "Ловушка · Артикль (die)",
+      "tokens": [
+        "Im",
+        "LKW",
+        "muss",
+        "immer",
+        "ein",
+        "Warnweste",
+        "sein."
+      ],
+      "bugTokenIndex": 4,
+      "correction": "eine",
+      "hint": "die Warnweste женского рода → eine Warnweste."
+    },
+    {
+      "id": "h24",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "schutzhelm",
+        "helmpflicht"
+      ],
+      "contextTag": "Ловушка · Артикль (der)",
+      "tokens": [
+        "Tragen",
+        "Sie",
+        "im",
+        "Lager",
+        "eine",
+        "Schutzhelm."
+      ],
+      "bugTokenIndex": 4,
+      "correction": "einen",
+      "hint": "der Schutzhelm мужского рода → Akkusativ: einen Schutzhelm."
+    },
+    {
+      "id": "h25",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "herunterfallen"
+      ],
+      "contextTag": "Ловушка · Perfekt mit sein",
+      "tokens": [
+        "Ein",
+        "Karton",
+        "hat",
+        "vom",
+        "Regal",
+        "heruntergefallen."
+      ],
+      "bugTokenIndex": 2,
+      "correction": "ist",
+      "hint": "herunterfallen (падение/движение) образует Perfekt с sein: ist heruntergefallen."
+    },
+    {
+      "id": "h26",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "herunterfallen",
+        "karton"
+      ],
+      "contextTag": "Ловушка · wenn + Verb am Ende",
+      "tokens": [
+        "Wenn",
+        "ein",
+        "Karton",
+        "fällt,",
+        "hilft",
+        "der",
+        "Helm."
+      ],
+      "bugTokenIndex": 3,
+      "correction": "herunterfällt,",
+      "hint": "Смысл «падает сверху» — отделяемая приставка сливается в конце wenn-предложения: herunterfällt."
+    },
+    {
+      "id": "h27",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "zustimmen",
+        "vorschlag"
+      ],
+      "contextTag": "Ловушка · trennbar (zustimmen)",
+      "tokens": [
+        "Ich",
+        "stimme",
+        "deinem",
+        "Vorschlag",
+        "ab."
+      ],
+      "bugTokenIndex": 4,
+      "correction": "zu.",
+      "hint": "zustimmen = согласиться (приставка zu-). ablehnen = отклонить."
+    },
+    {
+      "id": "h28",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "ablehnen"
+      ],
+      "contextTag": "Ловушка · trennbar (ablehnen)",
+      "tokens": [
+        "Marion",
+        "lehnt",
+        "die",
+        "Idee",
+        "mit",
+        "den",
+        "Blumen",
+        "zu."
+      ],
+      "bugTokenIndex": 7,
+      "correction": "ab.",
+      "hint": "ablehnen = отклонять (приставка ab-, а не zu-!)."
+    },
+    {
+      "id": "h29",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "einverstanden"
+      ],
+      "contextTag": "Ловушка · sein + einverstanden",
+      "tokens": [
+        "Wir",
+        "haben",
+        "mit",
+        "dem",
+        "Termin",
+        "einverstanden."
+      ],
+      "bugTokenIndex": 1,
+      "correction": "sind",
+      "hint": "Устойчивое сочетание: einverstanden sein (а не haben)."
+    },
+    {
+      "id": "h30",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "nebenjob"
+      ],
+      "contextTag": "Ловушка · Артикль (der Job)",
+      "tokens": [
+        "Ich",
+        "brauche",
+        "eine",
+        "Nebenjob",
+        "für",
+        "das",
+        "Wochenende."
+      ],
+      "bugTokenIndex": 2,
+      "correction": "einen",
+      "hint": "der Nebenjob мужского рода → Akkusativ: einen Nebenjob."
+    },
+    {
+      "id": "h31",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "arbeitsweg"
+      ],
+      "contextTag": "Ловушка · Артикль (der Weg)",
+      "tokens": [
+        "Mein",
+        "Arbeitsweg",
+        "ist",
+        "kurz,",
+        "ich",
+        "liebe",
+        "meine",
+        "Arbeitsweg."
+      ],
+      "bugTokenIndex": 6,
+      "correction": "meinen",
+      "hint": "der Arbeitsweg мужского рода → Akkusativ: meinen Arbeitsweg."
+    },
+    {
+      "id": "h32",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "reinigen",
+        "arbeitsschutz"
+      ],
+      "contextTag": "Ловушка · Модальный (müssen)",
+      "tokens": [
+        "Sie",
+        "müsst",
+        "die",
+        "Schutzkleidung",
+        "nach",
+        "der",
+        "Schicht",
+        "reinigen."
+      ],
+      "bugTokenIndex": 1,
+      "correction": "müssen",
+      "hint": "С вежливым Sie глагол müssen не получает умлаут: Sie müssen."
+    },
+    {
+      "id": "s45",
+      "mode": "sniper",
+      "nodeIds": [
+        "nebenjob"
+      ],
+      "contextTag": "Контекст · S. 67",
+      "prompt": "Nachts arbeitet er im Versandhaus als ___.",
+      "options": [
+        "Nebenjob",
+        "Ausweis",
+        "Karton",
+        "Ablauf"
+      ],
+      "answerIndex": 0,
+      "hint": "der Nebenjob (-s) — подработка, чтобы подзаработать."
+    },
+    {
+      "id": "b45",
+      "mode": "builder",
+      "nodeIds": [
+        "nebenjob"
+      ],
+      "contextTag": "Контекст · S. 67",
+      "prompt": "«Дополнительная работа» (спросить шефа):",
+      "before": "einen Neben",
+      "after": "",
+      "options": [
+        "job",
+        "weg",
+        "schutz",
+        "vertrag"
+      ],
+      "answerIndex": 0,
+      "hint": "Lass dir den Nebenjob am besten schriftlich geben!"
+    },
+    {
+      "id": "b46",
+      "mode": "builder",
+      "nodeIds": [
+        "arbeitsweg"
+      ],
+      "contextTag": "Контекст · S. 75",
+      "prompt": "«Путь из дома до фирмы»:",
+      "before": "der Arbeits",
+      "after": "",
+      "options": [
+        "weg",
+        "platz",
+        "vertrag",
+        "schutz"
+      ],
+      "answerIndex": 0,
+      "hint": "der Arbeitsweg (-e) — дорога на работу."
+    },
+    {
+      "id": "s46",
+      "mode": "sniper",
+      "nodeIds": [
+        "einstellen",
+        "lagerist"
+      ],
+      "contextTag": "Контекст · S. 62",
+      "prompt": "Die Firma Große möchte Mia als Lageristin ___.",
+      "options": [
+        "einstellen",
+        "kündigen",
+        "ablehnen",
+        "reinigen"
+      ],
+      "answerIndex": 0,
+      "hint": "einstellen = принять на работу."
+    }
+  ],
+  "boss": {
+    "title": "Первая неделя в Spedition Große GmbH",
+    "subtitle": "4 сцены · 12 решений: договор Мии, правила на складе, больничный и визит к Ренате",
+    "victoryTitle": "Испытание Spedition Große пройдено!",
+    "victorySummary": "Вы уверенно разбираетесь в трудовом договоре, правилах dürfen/müssen, технике безопасности, больничных и договорённостях с коллегами — вся лексика 3-й главы под контролем!",
+    "scenes": [
+      {
+        "id": "sc1",
+        "title": "Сцена 1 · Разбор договора после смены",
+        "setting": "У Сергея дома после первого рабочего дня Мии",
+        "steps": [
+          {
+            "id": "boss3_01",
+            "speaker": "Сергей",
+            "prompt": "„In §1 steht deine Tätigkeit: Du wirst als ___ eingestellt.“",
+            "options": [
+              "Lageristin",
+              "Kantine",
+              "Tankstelle",
+              "Bescheinigung"
+            ],
+            "answerIndex": 0,
+            "hint": "die Lageristin (-nen) — кладовщица в Spedition Große.",
+            "nodeIds": [
+              "lagerist",
+              "einstellen",
+              "spedition"
+            ]
+          },
+          {
+            "id": "boss3_02",
+            "speaker": "Мия",
+            "prompt": "„Hier steht §3: Die ___ dauert sechs Monate.“",
+            "options": [
+              "Probezeit",
+              "Warnweste",
+              "Reinigung",
+              "Praline"
+            ],
+            "answerIndex": 0,
+            "hint": "die Probezeit (Sg.) = испытательный срок.",
+            "nodeIds": [
+              "probezeit",
+              "arbeitsvertrag",
+              "frist"
+            ]
+          },
+          {
+            "id": "boss3_03",
+            "speaker": "Сергей",
+            "prompt": "„Und nach ___ der Probezeit hast du vier Wochen Kündigungsfrist.“",
+            "options": [
+              "Ablauf",
+              "Beginn",
+              "Verdienst",
+              "Grund"
+            ],
+            "answerIndex": 0,
+            "hint": "nach Ablauf = по истечении срока.",
+            "nodeIds": [
+              "ablauf",
+              "kuendigung",
+              "kuendigen"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sc2",
+        "title": "Сцена 2 · Вопросы о правилах и отпуске",
+        "setting": "Кофе на кухне · правила предприятия Große",
+        "steps": [
+          {
+            "id": "boss3_04",
+            "speaker": "Сергей",
+            "prompt": "„Wenn du Urlaub möchtest, musst du einen ___ schreiben.“",
+            "options": [
+              "Urlaubsantrag",
+              "Arbeitsunfall",
+              "Blumenstrauß",
+              "Schutzhelm"
+            ],
+            "answerIndex": 0,
+            "hint": "einen Urlaubsantrag schreiben = написать заявление на отпуск.",
+            "nodeIds": [
+              "urlaubsantrag",
+              "pflicht"
+            ]
+          },
+          {
+            "id": "boss3_05",
+            "speaker": "Сергей",
+            "prompt": "„Wichtig: Die Mitarbeiter dürfen nicht auf dem ___ parken.“",
+            "options": [
+              "Firmengelände",
+              "Aussehen",
+              "Eigentum",
+              "Vorschlag"
+            ],
+            "answerIndex": 0,
+            "hint": "das Firmengelände (Sg.) = территория предприятия.",
+            "nodeIds": [
+              "firmengelaende",
+              "firmenparkplatz",
+              "ausweis"
+            ]
+          },
+          {
+            "id": "boss3_06",
+            "speaker": "Мия",
+            "prompt": "„Super, danke! Und in der Mittagspause darf ich in der ___ essen, oder?“",
+            "options": [
+              "Kantine",
+              "Palette",
+              "Kante",
+              "Tankstelle"
+            ],
+            "answerIndex": 0,
+            "hint": "die Kantine (-n) = столовая на предприятии.",
+            "nodeIds": [
+              "kantine",
+              "arbeitsweg"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sc3",
+        "title": "Сцена 3 · Инструктаж по охране труда на складе",
+        "setting": "Главный склад Spedition Große · 07:00 утра",
+        "steps": [
+          {
+            "id": "boss3_07",
+            "speaker": "Мастер склада",
+            "prompt": "„Wir stellen Ihnen die ___ zur Verfügung — sie ist Eigentum der Firma.“",
+            "options": [
+              "Schutzkleidung",
+              "Freizeitkleidung",
+              "Krankmeldung",
+              "Praline"
+            ],
+            "answerIndex": 0,
+            "hint": "die Schutzkleidung (Sg.) выдаётся предприятием бесплатно.",
+            "nodeIds": [
+              "schutzkleidung",
+              "verfuegung",
+              "eigentum"
+            ]
+          },
+          {
+            "id": "boss3_08",
+            "speaker": "Мастер склада",
+            "prompt": "„Im Lager haben wir ___, damit der Kopf vor fallenden Kartons geschützt ist.“",
+            "options": [
+              "Helmpflicht",
+              "Reinigung",
+              "Einteilung",
+              "Frist"
+            ],
+            "answerIndex": 0,
+            "hint": "die Helmpflicht (Sg.) = обязательное ношение каски.",
+            "nodeIds": [
+              "helmpflicht",
+              "schutzhelm",
+              "karton",
+              "herunterfallen"
+            ]
+          },
+          {
+            "id": "boss3_09",
+            "speaker": "Мастер склада",
+            "prompt": "„Wenn Sie Paletten mit scharfen Kanten tragen, ziehen Sie ___ an!“",
+            "options": [
+              "Schutzhandschuhe",
+              "Warnwesten",
+              "Kittel",
+              "Ausweise"
+            ],
+            "answerIndex": 0,
+            "hint": "der Schutzhandschuh (-e) — защита рук от острых краёв.",
+            "nodeIds": [
+              "schutzhandschuh",
+              "palette",
+              "kante",
+              "gefahr"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sc4",
+        "title": "Сцена 4 · Больничный и визит к Ренате",
+        "setting": "Планирование подарка и правила на случай болезни",
+        "steps": [
+          {
+            "id": "boss3_10",
+            "speaker": "Ибрагим",
+            "prompt": "„Nach zwei Tagen Krankheit braucht der Arbeitgeber eine ___ vom Arzt.“",
+            "options": [
+              "Bescheinigung",
+              "Einteilung",
+              "Warnjacke",
+              "Tankstelle"
+            ],
+            "answerIndex": 0,
+            "hint": "die Bescheinigung (-en) = официальная справка от врача.",
+            "nodeIds": [
+              "bescheinigung",
+              "krankmeldung",
+              "informieren"
+            ]
+          },
+          {
+            "id": "boss3_11",
+            "speaker": "Мия",
+            "prompt": "„Renata ist im Krankenhaus. Sie hatte einen ___, weil sie keine Handschuhe trug.“",
+            "options": [
+              "Arbeitsunfall",
+              "Nebenjob",
+              "Urlaubsantrag",
+              "Verdienst"
+            ],
+            "answerIndex": 0,
+            "hint": "der Arbeitsunfall (¨e) = несчастный случай на производстве.",
+            "nodeIds": [
+              "arbeitsunfall",
+              "verletzung",
+              "arbeitsschutz"
+            ]
+          },
+          {
+            "id": "boss3_12",
+            "speaker": "Сергей",
+            "prompt": "„Sie mag keine Blumen, aber Schokolade. Ich kaufe ___ — einverstanden?“",
+            "options": [
+              "Pralinen",
+              "Kartons",
+              "Kanten",
+              "Fristen"
+            ],
+            "answerIndex": 0,
+            "hint": "die Praline (-n) = шоколадные конфеты.",
+            "nodeIds": [
+              "praline",
+              "blumenstrauss",
+              "vorschlag",
+              "einverstanden",
+              "zustimmen",
+              "ablehnen"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

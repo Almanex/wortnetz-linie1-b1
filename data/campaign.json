@@ -31,8 +31,9 @@
       "titleRu": "Права и обязанности",
       "kursbuchPage": 61,
       "lernwortschatzPage": 74,
-      "wordCount": null,
-      "status": "upcoming"
+      "wordCount": 73,
+      "file": "kapitel_03.json",
+      "status": "active"
     },
     {
       "id": "kap_04",
