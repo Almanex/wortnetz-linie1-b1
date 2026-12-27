@@ -42,8 +42,9 @@
       "titleRu": "Знакомство с предприятием",
       "kursbuchPage": 85,
       "lernwortschatzPage": 98,
-      "wordCount": null,
-      "status": "upcoming"
+      "wordCount": 55,
+      "file": "kapitel_04.json",
+      "status": "active"
     },
     {
       "id": "kap_05",

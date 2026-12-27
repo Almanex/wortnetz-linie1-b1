@@ -1,0 +1,3746 @@
+{
+  "id": "kap_04",
+  "number": 4,
+  "bookTitle": "Linie 1 Beruf B1",
+  "titleDe": "4. Einen Betrieb kennenlernen",
+  "titleRu": "Знакомство с предприятием",
+  "sourcePages": "KB S. 85–99 · Lernwortschatz S. 98",
+  "sections": [
+    {
+      "id": "s1",
+      "shortTitle": "1. Практика",
+      "titleRu": "1. Практика на предприятии",
+      "titleDe": "Das Praktikum",
+      "colorKey": "chart-1"
+    },
+    {
+      "id": "s2",
+      "shortTitle": "2. Отделы фирмы",
+      "titleRu": "2. Отделы и процессы в фирме",
+      "titleDe": "Abteilungen in einer Firma – Wo wird was gemacht?",
+      "colorKey": "chart-2"
+    },
+    {
+      "id": "s3",
+      "shortTitle": "3. Производство",
+      "titleRu": "3. Здесь делают шоколад",
+      "titleDe": "Hier wird Schokolade hergestellt",
+      "colorKey": "chart-3"
+    },
+    {
+      "id": "s4",
+      "shortTitle": "4. Есть проблема",
+      "titleRu": "4. Возникла проблема",
+      "titleDe": "Es gibt ein Problem",
+      "colorKey": "chart-4"
+    },
+    {
+      "id": "s5",
+      "shortTitle": "5. Задачи и сроки",
+      "titleRu": "5. Распределение задач",
+      "titleDe": "Aufgaben und Aufgabenverteilung: Wer soll was machen?",
+      "colorKey": "chart-5"
+    },
+    {
+      "id": "s6",
+      "shortTitle": "6. Автоответчик",
+      "titleRu": "6. Просьбы на автоответчике",
+      "titleDe": "Auf dem Anrufbeantworter: Du, ich habe eine Bitte …",
+      "colorKey": "chart-6"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "herstellung",
+      "lemma": "Herstellung",
+      "article": "die",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "производство, изготовление",
+      "section": "s1",
+      "root": "herstell",
+      "example": "Sie möchte etwas mit der Herstellung von Lebensmitteln machen.",
+      "exampleRu": "Она хочет заниматься производством продуктов питания.",
+      "starter": false
+    },
+    {
+      "id": "praktikant",
+      "lemma": "Praktikant / Praktikantin",
+      "article": "der/die",
+      "plural": "-en / -nen",
+      "pos": "noun",
+      "ru": "практикант / практикантка",
+      "section": "s1",
+      "root": "praxis",
+      "example": "Die Chefin begrüßt die neue Praktikantin Ana Crisan.",
+      "exampleRu": "Начальница приветствует новую практикантку Ану Крисан.",
+      "starter": true
+    },
+    {
+      "id": "fest",
+      "lemma": "fest",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "постоянный, штатный",
+      "section": "s1",
+      "root": "arbeit",
+      "example": "Vielleicht bekomme ich nach dem Praktikum einen festen Arbeitsplatz.",
+      "exampleRu": "Возможно, после практики я получу постоянное рабочее место.",
+      "starter": false
+    },
+    {
+      "id": "sich_wohlfuehlen",
+      "lemma": "sich wohlfühlen",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "чувствовать себя комфортно / хорошо",
+      "section": "s1",
+      "root": "team",
+      "example": "Wenn sie sich nicht wohlfühlt, bleibt sie nur drei Monate.",
+      "exampleRu": "Если ей будет некомфортно, она останется только на три месяца.",
+      "starter": false
+    },
+    {
+      "id": "abteilung",
+      "lemma": "Abteilung",
+      "article": "die",
+      "plural": "-en",
+      "pos": "noun",
+      "ru": "отдел (в компании)",
+      "section": "s2",
+      "root": "teil",
+      "example": "Ana soll alle Abteilungen der Schokoladenfabrik kennenlernen.",
+      "exampleRu": "Ана должна познакомиться со всеми отделами шоколадной фабрики.",
+      "starter": true
+    },
+    {
+      "id": "geschaeftsfuehrung",
+      "lemma": "Geschäftsführung",
+      "article": "die",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "руководство компании, дирекция",
+      "section": "s2",
+      "root": "fuehr",
+      "example": "Die Geschäftsführung leitet und managt das Unternehmen.",
+      "exampleRu": "Руководство управляет предприятием.",
+      "starter": false
+    },
+    {
+      "id": "personalabteilung",
+      "lemma": "Personalabteilung",
+      "article": "die",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "отдел кадров",
+      "section": "s2",
+      "root": "personal",
+      "example": "In der Personalabteilung wird neues Personal eingestellt.",
+      "exampleRu": "В отделе кадров принимают на работу новых сотрудников.",
+      "starter": false
+    },
+    {
+      "id": "marketing",
+      "lemma": "Marketing",
+      "article": "das",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "маркетинг",
+      "section": "s2",
+      "root": "werb",
+      "example": "Im Marketing wird für unsere neuen Pralinen geworben.",
+      "exampleRu": "В отделе маркетинга рекламируют наши новые конфеты.",
+      "starter": false
+    },
+    {
+      "id": "vertrieb",
+      "lemma": "Vertrieb",
+      "article": "der",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "отдел продаж, сбыт",
+      "section": "s2",
+      "root": "verkauf",
+      "example": "Im Vertrieb werden die Waren beraten und verkauft.",
+      "exampleRu": "В отделе продаж консультируют клиентов и продают товары.",
+      "starter": false
+    },
+    {
+      "id": "produktion",
+      "lemma": "Produktion",
+      "article": "die",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "производство (отдел, цех)",
+      "section": "s2",
+      "root": "herstell",
+      "example": "Die Schokolade wird in der Produktion hergestellt.",
+      "exampleRu": "Шоколад изготавливается на производстве.",
+      "starter": false
+    },
+    {
+      "id": "einkauf",
+      "lemma": "Einkauf",
+      "article": "der",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "отдел закупок, закупка",
+      "section": "s2",
+      "root": "kauf",
+      "example": "Im Einkauf werden die Zutaten aus dem Ausland eingekauft.",
+      "exampleRu": "В отделе закупок приобретают ингредиенты из-за границы.",
+      "starter": false
+    },
+    {
+      "id": "lagern",
+      "lemma": "lagern",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "хранить (на складе)",
+      "section": "s2",
+      "root": "lager",
+      "example": "Die Waren werden in großen Regalen und Kühlschränken gelagert.",
+      "exampleRu": "Товары хранятся на больших полках и в холодильниках.",
+      "starter": false
+    },
+    {
+      "id": "werben",
+      "lemma": "werben",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "рекламировать",
+      "section": "s2",
+      "root": "werb",
+      "example": "Frau Plüm aus dem Marketing wirbt für die Produkte.",
+      "exampleRu": "Фрау Плюм из маркетинга рекламирует продукцию.",
+      "starter": false
+    },
+    {
+      "id": "managen",
+      "lemma": "managen",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "управлять, руководить",
+      "section": "s2",
+      "root": "fuehr",
+      "example": "Herr Schmidt managt die Firma in der Geschäftsführung.",
+      "exampleRu": "Господин Шмидт управляет фирмой в дирекции.",
+      "starter": false
+    },
+    {
+      "id": "unternehmen",
+      "lemma": "Unternehmen",
+      "article": "das",
+      "plural": "–",
+      "pos": "noun",
+      "ru": "предприятие, компания",
+      "section": "s2",
+      "root": "firma",
+      "example": "Das Unternehmen Rickel hat weltweit Partner.",
+      "exampleRu": "У предприятия Rickel есть партнёры по всему миру.",
+      "starter": false
+    },
+    {
+      "id": "taetig",
+      "lemma": "tätig",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "занятый, работающий (в сфере/фирме)",
+      "section": "s2",
+      "root": "arbeit",
+      "example": "Das Unternehmen ist international tätig.",
+      "exampleRu": "Компания работает на международном уровне.",
+      "starter": false
+    },
+    {
+      "id": "ansprechpartner",
+      "lemma": "Ansprechpartner / Ansprechpartnerin",
+      "article": "der/die",
+      "plural": "– / -nen",
+      "pos": "noun",
+      "ru": "контактное лицо, куратор",
+      "section": "s2",
+      "root": "team",
+      "example": "Frau Asland ist Anas Ansprechpartnerin während des Praktikums.",
+      "exampleRu": "Фрау Асланд — контактное лицо Аны во время практики.",
+      "starter": false
+    },
+    {
+      "id": "betriebsgroesse",
+      "lemma": "Betriebsgröße",
+      "article": "die",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "размер предприятия",
+      "section": "s2",
+      "root": "firma",
+      "example": "Es gibt 130 Mitarbeitende — die Chefin spricht über die Betriebsgröße.",
+      "exampleRu": "В штате 130 сотрудников — начальница говорит о размере предприятия.",
+      "starter": false
+    },
+    {
+      "id": "familienunternehmen",
+      "lemma": "Familienunternehmen",
+      "article": "das",
+      "plural": "–",
+      "pos": "noun",
+      "ru": "семейное предприятие",
+      "section": "s2",
+      "root": "firma",
+      "example": "Die Schokoladenfabrik Rickel ist ein echtes Familienunternehmen.",
+      "exampleRu": "Шоколадная фабрика Rickel — настоящее семейное предприятие.",
+      "starter": false
+    },
+    {
+      "id": "dienstreise",
+      "lemma": "Dienstreise",
+      "article": "die",
+      "plural": "-n",
+      "pos": "noun",
+      "ru": "командировка",
+      "section": "s2",
+      "root": "reise",
+      "example": "Herr Rickel ist oft auf Dienstreise bei Partnern im Ausland.",
+      "exampleRu": "Господин Рикель часто бывает в командировках у зарубежных партнёров.",
+      "starter": false
+    },
+    {
+      "id": "ware",
+      "lemma": "Ware",
+      "article": "die",
+      "plural": "-n",
+      "pos": "noun",
+      "ru": "товар",
+      "section": "s2",
+      "root": "lager",
+      "example": "Heute wird die fertige Ware im Lager kontrolliert.",
+      "exampleRu": "Сегодня готовый товар проверяют на складе.",
+      "starter": false
+    },
+    {
+      "id": "personal",
+      "lemma": "Personal",
+      "article": "das",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "персонал, штат сотрудников",
+      "section": "s2",
+      "root": "personal",
+      "example": "In der Personalabteilung stellt Frau Heinrich neues Personal ein.",
+      "exampleRu": "В отделе кадров фрау Хайнрих нанимает новый персонал.",
+      "starter": false
+    },
+    {
+      "id": "zutaten",
+      "lemma": "Zutaten",
+      "article": "Pl.",
+      "plural": "(Pl.)",
+      "pos": "noun",
+      "ru": "ингредиенты",
+      "section": "s2",
+      "root": "kakao",
+      "example": "Der Einkauf kauft die Zutaten in Italien und Südamerika.",
+      "exampleRu": "Отдел закупок приобретает ингредиенты в Италии и Южной Америке.",
+      "starter": false
+    },
+    {
+      "id": "bohne",
+      "lemma": "Bohne",
+      "article": "die",
+      "plural": "-n",
+      "pos": "noun",
+      "ru": "боб (кофейный, какао)",
+      "section": "s2",
+      "root": "kakao",
+      "example": "Die Bohnen werden zuerst gepflückt und dann getrocknet.",
+      "exampleRu": "Бобы сначала собирают, а потом сушат.",
+      "starter": false
+    },
+    {
+      "id": "kakaobohne",
+      "lemma": "Kakaobohne",
+      "article": "die",
+      "plural": "-n",
+      "pos": "noun",
+      "ru": "какао-боб",
+      "section": "s2",
+      "root": "kakao",
+      "example": "Ich zeige Ihnen, wie alles abläuft: von der Kakaobohne bis zur Praline.",
+      "exampleRu": "Я покажу вам весь процесс: от какао-боба до конфеты.",
+      "starter": false
+    },
+    {
+      "id": "pfluecken",
+      "lemma": "pflücken",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "собирать, срывать (плоды, бобы)",
+      "section": "s2",
+      "root": "kakao",
+      "example": "Die Kakaobohnen werden von den Bauern gepflückt.",
+      "exampleRu": "Какао-бобы собираются фермерами.",
+      "starter": false
+    },
+    {
+      "id": "transportieren",
+      "lemma": "transportieren",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "перевозить, транспортировать",
+      "section": "s2",
+      "root": "logistik",
+      "example": "Die Bohnen werden mit dem Schiff nach Deutschland transportiert.",
+      "exampleRu": "Бобы перевозят на корабле в Германию.",
+      "starter": false
+    },
+    {
+      "id": "roesten",
+      "lemma": "rösten",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "обжаривать",
+      "section": "s2",
+      "root": "kakao",
+      "example": "In der Fabrik werden die Kakaobohnen heiß geröstet.",
+      "exampleRu": "На фабрике какао-бобы горячо обжаривают.",
+      "starter": false
+    },
+    {
+      "id": "verschicken",
+      "lemma": "verschicken",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "отправлять, рассылать",
+      "section": "s2",
+      "root": "schick",
+      "example": "Wir müssen heute 300 Schachteln Pralinen verschicken.",
+      "exampleRu": "Мы должны сегодня отправить 300 коробок конфет.",
+      "starter": false
+    },
+    {
+      "id": "begruessen",
+      "lemma": "begrüßen",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "приветствовать, встречать",
+      "section": "s2",
+      "root": "team",
+      "example": "Die Chefin begrüßt die neue Praktikantin herzlich.",
+      "exampleRu": "Начальница тепло приветствует новую практикантку.",
+      "starter": false
+    },
+    {
+      "id": "gruenden",
+      "lemma": "gründen",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "основывать",
+      "section": "s3",
+      "root": "geschichte",
+      "example": "Horst und Hermine Rickel haben die Fabrik 1964 in Kiel gegründet.",
+      "exampleRu": "Хорст и Хермине Рикель основали фабрику в 1964 году в Киле.",
+      "starter": false
+    },
+    {
+      "id": "leiten",
+      "lemma": "leiten",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "руководить, возглавлять",
+      "section": "s3",
+      "root": "fuehr",
+      "example": "Heute wird die Firma von dem Enkel Tobias Rickel geleitet.",
+      "exampleRu": "Сегодня фирмой руководит внук Тобиас Рикель.",
+      "starter": false
+    },
+    {
+      "id": "modernisieren",
+      "lemma": "modernisieren",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "модернизировать",
+      "section": "s3",
+      "root": "geschichte",
+      "example": "Tobias und Lina haben die Firma komplett modernisiert.",
+      "exampleRu": "Тобиас и Лина полностью модернизировали компанию.",
+      "starter": false
+    },
+    {
+      "id": "jahrhundert",
+      "lemma": "Jahrhundert",
+      "article": "das",
+      "plural": "-e",
+      "pos": "noun",
+      "ru": "век, столетие",
+      "section": "s3",
+      "root": "geschichte",
+      "example": "Sie haben den Betrieb ins 21. Jahrhundert geführt.",
+      "exampleRu": "Они вывели предприятие в XXI век.",
+      "starter": false
+    },
+    {
+      "id": "fuehren",
+      "lemma": "führen",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "вести (бизнес), руководить",
+      "section": "s3",
+      "root": "fuehr",
+      "example": "Die Familie führt das Unternehmen schon in der dritten Generation.",
+      "exampleRu": "Семья ведёт бизнес уже в третьем поколении.",
+      "starter": false
+    },
+    {
+      "id": "fein",
+      "lemma": "fein",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "изысканный, тонкий, нежный",
+      "section": "s3",
+      "root": "kakao",
+      "example": "Wir produzieren feine Schokoladen und Pralinen.",
+      "exampleRu": "Мы производим изысканный шоколад и пралине.",
+      "starter": false
+    },
+    {
+      "id": "weltweit",
+      "lemma": "weltweit",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "по всему миру, всемирный",
+      "section": "s3",
+      "root": "markt",
+      "example": "Die Produkte werden weltweit verkauft.",
+      "exampleRu": "Продукция продаётся по всему миру.",
+      "starter": false
+    },
+    {
+      "id": "verwenden",
+      "lemma": "verwenden",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "использовать, применять",
+      "section": "s3",
+      "root": "herstell",
+      "example": "Wir verwenden nur edle Nüsse aus Italien.",
+      "exampleRu": "Мы используем только отборные орехи из Италии.",
+      "starter": false
+    },
+    {
+      "id": "nuss",
+      "lemma": "Nuss",
+      "article": "die",
+      "plural": "¨e",
+      "pos": "noun",
+      "ru": "орех",
+      "section": "s3",
+      "root": "kakao",
+      "example": "Für die Pralinen werden feine Nüsse verwendet.",
+      "exampleRu": "Для конфет используются отборные орехи.",
+      "starter": false
+    },
+    {
+      "id": "kakao",
+      "lemma": "Kakao",
+      "article": "der",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "какао",
+      "section": "s3",
+      "root": "kakao",
+      "example": "Der Kakao wird aus Südamerika importiert.",
+      "exampleRu": "Какао импортируется из Южной Америки.",
+      "starter": true
+    },
+    {
+      "id": "importieren",
+      "lemma": "importieren",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "импортировать, ввозить",
+      "section": "s3",
+      "root": "markt",
+      "example": "Die Fabrik importiert die Rohstoffe direkt aus Südamerika.",
+      "exampleRu": "Фабрика импортирует сырьё напрямую из Южной Америки.",
+      "starter": false
+    },
+    {
+      "id": "biologisch",
+      "lemma": "biologisch",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "экологически чистый, органический (био)",
+      "section": "s3",
+      "root": "kakao",
+      "example": "Dort wird der Kakao biologisch angebaut.",
+      "exampleRu": "Там какао выращивается экологически чистым способом.",
+      "starter": false
+    },
+    {
+      "id": "anbauen",
+      "lemma": "anbauen",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "выращивать (растения, культуры)",
+      "section": "s3",
+      "root": "kakao",
+      "example": "Kakao und Bananen werden in Lateinamerika angebaut.",
+      "exampleRu": "Какао и бананы выращивают в Латинской Америке.",
+      "starter": false
+    },
+    {
+      "id": "existieren",
+      "lemma": "existieren",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "существовать",
+      "section": "s3",
+      "root": "geschichte",
+      "example": "Die Schokoladenfabrik existiert seit 1964.",
+      "exampleRu": "Шоколадная фабрика существует с 1964 года.",
+      "starter": false
+    },
+    {
+      "id": "webseite",
+      "lemma": "Webseite",
+      "article": "die",
+      "plural": "-n",
+      "pos": "noun",
+      "ru": "веб-сайт, страница сайта",
+      "section": "s3",
+      "root": "werb",
+      "example": "Auf der Webseite stehen alle Informationen über die Firma.",
+      "exampleRu": "На сайте есть вся информация о компании.",
+      "starter": false
+    },
+    {
+      "id": "kontrollieren",
+      "lemma": "kontrollieren",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "проверять, контролировать",
+      "section": "s4",
+      "root": "problem",
+      "example": "Frau Mertens ist krank — wer kontrolliert heute die Ware?",
+      "exampleRu": "Фрау Мертенс болеет — кто сегодня проверит товар?",
+      "starter": true
+    },
+    {
+      "id": "lieferant",
+      "lemma": "Lieferant",
+      "article": "der",
+      "plural": "-en",
+      "pos": "noun",
+      "ru": "поставщик",
+      "section": "s4",
+      "root": "logistik",
+      "example": "Der Lieferant hat zu feuchte Kakaobohnen geschickt.",
+      "exampleRu": "Поставщик прислал слишком влажные какао-бобы.",
+      "starter": false
+    },
+    {
+      "id": "zurueckschicken",
+      "lemma": "zurückschicken",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "отправлять обратно, возвращать",
+      "section": "s4",
+      "root": "schick",
+      "example": "Wir können doch nicht die ganze Lieferung zurückschicken!",
+      "exampleRu": "Мы же не можем отправить обратно всю поставку!",
+      "starter": false
+    },
+    {
+      "id": "trocknen",
+      "lemma": "trocknen",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "сушить, высушивать",
+      "section": "s4",
+      "root": "problem",
+      "example": "Die Kakaobohnen müssen sofort getrocknet werden.",
+      "exampleRu": "Какао-бобы нужно срочно высушить.",
+      "starter": false
+    },
+    {
+      "id": "schaffen",
+      "lemma": "schaffen",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "справляться, успевать",
+      "section": "s4",
+      "root": "problem",
+      "example": "Ich helfe ihr, und zusammen schaffen wir das!",
+      "exampleRu": "Я ей помогу, и вместе мы справимся!",
+      "starter": false
+    },
+    {
+      "id": "hinkriegen",
+      "lemma": "hinkriegen",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "улаживать, разруливать (разг.)",
+      "section": "s4",
+      "root": "problem",
+      "example": "Keine Sorge! Das kriegen wir schon hin.",
+      "exampleRu": "Не переживайте! Мы с этим справимся.",
+      "starter": false
+    },
+    {
+      "id": "aufgabenverteilung",
+      "lemma": "Aufgabenverteilung",
+      "article": "die",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "распределение задач",
+      "section": "s5",
+      "root": "plan",
+      "example": "In der Aufgabenverteilung steht, wer in welcher Woche hilft.",
+      "exampleRu": "В распределении задач указано, кто на какой неделе помогает.",
+      "starter": true
+    },
+    {
+      "id": "schulung",
+      "lemma": "Schulung",
+      "article": "die",
+      "plural": "-en",
+      "pos": "noun",
+      "ru": "обучение, тренинг (повышение квалификации)",
+      "section": "s6",
+      "root": "plan",
+      "example": "Wir haben morgen die Schulung zur neuen Software.",
+      "exampleRu": "Завтра у нас обучение по новому программному обеспечению.",
+      "starter": true
+    },
+    {
+      "id": "entgegennehmen",
+      "lemma": "entgegennehmen",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "принимать (доставку, звонок)",
+      "section": "s6",
+      "root": "lager",
+      "example": "Kann jemand heute die Lieferung im Lager entgegennehmen?",
+      "exampleRu": "Может кто-нибудь сегодня принять доставку на складе?",
+      "starter": false
+    },
+    {
+      "id": "mailbox",
+      "lemma": "Mailbox",
+      "article": "die",
+      "plural": null,
+      "pos": "noun",
+      "ru": "голосовая почта, автоответчик",
+      "section": "s6",
+      "root": "telefon",
+      "example": "Bei deinem Handy geht nur die Mailbox an.",
+      "exampleRu": "На твоём телефоне включается только автоответчик.",
+      "starter": false
+    }
+  ],
+  "edges": [
+    {
+      "source": "praktikant",
+      "target": "herstellung",
+      "type": "scene",
+      "label": "практика на производстве"
+    },
+    {
+      "source": "praktikant",
+      "target": "fest",
+      "type": "collocation",
+      "label": "после практики — в штат"
+    },
+    {
+      "source": "praktikant",
+      "target": "sich_wohlfuehlen",
+      "type": "scene",
+      "label": "атмосфера на практике"
+    },
+    {
+      "source": "herstellung",
+      "target": "fest",
+      "type": "scene",
+      "label": "работа в цеху"
+    },
+    {
+      "source": "fest",
+      "target": "sich_wohlfuehlen",
+      "type": "scene",
+      "label": "устроиться комфортно"
+    },
+    {
+      "source": "abteilung",
+      "target": "geschaeftsfuehrung",
+      "type": "scene",
+      "label": "отдел руководства"
+    },
+    {
+      "source": "abteilung",
+      "target": "personalabteilung",
+      "type": "root",
+      "label": "корень -abteilung"
+    },
+    {
+      "source": "abteilung",
+      "target": "marketing",
+      "type": "scene",
+      "label": "отдел маркетинга"
+    },
+    {
+      "source": "abteilung",
+      "target": "vertrieb",
+      "type": "scene",
+      "label": "отдел продаж"
+    },
+    {
+      "source": "abteilung",
+      "target": "produktion",
+      "type": "scene",
+      "label": "отдел производства"
+    },
+    {
+      "source": "abteilung",
+      "target": "einkauf",
+      "type": "scene",
+      "label": "отдел закупок"
+    },
+    {
+      "source": "geschaeftsfuehrung",
+      "target": "managen",
+      "type": "collocation",
+      "label": "руководить компанией"
+    },
+    {
+      "source": "geschaeftsfuehrung",
+      "target": "unternehmen",
+      "type": "collocation",
+      "label": "управление предприятием"
+    },
+    {
+      "source": "geschaeftsfuehrung",
+      "target": "dienstreise",
+      "type": "scene",
+      "label": "шеф в командировках"
+    },
+    {
+      "source": "personalabteilung",
+      "target": "personal",
+      "type": "root",
+      "label": "корень Personal-"
+    },
+    {
+      "source": "personal",
+      "target": "begruessen",
+      "type": "scene",
+      "label": "встречать новых людей"
+    },
+    {
+      "source": "marketing",
+      "target": "werben",
+      "type": "collocation",
+      "label": "рекламировать товары"
+    },
+    {
+      "source": "vertrieb",
+      "target": "einkauf",
+      "type": "confusable",
+      "label": "продажи vs закупки"
+    },
+    {
+      "source": "vertrieb",
+      "target": "ware",
+      "type": "collocation",
+      "label": "продавать товар"
+    },
+    {
+      "source": "vertrieb",
+      "target": "verschicken",
+      "type": "collocation",
+      "label": "отправлять заказы клиентам"
+    },
+    {
+      "source": "einkauf",
+      "target": "zutaten",
+      "type": "collocation",
+      "label": "закупать ингредиенты"
+    },
+    {
+      "source": "einkauf",
+      "target": "ware",
+      "type": "scene",
+      "label": "поставки товаров"
+    },
+    {
+      "source": "produktion",
+      "target": "lagern",
+      "type": "scene",
+      "label": "склад после производства"
+    },
+    {
+      "source": "produktion",
+      "target": "roesten",
+      "type": "scene",
+      "label": "обжарка на фабрике"
+    },
+    {
+      "source": "lagern",
+      "target": "ware",
+      "type": "collocation",
+      "label": "хранить товары на складе"
+    },
+    {
+      "source": "managen",
+      "target": "unternehmen",
+      "type": "collocation",
+      "label": "управлять фирмой"
+    },
+    {
+      "source": "unternehmen",
+      "target": "familienunternehmen",
+      "type": "root",
+      "label": "корень -unternehmen"
+    },
+    {
+      "source": "unternehmen",
+      "target": "betriebsgroesse",
+      "type": "scene",
+      "label": "размер компании"
+    },
+    {
+      "source": "unternehmen",
+      "target": "taetig",
+      "type": "collocation",
+      "label": "international tätig"
+    },
+    {
+      "source": "taetig",
+      "target": "dienstreise",
+      "type": "scene",
+      "label": "работа за границей"
+    },
+    {
+      "source": "ansprechpartner",
+      "target": "begruessen",
+      "type": "scene",
+      "label": "куратор встречает практикантку"
+    },
+    {
+      "source": "ansprechpartner",
+      "target": "personalabteilung",
+      "type": "scene",
+      "label": "контактное лицо в отделе"
+    },
+    {
+      "source": "betriebsgroesse",
+      "target": "familienunternehmen",
+      "type": "scene",
+      "label": "характеристики фирмы"
+    },
+    {
+      "source": "zutaten",
+      "target": "bohne",
+      "type": "scene",
+      "label": "сырьё для шоколада"
+    },
+    {
+      "source": "bohne",
+      "target": "kakaobohne",
+      "type": "root",
+      "label": "корень -bohne"
+    },
+    {
+      "source": "kakaobohne",
+      "target": "pfluecken",
+      "type": "collocation",
+      "label": "собирать какао-бобы"
+    },
+    {
+      "source": "kakaobohne",
+      "target": "transportieren",
+      "type": "collocation",
+      "label": "перевозить бобы"
+    },
+    {
+      "source": "kakaobohne",
+      "target": "roesten",
+      "type": "collocation",
+      "label": "обжаривать бобы"
+    },
+    {
+      "source": "pfluecken",
+      "target": "transportieren",
+      "type": "scene",
+      "label": "этапы пути какао"
+    },
+    {
+      "source": "transportieren",
+      "target": "verschicken",
+      "type": "confusable",
+      "label": "перевозить груз vs отправлять посылку"
+    },
+    {
+      "source": "kakao",
+      "target": "anbauen",
+      "type": "collocation",
+      "label": "выращивать какао"
+    },
+    {
+      "source": "kakao",
+      "target": "importieren",
+      "type": "collocation",
+      "label": "импортировать какао"
+    },
+    {
+      "source": "kakao",
+      "target": "biologisch",
+      "type": "collocation",
+      "label": "био-какао"
+    },
+    {
+      "source": "kakao",
+      "target": "nuss",
+      "type": "scene",
+      "label": "ингредиенты шоколада"
+    },
+    {
+      "source": "kakao",
+      "target": "fein",
+      "type": "scene",
+      "label": "изысканный шоколад"
+    },
+    {
+      "source": "gruenden",
+      "target": "existieren",
+      "type": "scene",
+      "label": "основана в 1964, существует"
+    },
+    {
+      "source": "gruenden",
+      "target": "jahrhundert",
+      "type": "scene",
+      "label": "история фабрики"
+    },
+    {
+      "source": "gruenden",
+      "target": "modernisieren",
+      "type": "scene",
+      "label": "от основания к модернизации"
+    },
+    {
+      "source": "leiten",
+      "target": "fuehren",
+      "type": "confusable",
+      "label": "синонимы управления"
+    },
+    {
+      "source": "leiten",
+      "target": "modernisieren",
+      "type": "scene",
+      "label": "обновлять бизнес"
+    },
+    {
+      "source": "fuehren",
+      "target": "jahrhundert",
+      "type": "collocation",
+      "label": "вести в XXI век"
+    },
+    {
+      "source": "modernisieren",
+      "target": "webseite",
+      "type": "scene",
+      "label": "современный сайт"
+    },
+    {
+      "source": "fein",
+      "target": "nuss",
+      "type": "collocation",
+      "label": "edle/feine Nüsse"
+    },
+    {
+      "source": "fein",
+      "target": "verwenden",
+      "type": "scene",
+      "label": "отборное сырьё"
+    },
+    {
+      "source": "verwenden",
+      "target": "nuss",
+      "type": "collocation",
+      "label": "использовать орехи"
+    },
+    {
+      "source": "weltweit",
+      "target": "importieren",
+      "type": "scene",
+      "label": "мировая торговля"
+    },
+    {
+      "source": "weltweit",
+      "target": "webseite",
+      "type": "scene",
+      "label": "онлайн-продажи по миру"
+    },
+    {
+      "source": "biologisch",
+      "target": "anbauen",
+      "type": "collocation",
+      "label": "biologisch angebaut"
+    },
+    {
+      "source": "existieren",
+      "target": "webseite",
+      "type": "scene",
+      "label": "информация на сайте"
+    },
+    {
+      "source": "kontrollieren",
+      "target": "lieferant",
+      "type": "scene",
+      "label": "проверять поставку"
+    },
+    {
+      "source": "kontrollieren",
+      "target": "trocknen",
+      "type": "scene",
+      "label": "проверка влажности бобов"
+    },
+    {
+      "source": "kontrollieren",
+      "target": "zurueckschicken",
+      "type": "scene",
+      "label": "вернуть брак"
+    },
+    {
+      "source": "lieferant",
+      "target": "zurueckschicken",
+      "type": "collocation",
+      "label": "вернуть поставщику"
+    },
+    {
+      "source": "trocknen",
+      "target": "schaffen",
+      "type": "scene",
+      "label": "успеть спасти партию"
+    },
+    {
+      "source": "schaffen",
+      "target": "hinkriegen",
+      "type": "confusable",
+      "label": "справиться (нейтр. vs разг.)"
+    },
+    {
+      "source": "schulung",
+      "target": "entgegennehmen",
+      "type": "scene",
+      "label": "передать задачу на время тренинга"
+    },
+    {
+      "source": "schulung",
+      "target": "mailbox",
+      "type": "scene",
+      "label": "оставить просьбу на автоответчике"
+    },
+    {
+      "source": "entgegennehmen",
+      "target": "mailbox",
+      "type": "scene",
+      "label": "принять звонок / голосовое"
+    },
+    {
+      "source": "herstellung",
+      "target": "produktion",
+      "type": "confusable",
+      "label": "процесс изготовления vs отдел"
+    },
+    {
+      "source": "herstellung",
+      "target": "fein",
+      "type": "scene",
+      "label": "производство элитного шоколада"
+    },
+    {
+      "source": "praktikant",
+      "target": "ansprechpartner",
+      "type": "scene",
+      "label": "куратор практиканта"
+    },
+    {
+      "source": "praktikant",
+      "target": "begruessen",
+      "type": "scene",
+      "label": "встреча в первый день"
+    },
+    {
+      "source": "praktikant",
+      "target": "abteilung",
+      "type": "scene",
+      "label": "обход отделов"
+    },
+    {
+      "source": "praktikant",
+      "target": "aufgabenverteilung",
+      "type": "scene",
+      "label": "задачи практиканта"
+    },
+    {
+      "source": "praktikant",
+      "target": "schulung",
+      "type": "scene",
+      "label": "обучение новичков"
+    },
+    {
+      "source": "sich_wohlfuehlen",
+      "target": "familienunternehmen",
+      "type": "scene",
+      "label": "атмосфера в семейной фирме"
+    },
+    {
+      "source": "abteilung",
+      "target": "aufgabenverteilung",
+      "type": "scene",
+      "label": "распределение по отделам"
+    },
+    {
+      "source": "personalabteilung",
+      "target": "aufgabenverteilung",
+      "type": "scene",
+      "label": "план смен и задач"
+    },
+    {
+      "source": "personalabteilung",
+      "target": "schulung",
+      "type": "scene",
+      "label": "организация обучения"
+    },
+    {
+      "source": "geschaeftsfuehrung",
+      "target": "leiten",
+      "type": "collocation",
+      "label": "возглавлять фирму"
+    },
+    {
+      "source": "geschaeftsfuehrung",
+      "target": "fuehren",
+      "type": "root",
+      "label": "корень führ-"
+    },
+    {
+      "source": "familienunternehmen",
+      "target": "gruenden",
+      "type": "scene",
+      "label": "история семьи Рикель"
+    },
+    {
+      "source": "dienstreise",
+      "target": "weltweit",
+      "type": "scene",
+      "label": "международные поездки"
+    },
+    {
+      "source": "dienstreise",
+      "target": "mailbox",
+      "type": "scene",
+      "label": "недоступен — автоответчик"
+    },
+    {
+      "source": "marketing",
+      "target": "webseite",
+      "type": "scene",
+      "label": "сайт и реклама"
+    },
+    {
+      "source": "werben",
+      "target": "webseite",
+      "type": "collocation",
+      "label": "продвижение на сайте"
+    },
+    {
+      "source": "vertrieb",
+      "target": "weltweit",
+      "type": "collocation",
+      "label": "мировые продажи"
+    },
+    {
+      "source": "einkauf",
+      "target": "importieren",
+      "type": "collocation",
+      "label": "импорт сырья"
+    },
+    {
+      "source": "einkauf",
+      "target": "lieferant",
+      "type": "collocation",
+      "label": "работа с поставщиками"
+    },
+    {
+      "source": "zutaten",
+      "target": "verwenden",
+      "type": "collocation",
+      "label": "использовать ингредиенты"
+    },
+    {
+      "source": "kakaobohne",
+      "target": "kakao",
+      "type": "root",
+      "label": "корень Kakao-"
+    },
+    {
+      "source": "kakaobohne",
+      "target": "trocknen",
+      "type": "collocation",
+      "label": "сушить влажные бобы"
+    },
+    {
+      "source": "bohne",
+      "target": "anbauen",
+      "type": "scene",
+      "label": "выращивать бобы"
+    },
+    {
+      "source": "transportieren",
+      "target": "lieferant",
+      "type": "scene",
+      "label": "доставка от поставщика"
+    },
+    {
+      "source": "verschicken",
+      "target": "zurueckschicken",
+      "type": "root",
+      "label": "корень schick-"
+    },
+    {
+      "source": "verschicken",
+      "target": "schaffen",
+      "type": "scene",
+      "label": "успеть отправить 300 коробок"
+    },
+    {
+      "source": "ware",
+      "target": "kontrollieren",
+      "type": "collocation",
+      "label": "проверить товар"
+    },
+    {
+      "source": "lagern",
+      "target": "entgegennehmen",
+      "type": "scene",
+      "label": "принять товар на склад"
+    },
+    {
+      "source": "kontrollieren",
+      "target": "aufgabenverteilung",
+      "type": "scene",
+      "label": "кто сегодня контролирует?"
+    },
+    {
+      "source": "kontrollieren",
+      "target": "entgegennehmen",
+      "type": "collocation",
+      "label": "принять и проверить доставку"
+    },
+    {
+      "source": "aufgabenverteilung",
+      "target": "hinkriegen",
+      "type": "scene",
+      "label": "распределить и справиться"
+    },
+    {
+      "source": "aufgabenverteilung",
+      "target": "schulung",
+      "type": "scene",
+      "label": "перестановка из-за тренинга"
+    }
+  ],
+  "challenges": [
+    {
+      "id": "b01",
+      "mode": "builder",
+      "nodeIds": [
+        "herstellung"
+      ],
+      "contextTag": "Словообразование · her-",
+      "prompt": "«Производство, изготовление»:",
+      "before": "die Her",
+      "after": "",
+      "options": [
+        "stellung",
+        "teilung",
+        "führung",
+        "verteilung"
+      ],
+      "answerIndex": 0,
+      "hint": "herstellen → die Herstellung (Sg.)."
+    },
+    {
+      "id": "b02",
+      "mode": "builder",
+      "nodeIds": [
+        "praktikant"
+      ],
+      "contextTag": "Суффикс · -ant",
+      "prompt": "«Практикант»:",
+      "before": "der Praktik",
+      "after": "",
+      "options": [
+        "ant",
+        "ist",
+        "ent",
+        "or"
+      ],
+      "answerIndex": 0,
+      "hint": "das Praktikum → der Praktikant (-en) / die Praktikantin (-nen)."
+    },
+    {
+      "id": "b03",
+      "mode": "builder",
+      "nodeIds": [
+        "sich_wohlfuehlen"
+      ],
+      "contextTag": "Словообразование · wohl-",
+      "prompt": "«Чувствовать себя комфортно»:",
+      "before": "sich ",
+      "after": "fühlen",
+      "options": [
+        "wohl",
+        "fest",
+        "fein",
+        "gut"
+      ],
+      "answerIndex": 0,
+      "hint": "sich wohlfühlen — отделяемый элемент wohl-."
+    },
+    {
+      "id": "b04",
+      "mode": "builder",
+      "nodeIds": [
+        "abteilung"
+      ],
+      "contextTag": "Суффикс · -ung",
+      "prompt": "«Отдел (в фирме)»:",
+      "before": "die Ab",
+      "after": "",
+      "options": [
+        "teilung",
+        "stellung",
+        "führung",
+        "meldung"
+      ],
+      "answerIndex": 0,
+      "hint": "die Abteilung (-en) — всегда женского рода на -ung."
+    },
+    {
+      "id": "b05",
+      "mode": "builder",
+      "nodeIds": [
+        "geschaeftsfuehrung"
+      ],
+      "contextTag": "Словообразование · -führung",
+      "prompt": "«Руководство компании, дирекция»:",
+      "before": "die Geschäfts",
+      "after": "",
+      "options": [
+        "führung",
+        "größe",
+        "reise",
+        "teilung"
+      ],
+      "answerIndex": 0,
+      "hint": "das Geschäft + s + Führung → die Geschäftsführung (Sg.)."
+    },
+    {
+      "id": "b06",
+      "mode": "builder",
+      "nodeIds": [
+        "personalabteilung"
+      ],
+      "contextTag": "Словообразование · Personal-",
+      "prompt": "«Отдел кадров»:",
+      "before": "die ",
+      "after": "abteilung",
+      "options": [
+        "Personal",
+        "Einkaufs",
+        "Vertriebs",
+        "Firmen"
+      ],
+      "answerIndex": 0,
+      "hint": "das Personal + die Abteilung → die Personalabteilung (Sg.)."
+    },
+    {
+      "id": "b07",
+      "mode": "builder",
+      "nodeIds": [
+        "vertrieb"
+      ],
+      "contextTag": "Приставка · ver-",
+      "prompt": "«Отдел продаж, сбыт»:",
+      "before": "der ",
+      "after": "trieb",
+      "options": [
+        "Ver",
+        "Be",
+        "Ein",
+        "Ab"
+      ],
+      "answerIndex": 0,
+      "hint": "der Vertrieb (Sg.) — отдел продаж и работы с клиентами."
+    },
+    {
+      "id": "b08",
+      "mode": "builder",
+      "nodeIds": [
+        "einkauf"
+      ],
+      "contextTag": "Приставка · ein-",
+      "prompt": "«Отдел закупок»:",
+      "before": "der ",
+      "after": "kauf",
+      "options": [
+        "Ein",
+        "Ver",
+        "Ab",
+        "Aus"
+      ],
+      "answerIndex": 0,
+      "hint": "der Einkauf (Sg.) — мужского рода."
+    },
+    {
+      "id": "b09",
+      "mode": "builder",
+      "nodeIds": [
+        "unternehmen"
+      ],
+      "contextTag": "Словообразование · unter-",
+      "prompt": "«Предприятие, компания»:",
+      "before": "das ",
+      "after": "nehmen",
+      "options": [
+        "Unter",
+        "Entgegen",
+        "Über",
+        "Auf"
+      ],
+      "answerIndex": 0,
+      "hint": "das Unternehmen (–) — среднего рода."
+    },
+    {
+      "id": "b10",
+      "mode": "builder",
+      "nodeIds": [
+        "ansprechpartner"
+      ],
+      "contextTag": "Словообразование · -partner",
+      "prompt": "«Контактное лицо, куратор»:",
+      "before": "der ",
+      "after": "partner",
+      "options": [
+        "Ansprech",
+        "Arbeits",
+        "Geschäfts",
+        "Dienst"
+      ],
+      "answerIndex": 0,
+      "hint": "der Ansprechpartner (–) / die Ansprechpartnerin (-nen)."
+    },
+    {
+      "id": "b11",
+      "mode": "builder",
+      "nodeIds": [
+        "betriebsgroesse"
+      ],
+      "contextTag": "Словообразование · Betriebs-",
+      "prompt": "«Размер предприятия»:",
+      "before": "die Betriebs",
+      "after": "",
+      "options": [
+        "größe",
+        "reise",
+        "leitung",
+        "teilung"
+      ],
+      "answerIndex": 0,
+      "hint": "der Betrieb + s + Größe → die Betriebsgröße (Sg.)."
+    },
+    {
+      "id": "b12",
+      "mode": "builder",
+      "nodeIds": [
+        "familienunternehmen"
+      ],
+      "contextTag": "Словообразование · 3 части",
+      "prompt": "«Семейное предприятие»:",
+      "before": "das ",
+      "after": "unternehmen",
+      "options": [
+        "Familien",
+        "Dienst",
+        "Personal",
+        "Handels"
+      ],
+      "answerIndex": 0,
+      "hint": "das Familienunternehmen (–) — компания, принадлежащая семье."
+    },
+    {
+      "id": "b13",
+      "mode": "builder",
+      "nodeIds": [
+        "dienstreise"
+      ],
+      "contextTag": "Словообразование · Dienst-",
+      "prompt": "«Командировка»:",
+      "before": "die ",
+      "after": "reise",
+      "options": [
+        "Dienst",
+        "Urlaubs",
+        "Arbeits",
+        "Firmen"
+      ],
+      "answerIndex": 0,
+      "hint": "die Dienstreise (-n) — деловая поездка."
+    },
+    {
+      "id": "b14",
+      "mode": "builder",
+      "nodeIds": [
+        "kakaobohne"
+      ],
+      "contextTag": "Словообразование · Kakao-",
+      "prompt": "«Какао-боб»:",
+      "before": "die ",
+      "after": "bohne",
+      "options": [
+        "Kakao",
+        "Nuss",
+        "Kaffee",
+        "Schoko"
+      ],
+      "answerIndex": 0,
+      "hint": "der Kakao + die Bohne → die Kakaobohne (-n)."
+    },
+    {
+      "id": "b15",
+      "mode": "builder",
+      "nodeIds": [
+        "transportieren"
+      ],
+      "contextTag": "Глагол · -ieren",
+      "prompt": "«Перевозить, транспортировать»:",
+      "before": "transport",
+      "after": "",
+      "options": [
+        "ieren",
+        "igen",
+        "eln",
+        "en"
+      ],
+      "answerIndex": 0,
+      "hint": "transportieren — без ge- в Partizip II: transportiert."
+    },
+    {
+      "id": "b16",
+      "mode": "builder",
+      "nodeIds": [
+        "verschicken"
+      ],
+      "contextTag": "Неотделяемая приставка · ver-",
+      "prompt": "«Отправлять, рассылать»:",
+      "before": "",
+      "after": "schicken",
+      "options": [
+        "ver",
+        "zurück",
+        "be",
+        "ab"
+      ],
+      "answerIndex": 0,
+      "hint": "verschicken (Partizip II: verschickt, без ge-!)."
+    },
+    {
+      "id": "b17",
+      "mode": "builder",
+      "nodeIds": [
+        "begruessen"
+      ],
+      "contextTag": "Неотделяемая приставка · be-",
+      "prompt": "«Приветствовать»:",
+      "before": "",
+      "after": "grüßen",
+      "options": [
+        "be",
+        "ver",
+        "er",
+        "zu"
+      ],
+      "answerIndex": 0,
+      "hint": "begrüßen (Partizip II: begrüßt, без ge-!)."
+    },
+    {
+      "id": "b18",
+      "mode": "builder",
+      "nodeIds": [
+        "modernisieren"
+      ],
+      "contextTag": "Глагол · -isieren",
+      "prompt": "«Модернизировать»:",
+      "before": "modern",
+      "after": "",
+      "options": [
+        "isieren",
+        "ieren",
+        "lichen",
+        "igen"
+      ],
+      "answerIndex": 0,
+      "hint": "modern → modernisieren (Partizip II: modernisiert)."
+    },
+    {
+      "id": "b19",
+      "mode": "builder",
+      "nodeIds": [
+        "jahrhundert"
+      ],
+      "contextTag": "Словообразование · Jahr-",
+      "prompt": "«Век, столетие»:",
+      "before": "das Jahr",
+      "after": "",
+      "options": [
+        "hundert",
+        "zehnt",
+        "tausend",
+        "datum"
+      ],
+      "answerIndex": 0,
+      "hint": "das Jahrhundert (-e) — 100 лет."
+    },
+    {
+      "id": "b20",
+      "mode": "builder",
+      "nodeIds": [
+        "weltweit"
+      ],
+      "contextTag": "Словообразование · welt-",
+      "prompt": "«По всему миру, всемирный»:",
+      "before": "",
+      "after": "weit",
+      "options": [
+        "welt",
+        "fest",
+        "fein",
+        "groß"
+      ],
+      "answerIndex": 0,
+      "hint": "weltweit = по всему миру."
+    },
+    {
+      "id": "b21",
+      "mode": "builder",
+      "nodeIds": [
+        "verwenden"
+      ],
+      "contextTag": "Неотделяемая приставка · ver-",
+      "prompt": "«Использовать, применять»:",
+      "before": "",
+      "after": "wenden",
+      "options": [
+        "ver",
+        "an",
+        "be",
+        "ent"
+      ],
+      "answerIndex": 0,
+      "hint": "verwenden (Partizip II: verwendet) = использовать."
+    },
+    {
+      "id": "b22",
+      "mode": "builder",
+      "nodeIds": [
+        "importieren"
+      ],
+      "contextTag": "Глагол · -ieren",
+      "prompt": "«Импортировать, ввозить»:",
+      "before": "import",
+      "after": "",
+      "options": [
+        "ieren",
+        "igen",
+        "eln",
+        "en"
+      ],
+      "answerIndex": 0,
+      "hint": "importieren (Partizip II: importiert) — ввозить из-за границы."
+    },
+    {
+      "id": "b23",
+      "mode": "builder",
+      "nodeIds": [
+        "biologisch"
+      ],
+      "contextTag": "Суффикс · -logisch",
+      "prompt": "«Экологически чистый (био)»:",
+      "before": "bio",
+      "after": "",
+      "options": [
+        "logisch",
+        "grafisch",
+        "mäßig",
+        "technisch"
+      ],
+      "answerIndex": 0,
+      "hint": "biologisch — например, biologisch angebaut."
+    },
+    {
+      "id": "b24",
+      "mode": "builder",
+      "nodeIds": [
+        "anbauen"
+      ],
+      "contextTag": "Отделяемая приставка · an-",
+      "prompt": "«Выращивать (культуры)»:",
+      "before": "",
+      "after": "bauen",
+      "options": [
+        "an",
+        "ab",
+        "ver",
+        "um"
+      ],
+      "answerIndex": 0,
+      "hint": "anbauen (отделяемая) → Partizip II: angebaut."
+    },
+    {
+      "id": "b25",
+      "mode": "builder",
+      "nodeIds": [
+        "existieren"
+      ],
+      "contextTag": "Глагол · -ieren",
+      "prompt": "«Существовать»:",
+      "before": "exist",
+      "after": "",
+      "options": [
+        "ieren",
+        "eln",
+        "igen",
+        "en"
+      ],
+      "answerIndex": 0,
+      "hint": "existieren = существовать (seit 1964)."
+    },
+    {
+      "id": "b26",
+      "mode": "builder",
+      "nodeIds": [
+        "webseite"
+      ],
+      "contextTag": "Словообразование · Web-",
+      "prompt": "«Веб-сайт»:",
+      "before": "die Web",
+      "after": "",
+      "options": [
+        "seite",
+        "firma",
+        "größe",
+        "reise"
+      ],
+      "answerIndex": 0,
+      "hint": "die Webseite (-n)."
+    },
+    {
+      "id": "b27",
+      "mode": "builder",
+      "nodeIds": [
+        "kontrollieren"
+      ],
+      "contextTag": "Глагол · -ieren",
+      "prompt": "«Проверять, контролировать»:",
+      "before": "kontroll",
+      "after": "",
+      "options": [
+        "ieren",
+        "igen",
+        "eln",
+        "en"
+      ],
+      "answerIndex": 0,
+      "hint": "kontrollieren (Partizip II: kontrolliert)."
+    },
+    {
+      "id": "b28",
+      "mode": "builder",
+      "nodeIds": [
+        "lieferant"
+      ],
+      "contextTag": "Суффикс · -ant",
+      "prompt": "«Поставщик»:",
+      "before": "der Liefer",
+      "after": "",
+      "options": [
+        "ant",
+        "ist",
+        "ung",
+        "eur"
+      ],
+      "answerIndex": 0,
+      "hint": "liefern → der Lieferant (-en)."
+    },
+    {
+      "id": "b29",
+      "mode": "builder",
+      "nodeIds": [
+        "zurueckschicken"
+      ],
+      "contextTag": "Отделяемая приставка · zurück-",
+      "prompt": "«Отправлять обратно»:",
+      "before": "",
+      "after": "schicken",
+      "options": [
+        "zurück",
+        "ver",
+        "be",
+        "ent"
+      ],
+      "answerIndex": 0,
+      "hint": "zurückschicken (отделяемая) → zurückgeschickt."
+    },
+    {
+      "id": "b30",
+      "mode": "builder",
+      "nodeIds": [
+        "hinkriegen"
+      ],
+      "contextTag": "Отделяемая приставка · hin-",
+      "prompt": "«Улаживать, справляться (разг.)»:",
+      "before": "",
+      "after": "kriegen",
+      "options": [
+        "hin",
+        "zurück",
+        "ab",
+        "an"
+      ],
+      "answerIndex": 0,
+      "hint": "hinkriegen → Das kriegen wir schon hin!"
+    },
+    {
+      "id": "b31",
+      "mode": "builder",
+      "nodeIds": [
+        "aufgabenverteilung"
+      ],
+      "contextTag": "Словообразование · 3 части",
+      "prompt": "«Распределение задач»:",
+      "before": "die Aufgaben",
+      "after": "",
+      "options": [
+        "verteilung",
+        "herstellung",
+        "abteilung",
+        "leitung"
+      ],
+      "answerIndex": 0,
+      "hint": "die Aufgabenverteilung (Sg.) — план, кто что делает."
+    },
+    {
+      "id": "b32",
+      "mode": "builder",
+      "nodeIds": [
+        "schulung"
+      ],
+      "contextTag": "Суффикс · -ung",
+      "prompt": "«Обучение, тренинг»:",
+      "before": "die Schul",
+      "after": "",
+      "options": [
+        "ung",
+        "zeit",
+        "kraft",
+        "reise"
+      ],
+      "answerIndex": 0,
+      "hint": "die Schulung (-en) — корпоративный тренинг."
+    },
+    {
+      "id": "b33",
+      "mode": "builder",
+      "nodeIds": [
+        "entgegennehmen"
+      ],
+      "contextTag": "Отделяемая приставка · entgegen-",
+      "prompt": "«Принимать (доставку, звонок)»:",
+      "before": "",
+      "after": "nehmen",
+      "options": [
+        "entgegen",
+        "unter",
+        "zurück",
+        "auf"
+      ],
+      "answerIndex": 0,
+      "hint": "entgegennehmen → Partizip II: entgegengenommen."
+    },
+    {
+      "id": "b34",
+      "mode": "builder",
+      "nodeIds": [
+        "mailbox"
+      ],
+      "contextTag": "Словообразование · -box",
+      "prompt": "«Голосовая почта»:",
+      "before": "die Mail",
+      "after": "",
+      "options": [
+        "box",
+        "seite",
+        "reise",
+        "post"
+      ],
+      "answerIndex": 0,
+      "hint": "die Mailbox — автоответчик на телефоне."
+    },
+    {
+      "id": "b35",
+      "mode": "builder",
+      "nodeIds": [
+        "aufgabenverteilung"
+      ],
+      "contextTag": "Словообразование · Aufgaben-",
+      "prompt": "«Распределение задач» (первая часть):",
+      "before": "die ",
+      "after": "verteilung",
+      "options": [
+        "Aufgaben",
+        "Personal",
+        "Betriebs",
+        "Dienst"
+      ],
+      "answerIndex": 0,
+      "hint": "die Aufgabe + n + Verteilung → die Aufgabenverteilung."
+    },
+    {
+      "id": "b36",
+      "mode": "builder",
+      "nodeIds": [
+        "produktion"
+      ],
+      "contextTag": "Суффикс · -ion",
+      "prompt": "«Производство (цех, отдел)»:",
+      "before": "die Produkt",
+      "after": "",
+      "options": [
+        "ion",
+        "ung",
+        "ant",
+        "ist"
+      ],
+      "answerIndex": 0,
+      "hint": "die Produktion (Sg.) — отдел изготовления."
+    },
+    {
+      "id": "s01",
+      "mode": "sniper",
+      "nodeIds": [
+        "praktikant",
+        "begruessen"
+      ],
+      "contextTag": "Контекст · S. 85",
+      "prompt": "Frau Rickel begrüßt Ana: „Schön, dass Sie als ___ bei uns sind!“",
+      "options": [
+        "Praktikantin",
+        "Lieferantin",
+        "Schulung",
+        "Mailbox"
+      ],
+      "answerIndex": 0,
+      "hint": "die Praktikantin (-nen) — практикантка на предприятии."
+    },
+    {
+      "id": "s02",
+      "mode": "sniper",
+      "nodeIds": [
+        "herstellung",
+        "produktion"
+      ],
+      "contextTag": "Контекст · S. 85",
+      "prompt": "Ana interessiert sich für die ___ von Schokolade.",
+      "options": [
+        "Herstellung",
+        "Dienstreise",
+        "Betriebsgröße",
+        "Mailbox"
+      ],
+      "answerIndex": 0,
+      "hint": "die Herstellung (Sg.) = изготовление, производство."
+    },
+    {
+      "id": "s03",
+      "mode": "sniper",
+      "nodeIds": [
+        "fest",
+        "praktikant"
+      ],
+      "contextTag": "Контекст · S. 85",
+      "prompt": "Vielleicht kann die Firma sie später ___ anstellen.",
+      "options": [
+        "fest",
+        "fein",
+        "weltweit",
+        "biologisch"
+      ],
+      "answerIndex": 0,
+      "hint": "fest anstellen = взять в штат на постоянную работу."
+    },
+    {
+      "id": "s04",
+      "mode": "sniper",
+      "nodeIds": [
+        "sich_wohlfuehlen"
+      ],
+      "contextTag": "Контекст · S. 85",
+      "prompt": "Wenn ich mich hier nicht ___, bleibe ich nur drei Monate.",
+      "options": [
+        "wohlfühle",
+        "begrüße",
+        "kontrolliere",
+        "trockne"
+      ],
+      "answerIndex": 0,
+      "hint": "sich wohlfühlen = чувствовать себя хорошо и уютно."
+    },
+    {
+      "id": "s05",
+      "mode": "sniper",
+      "nodeIds": [
+        "abteilung",
+        "personalabteilung"
+      ],
+      "contextTag": "Контекст · S. 86",
+      "prompt": "In der ___ stellt Frau Heinrich neue Mitarbeitende ein.",
+      "options": [
+        "Personalabteilung",
+        "Produktion",
+        "Mailbox",
+        "Kakaobohne"
+      ],
+      "answerIndex": 0,
+      "hint": "die Personalabteilung = отдел кадров."
+    },
+    {
+      "id": "s06",
+      "mode": "sniper",
+      "nodeIds": [
+        "geschaeftsfuehrung",
+        "managen"
+      ],
+      "contextTag": "Контекст · S. 92",
+      "prompt": "Herr Schmidt ___ die Firma in der Geschäftsführung.",
+      "options": [
+        "managt",
+        "röstet",
+        "pflückt",
+        "trocknet"
+      ],
+      "answerIndex": 0,
+      "hint": "managen = управлять компанией."
+    },
+    {
+      "id": "s07",
+      "mode": "sniper",
+      "nodeIds": [
+        "marketing",
+        "werben"
+      ],
+      "contextTag": "Контекст · S. 92",
+      "prompt": "Frau Plüm aus dem ___ wirbt für die neuen Produkte.",
+      "options": [
+        "Marketing",
+        "Einkauf",
+        "Lager",
+        "Kakao"
+      ],
+      "answerIndex": 0,
+      "hint": "das Marketing = отдел рекламы и продвижения."
+    },
+    {
+      "id": "s08",
+      "mode": "sniper",
+      "nodeIds": [
+        "werben",
+        "marketing"
+      ],
+      "contextTag": "Контекст · S. 86",
+      "prompt": "Die Marketingabteilung ___ für die feinen Pralinen.",
+      "options": [
+        "wirbt",
+        "lagert",
+        "pflückt",
+        "trocknet"
+      ],
+      "answerIndex": 0,
+      "hint": "werben (er/sie wirbt) = рекламировать."
+    },
+    {
+      "id": "s09",
+      "mode": "sniper",
+      "nodeIds": [
+        "vertrieb",
+        "ware"
+      ],
+      "contextTag": "Контекст · S. 86",
+      "prompt": "Im ___ werden unsere Produkte beraten und verkauft.",
+      "options": [
+        "Vertrieb",
+        "Einkauf",
+        "Jahrhundert",
+        "Kakao"
+      ],
+      "answerIndex": 0,
+      "hint": "der Vertrieb = отдел продаж."
+    },
+    {
+      "id": "s10",
+      "mode": "sniper",
+      "nodeIds": [
+        "einkauf",
+        "zutaten"
+      ],
+      "contextTag": "Контекст · S. 86",
+      "prompt": "Im ___ werden die Zutaten in Italien und Südamerika bestellt.",
+      "options": [
+        "Einkauf",
+        "Vertrieb",
+        "Marketing",
+        "Personal"
+      ],
+      "answerIndex": 0,
+      "hint": "der Einkauf = отдел закупок."
+    },
+    {
+      "id": "s11",
+      "mode": "sniper",
+      "nodeIds": [
+        "lagern",
+        "ware"
+      ],
+      "contextTag": "Контекст · S. 86",
+      "prompt": "Die fertige Ware wird im großen Lager ___.",
+      "options": [
+        "gelagert",
+        "geröstet",
+        "gepflückt",
+        "gegründet"
+      ],
+      "answerIndex": 0,
+      "hint": "lagern → Partizip II: gelagert (хранить на складе)."
+    },
+    {
+      "id": "s12",
+      "mode": "sniper",
+      "nodeIds": [
+        "unternehmen",
+        "taetig"
+      ],
+      "contextTag": "Контекст · S. 86",
+      "prompt": "Die Firma Rickel ist international ___.",
+      "options": [
+        "tätig",
+        "fest",
+        "fein",
+        "biologisch"
+      ],
+      "answerIndex": 0,
+      "hint": "international tätig sein = работать на международном рынке."
+    },
+    {
+      "id": "s13",
+      "mode": "sniper",
+      "nodeIds": [
+        "ansprechpartner",
+        "abteilung"
+      ],
+      "contextTag": "Контекст · S. 86",
+      "prompt": "Frau Asland ist Anas ___ für alle Fragen.",
+      "options": [
+        "Ansprechpartnerin",
+        "Lieferantin",
+        "Schulung",
+        "Webseite"
+      ],
+      "answerIndex": 0,
+      "hint": "die Ansprechpartnerin = контактное лицо / куратор."
+    },
+    {
+      "id": "s14",
+      "mode": "sniper",
+      "nodeIds": [
+        "betriebsgroesse"
+      ],
+      "contextTag": "Контекст · S. 86",
+      "prompt": "130 Mitarbeitende: Frau Rickel spricht über die ___.",
+      "options": [
+        "Betriebsgröße",
+        "Dienstreise",
+        "Webseite",
+        "Mailbox"
+      ],
+      "answerIndex": 0,
+      "hint": "die Betriebsgröße = размер предприятия."
+    },
+    {
+      "id": "s15",
+      "mode": "sniper",
+      "nodeIds": [
+        "familienunternehmen",
+        "gruenden"
+      ],
+      "contextTag": "Контекст · S. 86",
+      "prompt": "Die Fabrik gehört der Familie Rickel — sie ist ein ___.",
+      "options": [
+        "Familienunternehmen",
+        "Jahrhundert",
+        "Marketing",
+        "Personal"
+      ],
+      "answerIndex": 0,
+      "hint": "das Familienunternehmen = семейная компания."
+    },
+    {
+      "id": "s16",
+      "mode": "sniper",
+      "nodeIds": [
+        "dienstreise"
+      ],
+      "contextTag": "Контекст · S. 86",
+      "prompt": "Herr Rickel ist oft auf ___ bei Partnern im Ausland.",
+      "options": [
+        "Dienstreise",
+        "Schulung",
+        "Mailbox",
+        "Webseite"
+      ],
+      "answerIndex": 0,
+      "hint": "auf Dienstreise sein = быть в командировке."
+    },
+    {
+      "id": "s17",
+      "mode": "sniper",
+      "nodeIds": [
+        "personal",
+        "personalabteilung"
+      ],
+      "contextTag": "Контекст · S. 86",
+      "prompt": "Frau Heinrich liest Bewerbungen und stellt neues ___ ein.",
+      "options": [
+        "Personal",
+        "Marketing",
+        "Jahrhundert",
+        "Kakao"
+      ],
+      "answerIndex": 0,
+      "hint": "das Personal (Sg.) = сотрудники, штат."
+    },
+    {
+      "id": "s18",
+      "mode": "sniper",
+      "nodeIds": [
+        "zutaten",
+        "einkauf"
+      ],
+      "contextTag": "Контекст · S. 86",
+      "prompt": "Kakao, Nüsse und Zucker sind wichtige ___.",
+      "options": [
+        "Zutaten",
+        "Abteilungen",
+        "Schulungen",
+        "Dienstreisen"
+      ],
+      "answerIndex": 0,
+      "hint": "die Zutaten (Pl.) = ингредиенты."
+    },
+    {
+      "id": "s19",
+      "mode": "sniper",
+      "nodeIds": [
+        "bohne",
+        "kakaobohne"
+      ],
+      "contextTag": "Контекст · S. 87",
+      "prompt": "Zuerst werden die reifen ___ von den Bäumen gepflückt.",
+      "options": [
+        "Bohnen",
+        "Nüsse",
+        "Waren",
+        "Webseiten"
+      ],
+      "answerIndex": 0,
+      "hint": "die Bohne (-n) = боб (плод какао)."
+    },
+    {
+      "id": "s20",
+      "mode": "sniper",
+      "nodeIds": [
+        "pfluecken",
+        "kakaobohne"
+      ],
+      "contextTag": "Контекст · S. 87",
+      "prompt": "Die Kakaobohnen werden per Hand ___.",
+      "options": [
+        "gepflückt",
+        "gemodernisiert",
+        "begrüßt",
+        "verschickt"
+      ],
+      "answerIndex": 0,
+      "hint": "pflücken → Partizip II: gepflückt (собирать)."
+    },
+    {
+      "id": "s21",
+      "mode": "sniper",
+      "nodeIds": [
+        "transportieren",
+        "kakaobohne"
+      ],
+      "contextTag": "Контекст · S. 87",
+      "prompt": "Danach werden die Bohnen nach Kiel ___.",
+      "options": [
+        "transportiert",
+        "geröstet",
+        "gepflückt",
+        "gegründet"
+      ],
+      "answerIndex": 0,
+      "hint": "transportieren → transportiert (без ge-!)."
+    },
+    {
+      "id": "s22",
+      "mode": "sniper",
+      "nodeIds": [
+        "roesten",
+        "kakaobohne"
+      ],
+      "contextTag": "Контекст · S. 87",
+      "prompt": "Vor dem Verarbeiten werden die Bohnen heiß ___.",
+      "options": [
+        "geröstet",
+        "begrüßt",
+        "verkauft",
+        "entgegengenommen"
+      ],
+      "answerIndex": 0,
+      "hint": "rösten → Partizip II: geröstet (обжаривать)."
+    },
+    {
+      "id": "s23",
+      "mode": "sniper",
+      "nodeIds": [
+        "verschicken",
+        "ware"
+      ],
+      "contextTag": "Контекст · S. 89",
+      "prompt": "Heute müssen 300 Schachteln Pralinen ___ werden.",
+      "options": [
+        "verschickt",
+        "gepflückt",
+        "angebaut",
+        "getrocknet"
+      ],
+      "answerIndex": 0,
+      "hint": "verschicken → Partizip II: verschickt (без ge-!)."
+    },
+    {
+      "id": "s24",
+      "mode": "sniper",
+      "nodeIds": [
+        "begruessen",
+        "praktikant"
+      ],
+      "contextTag": "Контекст · S. 85",
+      "prompt": "Die Chefin ___ Ana freundlich am ersten Tag.",
+      "options": [
+        "begrüßt",
+        "verschickt",
+        "röstet",
+        "trocknet"
+      ],
+      "answerIndex": 0,
+      "hint": "begrüßen = приветствовать."
+    },
+    {
+      "id": "s25",
+      "mode": "sniper",
+      "nodeIds": [
+        "gruenden",
+        "existieren"
+      ],
+      "contextTag": "Контекст · S. 88",
+      "prompt": "Horst und Hermine Rickel haben die Fabrik 1964 ___.",
+      "options": [
+        "gegründet",
+        "geröstet",
+        "getrocknet",
+        "importiert"
+      ],
+      "answerIndex": 0,
+      "hint": "gründen → Partizip II: gegründet (основать)."
+    },
+    {
+      "id": "s26",
+      "mode": "sniper",
+      "nodeIds": [
+        "leiten",
+        "geschaeftsfuehrung"
+      ],
+      "contextTag": "Контекст · S. 88",
+      "prompt": "Heute wird das Unternehmen von dem Enkel ___.",
+      "options": [
+        "geleitet",
+        "gepflückt",
+        "getrocknet",
+        "angebaut"
+      ],
+      "answerIndex": 0,
+      "hint": "leiten → Partizip II: geleitet (руководить)."
+    },
+    {
+      "id": "s27",
+      "mode": "sniper",
+      "nodeIds": [
+        "modernisieren",
+        "jahrhundert"
+      ],
+      "contextTag": "Контекст · S. 88",
+      "prompt": "Die jungen Chefs haben die Maschinen komplett ___.",
+      "options": [
+        "modernisiert",
+        "gegründet",
+        "geröstet",
+        "gepflückt"
+      ],
+      "answerIndex": 0,
+      "hint": "modernisieren → modernisiert (без ge-!)."
+    },
+    {
+      "id": "s28",
+      "mode": "sniper",
+      "nodeIds": [
+        "fuehren",
+        "jahrhundert"
+      ],
+      "contextTag": "Контекст · S. 88",
+      "prompt": "Sie haben den Betrieb erfolgreich ins 21. Jahrhundert ___.",
+      "options": [
+        "geführt",
+        "verschickt",
+        "verwendet",
+        "begrüßt"
+      ],
+      "answerIndex": 0,
+      "hint": "führen → Partizip II: geführt (вести бизнес)."
+    },
+    {
+      "id": "s29",
+      "mode": "sniper",
+      "nodeIds": [
+        "fein",
+        "nuss"
+      ],
+      "contextTag": "Контекст · S. 88",
+      "prompt": "Rickel stellt ___ Schokoladen und Pralinen her.",
+      "options": [
+        "feine",
+        "feste",
+        "tätige",
+        "weltweite"
+      ],
+      "answerIndex": 0,
+      "hint": "fein = изысканный, тонкого вкуса."
+    },
+    {
+      "id": "s30",
+      "mode": "sniper",
+      "nodeIds": [
+        "weltweit",
+        "vertrieb"
+      ],
+      "contextTag": "Контекст · S. 88",
+      "prompt": "Die Pralinen von Rickel werden ___ verkauft.",
+      "options": [
+        "weltweit",
+        "biologisch",
+        "tätig",
+        "fest"
+      ],
+      "answerIndex": 0,
+      "hint": "weltweit = по всему миру."
+    },
+    {
+      "id": "s31",
+      "mode": "sniper",
+      "nodeIds": [
+        "verwenden",
+        "nuss"
+      ],
+      "contextTag": "Контекст · S. 88",
+      "prompt": "Wir ___ nur edle Nüsse aus Italien.",
+      "options": [
+        "verwenden",
+        "begrüßen",
+        "gründen",
+        "trocknen"
+      ],
+      "answerIndex": 0,
+      "hint": "verwenden = использовать, применять."
+    },
+    {
+      "id": "s32",
+      "mode": "sniper",
+      "nodeIds": [
+        "nuss",
+        "kakao"
+      ],
+      "contextTag": "Контекст · S. 88",
+      "prompt": "Edle ___ aus Italien machen die Pralinen besonders lecker.",
+      "options": [
+        "Nüsse",
+        "Bohnen",
+        "Schulungen",
+        "Mailboxen"
+      ],
+      "answerIndex": 0,
+      "hint": "die Nuss (¨e) — орех."
+    },
+    {
+      "id": "s33",
+      "mode": "sniper",
+      "nodeIds": [
+        "importieren",
+        "kakao"
+      ],
+      "contextTag": "Контекст · S. 88",
+      "prompt": "Der Kakao wird direkt aus Südamerika ___.",
+      "options": [
+        "importiert",
+        "verschickt",
+        "begrüßt",
+        "trocknet"
+      ],
+      "answerIndex": 0,
+      "hint": "importieren → importiert (ввозить)."
+    },
+    {
+      "id": "s34",
+      "mode": "sniper",
+      "nodeIds": [
+        "biologisch",
+        "anbauen"
+      ],
+      "contextTag": "Контекст · S. 88",
+      "prompt": "In Südamerika wird der Kakao ___ angebaut.",
+      "options": [
+        "biologisch",
+        "weltweit",
+        "fest",
+        "tätig"
+      ],
+      "answerIndex": 0,
+      "hint": "biologisch anbauen = выращивать органическим способом."
+    },
+    {
+      "id": "s35",
+      "mode": "sniper",
+      "nodeIds": [
+        "anbauen",
+        "kakao"
+      ],
+      "contextTag": "Контекст · S. 94",
+      "prompt": "Kakao und Bananen werden in Lateinamerika ___.",
+      "options": [
+        "angebaut",
+        "gegründet",
+        "verschickt",
+        "entgegengenommen"
+      ],
+      "answerIndex": 0,
+      "hint": "anbauen → Partizip II: angebaut."
+    },
+    {
+      "id": "s36",
+      "mode": "sniper",
+      "nodeIds": [
+        "existieren",
+        "webseite"
+      ],
+      "contextTag": "Контекст · S. 88",
+      "prompt": "Die Schokoladenfabrik ___ schon seit 1964.",
+      "options": [
+        "existiert",
+        "trocknet",
+        "röstet",
+        "schafft"
+      ],
+      "answerIndex": 0,
+      "hint": "existieren = существовать."
+    },
+    {
+      "id": "s37",
+      "mode": "sniper",
+      "nodeIds": [
+        "webseite"
+      ],
+      "contextTag": "Контекст · S. 88",
+      "prompt": "Auf der ___ finden Kunden den Online-Shop.",
+      "options": [
+        "Webseite",
+        "Dienstreise",
+        "Betriebsgröße",
+        "Mailbox"
+      ],
+      "answerIndex": 0,
+      "hint": "die Webseite (-n) = страница сайта."
+    },
+    {
+      "id": "s38",
+      "mode": "sniper",
+      "nodeIds": [
+        "kontrollieren",
+        "ware"
+      ],
+      "contextTag": "Контекст · S. 89",
+      "prompt": "Frau Mertens ist krank — wer ___ heute die Pralinen?",
+      "options": [
+        "kontrolliert",
+        "gründet",
+        "importiert",
+        "pflückt"
+      ],
+      "answerIndex": 0,
+      "hint": "kontrollieren = проверять качество."
+    },
+    {
+      "id": "s39",
+      "mode": "sniper",
+      "nodeIds": [
+        "lieferant",
+        "trocknen"
+      ],
+      "contextTag": "Контекст · S. 89",
+      "prompt": "Die Bohnen vom ___ sind zu feucht — wir müssen sie trocknen!",
+      "options": [
+        "Lieferanten",
+        "Praktikanten",
+        "Vertrieb",
+        "Marketing"
+      ],
+      "answerIndex": 0,
+      "hint": "der Lieferant (-en) — поставщик (n-Deklination!)."
+    },
+    {
+      "id": "s40",
+      "mode": "sniper",
+      "nodeIds": [
+        "schaffen",
+        "hinkriegen"
+      ],
+      "contextTag": "Контекст · S. 89",
+      "prompt": "Ich helfe beim Adressenschreiben — zusammen ___ wir das!",
+      "options": [
+        "schaffen",
+        "trocknen",
+        "pflücken",
+        "gründen"
+      ],
+      "answerIndex": 0,
+      "hint": "Das schaffen wir! = Мы с этим справимся!"
+    },
+    {
+      "id": "s41",
+      "mode": "sniper",
+      "nodeIds": [
+        "aufgabenverteilung"
+      ],
+      "contextTag": "Контекст · S. 90",
+      "prompt": "In der ___ steht genau, wer welche Aufgabe übernimmt.",
+      "options": [
+        "Aufgabenverteilung",
+        "Betriebsgröße",
+        "Webseite",
+        "Mailbox"
+      ],
+      "answerIndex": 0,
+      "hint": "die Aufgabenverteilung = распределение задач."
+    },
+    {
+      "id": "s42",
+      "mode": "sniper",
+      "nodeIds": [
+        "schulung"
+      ],
+      "contextTag": "Контекст · S. 91",
+      "prompt": "Randolf hat morgen eine ___ zur neuen Software.",
+      "options": [
+        "Schulung",
+        "Dienstreise",
+        "Kakaobohne",
+        "Nuss"
+      ],
+      "answerIndex": 0,
+      "hint": "die Schulung (-en) = обучение / тренинг."
+    },
+    {
+      "id": "s43",
+      "mode": "sniper",
+      "nodeIds": [
+        "entgegennehmen"
+      ],
+      "contextTag": "Контекст · S. 91",
+      "prompt": "Kann Martina heute die Lieferung im Lager ___?",
+      "options": [
+        "entgegennehmen",
+        "modernisieren",
+        "anbauen",
+        "rösten"
+      ],
+      "answerIndex": 0,
+      "hint": "eine Lieferung entgegennehmen = принять доставку."
+    },
+    {
+      "id": "s44",
+      "mode": "sniper",
+      "nodeIds": [
+        "mailbox"
+      ],
+      "contextTag": "Контекст · S. 91",
+      "prompt": "Du gehst nicht ran — bei dir läuft nur die ___.",
+      "options": [
+        "Mailbox",
+        "Schulung",
+        "Webseite",
+        "Bohne"
+      ],
+      "answerIndex": 0,
+      "hint": "die Mailbox = голосовая почта."
+    },
+    {
+      "id": "h01",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "lagern",
+        "ware"
+      ],
+      "contextTag": "Ловушка · Passiv (werden согласование)",
+      "tokens": [
+        "Die",
+        "Waren",
+        "wird",
+        "im",
+        "Lager",
+        "gelagert."
+      ],
+      "bugTokenIndex": 2,
+      "correction": "werden",
+      "hint": "die Waren (Pl.) требует множественной формы: werden … gelagert."
+    },
+    {
+      "id": "h02",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "herstellung",
+        "produktion"
+      ],
+      "contextTag": "Ловушка · Passiv (werden вместо sein)",
+      "tokens": [
+        "Die",
+        "Schokolade",
+        "ist",
+        "in",
+        "der",
+        "Produktion",
+        "hergestellt."
+      ],
+      "bugTokenIndex": 2,
+      "correction": "wird",
+      "hint": "Passiv Präsens (процесс) строится с werden: Die Schokolade wird … hergestellt."
+    },
+    {
+      "id": "h03",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "herstellung"
+      ],
+      "contextTag": "Ловушка · Passiv (Partizip II от herstellen)",
+      "tokens": [
+        "In",
+        "der",
+        "Fabrik",
+        "wird",
+        "Schokolade",
+        "geherstellt."
+      ],
+      "bugTokenIndex": 5,
+      "correction": "hergestellt.",
+      "hint": "herstellen — отделяемая приставка: -ge- встаёт внутрь → hergestellt."
+    },
+    {
+      "id": "h04",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "verschicken"
+      ],
+      "contextTag": "Ловушка · Partizip II (без ge- на ver-)",
+      "tokens": [
+        "Die",
+        "Pralinen",
+        "werden",
+        "heute",
+        "geverschickt."
+      ],
+      "bugTokenIndex": 4,
+      "correction": "verschickt.",
+      "hint": "У глаголов с неотделяемой приставкой ver- НЕТ ge-: verschickt."
+    },
+    {
+      "id": "h05",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "transportieren"
+      ],
+      "contextTag": "Ловушка · Partizip II (без ge- на -ieren)",
+      "tokens": [
+        "Die",
+        "Kakaobohnen",
+        "werden",
+        "nach",
+        "Kiel",
+        "getransportiert."
+      ],
+      "bugTokenIndex": 5,
+      "correction": "transportiert.",
+      "hint": "У глаголов на -ieren никогда НЕТ ge-: transportiert."
+    },
+    {
+      "id": "h06",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "importieren",
+        "kakao"
+      ],
+      "contextTag": "Ловушка · Partizip II (без ge- на -ieren)",
+      "tokens": [
+        "Der",
+        "Kakao",
+        "wird",
+        "aus",
+        "Südamerika",
+        "geimportiert."
+      ],
+      "bugTokenIndex": 5,
+      "correction": "importiert.",
+      "hint": "Глаголы на -ieren образуют Partizip II без ge-: importiert."
+    },
+    {
+      "id": "h07",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "modernisieren"
+      ],
+      "contextTag": "Ловушка · Partizip II (без ge- на -ieren)",
+      "tokens": [
+        "Die",
+        "Fabrik",
+        "wurde",
+        "komplett",
+        "gemodernisiert."
+      ],
+      "bugTokenIndex": 4,
+      "correction": "modernisiert.",
+      "hint": "Глаголы на -ieren без ge-: modernisiert."
+    },
+    {
+      "id": "h08",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "anbauen"
+      ],
+      "contextTag": "Ловушка · Partizip II (trennbar an-)",
+      "tokens": [
+        "Der",
+        "Kakao",
+        "wird",
+        "dort",
+        "biologisch",
+        "geanbaut."
+      ],
+      "bugTokenIndex": 5,
+      "correction": "angebaut.",
+      "hint": "anbauen (отделяемая): -ge- ставится между приставкой и корнем → angebaut."
+    },
+    {
+      "id": "h09",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "zurueckschicken"
+      ],
+      "contextTag": "Ловушка · Partizip II (trennbar zurück-)",
+      "tokens": [
+        "Die",
+        "Lieferung",
+        "wird",
+        "nicht",
+        "gezurückgeschickt."
+      ],
+      "bugTokenIndex": 4,
+      "correction": "zurückgeschickt.",
+      "hint": "У отделяемых глаголов ge- стоит внутри: zurückgeschickt."
+    },
+    {
+      "id": "h10",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "entgegennehmen"
+      ],
+      "contextTag": "Ловушка · Partizip II (trennbar entgegen-)",
+      "tokens": [
+        "Die",
+        "Ware",
+        "wird",
+        "von",
+        "Martina",
+        "entgegennimmt."
+      ],
+      "bugTokenIndex": 5,
+      "correction": "entgegengenommen.",
+      "hint": "В Passiv нужен Partizip II на конце: entgegengenommen."
+    },
+    {
+      "id": "h11",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "kontrollieren"
+      ],
+      "contextTag": "Ловушка · Passiv (werden согласование)",
+      "tokens": [
+        "Die",
+        "Lieferung",
+        "werden",
+        "von",
+        "Herrn",
+        "Rickel",
+        "kontrolliert."
+      ],
+      "bugTokenIndex": 2,
+      "correction": "wird",
+      "hint": "die Lieferung (Sg.) требует формы wird: wird … kontrolliert."
+    },
+    {
+      "id": "h12",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "trocknen"
+      ],
+      "contextTag": "Ловушка · Passiv (Partizip II от trocknen)",
+      "tokens": [
+        "Die",
+        "nassen",
+        "Bohnen",
+        "werden",
+        "sofort",
+        "trocknen."
+      ],
+      "bugTokenIndex": 5,
+      "correction": "getrocknet.",
+      "hint": "В Passiv на конце стоит Partizip II, а не инфинитив: getrocknet."
+    },
+    {
+      "id": "h13",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "roesten"
+      ],
+      "contextTag": "Ловушка · Passiv (werden + Partizip II)",
+      "tokens": [
+        "Die",
+        "Bohnen",
+        "haben",
+        "in",
+        "der",
+        "Fabrik",
+        "geröstet."
+      ],
+      "bugTokenIndex": 2,
+      "correction": "werden",
+      "hint": "Бобы сами ничего не жарят — нужен Passiv с werden: werden … geröstet."
+    },
+    {
+      "id": "h14",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "aufgabenverteilung"
+      ],
+      "contextTag": "Ловушка · Время: um (часы)",
+      "tokens": [
+        "Bitte",
+        "kommen",
+        "Sie",
+        "morgen",
+        "am",
+        "9:00",
+        "Uhr",
+        "in",
+        "die",
+        "Personalabteilung."
+      ],
+      "bugTokenIndex": 4,
+      "correction": "um",
+      "hint": "С точным временем (часами) всегда используется предлог um: um 9:00 Uhr."
+    },
+    {
+      "id": "h15",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "aufgabenverteilung"
+      ],
+      "contextTag": "Ловушка · Время: am (день недели)",
+      "tokens": [
+        "Ana",
+        "bleibt",
+        "nur",
+        "diese",
+        "Woche.",
+        "Im",
+        "Montag",
+        "wechselt",
+        "sie",
+        "die",
+        "Abteilung."
+      ],
+      "bugTokenIndex": 5,
+      "correction": "Am",
+      "hint": "С днями недели всегда используется предлог am: Am Montag."
+    },
+    {
+      "id": "h16",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "aufgabenverteilung"
+      ],
+      "contextTag": "Ловушка · Время: im (месяц)",
+      "tokens": [
+        "Ich",
+        "habe",
+        "mich",
+        "am",
+        "Januar",
+        "für",
+        "das",
+        "Praktikum",
+        "beworben."
+      ],
+      "bugTokenIndex": 3,
+      "correction": "im",
+      "hint": "С месяцами и временами года всегда используется im: im Januar."
+    },
+    {
+      "id": "h17",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "aufgabenverteilung"
+      ],
+      "contextTag": "Ловушка · Время: seit vs vor",
+      "tokens": [
+        "Lisa",
+        "arbeitet",
+        "vor",
+        "einer",
+        "Woche",
+        "in",
+        "der",
+        "Schokoladenfabrik."
+      ],
+      "bugTokenIndex": 2,
+      "correction": "seit",
+      "hint": "Если действие длится ДО СИХ ПОР (Präsens), нужен seit: seit einer Woche."
+    },
+    {
+      "id": "h18",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "aufgabenverteilung"
+      ],
+      "contextTag": "Ловушка · Время: ab (с момента)",
+      "tokens": [
+        "Sie",
+        "können",
+        "jeden",
+        "Morgen",
+        "um",
+        "7",
+        "Uhr",
+        "bis",
+        "9",
+        "Uhr",
+        "kommen."
+      ],
+      "bugTokenIndex": 4,
+      "correction": "von",
+      "hint": "В связке «с … до …» для диапазона используется von … bis: von 7 Uhr bis 9 Uhr."
+    },
+    {
+      "id": "h19",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "aufgabenverteilung"
+      ],
+      "contextTag": "Ловушка · Время: nach + Dativ",
+      "tokens": [
+        "Nach",
+        "die",
+        "Mittagspause",
+        "geht",
+        "Ana",
+        "in",
+        "die",
+        "Produktion."
+      ],
+      "bugTokenIndex": 1,
+      "correction": "der",
+      "hint": "Предлог nach требует Dativ: nach der Mittagspause."
+    },
+    {
+      "id": "h20",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "unternehmen"
+      ],
+      "contextTag": "Ловушка · Артикль (das)",
+      "tokens": [
+        "Der",
+        "Unternehmen",
+        "hat",
+        "130",
+        "Mitarbeitende."
+      ],
+      "bugTokenIndex": 0,
+      "correction": "Das",
+      "hint": "das Unternehmen среднего рода!"
+    },
+    {
+      "id": "h21",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "familienunternehmen"
+      ],
+      "contextTag": "Ловушка · Артикль (das)",
+      "tokens": [
+        "Rickel",
+        "ist",
+        "eine",
+        "Familienunternehmen",
+        "aus",
+        "Kiel."
+      ],
+      "bugTokenIndex": 2,
+      "correction": "ein",
+      "hint": "das Familienunternehmen среднего рода → ein Familienunternehmen."
+    },
+    {
+      "id": "h22",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "marketing"
+      ],
+      "contextTag": "Ловушка · Артикль (das Marketing)",
+      "tokens": [
+        "Herr",
+        "Wolf",
+        "leitet",
+        "die",
+        "Marketing",
+        "in",
+        "unserer",
+        "Firma."
+      ],
+      "bugTokenIndex": 3,
+      "correction": "das",
+      "hint": "das Marketing среднего рода → das Marketing."
+    },
+    {
+      "id": "h23",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "vertrieb"
+      ],
+      "contextTag": "Ловушка · Артикль (der)",
+      "tokens": [
+        "In",
+        "der",
+        "Vertrieb",
+        "werden",
+        "die",
+        "Produkte",
+        "verkauft."
+      ],
+      "bugTokenIndex": 1,
+      "correction": "dem",
+      "hint": "der Vertrieb мужского рода → Dativ: in dem (im) Vertrieb."
+    },
+    {
+      "id": "h24",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "einkauf"
+      ],
+      "contextTag": "Ловушка · Артикль (der)",
+      "tokens": [
+        "Sie",
+        "wechselt",
+        "bald",
+        "in",
+        "die",
+        "Einkauf."
+      ],
+      "bugTokenIndex": 4,
+      "correction": "den",
+      "hint": "der Einkauf мужского рода → Akkusativ (куда?): in den Einkauf."
+    },
+    {
+      "id": "h25",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "personal"
+      ],
+      "contextTag": "Ловушка · Артикль (das)",
+      "tokens": [
+        "Unsere",
+        "Firma",
+        "sucht",
+        "dringend",
+        "neuen",
+        "Personal."
+      ],
+      "bugTokenIndex": 4,
+      "correction": "neues",
+      "hint": "das Personal среднего рода → neues Personal."
+    },
+    {
+      "id": "h26",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "jahrhundert"
+      ],
+      "contextTag": "Ловушка · Артикль (das)",
+      "tokens": [
+        "Sie",
+        "führen",
+        "die",
+        "Firma",
+        "in",
+        "den",
+        "21.",
+        "Jahrhundert."
+      ],
+      "bugTokenIndex": 5,
+      "correction": "das",
+      "hint": "das Jahrhundert среднего рода → ins (in das) 21. Jahrhundert."
+    },
+    {
+      "id": "h27",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "lieferant"
+      ],
+      "contextTag": "Ловушка · n-Deklination",
+      "tokens": [
+        "Ich",
+        "telefoniere",
+        "gerade",
+        "mit",
+        "dem",
+        "Lieferant."
+      ],
+      "bugTokenIndex": 5,
+      "correction": "Lieferanten.",
+      "hint": "Lieferant относится к n-Deklination → mit dem Lieferanten."
+    },
+    {
+      "id": "h28",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "praktikant"
+      ],
+      "contextTag": "Ловушка · n-Deklination",
+      "tokens": [
+        "Die",
+        "Chefin",
+        "hilft",
+        "dem",
+        "Praktikant",
+        "im",
+        "Lager."
+      ],
+      "bugTokenIndex": 4,
+      "correction": "Praktikanten",
+      "hint": "Praktikant относится к n-Deklination → dem Praktikanten."
+    },
+    {
+      "id": "h29",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "mailbox"
+      ],
+      "contextTag": "Ловушка · Артикль (die)",
+      "tokens": [
+        "Auf",
+        "deinem",
+        "Handy",
+        "geht",
+        "nur",
+        "der",
+        "Mailbox",
+        "an."
+      ],
+      "bugTokenIndex": 5,
+      "correction": "die",
+      "hint": "die Mailbox женского рода!"
+    },
+    {
+      "id": "h30",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "schulung"
+      ],
+      "contextTag": "Ловушка · Артикль (die -ung)",
+      "tokens": [
+        "Wir",
+        "haben",
+        "morgen",
+        "einen",
+        "Schulung",
+        "zur",
+        "Software."
+      ],
+      "bugTokenIndex": 3,
+      "correction": "eine",
+      "hint": "Слова на -ung всегда женского рода → eine Schulung."
+    },
+    {
+      "id": "h31",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "hinkriegen"
+      ],
+      "contextTag": "Ловушка · trennbar (hinkriegen)",
+      "tokens": [
+        "Keine",
+        "Sorge,",
+        "das",
+        "kriegen",
+        "wir",
+        "schon",
+        "ab!"
+      ],
+      "bugTokenIndex": 6,
+      "correction": "hin!",
+      "hint": "Устойчивая разговорная фраза: Das kriegen wir schon hin!"
+    },
+    {
+      "id": "h32",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "begruessen"
+      ],
+      "contextTag": "Ловушка · Partizip II (без ge- на be-)",
+      "tokens": [
+        "Die",
+        "neue",
+        "Praktikantin",
+        "wird",
+        "vom",
+        "Team",
+        "gebegrüßt."
+      ],
+      "bugTokenIndex": 6,
+      "correction": "begrüßt.",
+      "hint": "У глаголов с неотделяемой приставкой be- НЕТ ge-: begrüßt."
+    }
+  ],
+  "boss": {
+    "title": "Неделя практики на фабрике Rickel",
+    "subtitle": "4 сцены · 12 решений: экскурсия по отделам, производство шоколада, три ЧП и голосовая почта",
+    "victoryTitle": "Практика на фабрике Rickel пройдена!",
+    "victorySummary": "Вы отлично ориентируетесь в отделах предприятия, Passiv Präsens, предлогах времени и рабочих поручениях — вся лексика 4-й главы освоена!",
+    "scenes": [
+      {
+        "id": "sc1",
+        "title": "Сцена 1 · Знакомство с фабрикой Rickel",
+        "setting": "Вход на шоколадную фабрику в Киле · утро понедельника",
+        "steps": [
+          {
+            "id": "boss4_01",
+            "speaker": "Фрау Рикель",
+            "prompt": "„Unser Betrieb gehört seit 1964 unserer Familie — wir sind ein ___.\"",
+            "options": [
+              "Familienunternehmen",
+              "Jahrhundert",
+              "Ansprechpartner",
+              "Personal"
+            ],
+            "answerIndex": 0,
+            "hint": "das Familienunternehmen (–) = семейное предприятие.",
+            "nodeIds": [
+              "familienunternehmen",
+              "unternehmen",
+              "gruenden"
+            ]
+          },
+          {
+            "id": "boss4_02",
+            "speaker": "Фрау Рикель",
+            "prompt": "„Frau Asland ist Ihre ___ — Sie können sie bei allen Fragen ansprechen.\"",
+            "options": [
+              "Ansprechpartnerin",
+              "Betriebsgröße",
+              "Dienstreise",
+              "Schulung"
+            ],
+            "answerIndex": 0,
+            "hint": "die Ansprechpartnerin (-nen) = контактное лицо / куратор.",
+            "nodeIds": [
+              "ansprechpartner",
+              "begruessen",
+              "praktikant"
+            ]
+          },
+          {
+            "id": "boss4_03",
+            "speaker": "Ана",
+            "prompt": "„Danke! Und wo unterschreibe ich meinen Vertrag? In der ___?\"",
+            "options": [
+              "Personalabteilung",
+              "Produktion",
+              "Mailbox",
+              "Webseite"
+            ],
+            "answerIndex": 0,
+            "hint": "die Personalabteilung = отдел кадров (там работает фрау Хайнрих).",
+            "nodeIds": [
+              "personalabteilung",
+              "personal",
+              "abteilung"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sc2",
+        "title": "Сцена 2 · От какао-бобов к пралине (Passiv)",
+        "setting": "Экскурсия по цехам · от сырья до упаковки",
+        "steps": [
+          {
+            "id": "boss4_04",
+            "speaker": "Фрау Асланд",
+            "prompt": "„In der Produktion ___ die Schokolade täglich frisch hergestellt.\"",
+            "options": [
+              "wird",
+              "werden",
+              "ist",
+              "hat"
+            ],
+            "answerIndex": 0,
+            "hint": "Passiv Präsens, ед. ч. (die Schokolade): wird … hergestellt.",
+            "nodeIds": [
+              "herstellung",
+              "produktion",
+              "kakao"
+            ]
+          },
+          {
+            "id": "boss4_05",
+            "speaker": "Фрау Асланд",
+            "prompt": "„Die Kakaobohnen werden zuerst gepflückt, transportiert und heiß ___.\"",
+            "options": [
+              "geröstet",
+              "gegründet",
+              "begrüßt",
+              "verschickt"
+            ],
+            "answerIndex": 0,
+            "hint": "rösten → Partizip II: geröstet (обжариваются).",
+            "nodeIds": [
+              "kakaobohne",
+              "bohne",
+              "pfluecken",
+              "transportieren",
+              "roesten"
+            ]
+          },
+          {
+            "id": "boss4_06",
+            "speaker": "Ана",
+            "prompt": "„Und die fertigen Pralinen werden im ___ weltweit verkauft, richtig?\"",
+            "options": [
+              "Vertrieb",
+              "Einkauf",
+              "Lager",
+              "Marketing"
+            ],
+            "answerIndex": 0,
+            "hint": "der Vertrieb = отдел продаж и работы с клиентами.",
+            "nodeIds": [
+              "vertrieb",
+              "weltweit",
+              "ware",
+              "verschicken"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sc3",
+        "title": "Сцена 3 · Три ЧП за одно утро!",
+        "setting": "Склад и кабинет логистики · 10:15",
+        "steps": [
+          {
+            "id": "boss4_07",
+            "speaker": "Коллега со склада",
+            "prompt": "„Frau Mertens ist krank. Wer kann heute die 300 Schachteln ___?\"",
+            "options": [
+              "kontrollieren",
+              "anbauen",
+              "pflücken",
+              "gründen"
+            ],
+            "answerIndex": 0,
+            "hint": "kontrollieren = проверить качество перед отправкой.",
+            "nodeIds": [
+              "kontrollieren",
+              "ware"
+            ]
+          },
+          {
+            "id": "boss4_08",
+            "speaker": "Фрау Рикель",
+            "prompt": "„Oh je! Die Bohnen vom ___ sind nass. Wir brauchen eine Trockenmaschine!\"",
+            "options": [
+              "Lieferanten",
+              "Praktikanten",
+              "Vertrieb",
+              "Jahrhundert"
+            ],
+            "answerIndex": 0,
+            "hint": "der Lieferant (-en) — поставщик (n-Deklination: vom Lieferanten).",
+            "nodeIds": [
+              "lieferant",
+              "trocknen",
+              "zurueckschicken"
+            ]
+          },
+          {
+            "id": "boss4_09",
+            "speaker": "Херр Сарновски",
+            "prompt": "„Der Drucker streikt, aber keine Sorge: Das ___ wir schon hin!\"",
+            "options": [
+              "kriegen",
+              "lagern",
+              "werben",
+              "leiten"
+            ],
+            "answerIndex": 0,
+            "hint": "Das kriegen wir schon hin! = Мы с этим точно справимся!",
+            "nodeIds": [
+              "hinkriegen",
+              "schaffen"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sc4",
+        "title": "Сцена 4 · Задачи, сроки и автоответчик",
+        "setting": "Пятница · планирование следующей недели",
+        "steps": [
+          {
+            "id": "boss4_10",
+            "speaker": "Фрау Хайнрих",
+            "prompt": "„Kommen Sie bitte morgen ___ 9:00 Uhr wegen der Aufgabenverteilung.\"",
+            "options": [
+              "um",
+              "am",
+              "im",
+              "seit"
+            ],
+            "answerIndex": 0,
+            "hint": "С точным временем на часах всегда используется предлог um.",
+            "nodeIds": [
+              "aufgabenverteilung",
+              "fest",
+              "sich_wohlfuehlen"
+            ]
+          },
+          {
+            "id": "boss4_11",
+            "speaker": "Рандольф → Тобиас",
+            "prompt": "„Du hast vergessen: Morgen haben wir die ___ zur neuen Software!\"",
+            "options": [
+              "Schulung",
+              "Dienstreise",
+              "Webseite",
+              "Nuss"
+            ],
+            "answerIndex": 0,
+            "hint": "die Schulung (-en) = корпоративное обучение / тренинг.",
+            "nodeIds": [
+              "schulung",
+              "entgegennehmen"
+            ]
+          },
+          {
+            "id": "boss4_12",
+            "speaker": "Раду → Мартина",
+            "prompt": "„Hallo Martina, bei deinem Handy geht nur die ___ an. Ruf bitte zurück!\"",
+            "options": [
+              "Mailbox",
+              "Zutaten",
+              "Betriebsgröße",
+              "Herstellung"
+            ],
+            "answerIndex": 0,
+            "hint": "die Mailbox = автоответчик / голосовая почта.",
+            "nodeIds": [
+              "mailbox",
+              "dienstreise"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

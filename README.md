@@ -6,6 +6,7 @@
 - **Глава 1 (`Neu am Arbeitsplatz`)** — все 72 слова со стр. 22 (*Lernwortschatz*), 6 биомов, 120 связей в графе, 114 заданий (*Конструктор слов*, *Контекстный снайпер*, *Поиск бага*) и 4-сценовый босс-рейд *«Первый день в SPARPUNKTE»*.
 - **Глава 2 (`Arbeitsverhältnisse`)** — все 89 слов со стр. 46 (*Lernwortschatz*), 7 биомов, 144 связи в графе, 140 заданий (*weil*, *Perfekt haben/sein*, *lassen + Infinitiv*, *Modalverben*) и 4-сценовый босс-рейд *«Субботняя смена в HAAR UND MEHR»*.
 - **Глава 3 (`Rechte und Pflichten`)** — все 73 слова со стр. 74 (*Lernwortschatz*), 7 биомов, 129 связей в графе, 124 задания (*müssen / dürfen / nicht dürfen*, *Nebensatz mit wenn*, управление предлогов) и 4-сценовый босс-рейд *«Первая неделя в Spedition Große GmbH»*.
+- **Глава 4 (`Einen Betrieb kennenlernen`)** — все 55 слов со стр. 98 (*Lernwortschatz*), 6 биомов, 102 связи в графе, 112 заданий (*Passiv Präsens*, *Temporale Präpositionen*, управление и род существительных) и 4-сценовый босс-рейд *«Неделя практики на фабрике Rickel»*.
 - **Дорожная карта кампании** (`data/campaign.json`) на все 8 глав учебника с переключением между готовыми главами через кнопку **Главы 1–8** (прогресс каждой главы хранится независимо).
 - **Local-First PWA** (`index.html`, `manifest.webmanifest`, `sw.js`, `src/`): работает офлайн, сохраняет прогресс изолированно в браузере каждого пользователя (IndexedDB с фолбэком на `localStorage`), поддерживает светлую/тёмную тему, Web Audio, немецкий TTS и перенос прогресса через **Экспорт / Импорт JSON** во вкладке **Словарь**.
 
@@ -17,7 +18,7 @@ npm run validate
 # Юнит-тесты движка подбора, мягкого затухания и импорта/экспорта JSON
 npm test
 
-# Сборка автономного однофайлового HTML (dist/wortnetz_kapitel_3.html)
+# Сборка автономного однофайлового HTML (dist/wortnetz_kapitel_4.html)
 npm run build:artifact
 ```
 

@@ -13,7 +13,7 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, "..");
 
-const targetChapter = process.argv[2] || "kap_03";
+const targetChapter = process.argv[2] || "kap_04";
 const campaign = JSON.parse(fs.readFileSync(path.join(root, "data/campaign.json"), "utf8"));
 const chMeta = campaign.chapters.find((c) => c.id === targetChapter);
 if (!chMeta || !chMeta.file) {
