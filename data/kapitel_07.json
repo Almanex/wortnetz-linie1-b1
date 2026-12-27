@@ -1,0 +1,3987 @@
+{
+  "id": "kap_07",
+  "number": 7,
+  "titleDe": "7. Service",
+  "titleRu": "Сервис и клиенты",
+  "book": "Linie 1 Beruf B1",
+  "sections": [
+    {
+      "id": "s1",
+      "shortTitle": "1. Персонал",
+      "titleRu": "1. Персонал отеля",
+      "titleDe": "Hotelpersonal",
+      "colorKey": "chart-1"
+    },
+    {
+      "id": "s2",
+      "shortTitle": "2. Ресепшен",
+      "titleRu": "2. На ресепшене",
+      "titleDe": "An der Rezeption",
+      "colorKey": "chart-2"
+    },
+    {
+      "id": "s3",
+      "shortTitle": "3. Ночная смена",
+      "titleRu": "3. Ночью многое произошло",
+      "titleDe": "Heute Nacht ist viel passiert.",
+      "colorKey": "chart-3"
+    },
+    {
+      "id": "s4",
+      "shortTitle": "4. Отзывы",
+      "titleRu": "4. Отзывы клиентов так важны!",
+      "titleDe": "Kundenbewertungen sind so wichtig!",
+      "colorKey": "chart-4"
+    },
+    {
+      "id": "s5",
+      "shortTitle": "5. Пылесос",
+      "titleRu": "5. Пылесос и описание товара",
+      "titleDe": "Der Staubsauger",
+      "colorKey": "chart-5"
+    },
+    {
+      "id": "s6",
+      "shortTitle": "6. Жалоба гостя",
+      "titleRu": "6. Гость жалуется",
+      "titleDe": "Ein Gast beschwert sich.",
+      "colorKey": "chart-6"
+    },
+    {
+      "id": "s7",
+      "shortTitle": "7. Ответ гостю",
+      "titleRu": "7. Хасан пишет господину Лангеру",
+      "titleDe": "Hasan schreibt an Herrn Langer.",
+      "colorKey": "chart-7"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "hotelmanager",
+      "lemma": "Hotelmanager / Hotelmanagerin",
+      "article": "der/die",
+      "plural": "– / -nen",
+      "pos": "noun",
+      "ru": "управляющий отелем, директор отеля",
+      "section": "s1",
+      "root": "hotel",
+      "example": "Der Hotelmanager ist im Hotel der Chef und trifft wichtige Entscheidungen.",
+      "exampleRu": "Управляющий отелем — руководитель в отеле и принимает важные решения.",
+      "starter": true
+    },
+    {
+      "id": "housekeeping",
+      "lemma": "Housekeeping",
+      "article": "das",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "служба уборки номеров (хаускипинг)",
+      "section": "s1",
+      "root": "sauber",
+      "example": "Die Mitarbeiterinnen im Housekeeping sind für die Reinigung der Zimmer zuständig.",
+      "exampleRu": "Сотрудницы службы уборки отвечают за уборку номеров.",
+      "starter": false
+    },
+    {
+      "id": "kuechenhelfer",
+      "lemma": "Küchenhelfer / Küchenhelferin",
+      "article": "der/die",
+      "plural": "– / -nen",
+      "pos": "noun",
+      "ru": "помощник на кухне",
+      "section": "s1",
+      "root": "kueche",
+      "example": "Der Küchenhelfer sorgt für die Sauberkeit in der Küche.",
+      "exampleRu": "Помощник на кухне следит за чистотой на кухне.",
+      "starter": false
+    },
+    {
+      "id": "rezeptionist",
+      "lemma": "Rezeptionist / Rezeptionistin",
+      "article": "der/die",
+      "plural": "-en / -nen",
+      "pos": "noun",
+      "ru": "администратор на ресепшене",
+      "section": "s1",
+      "root": "hotel",
+      "example": "Der Rezeptionist begrüßt die Gäste und hat viel Kontakt zu ihnen.",
+      "exampleRu": "Администратор на ресепшене приветствует гостей и много с ними общается.",
+      "starter": false
+    },
+    {
+      "id": "fruehstuecksservice",
+      "lemma": "Frühstücksservice",
+      "article": "der",
+      "plural": "-s",
+      "pos": "noun",
+      "ru": "служба завтраков",
+      "section": "s1",
+      "root": "service",
+      "example": "Die Mitarbeiterin im Frühstücksservice kümmert sich um das Buffet.",
+      "exampleRu": "Сотрудница службы завтраков заботится о завтраке (шведском столе).",
+      "starter": false
+    },
+    {
+      "id": "koch",
+      "lemma": "Koch / Köchin",
+      "article": "der/die",
+      "plural": "¨e / -nen",
+      "pos": "noun",
+      "ru": "повар",
+      "section": "s1",
+      "root": "kueche",
+      "example": "Die Köchin erstellt die Speisekarte und kocht für die Gäste.",
+      "exampleRu": "Повар составляет меню и готовит для гостей.",
+      "starter": false
+    },
+    {
+      "id": "nachtportier",
+      "lemma": "Nachtportier / Nachtportierin",
+      "article": "der/die",
+      "plural": "– / -nen",
+      "pos": "noun",
+      "ru": "ночной портье",
+      "section": "s1",
+      "root": "hotel",
+      "example": "Der Nachtportier ist für die Sicherheit im Hotel in der Nacht zuständig.",
+      "exampleRu": "Ночной портье отвечает за безопасность в отеле ночью.",
+      "starter": false
+    },
+    {
+      "id": "hausmeister",
+      "lemma": "Hausmeister / Hausmeisterin",
+      "article": "der/die",
+      "plural": "– / -nen",
+      "pos": "noun",
+      "ru": "управляющий хозяйством, техник (хаусмайстер)",
+      "section": "s1",
+      "root": "technik",
+      "example": "Der Hausmeister ist verantwortlich für alle Reparaturen im Hotel.",
+      "exampleRu": "Хаусмайстер отвечает за все ремонтные работы в отеле.",
+      "starter": false
+    },
+    {
+      "id": "verantwortlich_fuer",
+      "lemma": "verantwortlich für",
+      "article": null,
+      "plural": null,
+      "pos": "phrase",
+      "ru": "ответственный за (+ Akk.)",
+      "section": "s1",
+      "root": "pflicht",
+      "example": "Das Personal ist dafür verantwortlich, dass alle Zimmer sauber sind.",
+      "exampleRu": "Персонал отвечает за то, чтобы все номера были чистыми.",
+      "starter": false
+    },
+    {
+      "id": "zustaendig_fuer",
+      "lemma": "zuständig für",
+      "article": null,
+      "plural": null,
+      "pos": "phrase",
+      "ru": "компетентный / отвечающий за (+ Akk.)",
+      "section": "s1",
+      "root": "pflicht",
+      "example": "Wer ist im Hotel für die Reparatur der Dusche zuständig?",
+      "exampleRu": "Кто в отеле отвечает за ремонт душа?",
+      "starter": false
+    },
+    {
+      "id": "hintergrund",
+      "lemma": "Hintergrund (im Hintergrund arbeiten)",
+      "article": "der",
+      "plural": "¨e",
+      "pos": "noun",
+      "ru": "задний план (работать «в тени», без контакта с гостями)",
+      "section": "s1",
+      "root": "hotel",
+      "example": "Viele Mitarbeitende in der Küche und im Housekeeping arbeiten im Hintergrund.",
+      "exampleRu": "Многие сотрудники кухни и службы уборки работают за кулисами (без прямого контакта с гостями).",
+      "starter": false
+    },
+    {
+      "id": "nah",
+      "lemma": "nah",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "близкий, близко",
+      "section": "s2",
+      "root": "lage",
+      "example": "Das Zimmer mit Balkon liegt leider sehr nah beim Parkplatz.",
+      "exampleRu": "Номер с балконом, к сожалению, расположен очень близко к парковке.",
+      "starter": false
+    },
+    {
+      "id": "anlage",
+      "lemma": "Anlage",
+      "article": "die",
+      "plural": "-n",
+      "pos": "noun",
+      "ru": "установка, система, аппаратура",
+      "section": "s2",
+      "root": "technik",
+      "example": "Im Partykeller des Hotels gibt es eine moderne Musik-Anlage.",
+      "exampleRu": "В зале для вечеринок отеля есть современная музыкальная аппаратура.",
+      "starter": false
+    },
+    {
+      "id": "karaoke_anlage",
+      "lemma": "Karaoke-Anlage",
+      "article": "die",
+      "plural": "-n",
+      "pos": "noun",
+      "ru": "караоке-система",
+      "section": "s2",
+      "root": "technik",
+      "example": "Im Partykeller gibt es eine Karaoke-Anlage für die Geburtstagsfeier.",
+      "exampleRu": "В зале для вечеринок есть караоке-система для дня рождения.",
+      "starter": false
+    },
+    {
+      "id": "badewanne",
+      "lemma": "Badewanne",
+      "article": "die",
+      "plural": "-n",
+      "pos": "noun",
+      "ru": "ванна",
+      "section": "s2",
+      "root": "bad",
+      "example": "Für mich ist im Hotel eine große Badewanne besonders wichtig.",
+      "exampleRu": "Для меня в отеле особенно важна большая ванна.",
+      "starter": true
+    },
+    {
+      "id": "kinderbett",
+      "lemma": "Kinderbett",
+      "article": "das",
+      "plural": "-en",
+      "pos": "noun",
+      "ru": "детская кроватка",
+      "section": "s3",
+      "root": "bett",
+      "example": "Die Frau aus Zimmer 207, die ein Kinderbett bestellt hat, hat angerufen.",
+      "exampleRu": "Женщина из номера 207, которая заказала детскую кроватку, звонила.",
+      "starter": false
+    },
+    {
+      "id": "decke",
+      "lemma": "Decke",
+      "article": "die",
+      "plural": "-n",
+      "pos": "noun",
+      "ru": "одеяло, плед",
+      "section": "s3",
+      "root": "bett",
+      "example": "Das Kinderbett ist okay, aber der Gast braucht noch eine warme Decke.",
+      "exampleRu": "Детская кроватка в порядке, но гостье нужно ещё тёплое одеяло.",
+      "starter": false
+    },
+    {
+      "id": "schlafanzug",
+      "lemma": "Schlafanzug",
+      "article": "der",
+      "plural": "¨e",
+      "pos": "noun",
+      "ru": "пижама",
+      "section": "s3",
+      "root": "nacht",
+      "example": "Herr Baumgart ist der Gast, der seinen Schlafanzug vergessen hat.",
+      "exampleRu": "Господин Баумгарт — тот гость, который забыл свою пижаму.",
+      "starter": false
+    },
+    {
+      "id": "uebernehmen",
+      "lemma": "übernehmen",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "брать на себя (расходы, обязанности)",
+      "section": "s3",
+      "root": "kosten",
+      "example": "Der Gast möchte ein Paket bekommen und übernimmt die Versandgebühren.",
+      "exampleRu": "Гость хочет получить посылку и берёт на себя стоимость пересылки.",
+      "starter": false
+    },
+    {
+      "id": "versandgebuehr",
+      "lemma": "Versandgebühr",
+      "article": "die",
+      "plural": "-en",
+      "pos": "noun",
+      "ru": "стоимость пересылки / доставки",
+      "section": "s3",
+      "root": "kosten",
+      "example": "Herr Baumgart bezahlt die Versandgebühren für das Paket selbst.",
+      "exampleRu": "Господин Баумгарт сам оплачивает стоимость пересылки посылки.",
+      "starter": false
+    },
+    {
+      "id": "ehepaar",
+      "lemma": "Ehepaar",
+      "article": "das",
+      "plural": "-e",
+      "pos": "noun",
+      "ru": "супружеская пара",
+      "section": "s3",
+      "root": "gast",
+      "example": "Das Ehepaar, das heute Nacht angereist ist, möchte nicht gestört werden.",
+      "exampleRu": "Супружеская пара, которая приехала сегодня ночью, просит не беспокоить.",
+      "starter": false
+    },
+    {
+      "id": "anreisen",
+      "lemma": "anreisen",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "приезжать, прибывать (в отель)",
+      "section": "s3",
+      "root": "gast",
+      "example": "Die Frau, die so spät angereist ist, möchte heute nicht frühstücken.",
+      "exampleRu": "Женщина, которая приехала так поздно, сегодня не хочет завтракать.",
+      "starter": false
+    },
+    {
+      "id": "erst",
+      "lemma": "erst",
+      "article": null,
+      "plural": null,
+      "pos": "phrase",
+      "ru": "только (не раньше чем)",
+      "section": "s3",
+      "root": "nacht",
+      "example": "Die Kolleginnen können Zimmer 412 erst nach 12 Uhr aufräumen.",
+      "exampleRu": "Коллеги могут убрать номер 412 только после 12 часов.",
+      "starter": false
+    },
+    {
+      "id": "pyjama",
+      "lemma": "Pyjama",
+      "article": "der",
+      "plural": "-s",
+      "pos": "noun",
+      "ru": "пижама (синоним Schlafanzug)",
+      "section": "s3",
+      "root": "nacht",
+      "example": "Der Gast will seinen vergessenen Pyjama per Post geschickt bekommen.",
+      "exampleRu": "Гость хочет, чтобы ему прислали забытую пижаму по почте.",
+      "starter": false
+    },
+    {
+      "id": "kosten",
+      "lemma": "Kosten",
+      "article": "die",
+      "plural": "(Pl.)",
+      "pos": "noun",
+      "ru": "расходы, затраты (только Pl.)",
+      "section": "s3",
+      "root": "kosten",
+      "example": "Der Gast übernimmt alle Kosten für den Versand des Pakets.",
+      "exampleRu": "Гость берёт на себя все расходы на отправку посылки.",
+      "starter": false
+    },
+    {
+      "id": "betreten",
+      "lemma": "betreten",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "входить в (помещение, + Akk.)",
+      "section": "s3",
+      "root": "nacht",
+      "example": "Der Zimmerservice soll das Zimmer vor 12 Uhr nicht betreten.",
+      "exampleRu": "Служба уборки не должна заходить в номер до 12 часов.",
+      "starter": false
+    },
+    {
+      "id": "reservierung",
+      "lemma": "Reservierung",
+      "article": "die",
+      "plural": "-en",
+      "pos": "noun",
+      "ru": "бронирование, бронь",
+      "section": "s3",
+      "root": "hotel",
+      "example": "Der Kunde, der gestern gebucht hat, möchte seine Reservierung ändern.",
+      "exampleRu": "Клиент, который вчера забронировал номер, хочет изменить свою бронь.",
+      "starter": true
+    },
+    {
+      "id": "servieren",
+      "lemma": "servieren",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "подавать (еду, напитки), сервировать",
+      "section": "s3",
+      "root": "service",
+      "example": "Die Kolleginnen, die das Frühstück servieren, müssen sehr früh aufstehen.",
+      "exampleRu": "Коллеги, которые подают завтрак, должны вставать очень рано.",
+      "starter": false
+    },
+    {
+      "id": "bewertung",
+      "lemma": "Bewertung",
+      "article": "die",
+      "plural": "-en",
+      "pos": "noun",
+      "ru": "отзыв, оценка",
+      "section": "s4",
+      "root": "wert",
+      "example": "Kundenbewertungen im Internet sind für jedes Hotel sehr wichtig.",
+      "exampleRu": "Отзывы клиентов в интернете очень важны для любого отеля.",
+      "starter": true
+    },
+    {
+      "id": "stern",
+      "lemma": "Stern",
+      "article": "der",
+      "plural": "-e",
+      "pos": "noun",
+      "ru": "звезда (в рейтинге)",
+      "section": "s4",
+      "root": "wert",
+      "example": "Corinna war begeistert und hat dem Hotel fünf Sterne gegeben.",
+      "exampleRu": "Коринна была в восторге и поставила отелю пять звёзд.",
+      "starter": false
+    },
+    {
+      "id": "gemuetlich",
+      "lemma": "gemütlich",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "уютный",
+      "section": "s4",
+      "root": "zimmer",
+      "example": "Das Hotel ist sehr gemütlich und das Personal ist super freundlich.",
+      "exampleRu": "Отель очень уютный, а персонал супер дружелюбный.",
+      "starter": false
+    },
+    {
+      "id": "lage",
+      "lemma": "Lage",
+      "article": "die",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "расположение, местоположение",
+      "section": "s4",
+      "root": "lage",
+      "example": "Die Lage des Hotels ist zentral und trotzdem sehr ruhig.",
+      "exampleRu": "Расположение отеля центральное и при этом очень тихое.",
+      "starter": false
+    },
+    {
+      "id": "zentral",
+      "lemma": "zentral",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "центральный, в центре",
+      "section": "s4",
+      "root": "lage",
+      "example": "Viele Gäste buchen das Hotel, weil es so zentral liegt.",
+      "exampleRu": "Многие гости бронируют этот отель, потому что он расположен в центре.",
+      "starter": false
+    },
+    {
+      "id": "reichhaltig",
+      "lemma": "reichhaltig",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "обильный, богатый, разнообразный (о завтраке)",
+      "section": "s4",
+      "root": "service",
+      "example": "Sehr gut ist, dass das Frühstück sehr reichhaltig und gesund ist.",
+      "exampleRu": "Очень хорошо, что завтрак очень обильный и полезный.",
+      "starter": false
+    },
+    {
+      "id": "pluspunkt",
+      "lemma": "Pluspunkt",
+      "article": "der",
+      "plural": "-e",
+      "pos": "noun",
+      "ru": "плюс, достоинство",
+      "section": "s4",
+      "root": "punkt",
+      "example": "Ein Pluspunkt für das schöne, große Badezimmer!",
+      "exampleRu": "Большой плюс за красивую, просторную ванную комнату!",
+      "starter": false
+    },
+    {
+      "id": "enttaeuscht",
+      "lemma": "enttäuscht",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "разочарованный",
+      "section": "s4",
+      "root": "aerger",
+      "example": "Dieses Mal waren wir leider sehr enttäuscht — das Zimmer war schmutzig.",
+      "exampleRu": "В этот раз мы, к сожалению, были очень разочарованы — номер был грязным.",
+      "starter": false
+    },
+    {
+      "id": "boden",
+      "lemma": "Boden",
+      "article": "der",
+      "plural": "¨",
+      "pos": "noun",
+      "ru": "пол",
+      "section": "s4",
+      "root": "sauber",
+      "example": "Auf dem Boden im Zimmer waren noch Fussel und Hundehaare.",
+      "exampleRu": "На полу в номере оставались ворсинки и собачья шерсть.",
+      "starter": false
+    },
+    {
+      "id": "fussel",
+      "lemma": "Fussel",
+      "article": "der",
+      "plural": "–",
+      "pos": "noun",
+      "ru": "ворсинка, пушинка, мелкий мусор",
+      "section": "s4",
+      "root": "sauber",
+      "example": "Der alte Staubsauger hat die Fussel auf dem Teppich nicht aufgesaugt.",
+      "exampleRu": "Старый пылесос не собрал ворсинки с ковра.",
+      "starter": false
+    },
+    {
+      "id": "hundehaare",
+      "lemma": "Hundehaare",
+      "article": "die",
+      "plural": "(Pl.)",
+      "pos": "noun",
+      "ru": "собачья шерсть (Pl.)",
+      "section": "s4",
+      "root": "sauber",
+      "example": "Rita hat sich beschwert, dass Hundehaare auf dem Boden waren.",
+      "exampleRu": "Рита пожаловалась, что на полу была собачья шерсть.",
+      "starter": false
+    },
+    {
+      "id": "echt",
+      "lemma": "echt",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "настоящий; действительно, реально (разг.)",
+      "section": "s4",
+      "root": "wert",
+      "example": "Mir hat das modern eingerichtete Zimmer echt gut gefallen.",
+      "exampleRu": "Мне действительно очень понравился современно обставленный номер.",
+      "starter": false
+    },
+    {
+      "id": "eingerichtet",
+      "lemma": "eingerichtet",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "обставленный, оборудованный (мебелью)",
+      "section": "s4",
+      "root": "zimmer",
+      "example": "Das Zimmer ist sehr schön und modern eingerichtet.",
+      "exampleRu": "Номер очень красиво и современно обставлен.",
+      "starter": false
+    },
+    {
+      "id": "babybett",
+      "lemma": "Babybett",
+      "article": "das",
+      "plural": "-en",
+      "pos": "noun",
+      "ru": "кроватка для младенца",
+      "section": "s4",
+      "root": "bett",
+      "example": "Rolf und Gül haben ein Babybett dazu gebucht.",
+      "exampleRu": "Рольф и Гюль дополнительно забронировали кроватку для младенца.",
+      "starter": false
+    },
+    {
+      "id": "minuspunkt",
+      "lemma": "Minuspunkt",
+      "article": "der",
+      "plural": "-e",
+      "pos": "noun",
+      "ru": "минус, недостаток",
+      "section": "s4",
+      "root": "punkt",
+      "example": "Ein Minuspunkt für das etwas einfache Frühstück.",
+      "exampleRu": "Минус за несколько простой завтрак.",
+      "starter": false
+    },
+    {
+      "id": "bewerten",
+      "lemma": "bewerten",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "оценивать, оставлять отзыв",
+      "section": "s4",
+      "root": "wert",
+      "example": "Die Gäste haben das Frühstück leider schlecht bewertet.",
+      "exampleRu": "Гости, к сожалению, плохо оценили завтрак.",
+      "starter": false
+    },
+    {
+      "id": "lecker",
+      "lemma": "lecker",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "вкусный",
+      "section": "s4",
+      "root": "service",
+      "example": "Das Essen im Restaurant war sehr lecker, aber der Service war langsam.",
+      "exampleRu": "Еда в ресторане была очень вкусной, но обслуживание было медленным.",
+      "starter": false
+    },
+    {
+      "id": "staubsauger",
+      "lemma": "Staubsauger",
+      "article": "der",
+      "plural": "–",
+      "pos": "noun",
+      "ru": "пылесос",
+      "section": "s5",
+      "root": "sauber",
+      "example": "Mira hat versucht, den kaputten Staubsauger zu reparieren.",
+      "exampleRu": "Мира попыталась починить сломанный пылесос.",
+      "starter": true
+    },
+    {
+      "id": "dekorieren",
+      "lemma": "dekorieren",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "украшать, декорировать",
+      "section": "s5",
+      "root": "zimmer",
+      "example": "Für die Gäste haben wir den Frühstücksraum festlich dekoriert.",
+      "exampleRu": "Для гостей мы празднично украсили зал для завтраков.",
+      "starter": false
+    },
+    {
+      "id": "ausleihen",
+      "lemma": "ausleihen",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "брать / давать напрокат, одалживать",
+      "section": "s5",
+      "root": "technik",
+      "example": "Hasan schlägt vor, keinen Staubsauger auszuleihen, sondern einen neuen zu kaufen.",
+      "exampleRu": "Хасан предлагает не одалживать пылесос, а купить новый.",
+      "starter": false
+    },
+    {
+      "id": "kabel",
+      "lemma": "Kabel",
+      "article": "das",
+      "plural": "–",
+      "pos": "noun",
+      "ru": "кабель, шнур",
+      "section": "s5",
+      "root": "technik",
+      "example": "Besonders praktisch an dem neuen Staubsauger ist das lange Kabel.",
+      "exampleRu": "Особенно удобен в новом пылесосе длинный шнур.",
+      "starter": false
+    },
+    {
+      "id": "bestehen_aus",
+      "lemma": "bestehen aus",
+      "article": null,
+      "plural": null,
+      "pos": "phrase",
+      "ru": "состоять из (+ Dat.)",
+      "section": "s5",
+      "root": "technik",
+      "example": "Das Gehäuse des Staubsaugers besteht aus leichtem Kunststoff.",
+      "exampleRu": "Корпус пылесоса состоит из лёгкого пластика.",
+      "starter": false
+    },
+    {
+      "id": "schreiben",
+      "lemma": "Schreiben",
+      "article": "das",
+      "plural": "–",
+      "pos": "noun",
+      "ru": "письмо, официальное обращение",
+      "section": "s6",
+      "root": "brief",
+      "example": "Betreff: Mein Schreiben vom 18.4. — leider gab es noch keine Antwort.",
+      "exampleRu": "Тема: Моё письмо от 18.04 — к сожалению, ответа ещё не было.",
+      "starter": false
+    },
+    {
+      "id": "apartment",
+      "lemma": "Apartment",
+      "article": "das",
+      "plural": "-s",
+      "pos": "noun",
+      "ru": "апартаменты, номер-квартира",
+      "section": "s6",
+      "root": "zimmer",
+      "example": "Herr Langer wohnt seit drei Monaten im Hotel in Apartment 2B.",
+      "exampleRu": "Господин Лангер уже три месяца живёт в отеле в апартаментах 2B.",
+      "starter": true
+    },
+    {
+      "id": "aufmerksam",
+      "lemma": "aufmerksam",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "внимательный (auf etw. aufmerksam machen = обратить внимание на)",
+      "section": "s6",
+      "root": "brief",
+      "example": "Vor drei Wochen habe ich Sie auf ein Problem aufmerksam gemacht.",
+      "exampleRu": "Три недели назад я обратил ваше внимание на одну проблему.",
+      "starter": false
+    },
+    {
+      "id": "reagieren_auf",
+      "lemma": "reagieren auf",
+      "article": null,
+      "plural": null,
+      "pos": "phrase",
+      "ru": "реагировать на (+ Akk.)",
+      "section": "s6",
+      "root": "brief",
+      "example": "Leider haben Sie auf meine E-Mail weder reagiert noch etwas repariert.",
+      "exampleRu": "К сожалению, вы на моё письмо ни отреагировали, ни что-либо починили.",
+      "starter": false
+    },
+    {
+      "id": "schimmel",
+      "lemma": "Schimmel",
+      "article": "der",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "плесень",
+      "section": "s6",
+      "root": "bad",
+      "example": "In der Dusche ist schwarzer Schimmel, weil sie immer nass ist.",
+      "exampleRu": "В душе чёрная плесень, потому что там постоянно сыро.",
+      "starter": false
+    },
+    {
+      "id": "duschkopf",
+      "lemma": "Duschkopf",
+      "article": "der",
+      "plural": "¨e",
+      "pos": "noun",
+      "ru": "душевая лейка",
+      "section": "s6",
+      "root": "bad",
+      "example": "Der Duschkopf ist defekt und tropft den ganzen Tag.",
+      "exampleRu": "Душевая лейка неисправна и капает весь день.",
+      "starter": false
+    },
+    {
+      "id": "tropfen",
+      "lemma": "tropfen",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "капать, подтекать",
+      "section": "s6",
+      "root": "bad",
+      "example": "Weil der Duschkopf tropft, bleibt das Bad ständig nass.",
+      "exampleRu": "Из-за того что лейка капает, в ванной постоянно сыро.",
+      "starter": false
+    },
+    {
+      "id": "unangenehm",
+      "lemma": "unangenehm",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "неприятный",
+      "section": "s6",
+      "root": "un",
+      "example": "Schimmel im Badezimmer ist sehr unangenehm und stinkt.",
+      "exampleRu": "Плесень в ванной очень неприятна и воняет.",
+      "starter": false
+    },
+    {
+      "id": "ungesund",
+      "lemma": "ungesund",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "вредный для здоровья, нездоровый",
+      "section": "s6",
+      "root": "un",
+      "example": "Schwarzer Schimmel in der Dusche ist sehr ungesund.",
+      "exampleRu": "Чёрная плесень в душе очень вредна для здоровья.",
+      "starter": false
+    },
+    {
+      "id": "stinken",
+      "lemma": "stinken",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "вонять, плохо пахнуть",
+      "section": "s6",
+      "root": "bad",
+      "example": "Es stinkt im Bad — bitte entfernen Sie den Schimmel bis Sonntag!",
+      "exampleRu": "В ванной плохо пахнет — пожалуйста, удалите плесень до воскресенья!",
+      "starter": false
+    },
+    {
+      "id": "defekt",
+      "lemma": "defekt",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "неисправный, сломанный",
+      "section": "s6",
+      "root": "technik",
+      "example": "Der Duschkopf ist defekt, deshalb kommt der Hausmeister sofort.",
+      "exampleRu": "Душевая лейка неисправна, поэтому техник придёт немедленно.",
+      "starter": false
+    },
+    {
+      "id": "verschmutzt",
+      "lemma": "verschmutzt",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "загрязнённый, грязный",
+      "section": "s6",
+      "root": "sauber",
+      "example": "Das Fenster und der Boden waren stark verschmutzt.",
+      "exampleRu": "Окно и пол были сильно загрязнены.",
+      "starter": false
+    },
+    {
+      "id": "besprechen",
+      "lemma": "besprechen",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "обсуждать (+ Akk.)",
+      "section": "s6",
+      "root": "brief",
+      "example": "Bei Problemen bespreche ich alles zuerst mit einer guten Freundin.",
+      "exampleRu": "При проблемах я сначала всё обсуждаю с хорошей подругой.",
+      "starter": false
+    },
+    {
+      "id": "ignorieren",
+      "lemma": "ignorieren",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "игнорировать (+ Akk.)",
+      "section": "s6",
+      "root": "brief",
+      "example": "Ein gutes Hotel darf Beschwerden von Gästen niemals ignorieren.",
+      "exampleRu": "Хороший отель никогда не должен игнорировать жалобы гостей.",
+      "starter": false
+    },
+    {
+      "id": "erhalten",
+      "lemma": "erhalten",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "получать (офиц.)",
+      "section": "s7",
+      "root": "brief",
+      "example": "Der Grund dafür ist, dass wir Ihre Mail vom 18.4. nicht erhalten haben.",
+      "exampleRu": "Причина в том, что мы не получили ваше письмо от 18.04.",
+      "starter": false
+    },
+    {
+      "id": "aerger",
+      "lemma": "Ärger",
+      "article": "der",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "досада, недовольство, неприятности",
+      "section": "s7",
+      "root": "aerger",
+      "example": "Wir verstehen Ihren Ärger und schlagen Ihnen eine sofortige Lösung vor.",
+      "exampleRu": "Мы понимаем ваше недовольство и предлагаем вам немедленное решение.",
+      "starter": true
+    },
+    {
+      "id": "zur_verfuegung_stehen",
+      "lemma": "zur Verfügung stehen",
+      "article": null,
+      "plural": null,
+      "pos": "phrase",
+      "ru": "быть в распоряжении (для вопросов и помощи)",
+      "section": "s7",
+      "root": "service",
+      "example": "Für weitere Fragen stehen wir Ihnen jederzeit gerne zur Verfügung.",
+      "exampleRu": "По дальнейшим вопросам мы всегда рады быть в вашем распоряжении.",
+      "starter": false
+    }
+  ],
+  "edges": [
+    {
+      "source": "hotelmanager",
+      "target": "rezeptionist",
+      "type": "scene",
+      "label": "Команда отеля Aurora"
+    },
+    {
+      "source": "hotelmanager",
+      "target": "housekeeping",
+      "type": "scene",
+      "label": "Управление уборкой"
+    },
+    {
+      "source": "hotelmanager",
+      "target": "hausmeister",
+      "type": "scene",
+      "label": "Техническая служба"
+    },
+    {
+      "source": "hotelmanager",
+      "target": "verantwortlich_fuer",
+      "type": "collocation",
+      "label": "verantwortlich für das Hotel"
+    },
+    {
+      "source": "housekeeping",
+      "target": "zustaendig_fuer",
+      "type": "collocation",
+      "label": "zuständig für die Reinigung"
+    },
+    {
+      "source": "housekeeping",
+      "target": "hintergrund",
+      "type": "collocation",
+      "label": "im Hintergrund arbeiten"
+    },
+    {
+      "source": "kuechenhelfer",
+      "target": "koch",
+      "type": "root",
+      "label": "Кухня: Koch & Küchenhelfer"
+    },
+    {
+      "source": "kuechenhelfer",
+      "target": "hintergrund",
+      "type": "scene",
+      "label": "Работа на кухне без гостей"
+    },
+    {
+      "source": "koch",
+      "target": "fruehstuecksservice",
+      "type": "scene",
+      "label": "Завтрак и меню отеля"
+    },
+    {
+      "source": "rezeptionist",
+      "target": "nachtportier",
+      "type": "scene",
+      "label": "Дневная и ночная смена"
+    },
+    {
+      "source": "rezeptionist",
+      "target": "reservierung",
+      "type": "collocation",
+      "label": "Reservierung an der Rezeption"
+    },
+    {
+      "source": "fruehstuecksservice",
+      "target": "servieren",
+      "type": "collocation",
+      "label": "das Frühstück servieren"
+    },
+    {
+      "source": "nachtportier",
+      "target": "zustaendig_fuer",
+      "type": "collocation",
+      "label": "zuständig für die Sicherheit"
+    },
+    {
+      "source": "hausmeister",
+      "target": "verantwortlich_fuer",
+      "type": "collocation",
+      "label": "verantwortlich für Reparaturen"
+    },
+    {
+      "source": "verantwortlich_fuer",
+      "target": "zustaendig_fuer",
+      "type": "confusable",
+      "label": "Синонимы: verantwortlich / zuständig für"
+    },
+    {
+      "source": "badewanne",
+      "target": "nah",
+      "type": "scene",
+      "label": "Пожелания гостей к номеру"
+    },
+    {
+      "source": "badewanne",
+      "target": "duschkopf",
+      "type": "scene",
+      "label": "Ванная комната отеля"
+    },
+    {
+      "source": "nah",
+      "target": "lage",
+      "type": "collocation",
+      "label": "nah beim Parkplatz / Lage"
+    },
+    {
+      "source": "anlage",
+      "target": "karaoke_anlage",
+      "type": "root",
+      "label": "Anlage → Karaoke-Anlage"
+    },
+    {
+      "source": "karaoke_anlage",
+      "target": "badewanne",
+      "type": "scene",
+      "label": "Оснащение отеля"
+    },
+    {
+      "source": "anlage",
+      "target": "rezeptionist",
+      "type": "scene",
+      "label": "Диалог на ресепшене"
+    },
+    {
+      "source": "reservierung",
+      "target": "anreisen",
+      "type": "scene",
+      "label": "Бронь и заезд гостей"
+    },
+    {
+      "source": "reservierung",
+      "target": "ehepaar",
+      "type": "scene",
+      "label": "Ночные сообщения на ресепшене"
+    },
+    {
+      "source": "reservierung",
+      "target": "schlafanzug",
+      "type": "scene",
+      "label": "Забытая вещь после выезда"
+    },
+    {
+      "source": "rezeptionist",
+      "target": "uebernehmen",
+      "type": "scene",
+      "label": "Оформление посылки гостю"
+    },
+    {
+      "source": "kinderbett",
+      "target": "decke",
+      "type": "scene",
+      "label": "Номер 207: кроватка и одеяло"
+    },
+    {
+      "source": "kinderbett",
+      "target": "babybett",
+      "type": "root",
+      "label": "Kinderbett ↔ Babybett"
+    },
+    {
+      "source": "kinderbett",
+      "target": "housekeeping",
+      "type": "scene",
+      "label": "Передать просьбу в Housekeeping"
+    },
+    {
+      "source": "schlafanzug",
+      "target": "pyjama",
+      "type": "confusable",
+      "label": "Синонимы: Schlafanzug = Pyjama"
+    },
+    {
+      "source": "schlafanzug",
+      "target": "versandgebuehr",
+      "type": "scene",
+      "label": "Посылка господину Баумгарту"
+    },
+    {
+      "source": "uebernehmen",
+      "target": "versandgebuehr",
+      "type": "collocation",
+      "label": "die Versandgebühren übernehmen"
+    },
+    {
+      "source": "uebernehmen",
+      "target": "kosten",
+      "type": "collocation",
+      "label": "die Kosten übernehmen"
+    },
+    {
+      "source": "versandgebuehr",
+      "target": "kosten",
+      "type": "scene",
+      "label": "Расходы на отправку"
+    },
+    {
+      "source": "ehepaar",
+      "target": "anreisen",
+      "type": "collocation",
+      "label": "das Ehepaar ist angereist"
+    },
+    {
+      "source": "ehepaar",
+      "target": "erst",
+      "type": "scene",
+      "label": "Уборка только после 12:00"
+    },
+    {
+      "source": "erst",
+      "target": "betreten",
+      "type": "collocation",
+      "label": "erst nach 12 Uhr betreten"
+    },
+    {
+      "source": "pyjama",
+      "target": "uebernehmen",
+      "type": "scene",
+      "label": "Забытая вещь гостя"
+    },
+    {
+      "source": "betreten",
+      "target": "housekeeping",
+      "type": "scene",
+      "label": "Правило для горничных"
+    },
+    {
+      "source": "servieren",
+      "target": "reichhaltig",
+      "type": "scene",
+      "label": "Подача завтрака в отеле"
+    },
+    {
+      "source": "bewertung",
+      "target": "bewerten",
+      "type": "root",
+      "label": "die Bewertung ↔ bewerten"
+    },
+    {
+      "source": "bewertung",
+      "target": "stern",
+      "type": "collocation",
+      "label": "Sterne in der Bewertung vergeben"
+    },
+    {
+      "source": "bewertung",
+      "target": "pluspunkt",
+      "type": "scene",
+      "label": "Плюсы и минусы в отзыве"
+    },
+    {
+      "source": "bewertung",
+      "target": "minuspunkt",
+      "type": "scene",
+      "label": "Критика в отзыве"
+    },
+    {
+      "source": "pluspunkt",
+      "target": "minuspunkt",
+      "type": "confusable",
+      "label": "Антонимы: Pluspunkt ↔ Minuspunkt"
+    },
+    {
+      "source": "gemuetlich",
+      "target": "eingerichtet",
+      "type": "collocation",
+      "label": "gemütlich und modern eingerichtet"
+    },
+    {
+      "source": "gemuetlich",
+      "target": "lage",
+      "type": "scene",
+      "label": "Положительный отзыв Коринны"
+    },
+    {
+      "source": "lage",
+      "target": "zentral",
+      "type": "collocation",
+      "label": "die Lage ist zentral"
+    },
+    {
+      "source": "zentral",
+      "target": "pluspunkt",
+      "type": "scene",
+      "label": "Плюс за расположение в центре"
+    },
+    {
+      "source": "reichhaltig",
+      "target": "lecker",
+      "type": "collocation",
+      "label": "reichhaltiges, leckeres Frühstück"
+    },
+    {
+      "source": "reichhaltig",
+      "target": "pluspunkt",
+      "type": "scene",
+      "label": "Плюс за завтрак"
+    },
+    {
+      "source": "enttaeuscht",
+      "target": "minuspunkt",
+      "type": "scene",
+      "label": "Негативный отзыв Риты"
+    },
+    {
+      "source": "enttaeuscht",
+      "target": "boden",
+      "type": "scene",
+      "label": "Грязный пол в номере"
+    },
+    {
+      "source": "boden",
+      "target": "fussel",
+      "type": "collocation",
+      "label": "Fussel auf dem Boden"
+    },
+    {
+      "source": "boden",
+      "target": "hundehaare",
+      "type": "collocation",
+      "label": "Hundehaare auf dem Boden"
+    },
+    {
+      "source": "fussel",
+      "target": "hundehaare",
+      "type": "scene",
+      "label": "Жалоба на уборку"
+    },
+    {
+      "source": "echt",
+      "target": "eingerichtet",
+      "type": "collocation",
+      "label": "echt gut / modern eingerichtet"
+    },
+    {
+      "source": "echt",
+      "target": "gemuetlich",
+      "type": "collocation",
+      "label": "echt gemütlich"
+    },
+    {
+      "source": "babybett",
+      "target": "decke",
+      "type": "scene",
+      "label": "Отзыв Рольфа и Гюль"
+    },
+    {
+      "source": "bewerten",
+      "target": "stern",
+      "type": "collocation",
+      "label": "mit fünf Sternen bewerten"
+    },
+    {
+      "source": "lecker",
+      "target": "koch",
+      "type": "scene",
+      "label": "Вкусная еда от повара"
+    },
+    {
+      "source": "staubsauger",
+      "target": "fussel",
+      "type": "scene",
+      "label": "Пылесос плохо убирает ворсинки"
+    },
+    {
+      "source": "staubsauger",
+      "target": "hundehaare",
+      "type": "scene",
+      "label": "Уборка шерсти пылесосом"
+    },
+    {
+      "source": "staubsauger",
+      "target": "kabel",
+      "type": "collocation",
+      "label": "ein langes Kabel am Staubsauger"
+    },
+    {
+      "source": "staubsauger",
+      "target": "ausleihen",
+      "type": "collocation",
+      "label": "einen Staubsauger ausleihen"
+    },
+    {
+      "source": "staubsauger",
+      "target": "bestehen_aus",
+      "type": "collocation",
+      "label": "Описание товара: bestehen aus"
+    },
+    {
+      "source": "dekorieren",
+      "target": "housekeeping",
+      "type": "scene",
+      "label": "Оформление и уборка номеров"
+    },
+    {
+      "source": "dekorieren",
+      "target": "eingerichtet",
+      "type": "scene",
+      "label": "Интерьер номера"
+    },
+    {
+      "source": "ausleihen",
+      "target": "kabel",
+      "type": "scene",
+      "label": "Обсуждение нового пылесоса"
+    },
+    {
+      "source": "kabel",
+      "target": "bestehen_aus",
+      "type": "scene",
+      "label": "Характеристики техники"
+    },
+    {
+      "source": "apartment",
+      "target": "schreiben",
+      "type": "scene",
+      "label": "Письмо господина Лангера (2B)"
+    },
+    {
+      "source": "apartment",
+      "target": "schimmel",
+      "type": "scene",
+      "label": "Плесень в апартаментах 2B"
+    },
+    {
+      "source": "schreiben",
+      "target": "aufmerksam",
+      "type": "collocation",
+      "label": "im Schreiben aufmerksam machen"
+    },
+    {
+      "source": "schreiben",
+      "target": "erhalten",
+      "type": "collocation",
+      "label": "ein Schreiben erhalten"
+    },
+    {
+      "source": "aufmerksam",
+      "target": "reagieren_auf",
+      "type": "scene",
+      "label": "Обратил внимание, но нет реакции"
+    },
+    {
+      "source": "reagieren_auf",
+      "target": "ignorieren",
+      "type": "confusable",
+      "label": "Антонимы: reagieren auf ↔ ignorieren"
+    },
+    {
+      "source": "reagieren_auf",
+      "target": "besprechen",
+      "type": "scene",
+      "label": "Как действовать при проблеме"
+    },
+    {
+      "source": "schimmel",
+      "target": "duschkopf",
+      "type": "scene",
+      "label": "Сырость от капающей лейки"
+    },
+    {
+      "source": "schimmel",
+      "target": "unangenehm",
+      "type": "collocation",
+      "label": "Schimmel ist unangenehm"
+    },
+    {
+      "source": "schimmel",
+      "target": "ungesund",
+      "type": "collocation",
+      "label": "Schimmel ist ungesund"
+    },
+    {
+      "source": "schimmel",
+      "target": "stinken",
+      "type": "collocation",
+      "label": "Schimmel stinkt"
+    },
+    {
+      "source": "duschkopf",
+      "target": "tropfen",
+      "type": "collocation",
+      "label": "der Duschkopf tropft"
+    },
+    {
+      "source": "duschkopf",
+      "target": "defekt",
+      "type": "collocation",
+      "label": "der Duschkopf ist defekt"
+    },
+    {
+      "source": "tropfen",
+      "target": "defekt",
+      "type": "scene",
+      "label": "Поломка в душе"
+    },
+    {
+      "source": "unangenehm",
+      "target": "ungesund",
+      "type": "root",
+      "label": "Отрицательная приставка un-"
+    },
+    {
+      "source": "stinken",
+      "target": "verschmutzt",
+      "type": "scene",
+      "label": "Антисанитария в номере"
+    },
+    {
+      "source": "defekt",
+      "target": "verschmutzt",
+      "type": "confusable",
+      "label": "defekt (сломан) vs verschmutzt (грязный)"
+    },
+    {
+      "source": "defekt",
+      "target": "hausmeister",
+      "type": "scene",
+      "label": "Ремонт у хаусмайстера"
+    },
+    {
+      "source": "besprechen",
+      "target": "ignorieren",
+      "type": "scene",
+      "label": "Обсудить или проигнорировать?"
+    },
+    {
+      "source": "aerger",
+      "target": "erhalten",
+      "type": "scene",
+      "label": "Ответ Хасана господину Лангеру"
+    },
+    {
+      "source": "aerger",
+      "target": "zur_verfuegung_stehen",
+      "type": "scene",
+      "label": "Деловое письмо-извинение"
+    },
+    {
+      "source": "aerger",
+      "target": "enttaeuscht",
+      "type": "scene",
+      "label": "Понимание недовольства гостя"
+    },
+    {
+      "source": "erhalten",
+      "target": "zur_verfuegung_stehen",
+      "type": "collocation",
+      "label": "Деловой стиль переписки"
+    }
+  ],
+  "challenges": [
+    {
+      "id": "b01",
+      "mode": "builder",
+      "nodeIds": [
+        "hotelmanager"
+      ],
+      "contextTag": "Словообразование · S. 165",
+      "prompt": "Соберите слово «управляющий отелем»:",
+      "before": "Hotel",
+      "after": "",
+      "options": [
+        "manager",
+        "meister",
+        "helfer",
+        "portier"
+      ],
+      "answerIndex": 0,
+      "hint": "der Hotelmanager (–) / die Hotelmanagerin (-nen) = das Hotel + der Manager."
+    },
+    {
+      "id": "b02",
+      "mode": "builder",
+      "nodeIds": [
+        "kuechenhelfer"
+      ],
+      "contextTag": "Словообразование · S. 165",
+      "prompt": "Соберите слово «помощник на кухне»:",
+      "before": "Küchen",
+      "after": "",
+      "options": [
+        "helfer",
+        "meister",
+        "manager",
+        "service"
+      ],
+      "answerIndex": 0,
+      "hint": "der Küchenhelfer (–) = die Küche + n + der Helfer."
+    },
+    {
+      "id": "b03",
+      "mode": "builder",
+      "nodeIds": [
+        "fruehstuecksservice"
+      ],
+      "contextTag": "Словообразование · S. 165",
+      "prompt": "Соберите слово «служба завтраков»:",
+      "before": "Frühstücks",
+      "after": "",
+      "options": [
+        "service",
+        "anlage",
+        "gebühr",
+        "bewertung"
+      ],
+      "answerIndex": 0,
+      "hint": "der Frühstücksservice (-s) = das Frühstück + s + der Service."
+    },
+    {
+      "id": "b04",
+      "mode": "builder",
+      "nodeIds": [
+        "nachtportier"
+      ],
+      "contextTag": "Словообразование · S. 165",
+      "prompt": "Соберите слово «ночной портье»:",
+      "before": "Nacht",
+      "after": "",
+      "options": [
+        "portier",
+        "helfer",
+        "meister",
+        "manager"
+      ],
+      "answerIndex": 0,
+      "hint": "der Nachtportier (–) = die Nacht + der Portier."
+    },
+    {
+      "id": "b05",
+      "mode": "builder",
+      "nodeIds": [
+        "hausmeister"
+      ],
+      "contextTag": "Словообразование · S. 165",
+      "prompt": "Соберите слово «техник / управляющий хозяйством»:",
+      "before": "Haus",
+      "after": "",
+      "options": [
+        "meister",
+        "helfer",
+        "portier",
+        "grund"
+      ],
+      "answerIndex": 0,
+      "hint": "der Hausmeister (–) = das Haus + der Meister."
+    },
+    {
+      "id": "b06",
+      "mode": "builder",
+      "nodeIds": [
+        "hintergrund"
+      ],
+      "contextTag": "Словообразование · S. 165",
+      "prompt": "Соберите слово «задний план» (im … arbeiten):",
+      "before": "Hinter",
+      "after": "",
+      "options": [
+        "grund",
+        "punkt",
+        "boden",
+        "kopf"
+      ],
+      "answerIndex": 0,
+      "hint": "der Hintergrund (¨e) = hinter + der Grund (im Hintergrund arbeiten)."
+    },
+    {
+      "id": "b07",
+      "mode": "builder",
+      "nodeIds": [
+        "verantwortlich_fuer"
+      ],
+      "contextTag": "Словообразование · S. 165",
+      "prompt": "Соберите прилагательное «ответственный» (… für):",
+      "before": "verantwort",
+      "after": "",
+      "options": [
+        "lich",
+        "ig",
+        "voll",
+        "bar"
+      ],
+      "answerIndex": 0,
+      "hint": "verantwortlich für + Akk. = die Verantwortung → verantwortlich."
+    },
+    {
+      "id": "b08",
+      "mode": "builder",
+      "nodeIds": [
+        "zustaendig_fuer"
+      ],
+      "contextTag": "Словообразование · S. 165",
+      "prompt": "Соберите прилагательное «отвечающий за» (… für):",
+      "before": "zu",
+      "after": "ig",
+      "options": [
+        "ständ",
+        "gäng",
+        "halt",
+        "läss"
+      ],
+      "answerIndex": 0,
+      "hint": "zuständig für + Akk. = компетентный / отвечающий за что-то."
+    },
+    {
+      "id": "b09",
+      "mode": "builder",
+      "nodeIds": [
+        "karaoke_anlage",
+        "anlage"
+      ],
+      "contextTag": "Словообразование · S. 166",
+      "prompt": "Соберите слово «караоке-система»:",
+      "before": "Karaoke-",
+      "after": "",
+      "options": [
+        "Anlage",
+        "Wanne",
+        "Decke",
+        "Lage"
+      ],
+      "answerIndex": 0,
+      "hint": "die Karaoke-Anlage (-n) = Karaoke + die Anlage."
+    },
+    {
+      "id": "b10",
+      "mode": "builder",
+      "nodeIds": [
+        "badewanne"
+      ],
+      "contextTag": "Словообразование · S. 166",
+      "prompt": "Соберите слово «ванна»:",
+      "before": "Bade",
+      "after": "",
+      "options": [
+        "wanne",
+        "kopf",
+        "decke",
+        "bett"
+      ],
+      "answerIndex": 0,
+      "hint": "die Badewanne (-n) = baden + die Wanne."
+    },
+    {
+      "id": "b11",
+      "mode": "builder",
+      "nodeIds": [
+        "kinderbett"
+      ],
+      "contextTag": "Словообразование · S. 167",
+      "prompt": "Соберите слово «детская кроватка»:",
+      "before": "Kinder",
+      "after": "",
+      "options": [
+        "bett",
+        "decke",
+        "paar",
+        "haare"
+      ],
+      "answerIndex": 0,
+      "hint": "das Kinderbett (-en) = Kinder + das Bett."
+    },
+    {
+      "id": "b12",
+      "mode": "builder",
+      "nodeIds": [
+        "schlafanzug"
+      ],
+      "contextTag": "Словообразование · S. 167",
+      "prompt": "Соберите слово «пижама» (букв. костюм для сна):",
+      "before": "Schlaf",
+      "after": "",
+      "options": [
+        "anzug",
+        "decke",
+        "bett",
+        "kopf"
+      ],
+      "answerIndex": 0,
+      "hint": "der Schlafanzug (¨e) = der Schlaf + der Anzug."
+    },
+    {
+      "id": "b13",
+      "mode": "builder",
+      "nodeIds": [
+        "uebernehmen"
+      ],
+      "contextTag": "Словообразование · S. 167",
+      "prompt": "Соберите глагол «брать на себя (расходы)»:",
+      "before": "",
+      "after": "nehmen",
+      "options": [
+        "über",
+        "an",
+        "aus",
+        "be"
+      ],
+      "answerIndex": 0,
+      "hint": "übernehmen (неотделяемая приставка!) = брать на себя (die Kosten übernehmen)."
+    },
+    {
+      "id": "b14",
+      "mode": "builder",
+      "nodeIds": [
+        "versandgebuehr"
+      ],
+      "contextTag": "Словообразование · S. 167",
+      "prompt": "Соберите слово «стоимость пересылки»:",
+      "before": "Versand",
+      "after": "",
+      "options": [
+        "gebühr",
+        "kosten",
+        "punkt",
+        "lage"
+      ],
+      "answerIndex": 0,
+      "hint": "die Versandgebühr (-en) = der Versand + die Gebühr."
+    },
+    {
+      "id": "b15",
+      "mode": "builder",
+      "nodeIds": [
+        "ehepaar"
+      ],
+      "contextTag": "Словообразование · S. 167",
+      "prompt": "Соберите слово «супружеская пара»:",
+      "before": "Ehe",
+      "after": "",
+      "options": [
+        "paar",
+        "bett",
+        "gast",
+        "haus"
+      ],
+      "answerIndex": 0,
+      "hint": "das Ehepaar (-e) = die Ehe + das Paar."
+    },
+    {
+      "id": "b16",
+      "mode": "builder",
+      "nodeIds": [
+        "anreisen"
+      ],
+      "contextTag": "Словообразование · S. 167",
+      "prompt": "Соберите глагол «приезжать, прибывать (в отель)»:",
+      "before": "",
+      "after": "reisen",
+      "options": [
+        "an",
+        "be",
+        "ver",
+        "aus"
+      ],
+      "answerIndex": 0,
+      "hint": "anreisen (Perfekt с sein: ist angereist) = прибывать в отель."
+    },
+    {
+      "id": "b17",
+      "mode": "builder",
+      "nodeIds": [
+        "betreten"
+      ],
+      "contextTag": "Словообразование · S. 167",
+      "prompt": "Соберите глагол «входить в (комнату)»:",
+      "before": "",
+      "after": "treten",
+      "options": [
+        "be",
+        "an",
+        "aus",
+        "über"
+      ],
+      "answerIndex": 0,
+      "hint": "ein Zimmer betreten = входить в номер."
+    },
+    {
+      "id": "b18",
+      "mode": "builder",
+      "nodeIds": [
+        "reservierung"
+      ],
+      "contextTag": "Словообразование · S. 167",
+      "prompt": "Соберите существительное «бронирование»:",
+      "before": "Reservier",
+      "after": "",
+      "options": [
+        "ung",
+        "heit",
+        "keit",
+        "schaft"
+      ],
+      "answerIndex": 0,
+      "hint": "die Reservierung (-en) = reservieren + -ung (всегда die!)."
+    },
+    {
+      "id": "b19",
+      "mode": "builder",
+      "nodeIds": [
+        "bewertung",
+        "bewerten"
+      ],
+      "contextTag": "Словообразование · S. 168",
+      "prompt": "Соберите существительное «отзыв, оценка»:",
+      "before": "Bewert",
+      "after": "",
+      "options": [
+        "ung",
+        "heit",
+        "keit",
+        "schaft"
+      ],
+      "answerIndex": 0,
+      "hint": "die Bewertung (-en) = bewerten + -ung."
+    },
+    {
+      "id": "b20",
+      "mode": "builder",
+      "nodeIds": [
+        "gemuetlich"
+      ],
+      "contextTag": "Словообразование · S. 168",
+      "prompt": "Соберите прилагательное «уютный»:",
+      "before": "gemüt",
+      "after": "",
+      "options": [
+        "lich",
+        "ig",
+        "voll",
+        "bar"
+      ],
+      "answerIndex": 0,
+      "hint": "gemütlich = уютный (ein gemütliches Hotel)."
+    },
+    {
+      "id": "b21",
+      "mode": "builder",
+      "nodeIds": [
+        "reichhaltig"
+      ],
+      "contextTag": "Словообразование · S. 168",
+      "prompt": "Соберите слово «обильный, богатый (завтрак)»:",
+      "before": "reich",
+      "after": "",
+      "options": [
+        "haltig",
+        "lich",
+        "voll",
+        "orientiert"
+      ],
+      "answerIndex": 0,
+      "hint": "reichhaltig = reich + haltig (ein reichhaltiges Frühstück)."
+    },
+    {
+      "id": "b22",
+      "mode": "builder",
+      "nodeIds": [
+        "pluspunkt"
+      ],
+      "contextTag": "Словообразование · S. 168",
+      "prompt": "Соберите слово «плюс, достоинство»:",
+      "before": "Plus",
+      "after": "",
+      "options": [
+        "punkt",
+        "stern",
+        "grund",
+        "teil"
+      ],
+      "answerIndex": 0,
+      "hint": "der Pluspunkt (-e) = Plus + der Punkt."
+    },
+    {
+      "id": "b23",
+      "mode": "builder",
+      "nodeIds": [
+        "minuspunkt"
+      ],
+      "contextTag": "Словообразование · S. 168",
+      "prompt": "Соберите слово «минус, недостаток»:",
+      "before": "Minus",
+      "after": "",
+      "options": [
+        "punkt",
+        "stern",
+        "grund",
+        "teil"
+      ],
+      "answerIndex": 0,
+      "hint": "der Minuspunkt (-e) = Minus + der Punkt."
+    },
+    {
+      "id": "b24",
+      "mode": "builder",
+      "nodeIds": [
+        "hundehaare"
+      ],
+      "contextTag": "Словообразование · S. 168",
+      "prompt": "Соберите слово «собачья шерсть»:",
+      "before": "Hunde",
+      "after": "",
+      "options": [
+        "haare",
+        "fussel",
+        "decke",
+        "boden"
+      ],
+      "answerIndex": 0,
+      "hint": "die Hundehaare (Pl.) = der Hund + e + die Haare."
+    },
+    {
+      "id": "b25",
+      "mode": "builder",
+      "nodeIds": [
+        "babybett"
+      ],
+      "contextTag": "Словообразование · S. 168",
+      "prompt": "Соберите слово «кроватка для младенца»:",
+      "before": "Baby",
+      "after": "",
+      "options": [
+        "bett",
+        "decke",
+        "zimmer",
+        "bad"
+      ],
+      "answerIndex": 0,
+      "hint": "das Babybett (-en) = das Baby + das Bett."
+    },
+    {
+      "id": "b26",
+      "mode": "builder",
+      "nodeIds": [
+        "eingerichtet"
+      ],
+      "contextTag": "Словообразование · S. 168",
+      "prompt": "Соберите причастие «обставленный (мебелью)»:",
+      "before": "ein",
+      "after": "richtet",
+      "options": [
+        "ge",
+        "be",
+        "ver",
+        "zu"
+      ],
+      "answerIndex": 0,
+      "hint": "einrichten → eingerichtet (отделяемая приставка: ein + ge + richtet)."
+    },
+    {
+      "id": "b27",
+      "mode": "builder",
+      "nodeIds": [
+        "staubsauger"
+      ],
+      "contextTag": "Словообразование · S. 169",
+      "prompt": "Соберите слово «пылесос»:",
+      "before": "Staub",
+      "after": "",
+      "options": [
+        "sauger",
+        "fussel",
+        "kabel",
+        "kopf"
+      ],
+      "answerIndex": 0,
+      "hint": "der Staubsauger (–) = der Staub + saugen → Staubsauger."
+    },
+    {
+      "id": "b28",
+      "mode": "builder",
+      "nodeIds": [
+        "ausleihen"
+      ],
+      "contextTag": "Словообразование · S. 169",
+      "prompt": "Соберите глагол «брать напрокат, одалживать»:",
+      "before": "",
+      "after": "leihen",
+      "options": [
+        "aus",
+        "be",
+        "ver",
+        "über"
+      ],
+      "answerIndex": 0,
+      "hint": "ausleihen (отделяемая приставка → Infinitiv mit zu: auszuleihen!)."
+    },
+    {
+      "id": "b29",
+      "mode": "builder",
+      "nodeIds": [
+        "bestehen_aus"
+      ],
+      "contextTag": "Словообразование · S. 169",
+      "prompt": "Соберите глагол «состоять (из)» (… aus):",
+      "before": "",
+      "after": "stehen",
+      "options": [
+        "be",
+        "an",
+        "aus",
+        "über"
+      ],
+      "answerIndex": 0,
+      "hint": "bestehen aus + Dat. = состоять из какого-либо материала/частей."
+    },
+    {
+      "id": "b30",
+      "mode": "builder",
+      "nodeIds": [
+        "duschkopf"
+      ],
+      "contextTag": "Словообразование · S. 170",
+      "prompt": "Соберите слово «душевая лейка»:",
+      "before": "Dusch",
+      "after": "",
+      "options": [
+        "kopf",
+        "wanne",
+        "kabel",
+        "boden"
+      ],
+      "answerIndex": 0,
+      "hint": "der Duschkopf (¨e) = die Dusche + der Kopf."
+    },
+    {
+      "id": "b31",
+      "mode": "builder",
+      "nodeIds": [
+        "unangenehm"
+      ],
+      "contextTag": "Словообразование · S. 170",
+      "prompt": "Соберите прилагательное «неприятный»:",
+      "before": "",
+      "after": "angenehm",
+      "options": [
+        "un",
+        "ver",
+        "miss",
+        "aus"
+      ],
+      "answerIndex": 0,
+      "hint": "unangenehm = un- + angenehm (неприятный)."
+    },
+    {
+      "id": "b32",
+      "mode": "builder",
+      "nodeIds": [
+        "ungesund"
+      ],
+      "contextTag": "Словообразование · S. 170",
+      "prompt": "Соберите прилагательное «вредный для здоровья»:",
+      "before": "",
+      "after": "gesund",
+      "options": [
+        "un",
+        "ver",
+        "be",
+        "miss"
+      ],
+      "answerIndex": 0,
+      "hint": "ungesund = un- + gesund (вредный для здоровья)."
+    },
+    {
+      "id": "b33",
+      "mode": "builder",
+      "nodeIds": [
+        "verschmutzt"
+      ],
+      "contextTag": "Словообразование · S. 170",
+      "prompt": "Соберите прилагательное «загрязнённый»:",
+      "before": "",
+      "after": "schmutzt",
+      "options": [
+        "ver",
+        "un",
+        "an",
+        "aus"
+      ],
+      "answerIndex": 0,
+      "hint": "verschmutzt = загрязнённый (от der Schmutz)."
+    },
+    {
+      "id": "b34",
+      "mode": "builder",
+      "nodeIds": [
+        "aufmerksam"
+      ],
+      "contextTag": "Словообразование · S. 170",
+      "prompt": "Соберите прилагательное «внимательный» (… machen):",
+      "before": "aufmerk",
+      "after": "",
+      "options": [
+        "sam",
+        "lich",
+        "ig",
+        "voll"
+      ],
+      "answerIndex": 0,
+      "hint": "aufmerksam = внимательный (auf ein Problem aufmerksam machen)."
+    },
+    {
+      "id": "b35",
+      "mode": "builder",
+      "nodeIds": [
+        "besprechen"
+      ],
+      "contextTag": "Словообразование · S. 170",
+      "prompt": "Соберите глагол «обсуждать»:",
+      "before": "",
+      "after": "sprechen",
+      "options": [
+        "be",
+        "ver",
+        "über",
+        "aus"
+      ],
+      "answerIndex": 0,
+      "hint": "besprechen + Akk. = обсуждать (alles mit einer Freundin besprechen)."
+    },
+    {
+      "id": "b36",
+      "mode": "builder",
+      "nodeIds": [
+        "erhalten"
+      ],
+      "contextTag": "Словообразование · S. 171",
+      "prompt": "Соберите официальный глагол «получать»:",
+      "before": "",
+      "after": "halten",
+      "options": [
+        "er",
+        "an",
+        "aus",
+        "über"
+      ],
+      "answerIndex": 0,
+      "hint": "erhalten (офиц. = bekommen): Wir haben Ihre Mail nicht erhalten."
+    },
+    {
+      "id": "s01",
+      "mode": "sniper",
+      "nodeIds": [
+        "hotelmanager"
+      ],
+      "contextTag": "Контекст · S. 165",
+      "prompt": "Der ___ ist im Hotel der Chef und leitet das ganze Haus.",
+      "options": [
+        "Hotelmanager",
+        "Küchenhelfer",
+        "Nachtportier",
+        "Duschkopf"
+      ],
+      "answerIndex": 0,
+      "hint": "der Hotelmanager (–) = управляющий отелем."
+    },
+    {
+      "id": "s02",
+      "mode": "sniper",
+      "nodeIds": [
+        "housekeeping",
+        "zustaendig_fuer"
+      ],
+      "contextTag": "Контекст · S. 165",
+      "prompt": "Das ___ ist für die Reinigung der Hotelzimmer zuständig.",
+      "options": [
+        "Housekeeping",
+        "Apartment",
+        "Ehepaar",
+        "Schreiben"
+      ],
+      "answerIndex": 0,
+      "hint": "das Housekeeping (Sg.) = служба уборки номеров."
+    },
+    {
+      "id": "s03",
+      "mode": "sniper",
+      "nodeIds": [
+        "kuechenhelfer"
+      ],
+      "contextTag": "Контекст · S. 165",
+      "prompt": "Der ___ sorgt für die Sauberkeit in der Küche und hilft beim Waschen.",
+      "options": [
+        "Küchenhelfer",
+        "Rezeptionist",
+        "Nachtportier",
+        "Staubsauger"
+      ],
+      "answerIndex": 0,
+      "hint": "der Küchenhelfer (–) = помощник на кухне."
+    },
+    {
+      "id": "s04",
+      "mode": "sniper",
+      "nodeIds": [
+        "rezeptionist"
+      ],
+      "contextTag": "Контекст · S. 165",
+      "prompt": "Der ___ begrüßt die Gäste am Empfang und prüft die Buchungen.",
+      "options": [
+        "Rezeptionist",
+        "Koch",
+        "Hausmeister",
+        "Küchenhelfer"
+      ],
+      "answerIndex": 0,
+      "hint": "der Rezeptionist (-en) = администратор на ресепшене."
+    },
+    {
+      "id": "s05",
+      "mode": "sniper",
+      "nodeIds": [
+        "fruehstuecksservice"
+      ],
+      "contextTag": "Контекст · S. 165",
+      "prompt": "Die Mitarbeiterin im ___ kümmert sich morgens um Kaffee und Brötchen.",
+      "options": [
+        "Frühstücksservice",
+        "Hintergrund",
+        "Schlafanzug",
+        "Schimmel"
+      ],
+      "answerIndex": 0,
+      "hint": "der Frühstücksservice (-s) = служба завтраков."
+    },
+    {
+      "id": "s06",
+      "mode": "sniper",
+      "nodeIds": [
+        "koch"
+      ],
+      "contextTag": "Контекст · S. 165",
+      "prompt": "Die ___ erstellt die Speisekarte und kocht für alle Gäste.",
+      "options": [
+        "Köchin",
+        "Rezeptionistin",
+        "Nachtportierin",
+        "Hausmeisterin"
+      ],
+      "answerIndex": 0,
+      "hint": "der Koch (¨e) / die Köchin (-nen) = повар."
+    },
+    {
+      "id": "s07",
+      "mode": "sniper",
+      "nodeIds": [
+        "nachtportier"
+      ],
+      "contextTag": "Контекст · S. 165",
+      "prompt": "Der ___ ist für die Sicherheit im Hotel in der Nacht zuständig.",
+      "options": [
+        "Nachtportier",
+        "Küchenhelfer",
+        "Koch",
+        "Frühstücksservice"
+      ],
+      "answerIndex": 0,
+      "hint": "der Nachtportier (–) = ночной портье."
+    },
+    {
+      "id": "s08",
+      "mode": "sniper",
+      "nodeIds": [
+        "hausmeister",
+        "verantwortlich_fuer"
+      ],
+      "contextTag": "Контекст · S. 165",
+      "prompt": "Der ___ ist verantwortlich für alle Reparaturen im Hotel.",
+      "options": [
+        "Hausmeister",
+        "Rezeptionist",
+        "Koch",
+        "Gast"
+      ],
+      "answerIndex": 0,
+      "hint": "der Hausmeister (–) = техник / управляющий хозяйством."
+    },
+    {
+      "id": "s09",
+      "mode": "sniper",
+      "nodeIds": [
+        "verantwortlich_fuer",
+        "zustaendig_fuer"
+      ],
+      "contextTag": "Управление · S. 165",
+      "prompt": "Wer ist im Hotel ___ die Reparatur der Heizung verantwortlich?",
+      "options": [
+        "für",
+        "auf",
+        "aus",
+        "mit"
+      ],
+      "answerIndex": 0,
+      "hint": "verantwortlich für + Akk. и zuständig für + Akk. всегда с предлогом für!"
+    },
+    {
+      "id": "s10",
+      "mode": "sniper",
+      "nodeIds": [
+        "hintergrund"
+      ],
+      "contextTag": "Контекст · S. 165",
+      "prompt": "Ich habe nicht so gern Kundenkontakt — ich arbeite lieber im ___.",
+      "options": [
+        "Hintergrund",
+        "Pluspunkt",
+        "Duschkopf",
+        "Boden"
+      ],
+      "answerIndex": 0,
+      "hint": "im Hintergrund arbeiten = работать за кулисами (без прямого контакта с клиентами)."
+    },
+    {
+      "id": "s11",
+      "mode": "sniper",
+      "nodeIds": [
+        "nah"
+      ],
+      "contextTag": "Контекст · S. 166",
+      "prompt": "Das Zimmer liegt leider sehr ___ beim Parkplatz, dort ist es morgens laut.",
+      "options": [
+        "nah",
+        "lecker",
+        "defekt",
+        "enttäuscht"
+      ],
+      "answerIndex": 0,
+      "hint": "nah (bei + Dat.) = близко."
+    },
+    {
+      "id": "s12",
+      "mode": "sniper",
+      "nodeIds": [
+        "karaoke_anlage",
+        "anlage"
+      ],
+      "contextTag": "Контекст · S. 166",
+      "prompt": "Für die Geburtstagsparty gibt es im Partykeller eine ___.",
+      "options": [
+        "Karaoke-Anlage",
+        "Badewanne",
+        "Versandgebühr",
+        "Decke"
+      ],
+      "answerIndex": 0,
+      "hint": "die Karaoke-Anlage (-n) = караоке-система."
+    },
+    {
+      "id": "s13",
+      "mode": "sniper",
+      "nodeIds": [
+        "badewanne"
+      ],
+      "contextTag": "Контекст · S. 166",
+      "prompt": "Haben Sie noch ein Zimmer mit einer großen ___?",
+      "options": [
+        "Badewanne",
+        "Bewertung",
+        "Lage",
+        "Reservierung"
+      ],
+      "answerIndex": 0,
+      "hint": "die Badewanne (-n) = ванна."
+    },
+    {
+      "id": "s14",
+      "mode": "sniper",
+      "nodeIds": [
+        "kinderbett",
+        "decke"
+      ],
+      "contextTag": "Контекст · S. 167",
+      "prompt": "Das Kinderbett in Zimmer 207 ist gut, aber es fehlt noch eine warme ___.",
+      "options": [
+        "Decke",
+        "Anlage",
+        "Lage",
+        "Versandgebühr"
+      ],
+      "answerIndex": 0,
+      "hint": "die Decke (-n) = одеяло."
+    },
+    {
+      "id": "s15",
+      "mode": "sniper",
+      "nodeIds": [
+        "schlafanzug",
+        "pyjama"
+      ],
+      "contextTag": "Контекст · S. 167",
+      "prompt": "Herr Baumgart hat seinen ___ im Zimmer vergessen und bittet um ein Paket.",
+      "options": [
+        "Schlafanzug",
+        "Staubsauger",
+        "Duschkopf",
+        "Schimmel"
+      ],
+      "answerIndex": 0,
+      "hint": "der Schlafanzug (¨e) = der Pyjama (-s) = пижама."
+    },
+    {
+      "id": "s16",
+      "mode": "sniper",
+      "nodeIds": [
+        "uebernehmen",
+        "versandgebuehr",
+        "kosten"
+      ],
+      "contextTag": "Контекст · S. 167",
+      "prompt": "Der Gast möchte das Paket bekommen und ___ die Versandgebühren.",
+      "options": [
+        "übernimmt",
+        "betritt",
+        "serviert",
+        "ignoriert"
+      ],
+      "answerIndex": 0,
+      "hint": "die Kosten / die Versandgebühren übernehmen = брать расходы на себя."
+    },
+    {
+      "id": "s17",
+      "mode": "sniper",
+      "nodeIds": [
+        "ehepaar",
+        "anreisen"
+      ],
+      "contextTag": "Контекст · S. 167",
+      "prompt": "Das ___, das heute Nacht spät angereist ist, möchte bis 12 Uhr schlafen.",
+      "options": [
+        "Ehepaar",
+        "Kinderbett",
+        "Schreiben",
+        "Kabel"
+      ],
+      "answerIndex": 0,
+      "hint": "das Ehepaar (-e) = супружеская пара."
+    },
+    {
+      "id": "s18",
+      "mode": "sniper",
+      "nodeIds": [
+        "erst",
+        "betreten"
+      ],
+      "contextTag": "Контекст · S. 167",
+      "prompt": "Der Zimmerservice darf Zimmer 412 ___ nach 12 Uhr betreten.",
+      "options": [
+        "erst",
+        "echt",
+        "nah",
+        "zentral"
+      ],
+      "answerIndex": 0,
+      "hint": "erst nach 12 Uhr = только после 12 часов (не раньше!)."
+    },
+    {
+      "id": "s19",
+      "mode": "sniper",
+      "nodeIds": [
+        "pyjama",
+        "kosten"
+      ],
+      "contextTag": "Контекст · S. 167",
+      "prompt": "Der Gast will seinen ___ geschickt bekommen und bezahlt alle Kosten.",
+      "options": [
+        "Pyjama",
+        "Fussel",
+        "Stern",
+        "Ärger"
+      ],
+      "answerIndex": 0,
+      "hint": "der Pyjama (-s) = пижама."
+    },
+    {
+      "id": "s20",
+      "mode": "sniper",
+      "nodeIds": [
+        "reservierung"
+      ],
+      "contextTag": "Контекст · S. 167",
+      "prompt": "Der Kunde, der gestern angerufen hat, möchte seine ___ ändern.",
+      "options": [
+        "Reservierung",
+        "Bewertung",
+        "Badewanne",
+        "Decke"
+      ],
+      "answerIndex": 0,
+      "hint": "die Reservierung (-en) = бронирование, бронь."
+    },
+    {
+      "id": "s21",
+      "mode": "sniper",
+      "nodeIds": [
+        "servieren"
+      ],
+      "contextTag": "Контекст · S. 167",
+      "prompt": "Die Kolleginnen, die das Frühstück ___, beginnen schon um 6 Uhr.",
+      "options": [
+        "servieren",
+        "betreten",
+        "tropfen",
+        "stinken"
+      ],
+      "answerIndex": 0,
+      "hint": "das Frühstück servieren = подавать завтрак."
+    },
+    {
+      "id": "s22",
+      "mode": "sniper",
+      "nodeIds": [
+        "bewertung",
+        "stern"
+      ],
+      "contextTag": "Контекст · S. 168",
+      "prompt": "Corinna schreibt eine positive ___ und vergibt fünf Sterne.",
+      "options": [
+        "Bewertung",
+        "Versandgebühr",
+        "Karaoke-Anlage",
+        "Decke"
+      ],
+      "answerIndex": 0,
+      "hint": "die Bewertung (-en) = отзыв, оценка."
+    },
+    {
+      "id": "s23",
+      "mode": "sniper",
+      "nodeIds": [
+        "gemuetlich",
+        "lage",
+        "zentral"
+      ],
+      "contextTag": "Контекст · S. 168",
+      "prompt": "Die ___ des Hotels ist sehr zentral und trotzdem ruhig.",
+      "options": [
+        "Lage",
+        "Decke",
+        "Anlage",
+        "Badewanne"
+      ],
+      "answerIndex": 0,
+      "hint": "die Lage (Sg.) = расположение, местоположение."
+    },
+    {
+      "id": "s24",
+      "mode": "sniper",
+      "nodeIds": [
+        "reichhaltig",
+        "lecker"
+      ],
+      "contextTag": "Контекст · S. 168",
+      "prompt": "Sehr gut ist, dass das Frühstück sehr ___ und lecker ist.",
+      "options": [
+        "reichhaltig",
+        "defekt",
+        "verschmutzt",
+        "ungesund"
+      ],
+      "answerIndex": 0,
+      "hint": "reichhaltig = обильный, богатый (о шведском столе / завтраке)."
+    },
+    {
+      "id": "s25",
+      "mode": "sniper",
+      "nodeIds": [
+        "pluspunkt"
+      ],
+      "contextTag": "Контекст · S. 168",
+      "prompt": "Ein ___ für das große Badezimmer und das freundliche Personal!",
+      "options": [
+        "Pluspunkt",
+        "Minuspunkt",
+        "Schimmel",
+        "Ärger"
+      ],
+      "answerIndex": 0,
+      "hint": "ein Pluspunkt für … = плюс за …"
+    },
+    {
+      "id": "s26",
+      "mode": "sniper",
+      "nodeIds": [
+        "enttaeuscht"
+      ],
+      "contextTag": "Контекст · S. 168",
+      "prompt": "Der Fernseher war kaputt und das Zimmer schmutzig — wir waren sehr ___.",
+      "options": [
+        "enttäuscht",
+        "gemütlich",
+        "reichhaltig",
+        "zentral"
+      ],
+      "answerIndex": 0,
+      "hint": "enttäuscht = разочарованный."
+    },
+    {
+      "id": "s27",
+      "mode": "sniper",
+      "nodeIds": [
+        "boden",
+        "fussel",
+        "hundehaare"
+      ],
+      "contextTag": "Контекст · S. 168",
+      "prompt": "Auf dem ___ waren noch Fussel und Hundehaare — das ist nicht sauber!",
+      "options": [
+        "Boden",
+        "Stern",
+        "Duschkopf",
+        "Hintergrund"
+      ],
+      "answerIndex": 0,
+      "hint": "der Boden (¨) = пол."
+    },
+    {
+      "id": "s28",
+      "mode": "sniper",
+      "nodeIds": [
+        "echt",
+        "eingerichtet"
+      ],
+      "contextTag": "Контекст · S. 168",
+      "prompt": "Das Zimmer ist sehr modern ___ und hat uns echt gut gefallen.",
+      "options": [
+        "eingerichtet",
+        "verschmutzt",
+        "enttäuscht",
+        "defekt"
+      ],
+      "answerIndex": 0,
+      "hint": "modern eingerichtet = современно обставленный."
+    },
+    {
+      "id": "s29",
+      "mode": "sniper",
+      "nodeIds": [
+        "babybett",
+        "minuspunkt"
+      ],
+      "contextTag": "Контекст · S. 168",
+      "prompt": "Ein ___ für das einfache Frühstück, sonst war das Babybett super.",
+      "options": [
+        "Minuspunkt",
+        "Pluspunkt",
+        "Hintergrund",
+        "Schlafanzug"
+      ],
+      "answerIndex": 0,
+      "hint": "ein Minuspunkt für … = минус за …"
+    },
+    {
+      "id": "s30",
+      "mode": "sniper",
+      "nodeIds": [
+        "bewerten"
+      ],
+      "contextTag": "Контекст · S. 168",
+      "prompt": "Rolf und Gül haben das Frühstück im Internet schlecht ___.",
+      "options": [
+        "bewertet",
+        "serviert",
+        "betreten",
+        "erhalten"
+      ],
+      "answerIndex": 0,
+      "hint": "bewerten → Partizip II: bewertet (без ge-!)."
+    },
+    {
+      "id": "s31",
+      "mode": "sniper",
+      "nodeIds": [
+        "staubsauger"
+      ],
+      "contextTag": "Контекст · S. 169",
+      "prompt": "Der alte ___ saugt nicht mehr richtig — wir brauchen ein neues Gerät.",
+      "options": [
+        "Staubsauger",
+        "Duschkopf",
+        "Schlafanzug",
+        "Hausmeister"
+      ],
+      "answerIndex": 0,
+      "hint": "der Staubsauger (–) = пылесос."
+    },
+    {
+      "id": "s32",
+      "mode": "sniper",
+      "nodeIds": [
+        "dekorieren"
+      ],
+      "contextTag": "Контекст · S. 169",
+      "prompt": "Es ist wichtig, die Zimmer sauber zu reinigen und schön zu ___.",
+      "options": [
+        "dekorieren",
+        "stinken",
+        "tropfen",
+        "ignorieren"
+      ],
+      "answerIndex": 0,
+      "hint": "dekorieren = украшать, декорировать."
+    },
+    {
+      "id": "s33",
+      "mode": "sniper",
+      "nodeIds": [
+        "ausleihen"
+      ],
+      "contextTag": "Контекст · S. 169",
+      "prompt": "Hasan schlägt vor, keinen Staubsauger ___, sondern einen neuen zu kaufen.",
+      "options": [
+        "auszuleihen",
+        "zu ausleihen",
+        "ausleihen zu",
+        "ausgeliehen"
+      ],
+      "answerIndex": 0,
+      "hint": "Отделяемая приставка aus- + zu + leihen → auszuleihen!"
+    },
+    {
+      "id": "s34",
+      "mode": "sniper",
+      "nodeIds": [
+        "kabel"
+      ],
+      "contextTag": "Контекст · S. 169",
+      "prompt": "Besonders praktisch an Miras Staubsauger ist das lange ___.",
+      "options": [
+        "Kabel",
+        "Ehepaar",
+        "Babybett",
+        "Schreiben"
+      ],
+      "answerIndex": 0,
+      "hint": "das Kabel (–) = кабель, шнур."
+    },
+    {
+      "id": "s35",
+      "mode": "sniper",
+      "nodeIds": [
+        "bestehen_aus"
+      ],
+      "contextTag": "Управление · S. 169",
+      "prompt": "Woraus ___ dieses Gerät? — Es besteht aus Metall und Kunststoff.",
+      "options": [
+        "besteht",
+        "reagiert",
+        "übernimmt",
+        "betritt"
+      ],
+      "answerIndex": 0,
+      "hint": "bestehen aus + Dat. = состоять из …"
+    },
+    {
+      "id": "s36",
+      "mode": "sniper",
+      "nodeIds": [
+        "schreiben",
+        "apartment"
+      ],
+      "contextTag": "Контекст · S. 170",
+      "prompt": "Betreff: Mein ___ vom 18.4. — ich wohne seit drei Monaten in Apartment 2B.",
+      "options": [
+        "Schreiben",
+        "Kabel",
+        "Kinderbett",
+        "Housekeeping"
+      ],
+      "answerIndex": 0,
+      "hint": "das Schreiben (–) = официальное письмо, обращение."
+    },
+    {
+      "id": "s37",
+      "mode": "sniper",
+      "nodeIds": [
+        "aufmerksam"
+      ],
+      "contextTag": "Контекст · S. 170",
+      "prompt": "Vor drei Wochen habe ich Sie auf ein Problem ___ gemacht.",
+      "options": [
+        "aufmerksam",
+        "enttäuscht",
+        "unangenehm",
+        "gemütlich"
+      ],
+      "answerIndex": 0,
+      "hint": "jemanden auf etwas aufmerksam machen = обратить чьё-то внимание на что-то."
+    },
+    {
+      "id": "s38",
+      "mode": "sniper",
+      "nodeIds": [
+        "reagieren_auf"
+      ],
+      "contextTag": "Управление · S. 170",
+      "prompt": "Leider haben Sie ___ meine E-Mail vom 18.4. überhaupt nicht reagiert.",
+      "options": [
+        "auf",
+        "für",
+        "aus",
+        "mit"
+      ],
+      "answerIndex": 0,
+      "hint": "reagieren auf + Akk. = реагировать на что-либо."
+    },
+    {
+      "id": "s39",
+      "mode": "sniper",
+      "nodeIds": [
+        "schimmel",
+        "duschkopf",
+        "tropfen"
+      ],
+      "contextTag": "Контекст · S. 170",
+      "prompt": "In der Dusche ist schwarzer ___, weil der Duschkopf ständig tropft.",
+      "options": [
+        "Schimmel",
+        "Staubsauger",
+        "Fussel",
+        "Pluspunkt"
+      ],
+      "answerIndex": 0,
+      "hint": "der Schimmel (Sg.) = плесень."
+    },
+    {
+      "id": "s40",
+      "mode": "sniper",
+      "nodeIds": [
+        "duschkopf",
+        "tropfen"
+      ],
+      "contextTag": "Контекст · S. 170",
+      "prompt": "Die Dusche ist immer nass, weil der ___ tropft.",
+      "options": [
+        "Duschkopf",
+        "Boden",
+        "Schlafanzug",
+        "Stern"
+      ],
+      "answerIndex": 0,
+      "hint": "der Duschkopf (¨e) = душевая лейка."
+    },
+    {
+      "id": "s41",
+      "mode": "sniper",
+      "nodeIds": [
+        "unangenehm",
+        "ungesund",
+        "stinken"
+      ],
+      "contextTag": "Контекст · S. 170",
+      "prompt": "Schwarzer Schimmel ist nicht nur unangenehm, sondern auch sehr ___.",
+      "options": [
+        "ungesund",
+        "gemütlich",
+        "reichhaltig",
+        "zentral"
+      ],
+      "answerIndex": 0,
+      "hint": "ungesund = вредный для здоровья."
+    },
+    {
+      "id": "s42",
+      "mode": "sniper",
+      "nodeIds": [
+        "stinken"
+      ],
+      "contextTag": "Контекст · S. 170",
+      "prompt": "Im Bad ___ es nach Schimmel — bitte entfernen Sie ihn sofort!",
+      "options": [
+        "stinkt",
+        "tropft",
+        "serviert",
+        "bewertet"
+      ],
+      "answerIndex": 0,
+      "hint": "stinken = вонять, плохо пахнуть."
+    },
+    {
+      "id": "s43",
+      "mode": "sniper",
+      "nodeIds": [
+        "defekt",
+        "verschmutzt"
+      ],
+      "contextTag": "Контекст · S. 170",
+      "prompt": "Der Duschkopf ist ___ — es kommt Wasser heraus, obwohl er zu ist.",
+      "options": [
+        "defekt",
+        "lecker",
+        "gemütlich",
+        "zentral"
+      ],
+      "answerIndex": 0,
+      "hint": "defekt = неисправный, сломанный."
+    },
+    {
+      "id": "s44",
+      "mode": "sniper",
+      "nodeIds": [
+        "besprechen",
+        "ignorieren"
+      ],
+      "contextTag": "Контекст · S. 170",
+      "prompt": "Man sollte Probleme im Team offen ___ und nicht einfach ignorieren.",
+      "options": [
+        "besprechen",
+        "tropfen",
+        "stinken",
+        "anreisen"
+      ],
+      "answerIndex": 0,
+      "hint": "ein Problem besprechen = обсудить проблему."
+    },
+    {
+      "id": "s45",
+      "mode": "sniper",
+      "nodeIds": [
+        "ignorieren"
+      ],
+      "contextTag": "Контекст · S. 170",
+      "prompt": "Ein professioneller Service darf Kundenbeschwerden niemals ___.",
+      "options": [
+        "ignorieren",
+        "dekorieren",
+        "servieren",
+        "ausleihen"
+      ],
+      "answerIndex": 0,
+      "hint": "ignorieren = игнорировать."
+    },
+    {
+      "id": "s46",
+      "mode": "sniper",
+      "nodeIds": [
+        "erhalten"
+      ],
+      "contextTag": "Контекст · S. 171",
+      "prompt": "Der Grund ist, dass wir Ihre E-Mail vom 18.4. leider nicht ___ haben.",
+      "options": [
+        "erhalten",
+        "betreten",
+        "serviert",
+        "dekoriert"
+      ],
+      "answerIndex": 0,
+      "hint": "erhalten = получать (Partizip II совпадает с инфинитивом: erhalten!)."
+    },
+    {
+      "id": "s47",
+      "mode": "sniper",
+      "nodeIds": [
+        "aerger"
+      ],
+      "contextTag": "Контекст · S. 171",
+      "prompt": "Wir verstehen Ihren ___ und bieten Ihnen sofort ein neues Apartment an.",
+      "options": [
+        "Ärger",
+        "Schimmel",
+        "Pluspunkt",
+        "Hintergrund"
+      ],
+      "answerIndex": 0,
+      "hint": "Wir verstehen Ihren Ärger = Мы понимаем ваше недовольство."
+    },
+    {
+      "id": "s48",
+      "mode": "sniper",
+      "nodeIds": [
+        "zur_verfuegung_stehen"
+      ],
+      "contextTag": "Контекст · S. 171",
+      "prompt": "Für weitere Fragen stehen wir Ihnen jederzeit gerne zur ___.",
+      "options": [
+        "Verfügung",
+        "Bewertung",
+        "Reservierung",
+        "Versandgebühr"
+      ],
+      "answerIndex": 0,
+      "hint": "zur Verfügung stehen = быть в распоряжении (стандартная концовка делового письма)."
+    },
+    {
+      "id": "h01",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "schlafanzug"
+      ],
+      "contextTag": "Ловушка · Relativpronomen (der Gast)",
+      "tokens": [
+        "Das",
+        "ist",
+        "der",
+        "Gast,",
+        "das",
+        "seinen",
+        "Schlafanzug",
+        "vergessen",
+        "hat."
+      ],
+      "bugTokenIndex": 4,
+      "correction": "der",
+      "hint": "der Gast мужского рода → относительное местоимение в Nominativ: der!"
+    },
+    {
+      "id": "h02",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "ehepaar",
+        "anreisen"
+      ],
+      "contextTag": "Ловушка · Relativpronomen (das Ehepaar)",
+      "tokens": [
+        "Das",
+        "Ehepaar,",
+        "die",
+        "heute",
+        "Nacht",
+        "angereist",
+        "ist,",
+        "schläft",
+        "noch."
+      ],
+      "bugTokenIndex": 2,
+      "correction": "das",
+      "hint": "das Ehepaar среднего рода (единственное число!) → относительное местоимение: das!"
+    },
+    {
+      "id": "h03",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "kinderbett"
+      ],
+      "contextTag": "Ловушка · Relativpronomen (die Frau)",
+      "tokens": [
+        "Die",
+        "Frau,",
+        "der",
+        "ein",
+        "Kinderbett",
+        "bestellt",
+        "hat,",
+        "braucht",
+        "eine",
+        "Decke."
+      ],
+      "bugTokenIndex": 2,
+      "correction": "die",
+      "hint": "die Frau женского рода → относительное местоимение: die!"
+    },
+    {
+      "id": "h04",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "servieren",
+        "fruehstuecksservice"
+      ],
+      "contextTag": "Ловушка · Relativpronomen (Plural)",
+      "tokens": [
+        "Die",
+        "Kolleginnen,",
+        "der",
+        "das",
+        "Frühstück",
+        "servieren,",
+        "stehen",
+        "früh",
+        "auf."
+      ],
+      "bugTokenIndex": 2,
+      "correction": "die",
+      "hint": "die Kolleginnen (множественное число) → относительное местоимение: die!"
+    },
+    {
+      "id": "h05",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "reservierung"
+      ],
+      "contextTag": "Ловушка · Relativpronomen (der Kunde)",
+      "tokens": [
+        "Der",
+        "Kunde,",
+        "die",
+        "gestern",
+        "gebucht",
+        "hat,",
+        "ändert",
+        "seine",
+        "Reservierung."
+      ],
+      "bugTokenIndex": 2,
+      "correction": "der",
+      "hint": "der Kunde мужского рода → относительное местоимение: der!"
+    },
+    {
+      "id": "h06",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "staubsauger"
+      ],
+      "contextTag": "Ловушка · Relativpronomen (der Staubsauger)",
+      "tokens": [
+        "Ich",
+        "brauche",
+        "einen",
+        "Staubsauger,",
+        "das",
+        "den",
+        "Boden",
+        "gut",
+        "reinigt."
+      ],
+      "bugTokenIndex": 4,
+      "correction": "der",
+      "hint": "der Staubsauger мужского рода → относительное местоимение в Nominativ: der!"
+    },
+    {
+      "id": "h07",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "ausleihen",
+        "staubsauger"
+      ],
+      "contextTag": "Ловушка · Infinitiv mit zu (отделяемая приставка)",
+      "tokens": [
+        "Hasan",
+        "schlägt",
+        "vor,",
+        "einen",
+        "neuen",
+        "Staubsauger",
+        "zuausleihen."
+      ],
+      "bugTokenIndex": 6,
+      "correction": "auszuleihen.",
+      "hint": "У отделяемого глагола ausleihen частица zu вставляется внутрь: auszuleihen!"
+    },
+    {
+      "id": "h08",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "dekorieren"
+      ],
+      "contextTag": "Ловушка · Infinitiv mit zu (отсутствует zu)",
+      "tokens": [
+        "Es",
+        "ist",
+        "schön,",
+        "den",
+        "Frühstücksraum",
+        "am",
+        "Morgen",
+        "dekorieren."
+      ],
+      "bugTokenIndex": 7,
+      "correction": "zu dekorieren.",
+      "hint": "После «Es ist schön, …» нужен Infinitiv mit zu: zu dekorieren."
+    },
+    {
+      "id": "h09",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "housekeeping"
+      ],
+      "contextTag": "Ловушка · Infinitiv mit zu (отделяемая приставка)",
+      "tokens": [
+        "Das",
+        "Housekeeping",
+        "verspricht,",
+        "das",
+        "Zimmer",
+        "später",
+        "zuaufräumen."
+      ],
+      "bugTokenIndex": 6,
+      "correction": "aufzuräumen.",
+      "hint": "Отделяемая приставка auf- + zu + räumen → aufzuräumen!"
+    },
+    {
+      "id": "h10",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "hotelmanager"
+      ],
+      "contextTag": "Ловушка · Infinitiv mit zu (отделяемая приставка)",
+      "tokens": [
+        "Ich",
+        "habe",
+        "vergessen,",
+        "den",
+        "Hotelmanager",
+        "zuanrufen."
+      ],
+      "bugTokenIndex": 5,
+      "correction": "anzurufen.",
+      "hint": "Отделяемая приставка an- + zu + rufen → anzurufen!"
+    },
+    {
+      "id": "h11",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "hausmeister"
+      ],
+      "contextTag": "Ловушка · Infinitiv mit zu (без zu после können)",
+      "tokens": [
+        "Der",
+        "Hausmeister",
+        "kann",
+        "die",
+        "Dusche",
+        "schnell",
+        "zureparieren."
+      ],
+      "bugTokenIndex": 6,
+      "correction": "reparieren.",
+      "hint": "После модальных глаголов (kann, muss, will) частица zu НЕ ставится: reparieren!"
+    },
+    {
+      "id": "h12",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "betreten"
+      ],
+      "contextTag": "Ловушка · Infinitiv mit zu (неотделяемая приставка)",
+      "tokens": [
+        "Es",
+        "ist",
+        "verboten,",
+        "das",
+        "Zimmer",
+        "vor",
+        "12",
+        "Uhr",
+        "bezutreten."
+      ],
+      "bugTokenIndex": 8,
+      "correction": "zu betreten.",
+      "hint": "У неотделяемого глагола betreten частица zu стоит ПЕРЕД глаголом: zu betreten."
+    },
+    {
+      "id": "h13",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "verantwortlich_fuer",
+        "hausmeister"
+      ],
+      "contextTag": "Ловушка · Предлог (verantwortlich für)",
+      "tokens": [
+        "Der",
+        "Hausmeister",
+        "ist",
+        "auf",
+        "alle",
+        "Reparaturen",
+        "verantwortlich."
+      ],
+      "bugTokenIndex": 3,
+      "correction": "für",
+      "hint": "Устойчивое управление: verantwortlich für + Akk. (ответственный за)."
+    },
+    {
+      "id": "h14",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "zustaendig_fuer",
+        "nachtportier"
+      ],
+      "contextTag": "Ловушка · Предлог (zuständig für)",
+      "tokens": [
+        "Der",
+        "Nachtportier",
+        "ist",
+        "über",
+        "die",
+        "Sicherheit",
+        "zuständig."
+      ],
+      "bugTokenIndex": 3,
+      "correction": "für",
+      "hint": "Устойчивое управление: zuständig für + Akk. (отвечающий за)."
+    },
+    {
+      "id": "h15",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "bestehen_aus"
+      ],
+      "contextTag": "Ловушка · Предлог (bestehen aus)",
+      "tokens": [
+        "Dieser",
+        "Staubsauger",
+        "besteht",
+        "von",
+        "sehr",
+        "leichtem",
+        "Kunststoff."
+      ],
+      "bugTokenIndex": 3,
+      "correction": "aus",
+      "hint": "Устойчивое управление: bestehen aus + Dat. (состоять из)."
+    },
+    {
+      "id": "h16",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "reagieren_auf"
+      ],
+      "contextTag": "Ловушка · Предлог (reagieren auf)",
+      "tokens": [
+        "Leider",
+        "haben",
+        "Sie",
+        "über",
+        "mein",
+        "Schreiben",
+        "nicht",
+        "reagiert."
+      ],
+      "bugTokenIndex": 3,
+      "correction": "auf",
+      "hint": "Устойчивое управление: reagieren auf + Akk. (реагировать на)."
+    },
+    {
+      "id": "h17",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "aufmerksam"
+      ],
+      "contextTag": "Ловушка · Выражение (aufmerksam machen)",
+      "tokens": [
+        "Ich",
+        "habe",
+        "Sie",
+        "auf",
+        "das",
+        "Problem",
+        "aufmerksam",
+        "gegeben."
+      ],
+      "bugTokenIndex": 7,
+      "correction": "gemacht.",
+      "hint": "Устойчивое выражение: jemanden auf etwas aufmerksam machen (НЕ geben!)."
+    },
+    {
+      "id": "h18",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "zur_verfuegung_stehen"
+      ],
+      "contextTag": "Ловушка · Выражение (zur Verfügung stehen)",
+      "tokens": [
+        "Für",
+        "weitere",
+        "Fragen",
+        "gehen",
+        "wir",
+        "Ihnen",
+        "gerne",
+        "zur",
+        "Verfügung."
+      ],
+      "bugTokenIndex": 3,
+      "correction": "stehen",
+      "hint": "Устойчивое выражение: zur Verfügung stehen (быть в распоряжении)."
+    },
+    {
+      "id": "h19",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "housekeeping"
+      ],
+      "contextTag": "Ловушка · Артикль (das Housekeeping)",
+      "tokens": [
+        "Die",
+        "Housekeeping",
+        "reinigt",
+        "jeden",
+        "Tag",
+        "alle",
+        "Zimmer."
+      ],
+      "bugTokenIndex": 0,
+      "correction": "Das",
+      "hint": "das Housekeeping среднего рода → Das Housekeeping!"
+    },
+    {
+      "id": "h20",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "kabel"
+      ],
+      "contextTag": "Ловушка · Артикль (das Kabel)",
+      "tokens": [
+        "An",
+        "diesem",
+        "Staubsauger",
+        "ist",
+        "der",
+        "Kabel",
+        "schön",
+        "lang."
+      ],
+      "bugTokenIndex": 4,
+      "correction": "das",
+      "hint": "das Kabel среднего рода → das Kabel!"
+    },
+    {
+      "id": "h21",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "schreiben"
+      ],
+      "contextTag": "Ловушка · Артикль (das Schreiben)",
+      "tokens": [
+        "Wir",
+        "haben",
+        "Ihre",
+        "Schreiben",
+        "vom",
+        "18.4.",
+        "leider",
+        "nicht",
+        "erhalten."
+      ],
+      "bugTokenIndex": 2,
+      "correction": "Ihr",
+      "hint": "das Schreiben среднего рода (субстантивированный глагол!) → Ihr Schreiben!"
+    },
+    {
+      "id": "h22",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "apartment"
+      ],
+      "contextTag": "Ловушка · Артикль (das Apartment)",
+      "tokens": [
+        "Herr",
+        "Langer",
+        "zieht",
+        "in",
+        "eine",
+        "neues",
+        "Apartment",
+        "um."
+      ],
+      "bugTokenIndex": 4,
+      "correction": "ein",
+      "hint": "das Apartment среднего рода → ein neues Apartment!"
+    },
+    {
+      "id": "h23",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "babybett"
+      ],
+      "contextTag": "Ловушка · Артикль (das Babybett)",
+      "tokens": [
+        "Wir",
+        "haben",
+        "einen",
+        "Babybett",
+        "für",
+        "unsere",
+        "Tochter",
+        "gebucht."
+      ],
+      "bugTokenIndex": 2,
+      "correction": "ein",
+      "hint": "das Babybett среднего рода → ein Babybett!"
+    },
+    {
+      "id": "h24",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "boden"
+      ],
+      "contextTag": "Ловушка · Артикль (der Boden)",
+      "tokens": [
+        "Auf",
+        "der",
+        "Boden",
+        "waren",
+        "leider",
+        "noch",
+        "Fussel."
+      ],
+      "bugTokenIndex": 1,
+      "correction": "dem",
+      "hint": "der Boden мужского рода → Dativ (где?): auf dem Boden!"
+    },
+    {
+      "id": "h25",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "schimmel"
+      ],
+      "contextTag": "Ловушка · Артикль (der Schimmel)",
+      "tokens": [
+        "Bitte",
+        "entfernen",
+        "Sie",
+        "das",
+        "Schimmel",
+        "bis",
+        "nächsten",
+        "Sonntag."
+      ],
+      "bugTokenIndex": 3,
+      "correction": "den",
+      "hint": "der Schimmel мужского рода → Akkusativ: den Schimmel!"
+    },
+    {
+      "id": "h26",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "duschkopf",
+        "tropfen"
+      ],
+      "contextTag": "Ловушка · Артикль (der Duschkopf)",
+      "tokens": [
+        "Die",
+        "Duschkopf",
+        "im",
+        "Bad",
+        "ist",
+        "leider",
+        "defekt."
+      ],
+      "bugTokenIndex": 0,
+      "correction": "Der",
+      "hint": "der Duschkopf мужского рода (по последнему слову der Kopf) → Der Duschkopf!"
+    },
+    {
+      "id": "h27",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "aerger"
+      ],
+      "contextTag": "Ловушка · Артикль (der Ärger)",
+      "tokens": [
+        "Wir",
+        "verstehen",
+        "Ihre",
+        "Ärger",
+        "und",
+        "helfen",
+        "Ihnen",
+        "sofort."
+      ],
+      "bugTokenIndex": 2,
+      "correction": "Ihren",
+      "hint": "der Ärger мужского рода → Akkusativ: Ihren Ärger!"
+    },
+    {
+      "id": "h28",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "kosten"
+      ],
+      "contextTag": "Ловушка · Множественное число (die Kosten)",
+      "tokens": [
+        "Der",
+        "Gast",
+        "bezahlt",
+        "der",
+        "Kosten",
+        "für",
+        "den",
+        "Versand."
+      ],
+      "bugTokenIndex": 3,
+      "correction": "die",
+      "hint": "die Kosten всегда во множественном числе → die Kosten!"
+    },
+    {
+      "id": "h29",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "hundehaare"
+      ],
+      "contextTag": "Ловушка · Множественное число (die Hundehaare)",
+      "tokens": [
+        "Auf",
+        "dem",
+        "Teppich",
+        "war",
+        "viele",
+        "Hundehaare",
+        "und",
+        "Fussel."
+      ],
+      "bugTokenIndex": 3,
+      "correction": "waren",
+      "hint": "die Hundehaare во множественном числе → глагол waren!"
+    },
+    {
+      "id": "h30",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "versandgebuehr"
+      ],
+      "contextTag": "Ловушка · Артикль (die Versandgebühr)",
+      "tokens": [
+        "Er",
+        "übernimmt",
+        "den",
+        "Versandgebühr",
+        "für",
+        "sein",
+        "Paket."
+      ],
+      "bugTokenIndex": 2,
+      "correction": "die",
+      "hint": "die Versandgebühr женского рода → die Versandgebühr!"
+    },
+    {
+      "id": "h31",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "anreisen"
+      ],
+      "contextTag": "Ловушка · Perfekt с sein (anreisen)",
+      "tokens": [
+        "Das",
+        "Ehepaar",
+        "hat",
+        "erst",
+        "heute",
+        "Nacht",
+        "angereist."
+      ],
+      "bugTokenIndex": 2,
+      "correction": "ist",
+      "hint": "anreisen (глагол движения) образует Perfekt с sein: ist angereist!"
+    },
+    {
+      "id": "h32",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "erhalten"
+      ],
+      "contextTag": "Ловушка · Partizip II (без ge- на er-)",
+      "tokens": [
+        "Leider",
+        "haben",
+        "wir",
+        "Ihre",
+        "E-Mail",
+        "nicht",
+        "geerhalten."
+      ],
+      "bugTokenIndex": 6,
+      "correction": "erhalten.",
+      "hint": "У глаголов с неотделяемой приставкой er- нет ge-: erhalten!"
+    },
+    {
+      "id": "h33",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "ignorieren",
+        "reagieren_auf"
+      ],
+      "contextTag": "Ловушка · Partizip II (без ge- на -ieren)",
+      "tokens": [
+        "Das",
+        "Hotel",
+        "hat",
+        "die",
+        "Beschwerde",
+        "nicht",
+        "geignoriert."
+      ],
+      "bugTokenIndex": 6,
+      "correction": "ignoriert.",
+      "hint": "У глаголов на -ieren никогда не добавляется ge-: ignoriert!"
+    },
+    {
+      "id": "h34",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "uebernehmen"
+      ],
+      "contextTag": "Ловушка · Partizip II (неотделяемое über-)",
+      "tokens": [
+        "Herr",
+        "Baumgart",
+        "hat",
+        "alle",
+        "Kosten",
+        "übergenommen."
+      ],
+      "bugTokenIndex": 5,
+      "correction": "übernommen.",
+      "hint": "übernehmen (неотделяемая приставка) → Partizip II без ge-: übernommen!"
+    }
+  ],
+  "boss": {
+    "title": "Смена в отеле Aurora: от ресепшена до письма господину Лангеру",
+    "subtitle": "4 сцены · 12 решений: персонал и ресепшен, Relativsätze, отзывы гостей и пылесос, жалоба на плесень и ответ Хасана",
+    "victoryTitle": "Смена в отеле Aurora прошла на 5 звёзд!",
+    "victorySummary": "Вы уверенно используете лексику гостиничного сервиса, Relativsätze im Nominativ, Infinitiv mit zu и деловую переписку по жалобам гостей!",
+    "scenes": [
+      {
+        "id": "sc1",
+        "title": "Сцена 1 · Ресепшен и ночная смена",
+        "setting": "Отель Aurora · утренняя передача смены Хасану",
+        "steps": [
+          {
+            "id": "boss7_01",
+            "speaker": "Коллега на ресепшене",
+            "prompt": "„Der Hausmeister ist ___ alle Reparaturen im Hotel verantwortlich.“",
+            "options": [
+              "für",
+              "auf",
+              "aus",
+              "mit"
+            ],
+            "answerIndex": 0,
+            "hint": "verantwortlich für + Akk. = ответственный за что-либо.",
+            "nodeIds": [
+              "hausmeister",
+              "verantwortlich_fuer",
+              "rezeptionist"
+            ]
+          },
+          {
+            "id": "boss7_02",
+            "speaker": "Ночное сообщение №2",
+            "prompt": "„Herr Baumgart ist der Gast, ___ seinen Schlafanzug vergessen hat. Er übernimmt die Versandgebühren.“",
+            "options": [
+              "der",
+              "das",
+              "die",
+              "den"
+            ],
+            "answerIndex": 0,
+            "hint": "der Gast (м. р.) → Relativpronomen im Nominativ: der!",
+            "nodeIds": [
+              "schlafanzug",
+              "uebernehmen",
+              "versandgebuehr"
+            ]
+          },
+          {
+            "id": "boss7_03",
+            "speaker": "Ночное сообщение №3",
+            "prompt": "„Das Ehepaar, ___ heute Nacht angereist ist, möchte erst nach 12 Uhr gestört werden.“",
+            "options": [
+              "das",
+              "der",
+              "die",
+              "wer"
+            ],
+            "answerIndex": 0,
+            "hint": "das Ehepaar (ср. р., ед. ч.) → Relativpronomen im Nominativ: das!",
+            "nodeIds": [
+              "ehepaar",
+              "anreisen",
+              "erst",
+              "betreten"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sc2",
+        "title": "Сцена 2 · Отзывы гостей и новый пылесос",
+        "setting": "Офис службы уборки · Хасан и Стелла читают отзывы",
+        "steps": [
+          {
+            "id": "boss7_04",
+            "speaker": "Отзыв Коринны (5 звёзд)",
+            "prompt": "„Die Lage ist zentral, das Frühstück ist reichhaltig — ein ___ für das große Badezimmer!“",
+            "options": [
+              "Pluspunkt",
+              "Minuspunkt",
+              "Schimmel",
+              "Ärger"
+            ],
+            "answerIndex": 0,
+            "hint": "ein Pluspunkt für … = плюс за …",
+            "nodeIds": [
+              "bewertung",
+              "stern",
+              "lage",
+              "zentral",
+              "reichhaltig",
+              "pluspunkt"
+            ]
+          },
+          {
+            "id": "boss7_05",
+            "speaker": "Отзыв Риты (1 звезда)",
+            "prompt": "„Wir waren sehr enttäuscht! Auf dem ___ waren noch Fussel und Hundehaare.“",
+            "options": [
+              "Boden",
+              "Duschkopf",
+              "Hintergrund",
+              "Stern"
+            ],
+            "answerIndex": 0,
+            "hint": "auf dem Boden = на полу.",
+            "nodeIds": [
+              "enttaeuscht",
+              "boden",
+              "fussel",
+              "hundehaare"
+            ]
+          },
+          {
+            "id": "boss7_06",
+            "speaker": "Хасан → Стелла",
+            "prompt": "„Ich schlage vor, keinen Staubsauger ___, sondern sofort einen neuen mit langem Kabel zu kaufen.“",
+            "options": [
+              "auszuleihen",
+              "zu ausleihen",
+              "ausleihen",
+              "ausgeliehen"
+            ],
+            "answerIndex": 0,
+            "hint": "Infinitiv mit zu у отделяемого глагола ausleihen → auszuleihen!",
+            "nodeIds": [
+              "staubsauger",
+              "ausleihen",
+              "kabel"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sc3",
+        "title": "Сцена 3 · Срочная жалоба господина Лангера",
+        "setting": "Почтовый ящик отеля · письмо из Apartment 2B",
+        "steps": [
+          {
+            "id": "boss7_07",
+            "speaker": "Лотар Лангер (E-Mail)",
+            "prompt": "„Vor drei Wochen habe ich Sie auf ein Problem ___ gemacht — leider haben Sie nicht reagiert!“",
+            "options": [
+              "aufmerksam",
+              "gemütlich",
+              "zentral",
+              "lecker"
+            ],
+            "answerIndex": 0,
+            "hint": "auf ein Problem aufmerksam machen = обратить внимание на проблему.",
+            "nodeIds": [
+              "schreiben",
+              "apartment",
+              "aufmerksam",
+              "reagieren_auf"
+            ]
+          },
+          {
+            "id": "boss7_08",
+            "speaker": "Лотар Лангер (E-Mail)",
+            "prompt": "„In der Dusche ist schwarzer ___, weil der Duschkopf ständig tropft.“",
+            "options": [
+              "Schimmel",
+              "Pyjama",
+              "Fussel",
+              "Pluspunkt"
+            ],
+            "answerIndex": 0,
+            "hint": "der Schimmel (Sg.) = плесень.",
+            "nodeIds": [
+              "schimmel",
+              "duschkopf",
+              "tropfen"
+            ]
+          },
+          {
+            "id": "boss7_09",
+            "speaker": "Лотар Лангер (E-Mail)",
+            "prompt": "„Der Duschkopf ist ___ — das Bad ist immer nass, ungesund und stinkt!“",
+            "options": [
+              "defekt",
+              "eingerichtet",
+              "reichhaltig",
+              "echt"
+            ],
+            "answerIndex": 0,
+            "hint": "defekt = неисправный, сломанный.",
+            "nodeIds": [
+              "defekt",
+              "unangenehm",
+              "ungesund",
+              "stinken"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sc4",
+        "title": "Сцена 4 · Профессиональный ответ Хасана",
+        "setting": "Отель Aurora · Хасан отправляет ответ господину Лангеру",
+        "steps": [
+          {
+            "id": "boss7_10",
+            "speaker": "Хасан Мохаммед (E-Mail)",
+            "prompt": "„Der Grund dafür ist, dass wir Ihre Mail vom 18.4. leider nicht ___ haben.“",
+            "options": [
+              "erhalten",
+              "betreten",
+              "serviert",
+              "ignoriert"
+            ],
+            "answerIndex": 0,
+            "hint": "erhalten = получать (офиц., Partizip II без ge-).",
+            "nodeIds": [
+              "erhalten",
+              "ignorieren",
+              "besprechen"
+            ]
+          },
+          {
+            "id": "boss7_11",
+            "speaker": "Хасан Мохаммед (E-Mail)",
+            "prompt": "„Wir verstehen Ihren ___ und bieten Ihnen sofort ein neues, großes Apartment an.“",
+            "options": [
+              "Ärger",
+              "Boden",
+              "Schlafanzug",
+              "Staubsauger"
+            ],
+            "answerIndex": 0,
+            "hint": "Wir verstehen Ihren Ärger = Мы понимаем ваше недовольство.",
+            "nodeIds": [
+              "aerger",
+              "apartment"
+            ]
+          },
+          {
+            "id": "boss7_12",
+            "speaker": "Хасан Мохаммед (E-Mail)",
+            "prompt": "„Für weitere Fragen stehen wir Ihnen jederzeit gerne zur ___.“",
+            "options": [
+              "Verfügung",
+              "Reservierung",
+              "Bewertung",
+              "Badewanne"
+            ],
+            "answerIndex": 0,
+            "hint": "zur Verfügung stehen = быть в распоряжении.",
+            "nodeIds": [
+              "zur_verfuegung_stehen",
+              "hotelmanager"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

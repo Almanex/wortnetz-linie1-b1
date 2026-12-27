@@ -75,8 +75,9 @@
       "titleRu": "Сервис и клиенты",
       "kursbuchPage": 165,
       "lernwortschatzPage": 178,
-      "wordCount": null,
-      "status": "upcoming"
+      "wordCount": 67,
+      "file": "kapitel_07.json",
+      "status": "active"
     },
     {
       "id": "kap_08",
