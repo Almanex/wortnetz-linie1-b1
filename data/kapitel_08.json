@@ -1,0 +1,4203 @@
+{
+  "id": "kap_08",
+  "number": 8,
+  "titleDe": "8. Sich selbstständig machen",
+  "titleRu": "Открытие своего дела",
+  "book": "Linie 1 Beruf B1",
+  "sections": [
+    {
+      "id": "s1",
+      "shortTitle": "1. Работа с детьми",
+      "titleRu": "1. Работа с детьми",
+      "titleDe": "Arbeiten mit Kindern",
+      "colorKey": "chart-1"
+    },
+    {
+      "id": "s2",
+      "shortTitle": "2. Поиск работы",
+      "titleRu": "2. Поиск работы в Германии",
+      "titleDe": "Arbeitssuche",
+      "colorKey": "chart-2"
+    },
+    {
+      "id": "s3",
+      "shortTitle": "3. Биржа труда",
+      "titleRu": "3. Разговор Римы в Arbeitsagentur",
+      "titleDe": "Rimas Gespräch in der Arbeitsagentur",
+      "colorKey": "chart-3"
+    },
+    {
+      "id": "s4",
+      "shortTitle": "4. Требования",
+      "titleRu": "4. Рима собирает информацию",
+      "titleDe": "Rima informiert sich weiter.",
+      "colorKey": "chart-4"
+    },
+    {
+      "id": "s5",
+      "shortTitle": "5. Зачем нужно?",
+      "titleRu": "5. Зачем это нужно? (damit / um … zu)",
+      "titleDe": "Wozu braucht man das?",
+      "colorKey": "chart-5"
+    },
+    {
+      "id": "s6",
+      "shortTitle": "6. Объявления",
+      "titleRu": "6. Рима читает объявления",
+      "titleDe": "Rima liest Anzeigen",
+      "colorKey": "chart-6"
+    },
+    {
+      "id": "s7",
+      "shortTitle": "7. Мнения",
+      "titleRu": "7. Мнения о самозанятости",
+      "titleDe": "Meinungen zur Selbstständigkeit",
+      "colorKey": "chart-7"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "erzieher",
+      "lemma": "Erzieher / Erzieherin",
+      "article": "der/die",
+      "plural": "– / -nen",
+      "pos": "noun",
+      "ru": "воспитатель / воспитательница",
+      "section": "s1",
+      "root": "kind",
+      "example": "Um als Erzieherin zu arbeiten, braucht man in Deutschland eine dreijährige Ausbildung.",
+      "exampleRu": "Чтобы работать воспитательницей, в Германии нужно трёхлетнее обучение.",
+      "starter": false
+    },
+    {
+      "id": "kinderarzt",
+      "lemma": "Kinderarzt / Kinderärztin",
+      "article": "der/die",
+      "plural": "¨e / -nen",
+      "pos": "noun",
+      "ru": "педиатр, детский врач",
+      "section": "s1",
+      "root": "kind",
+      "example": "Der Kinderarzt hat studiert und arbeitet in einer eigenen Praxis.",
+      "exampleRu": "Педиатр учился в университете и работает в собственной практике.",
+      "starter": false
+    },
+    {
+      "id": "tagesmutter",
+      "lemma": "Tagesmutter / Tagesvater",
+      "article": "die/der",
+      "plural": "¨ / ¨",
+      "pos": "noun",
+      "ru": "домашняя няня-воспитатель (дневная мама/папа)",
+      "section": "s1",
+      "root": "kind",
+      "example": "Eine selbstständige Tagesmutter betreut bis zu fünf Kinder gleichzeitig.",
+      "exampleRu": "Самозанятая домашняя воспитательница присматривает одновременно за группой до пяти детей.",
+      "starter": true
+    },
+    {
+      "id": "sportlehrer",
+      "lemma": "Sportlehrer / Sportlehrerin",
+      "article": "der/die",
+      "plural": "– / -nen",
+      "pos": "noun",
+      "ru": "учитель физкультуры, спортивный тренер",
+      "section": "s1",
+      "root": "lehr",
+      "example": "Die Sportlehrerin arbeitet in einer Schule oder in einem Sportverein.",
+      "exampleRu": "Учительница физкультуры работает в школе или в спортивном клубе.",
+      "starter": false
+    },
+    {
+      "id": "kindertagesstaette",
+      "lemma": "Kindertagesstätte",
+      "article": "die",
+      "plural": "-n",
+      "pos": "noun",
+      "ru": "детский сад (полная форма слова Kita)",
+      "section": "s1",
+      "root": "kind",
+      "example": "Erzieherinnen und Erzieher arbeiten meistens in einer Kindertagesstätte (Kita).",
+      "exampleRu": "Воспитатели чаще всего работают в детском саду (Kita).",
+      "starter": false
+    },
+    {
+      "id": "gehalt",
+      "lemma": "Gehalt",
+      "article": "das",
+      "plural": "¨er",
+      "pos": "noun",
+      "ru": "оклад, ежемесячная зарплата (служащего)",
+      "section": "s1",
+      "root": "geld",
+      "example": "Wer fest angestellt ist, bekommt jeden Monat dasselbe Gehalt.",
+      "exampleRu": "Тот, кто оформлен по найму, каждый месяц получает одинаковый оклад.",
+      "starter": false
+    },
+    {
+      "id": "nutzen",
+      "lemma": "nutzen",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "использовать (опыт, шанс)",
+      "section": "s1",
+      "root": "arbeit",
+      "example": "Rima möchte ihre Erfahrungen als Mutter für den neuen Beruf nutzen.",
+      "exampleRu": "Рима хочет использовать свой опыт матери для новой профессии.",
+      "starter": false
+    },
+    {
+      "id": "arbeitsagentur",
+      "lemma": "Arbeitsagentur",
+      "article": "die",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "агентство по трудоустройству (биржа труда)",
+      "section": "s2",
+      "root": "arbeit",
+      "example": "Die Arbeitsagentur berät Arbeitssuchende und vermittelt Arbeitsstellen.",
+      "exampleRu": "Агентство по трудоустройству консультирует соискателей и подбирает вакансии.",
+      "starter": true
+    },
+    {
+      "id": "stellengesuch",
+      "lemma": "Stellengesuch",
+      "article": "das",
+      "plural": "-e",
+      "pos": "noun",
+      "ru": "объявление о поиске работы (от соискателя)",
+      "section": "s2",
+      "root": "stelle",
+      "example": "Man kann selbst ein Stellengesuch schreiben und im Supermarkt aufhängen.",
+      "exampleRu": "Можно самому написать объявление о поиске работы и повесить в супермаркете.",
+      "starter": false
+    },
+    {
+      "id": "jobboerse",
+      "lemma": "Jobbörse",
+      "article": "die",
+      "plural": "-n",
+      "pos": "noun",
+      "ru": "биржа вакансий, сайт поиска работы",
+      "section": "s2",
+      "root": "job",
+      "example": "In Online-Jobbörsen findet man viele aktuelle Stellenangebote.",
+      "exampleRu": "На онлайн-порталах вакансий можно найти много актуальных предложений о работе.",
+      "starter": false
+    },
+    {
+      "id": "jobmesse",
+      "lemma": "Jobmesse",
+      "article": "die",
+      "plural": "-n",
+      "pos": "noun",
+      "ru": "ярмарка вакансий",
+      "section": "s2",
+      "root": "job",
+      "example": "Auf einer Jobmesse kommt man direkt mit Arbeitgebern in Kontakt.",
+      "exampleRu": "На ярмарке вакансий можно напрямую познакомиться с работодателями.",
+      "starter": false
+    },
+    {
+      "id": "soziale_netzwerke",
+      "lemma": "soziale Netzwerke",
+      "article": "die",
+      "plural": "(Pl.)",
+      "pos": "noun",
+      "ru": "социальные сети (Pl.)",
+      "section": "s2",
+      "root": "job",
+      "example": "Viele Menschen finden heute über soziale Netzwerke eine neue Stelle.",
+      "exampleRu": "Многие люди сегодня находят новую работу через социальные сети.",
+      "starter": false
+    },
+    {
+      "id": "initiativbewerbung",
+      "lemma": "Initiativbewerbung",
+      "article": "die",
+      "plural": "-en",
+      "pos": "noun",
+      "ru": "инициативное резюме (без открытой вакансии)",
+      "section": "s2",
+      "root": "bewerb",
+      "example": "Auch ohne Stellenangebot kann man eine Initiativbewerbung schicken.",
+      "exampleRu": "Даже без открытой вакансии можно отправить инициативное резюме.",
+      "starter": false
+    },
+    {
+      "id": "vorbeigehen",
+      "lemma": "vorbeigehen",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "заходить мимоходом, заглянуть (в фирму)",
+      "section": "s2",
+      "root": "arbeit",
+      "example": "Manchmal hilft es, persönlich bei einer Firma vorbeizugehen und zu fragen.",
+      "exampleRu": "Иногда помогает лично зайти в фирму и спросить о работе.",
+      "starter": false
+    },
+    {
+      "id": "arbeitsstelle",
+      "lemma": "Arbeitsstelle",
+      "article": "die",
+      "plural": "-n",
+      "pos": "noun",
+      "ru": "рабочее место, работа, должность",
+      "section": "s2",
+      "root": "stelle",
+      "example": "Nach dem Kurs hofft Rima, schnell eine passende Arbeitsstelle zu finden.",
+      "exampleRu": "После курса Рима надеется быстро найти подходящую работу.",
+      "starter": false
+    },
+    {
+      "id": "stellenangebot",
+      "lemma": "Stellenangebot",
+      "article": "das",
+      "plural": "-e",
+      "pos": "noun",
+      "ru": "вакансия, предложение о работе",
+      "section": "s2",
+      "root": "stelle",
+      "example": "Im Internet gibt es jeden Tag hunderte neue Stellenangebote.",
+      "exampleRu": "В интернете каждый день появляются сотни новых вакансий.",
+      "starter": false
+    },
+    {
+      "id": "aufhaengen",
+      "lemma": "aufhängen",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "вешать, развешивать (объявление)",
+      "section": "s2",
+      "root": "stelle",
+      "example": "Er schreibt ein Stellengesuch und hängt es am schwarzen Brett auf.",
+      "exampleRu": "Он пишет объявление о поиске работы и вешает его на доске объявлений.",
+      "starter": false
+    },
+    {
+      "id": "vorstellungsgespraech",
+      "lemma": "Vorstellungsgespräch",
+      "article": "das",
+      "plural": "-e",
+      "pos": "noun",
+      "ru": "собеседование при приёме на работу",
+      "section": "s2",
+      "root": "bewerb",
+      "example": "Mit etwas Glück bekommt man eine Einladung zu einem Vorstellungsgespräch.",
+      "exampleRu": "Если немного повезёт, можно получить приглашение на собеседование.",
+      "starter": false
+    },
+    {
+      "id": "sachbearbeiter",
+      "lemma": "Sachbearbeiter / Sachbearbeiterin",
+      "article": "der/die",
+      "plural": "– / -nen",
+      "pos": "noun",
+      "ru": "специалист-консультант (в ведомстве), клерк",
+      "section": "s3",
+      "root": "amt",
+      "example": "Der Sachbearbeiter in der Arbeitsagentur fragt, ob Rima Tagesmutter werden möchte.",
+      "exampleRu": "Консультант в агентстве по труду спрашивает, не хочет ли Рима стать дневной няней.",
+      "starter": true
+    },
+    {
+      "id": "online_kurs",
+      "lemma": "Online-Kurs",
+      "article": "der",
+      "plural": "-e",
+      "pos": "noun",
+      "ru": "онлайн-курс",
+      "section": "s3",
+      "root": "kurs",
+      "example": "Rima möchte wissen, ob es für Tagesmütter auch einen Online-Kurs gibt.",
+      "exampleRu": "Рима хочет знать, есть ли для дневных нянь также онлайн-курс.",
+      "starter": false
+    },
+    {
+      "id": "jobcenter",
+      "lemma": "Jobcenter",
+      "article": "das",
+      "plural": "–",
+      "pos": "noun",
+      "ru": "центр занятости (Jobcenter)",
+      "section": "s3",
+      "root": "amt",
+      "example": "Frau Akram hat morgen einen Beratungstermin beim Jobcenter.",
+      "exampleRu": "У госпожи Акрам завтра консультация в центре занятости (Jobcenter).",
+      "starter": false
+    },
+    {
+      "id": "gesetzlich",
+      "lemma": "gesetzlich",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "законодательный, установленный законом",
+      "section": "s4",
+      "root": "gesetz",
+      "example": "Die Pflegeerlaubnis vom Jugendamt ist eine gesetzliche Pflicht.",
+      "exampleRu": "Разрешение от ведомства по делам молодёжи — это законодательная обязанность.",
+      "starter": false
+    },
+    {
+      "id": "bestimmung",
+      "lemma": "Bestimmung",
+      "article": "die",
+      "plural": "-en",
+      "pos": "noun",
+      "ru": "предписание, положение, норма закона",
+      "section": "s4",
+      "root": "gesetz",
+      "example": "Vor der Gründung muss man alle gesetzlichen Bestimmungen genau kennen.",
+      "exampleRu": "Перед открытием дела нужно точно знать все законодательные предписания.",
+      "starter": false
+    },
+    {
+      "id": "empfehlung",
+      "lemma": "Empfehlung",
+      "article": "die",
+      "plural": "-en",
+      "pos": "noun",
+      "ru": "рекомендация, совет",
+      "section": "s4",
+      "root": "kurs",
+      "example": "Unsere Empfehlung: Besuchen Sie vor dem Start einen 160-Stunden-Kurs.",
+      "exampleRu": "Наша рекомендация: пройдите перед стартом 160-часовой курс.",
+      "starter": false
+    },
+    {
+      "id": "fachlich",
+      "lemma": "fachlich",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "профессиональный, специальный (по специальности)",
+      "section": "s4",
+      "root": "kurs",
+      "example": "Zu den fachlichen Voraussetzungen gehören Kenntnisse in Erster Hilfe.",
+      "exampleRu": "К профессиональным требованиям относятся знания по первой помощи.",
+      "starter": false
+    },
+    {
+      "id": "betreuen",
+      "lemma": "betreuen",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "присматривать за, заботиться о (детях, клиентах)",
+      "section": "s4",
+      "root": "kind",
+      "example": "Eine Tagesmutter betreut kleine Kinder in einer familiären Gruppe.",
+      "exampleRu": "Домашняя воспитательница присматривает за маленькими детьми в семейной группе.",
+      "starter": false
+    },
+    {
+      "id": "geduldig",
+      "lemma": "geduldig",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "терпеливый",
+      "section": "s4",
+      "root": "charakter",
+      "example": "Ich muss geduldig sein, damit die Kinder sich bei mir wohlfühlen.",
+      "exampleRu": "Я должна быть терпеливой, чтобы дети чувствовали себя у меня хорошо.",
+      "starter": false
+    },
+    {
+      "id": "liebevoll",
+      "lemma": "liebevoll",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "любящий, ласковый, заботливый",
+      "section": "s4",
+      "root": "charakter",
+      "example": "Für die Arbeit mit Kleinkindern muss man zuverlässig und liebevoll sein.",
+      "exampleRu": "Для работы с малышами нужно быть надёжной и заботливой.",
+      "starter": false
+    },
+    {
+      "id": "belastbar",
+      "lemma": "belastbar",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "стрессоустойчивый, выносливый",
+      "section": "s4",
+      "root": "charakter",
+      "example": "Wer viele Aufgaben unter Zeitdruck schafft, ist sehr belastbar.",
+      "exampleRu": "Кто справляется со множеством задач в цейтноте, очень стрессоустойчив.",
+      "starter": false
+    },
+    {
+      "id": "erste_hilfe",
+      "lemma": "Erste Hilfe",
+      "article": "die",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "первая медицинская помощь",
+      "section": "s4",
+      "root": "kind",
+      "example": "Jede Tagesmutter braucht Kenntnisse in Erster Hilfe für Kinder.",
+      "exampleRu": "Каждой дневной няне нужны знания по оказанию первой помощи детям.",
+      "starter": false
+    },
+    {
+      "id": "ernaehrung",
+      "lemma": "Ernährung",
+      "article": "die",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "питание",
+      "section": "s4",
+      "root": "kind",
+      "example": "Gesunde Ernährung ist wichtig, damit die Kinder gesund bleiben.",
+      "exampleRu": "Здоровое питание важно для того, чтобы дети оставались здоровыми.",
+      "starter": false
+    },
+    {
+      "id": "entwicklung",
+      "lemma": "Entwicklung",
+      "article": "die",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "развитие (ребёнка)",
+      "section": "s4",
+      "root": "kind",
+      "example": "Im Kurs lernt Rima viel über die Entwicklung von Kleinkindern.",
+      "exampleRu": "На курсе Рима узнаёт много нового о развитии маленьких детей.",
+      "starter": false
+    },
+    {
+      "id": "pflegeerlaubnis",
+      "lemma": "Pflegeerlaubnis",
+      "article": "die",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "лицензия / разрешение на уход за детьми",
+      "section": "s4",
+      "root": "gesetz",
+      "example": "Rima braucht eine Pflegeerlaubnis vom Jugendamt, um Kinder zu betreuen.",
+      "exampleRu": "Риме нужно разрешение от ведомства по делам молодёжи, чтобы присматривать за детьми.",
+      "starter": true
+    },
+    {
+      "id": "jugendamt",
+      "lemma": "Jugendamt",
+      "article": "das",
+      "plural": "¨er",
+      "pos": "noun",
+      "ru": "ведомство по делам молодёжи (Югендамт)",
+      "section": "s4",
+      "root": "amt",
+      "example": "Das Jugendamt prüft die Räume und erteilt die Pflegeerlaubnis.",
+      "exampleRu": "Ведомство по делам молодёжи проверяет помещения и выдаёт разрешение.",
+      "starter": false
+    },
+    {
+      "id": "geeignet",
+      "lemma": "geeignet",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "подходящий, пригодный",
+      "section": "s4",
+      "root": "gesetz",
+      "example": "Das Jugendamt kontrolliert, ob die Wohnung für Kinder geeignet ist.",
+      "exampleRu": "Ведомство проверяет, подходит ли квартира для детей.",
+      "starter": false
+    },
+    {
+      "id": "kindgerecht",
+      "lemma": "kindgerecht",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "приспособленный для детей, безопасный для детей",
+      "section": "s4",
+      "root": "kind",
+      "example": "Die Räume müssen sauber, hell und kindgerecht eingerichtet sein.",
+      "exampleRu": "Помещения должны быть чистыми, светлыми и обустроенными для детей.",
+      "starter": false
+    },
+    {
+      "id": "fortbildung",
+      "lemma": "Fortbildung",
+      "article": "die",
+      "plural": "-en",
+      "pos": "noun",
+      "ru": "повышение квалификации, обучающий курс",
+      "section": "s4",
+      "root": "kurs",
+      "example": "Mach eine Fortbildung, um dich optimal auf den Beruf vorzubereiten.",
+      "exampleRu": "Пройди курс повышения квалификации, чтобы отлично подготовиться к профессии.",
+      "starter": false
+    },
+    {
+      "id": "malen",
+      "lemma": "malen",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "рисовать (красками, карандашами)",
+      "section": "s5",
+      "root": "kind",
+      "example": "Man braucht viele bunte Stifte, damit die Kinder malen können.",
+      "exampleRu": "Нужно много цветных карандашей, чтобы дети могли рисовать.",
+      "starter": true
+    },
+    {
+      "id": "renovierung",
+      "lemma": "Renovierung",
+      "article": "die",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "ремонт (помещения)",
+      "section": "s6",
+      "root": "raum",
+      "example": "Rimas Vater ist Handwerker — eine Renovierung ist kein Problem.",
+      "exampleRu": "Отец Римы — мастер на все руки, ремонт — не проблема.",
+      "starter": false
+    },
+    {
+      "id": "halbtagsstelle",
+      "lemma": "Halbtagsstelle",
+      "article": "die",
+      "plural": "-n",
+      "pos": "noun",
+      "ru": "работа на полставки / неполный день",
+      "section": "s6",
+      "root": "stelle",
+      "example": "Rima denkt auch an eine Halbtagsstelle mit festen Arbeitszeiten.",
+      "exampleRu": "Рима также подумывает о работе на полставки с фиксированным графиком.",
+      "starter": false
+    },
+    {
+      "id": "gewerbeflaeche",
+      "lemma": "Gewerbefläche",
+      "article": "die",
+      "plural": "-n",
+      "pos": "noun",
+      "ru": "коммерческая площадь / помещение для бизнеса",
+      "section": "s6",
+      "root": "raum",
+      "example": "Gesucht ab sofort: eine Gewerbefläche mit mindestens 100 qm für Kindertagespflege.",
+      "exampleRu": "Срочно ищется коммерческое помещение минимум 100 кв. м под детский мини-сад.",
+      "starter": true
+    },
+    {
+      "id": "kindertagespflege",
+      "lemma": "Kindertagespflege",
+      "article": "die",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "дневной уход за детьми (формат Tagesmutter)",
+      "section": "s6",
+      "root": "kind",
+      "example": "Für die Kindertagespflege sucht Rima helle Räume mit eigenem Garten.",
+      "exampleRu": "Для дневного ухода за детьми Рима ищет светлые комнаты с собственным садом.",
+      "starter": false
+    },
+    {
+      "id": "nebenraum",
+      "lemma": "Nebenraum",
+      "article": "der",
+      "plural": "¨e",
+      "pos": "noun",
+      "ru": "подсобное / смежное помещение",
+      "section": "s6",
+      "root": "raum",
+      "example": "Die Gewerbeimmobilie hat zwei große Räume, eine Küche und einen Nebenraum.",
+      "exampleRu": "В коммерческом помещении есть две большие комнаты, кухня и подсобное помещение.",
+      "starter": false
+    },
+    {
+      "id": "stellplatz",
+      "lemma": "Stellplatz",
+      "article": "der",
+      "plural": "¨e",
+      "pos": "noun",
+      "ru": "парковочное место",
+      "section": "s6",
+      "root": "raum",
+      "example": "Für die Eltern sind Stellplätze direkt vor der Tür sehr praktisch.",
+      "exampleRu": "Для родителей парковочные места прямо перед дверью очень удобны.",
+      "starter": false
+    },
+    {
+      "id": "barrierefrei",
+      "lemma": "barrierefrei",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "безбарьерный (удобный для колясок и маломобильных)",
+      "section": "s6",
+      "root": "raum",
+      "example": "Die Räume sind ebenerdig und barrierefrei — ideal für Kinderwagen.",
+      "exampleRu": "Помещения находятся на первом этаже и без барьеров — идеально для детских колясок.",
+      "starter": false
+    },
+    {
+      "id": "karriere",
+      "lemma": "Karriere",
+      "article": "die",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "карьера",
+      "section": "s6",
+      "root": "job",
+      "example": "Starte deine Karriere im Hotel — auch ohne Vorerfahrung!",
+      "exampleRu": "Начни свою карьеру в отеле — даже без предварительного опыта!",
+      "starter": false
+    },
+    {
+      "id": "profil",
+      "lemma": "Profil",
+      "article": "das",
+      "plural": "-e",
+      "pos": "noun",
+      "ru": "профиль требований (к кандидату)",
+      "section": "s6",
+      "root": "bewerb",
+      "example": "In der Anzeige steht unter „Dein Profil“: Empathie und Flexibilität.",
+      "exampleRu": "В объявлении в разделе «Ваш профиль» указано: эмпатия и гибкость.",
+      "starter": false
+    },
+    {
+      "id": "empathie",
+      "lemma": "Empathie",
+      "article": "die",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "эмпатия, чуткость",
+      "section": "s6",
+      "root": "charakter",
+      "example": "Für die Arbeit mit Gästen und Kindern braucht man viel Empathie.",
+      "exampleRu": "Для работы с гостями и детьми нужно много эмпатии.",
+      "starter": false
+    },
+    {
+      "id": "interkulturell",
+      "lemma": "interkulturell",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "межкультурный",
+      "section": "s6",
+      "root": "charakter",
+      "example": "In einem internationalen Hotel ist interkulturelle Kompetenz sehr gefragt.",
+      "exampleRu": "В международном отеле очень востребована межкультурная компетентность.",
+      "starter": false
+    },
+    {
+      "id": "kompetenz",
+      "lemma": "Kompetenz",
+      "article": "die",
+      "plural": "-en",
+      "pos": "noun",
+      "ru": "компетенция, компетентность",
+      "section": "s6",
+      "root": "charakter",
+      "example": "Zu ihrem Profil gehören fachliche und interkulturelle Kompetenz.",
+      "exampleRu": "В её профиль входят профессиональная и межкультурная компетентность.",
+      "starter": false
+    },
+    {
+      "id": "einstieg",
+      "lemma": "Einstieg",
+      "article": "der",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "начало работы, вход (в профессию)",
+      "section": "s6",
+      "root": "job",
+      "example": "In beiden Stellenanzeigen steht: Einstieg ab sofort möglich.",
+      "exampleRu": "В обеих вакансиях указано: выход на работу возможен немедленно.",
+      "starter": false
+    },
+    {
+      "id": "gewerbeimmobilie",
+      "lemma": "Gewerbeimmobilie",
+      "article": "die",
+      "plural": "-n",
+      "pos": "noun",
+      "ru": "коммерческая недвижимость",
+      "section": "s6",
+      "root": "raum",
+      "example": "Die Gewerbeimmobilie hat 105 qm und einen großen Garten hinter dem Haus.",
+      "exampleRu": "Коммерческая недвижимость имеет площадь 105 кв. м и большой сад за домом.",
+      "starter": false
+    },
+    {
+      "id": "renovierungsbeduerftig",
+      "lemma": "renovierungsbedürftig",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "требующий ремонта",
+      "section": "s6",
+      "root": "raum",
+      "example": "Die Räume sind renovierungsbedürftig, aber dafür ist die Miete günstig.",
+      "exampleRu": "Помещения требуют ремонта, но зато аренда недорогая.",
+      "starter": false
+    },
+    {
+      "id": "ebenerdig",
+      "lemma": "ebenerdig",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "на уровне земли, на первом этаже (без ступенек)",
+      "section": "s6",
+      "root": "raum",
+      "example": "Die Praxis liegt ebenerdig, sodass man keine Treppen steigen muss.",
+      "exampleRu": "Помещение расположено на уровне земли, так что не нужно подниматься по лестнице.",
+      "starter": false
+    },
+    {
+      "id": "haustuer",
+      "lemma": "Haustür",
+      "article": "die",
+      "plural": "-en",
+      "pos": "noun",
+      "ru": "входная дверь дома",
+      "section": "s6",
+      "root": "raum",
+      "example": "Es gibt einen eigenen Parkplatz direkt vor der Haustür.",
+      "exampleRu": "Прямо перед входной дверью есть собственная парковка.",
+      "starter": false
+    },
+    {
+      "id": "mietfrei",
+      "lemma": "mietfrei",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "без арендной платы (бесплатный период на ремонт)",
+      "section": "s6",
+      "root": "geld",
+      "example": "Wegen der Renovierung ist der erste Monat für den Mieter mietfrei.",
+      "exampleRu": "Из-за ремонта первый месяц для арендатора бесплатный (без арендной платы).",
+      "starter": false
+    },
+    {
+      "id": "haushaelter",
+      "lemma": "Haushälter / Haushälterin",
+      "article": "der/die",
+      "plural": "– / -nen",
+      "pos": "noun",
+      "ru": "домоправитель / помощница по хозяйству",
+      "section": "s6",
+      "root": "haushalt",
+      "example": "Eine Familie sucht eine kinderliebe Haushälterin in Vollzeit.",
+      "exampleRu": "Семья ищет любящую детей помощницу по хозяйству на полный день.",
+      "starter": false
+    },
+    {
+      "id": "privathaushalt",
+      "lemma": "Privathaushalt",
+      "article": "der",
+      "plural": "-e",
+      "pos": "noun",
+      "ru": "частное домохозяйство, частный дом/семья",
+      "section": "s6",
+      "root": "haushalt",
+      "example": "Die Stelle als Haushälterin ist in einem 4-Personen-Privathaushalt.",
+      "exampleRu": "Вакансия помощницы по хозяйству — в частной семье из 4 человек.",
+      "starter": false
+    },
+    {
+      "id": "abholung",
+      "lemma": "Abholung",
+      "article": "die",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "забирание (детей из школы/сада)",
+      "section": "s6",
+      "root": "haushalt",
+      "example": "Zu den Aufgaben gehört die Abholung der Kinder aus Schule und Kindergarten.",
+      "exampleRu": "В обязанности входит забирать детей из школы и детского сада.",
+      "starter": false
+    },
+    {
+      "id": "nachmittagsbetreuung",
+      "lemma": "Nachmittagsbetreuung",
+      "article": "die",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "присмотр за детьми во второй половине дня",
+      "section": "s6",
+      "root": "haushalt",
+      "example": "Viele berufstätige Eltern suchen eine zuverlässige Nachmittagsbetreuung.",
+      "exampleRu": "Многие работающие родители ищут надёжный присмотр за детьми после обеда.",
+      "starter": false
+    },
+    {
+      "id": "fashionberater",
+      "lemma": "Fashionberater / Fashionberaterin",
+      "article": "der/die",
+      "plural": "– / -nen",
+      "pos": "noun",
+      "ru": "консультант по моде (в бутике)",
+      "section": "s6",
+      "root": "mode",
+      "example": "Die Boutique sucht eine Fashionberaterin in Teilzeit von 13 bis 19:30 Uhr.",
+      "exampleRu": "Бутик ищет консультанта по моде на неполный день с 13:00 до 19:30.",
+      "starter": false
+    },
+    {
+      "id": "warenpraesentation",
+      "lemma": "Warenpräsentation",
+      "article": "die",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "выкладка и презентация товара",
+      "section": "s6",
+      "root": "mode",
+      "example": "Die Fashionberaterin kümmert sich um Beratung und Warenpräsentation.",
+      "exampleRu": "Консультант по моде занимается консультациями и презентацией товара.",
+      "starter": false
+    },
+    {
+      "id": "verkaufsraum",
+      "lemma": "Verkaufsraum",
+      "article": "der",
+      "plural": "¨e",
+      "pos": "noun",
+      "ru": "торговый зал",
+      "section": "s6",
+      "root": "mode",
+      "example": "Die neuen Kleider werden ordentlich im Verkaufsraum präsentiert.",
+      "exampleRu": "Новые платья аккуратно выставляются в торговом зале.",
+      "starter": false
+    },
+    {
+      "id": "serviceorientiert",
+      "lemma": "serviceorientiert",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "ориентированный на сервис / клиента",
+      "section": "s6",
+      "root": "mode",
+      "example": "Die Boutique erwartet ein freundliches und serviceorientiertes Auftreten.",
+      "exampleRu": "Бутик ожидает дружелюбной и сервисориентированной манеры общения.",
+      "starter": false
+    },
+    {
+      "id": "verstaerkung",
+      "lemma": "Verstärkung",
+      "article": "die",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "пополнение (в команду), усиление штата",
+      "section": "s6",
+      "root": "job",
+      "example": "Unsere kleine Kita sucht ab sofort Verstärkung für das Team!",
+      "exampleRu": "Наш небольшой детский сад срочно ищет пополнение в команду!",
+      "starter": false
+    },
+    {
+      "id": "krippe",
+      "lemma": "Krippe",
+      "article": "die",
+      "plural": "-n",
+      "pos": "noun",
+      "ru": "ясли (для детей до 3 лет)",
+      "section": "s6",
+      "root": "kind",
+      "example": "In einer Krippe werden Kinder unter drei Jahren betreut.",
+      "exampleRu": "В яслях присматривают за детьми младше трёх лет.",
+      "starter": false
+    },
+    {
+      "id": "krippen_bereich",
+      "lemma": "Krippen-Bereich",
+      "article": "der",
+      "plural": "-e",
+      "pos": "noun",
+      "ru": "ясельное отделение / группа",
+      "section": "s6",
+      "root": "kind",
+      "example": "Die Kita sucht eine Fachkraft für die Betreuung im Krippen-Bereich.",
+      "exampleRu": "Детсад ищет специалиста для работы в ясельной группе.",
+      "starter": false
+    },
+    {
+      "id": "kooperation",
+      "lemma": "Kooperation",
+      "article": "die",
+      "plural": "-en",
+      "pos": "noun",
+      "ru": "сотрудничество, взаимодействие",
+      "section": "s6",
+      "root": "arbeit",
+      "example": "Eine enge Kooperation mit den Eltern ist in der Kita besonders wichtig.",
+      "exampleRu": "Тесное сотрудничество с родителями особенно важно в детском саду.",
+      "starter": false
+    },
+    {
+      "id": "kinderpfleger",
+      "lemma": "Kinderpfleger / Kinderpflegerin",
+      "article": "der/die",
+      "plural": "– / -nen",
+      "pos": "noun",
+      "ru": "помощник воспитателя, специалист по уходу за детьми",
+      "section": "s6",
+      "root": "kind",
+      "example": "Voraussetzung für die Stelle ist eine Ausbildung als Kinderpflegerin.",
+      "exampleRu": "Требование для вакансии — профильное образование помощника воспитателя.",
+      "starter": false
+    },
+    {
+      "id": "eigenverantwortlich",
+      "lemma": "eigenverantwortlich",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "самостоятельный и ответственный",
+      "section": "s6",
+      "root": "charakter",
+      "example": "Arbeitgeber schätzen eine selbstständige und eigenverantwortliche Arbeitsweise.",
+      "exampleRu": "Работодатели ценят самостоятельный и ответственный стиль работы.",
+      "starter": false
+    },
+    {
+      "id": "arbeitsweise",
+      "lemma": "Arbeitsweise",
+      "article": "die",
+      "plural": "-n",
+      "pos": "noun",
+      "ru": "стиль / метод работы",
+      "section": "s6",
+      "root": "arbeit",
+      "example": "Eine strukturierte und eigenverantwortliche Arbeitsweise ist gefragt.",
+      "exampleRu": "Востребован структурированный и самостоятельный подход к работе.",
+      "starter": false
+    },
+    {
+      "id": "sich_ueberlegen",
+      "lemma": "sich überlegen",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "обдумывать (для себя), взвешивать",
+      "section": "s7",
+      "root": "arbeit",
+      "example": "Ich muss mir in Ruhe gut überlegen, ob ich mich selbstständig mache.",
+      "exampleRu": "Я должна спокойно всё обдумать, открывать ли мне своё дело.",
+      "starter": true
+    },
+    {
+      "id": "schuhgeschaeft",
+      "lemma": "Schuhgeschäft",
+      "article": "das",
+      "plural": "-e",
+      "pos": "noun",
+      "ru": "обувной магазин",
+      "section": "s7",
+      "root": "mode",
+      "example": "Ich hatte früher ein eigenes Schuhgeschäft und war mein eigener Chef.",
+      "exampleRu": "Раньше у меня был собственный обувной магазин, и я сам был себе начальником.",
+      "starter": false
+    }
+  ],
+  "edges": [
+    {
+      "source": "tagesmutter",
+      "target": "erzieher",
+      "type": "scene",
+      "label": "Профессии работы с детьми"
+    },
+    {
+      "source": "tagesmutter",
+      "target": "kindertagesstaette",
+      "type": "scene",
+      "label": "Уход за детьми дома vs в Kita"
+    },
+    {
+      "source": "tagesmutter",
+      "target": "betreuen",
+      "type": "collocation",
+      "label": "Kinder als Tagesmutter betreuen"
+    },
+    {
+      "source": "tagesmutter",
+      "target": "nutzen",
+      "type": "scene",
+      "label": "Опыт матери в профессии"
+    },
+    {
+      "source": "erzieher",
+      "target": "kindertagesstaette",
+      "type": "collocation",
+      "label": "in einer Kindertagesstätte arbeiten"
+    },
+    {
+      "source": "erzieher",
+      "target": "gehalt",
+      "type": "scene",
+      "label": "Оклад по найму vs своё дело"
+    },
+    {
+      "source": "kinderarzt",
+      "target": "sportlehrer",
+      "type": "scene",
+      "label": "Другие профессии с детьми"
+    },
+    {
+      "source": "kinderarzt",
+      "target": "erste_hilfe",
+      "type": "scene",
+      "label": "Здоровье детей"
+    },
+    {
+      "source": "sportlehrer",
+      "target": "gehalt",
+      "type": "scene",
+      "label": "Школа и спортклуб"
+    },
+    {
+      "source": "kindertagesstaette",
+      "target": "krippe",
+      "type": "scene",
+      "label": "Детский сад и ясли"
+    },
+    {
+      "source": "gehalt",
+      "target": "nutzen",
+      "type": "scene",
+      "label": "Цели Римы: заработок и опыт"
+    },
+    {
+      "source": "arbeitsagentur",
+      "target": "arbeitsstelle",
+      "type": "collocation",
+      "label": "Arbeitsstellen vermitteln"
+    },
+    {
+      "source": "arbeitsagentur",
+      "target": "jobcenter",
+      "type": "confusable",
+      "label": "Arbeitsagentur vs Jobcenter"
+    },
+    {
+      "source": "arbeitsagentur",
+      "target": "sachbearbeiter",
+      "type": "scene",
+      "label": "Приём у консультанта"
+    },
+    {
+      "source": "arbeitsagentur",
+      "target": "stellenangebot",
+      "type": "collocation",
+      "label": "Stellenangebote finden"
+    },
+    {
+      "source": "stellengesuch",
+      "target": "stellenangebot",
+      "type": "confusable",
+      "label": "Stellengesuch (ищу) ↔ Stellenangebot (предлагаю)"
+    },
+    {
+      "source": "stellengesuch",
+      "target": "aufhaengen",
+      "type": "collocation",
+      "label": "ein Stellengesuch aufhängen"
+    },
+    {
+      "source": "jobboerse",
+      "target": "stellenangebot",
+      "type": "collocation",
+      "label": "Online-Jobbörse mit Stellenangeboten"
+    },
+    {
+      "source": "jobboerse",
+      "target": "soziale_netzwerke",
+      "type": "scene",
+      "label": "Поиск работы в интернете"
+    },
+    {
+      "source": "jobmesse",
+      "target": "vorbeigehen",
+      "type": "scene",
+      "label": "Личный контакт с работодателем"
+    },
+    {
+      "source": "jobmesse",
+      "target": "vorstellungsgespraech",
+      "type": "scene",
+      "label": "Знакомство и собеседование"
+    },
+    {
+      "source": "soziale_netzwerke",
+      "target": "initiativbewerbung",
+      "type": "scene",
+      "label": "Способы поиска работы"
+    },
+    {
+      "source": "initiativbewerbung",
+      "target": "vorstellungsgespraech",
+      "type": "collocation",
+      "label": "Einladung zum Vorstellungsgespräch"
+    },
+    {
+      "source": "vorbeigehen",
+      "target": "arbeitsstelle",
+      "type": "scene",
+      "label": "Зайти в фирму и спросить о месте"
+    },
+    {
+      "source": "aufhaengen",
+      "target": "arbeitsstelle",
+      "type": "scene",
+      "label": "Поиск работы через объявление"
+    },
+    {
+      "source": "sachbearbeiter",
+      "target": "online_kurs",
+      "type": "scene",
+      "label": "Вопрос Римы про онлайн-курс"
+    },
+    {
+      "source": "sachbearbeiter",
+      "target": "jobcenter",
+      "type": "scene",
+      "label": "Консультация в ведомстве"
+    },
+    {
+      "source": "online_kurs",
+      "target": "fortbildung",
+      "type": "scene",
+      "label": "Обучение на Tagesmutter"
+    },
+    {
+      "source": "jobcenter",
+      "target": "jugendamt",
+      "type": "scene",
+      "label": "Ведомства в Германии"
+    },
+    {
+      "source": "pflegeerlaubnis",
+      "target": "jugendamt",
+      "type": "collocation",
+      "label": "Pflegeerlaubnis vom Jugendamt"
+    },
+    {
+      "source": "pflegeerlaubnis",
+      "target": "gesetzlich",
+      "type": "collocation",
+      "label": "gesetzliche Pflicht"
+    },
+    {
+      "source": "pflegeerlaubnis",
+      "target": "geeignet",
+      "type": "scene",
+      "label": "Проверка пригодности"
+    },
+    {
+      "source": "gesetzlich",
+      "target": "bestimmung",
+      "type": "collocation",
+      "label": "gesetzliche Bestimmungen"
+    },
+    {
+      "source": "bestimmung",
+      "target": "empfehlung",
+      "type": "confusable",
+      "label": "Bestimmung (норма закона) vs Empfehlung (совет)"
+    },
+    {
+      "source": "empfehlung",
+      "target": "fortbildung",
+      "type": "collocation",
+      "label": "Empfehlung: Fortbildung machen"
+    },
+    {
+      "source": "fachlich",
+      "target": "erste_hilfe",
+      "type": "scene",
+      "label": "Профессиональные требования"
+    },
+    {
+      "source": "fachlich",
+      "target": "fortbildung",
+      "type": "scene",
+      "label": "Подготовка к профессии"
+    },
+    {
+      "source": "betreuen",
+      "target": "geduldig",
+      "type": "scene",
+      "label": "Личные качества няни"
+    },
+    {
+      "source": "geduldig",
+      "target": "liebevoll",
+      "type": "collocation",
+      "label": "geduldig und liebevoll sein"
+    },
+    {
+      "source": "liebevoll",
+      "target": "belastbar",
+      "type": "collocation",
+      "label": "Личные качества (Чеклист)"
+    },
+    {
+      "source": "belastbar",
+      "target": "empathie",
+      "type": "scene",
+      "label": "Качества для работы с людьми"
+    },
+    {
+      "source": "erste_hilfe",
+      "target": "ernaehrung",
+      "type": "scene",
+      "label": "Знания по уходу за детьми"
+    },
+    {
+      "source": "ernaehrung",
+      "target": "entwicklung",
+      "type": "scene",
+      "label": "Питание и развитие ребёнка"
+    },
+    {
+      "source": "entwicklung",
+      "target": "kindgerecht",
+      "type": "scene",
+      "label": "Детская среда"
+    },
+    {
+      "source": "jugendamt",
+      "target": "geeignet",
+      "type": "collocation",
+      "label": "prüfen, ob jemand geeignet ist"
+    },
+    {
+      "source": "geeignet",
+      "target": "kindgerecht",
+      "type": "collocation",
+      "label": "sauber und kindgerecht"
+    },
+    {
+      "source": "malen",
+      "target": "kindgerecht",
+      "type": "scene",
+      "label": "Творчество детей в мини-саду"
+    },
+    {
+      "source": "malen",
+      "target": "geduldig",
+      "type": "scene",
+      "label": "Конструкции damit / um … zu"
+    },
+    {
+      "source": "malen",
+      "target": "betreuen",
+      "type": "scene",
+      "label": "Занятия с детьми"
+    },
+    {
+      "source": "gewerbeflaeche",
+      "target": "gewerbeimmobilie",
+      "type": "root",
+      "label": "Gewerbe- (коммерческая недвижимость)"
+    },
+    {
+      "source": "gewerbeflaeche",
+      "target": "kindertagespflege",
+      "type": "collocation",
+      "label": "Gewerbefläche für Kindertagespflege"
+    },
+    {
+      "source": "gewerbeflaeche",
+      "target": "nebenraum",
+      "type": "scene",
+      "label": "Объявление A: комнаты и подсобка"
+    },
+    {
+      "source": "gewerbeflaeche",
+      "target": "renovierung",
+      "type": "scene",
+      "label": "Ремонт помещения"
+    },
+    {
+      "source": "renovierung",
+      "target": "renovierungsbeduerftig",
+      "type": "root",
+      "label": "Renovierung → renovierungsbedürftig"
+    },
+    {
+      "source": "halbtagsstelle",
+      "target": "arbeitsstelle",
+      "type": "root",
+      "label": "Halbtags- + Stelle"
+    },
+    {
+      "source": "halbtagsstelle",
+      "target": "einstieg",
+      "type": "scene",
+      "label": "Варианты занятости для Римы"
+    },
+    {
+      "source": "kindertagespflege",
+      "target": "pflegeerlaubnis",
+      "type": "root",
+      "label": "Pflege (уход за детьми)"
+    },
+    {
+      "source": "nebenraum",
+      "target": "stellplatz",
+      "type": "scene",
+      "label": "Оснащение коммерческого помещения"
+    },
+    {
+      "source": "stellplatz",
+      "target": "haustuer",
+      "type": "collocation",
+      "label": "Stellplätze vor der Haustür"
+    },
+    {
+      "source": "barrierefrei",
+      "target": "ebenerdig",
+      "type": "collocation",
+      "label": "ebenerdig und barrierefrei"
+    },
+    {
+      "source": "barrierefrei",
+      "target": "gewerbeimmobilie",
+      "type": "scene",
+      "label": "Объявление C: 105 кв. м"
+    },
+    {
+      "source": "gewerbeimmobilie",
+      "target": "renovierungsbeduerftig",
+      "type": "collocation",
+      "label": "renovierungsbedürftige Immobilie"
+    },
+    {
+      "source": "gewerbeimmobilie",
+      "target": "mietfrei",
+      "type": "collocation",
+      "label": "1 Monat mietfrei"
+    },
+    {
+      "source": "ebenerdig",
+      "target": "haustuer",
+      "type": "scene",
+      "label": "Вход на уровне земли"
+    },
+    {
+      "source": "mietfrei",
+      "target": "renovierung",
+      "type": "scene",
+      "label": "Бесплатный месяц на ремонт"
+    },
+    {
+      "source": "karriere",
+      "target": "profil",
+      "type": "scene",
+      "label": "Объявление B: Rezeptionist"
+    },
+    {
+      "source": "karriere",
+      "target": "einstieg",
+      "type": "collocation",
+      "label": "Karriere starten / Einstieg ab sofort"
+    },
+    {
+      "source": "profil",
+      "target": "empathie",
+      "type": "scene",
+      "label": "Требования к кандидату"
+    },
+    {
+      "source": "empathie",
+      "target": "interkulturell",
+      "type": "scene",
+      "label": "Качества в профиле"
+    },
+    {
+      "source": "interkulturell",
+      "target": "kompetenz",
+      "type": "collocation",
+      "label": "interkulturelle Kompetenz"
+    },
+    {
+      "source": "kompetenz",
+      "target": "serviceorientiert",
+      "type": "scene",
+      "label": "Профессиональный профиль"
+    },
+    {
+      "source": "haushaelter",
+      "target": "privathaushalt",
+      "type": "root",
+      "label": "Haushalt (домохозяйство)"
+    },
+    {
+      "source": "haushaelter",
+      "target": "abholung",
+      "type": "scene",
+      "label": "Объявление D: семья из 4 человек"
+    },
+    {
+      "source": "privathaushalt",
+      "target": "nachmittagsbetreuung",
+      "type": "scene",
+      "label": "Уход за детьми в семье"
+    },
+    {
+      "source": "abholung",
+      "target": "nachmittagsbetreuung",
+      "type": "collocation",
+      "label": "Abholung & Nachmittagsbetreuung"
+    },
+    {
+      "source": "nachmittagsbetreuung",
+      "target": "betreuen",
+      "type": "root",
+      "label": "betreuen → Betreuung"
+    },
+    {
+      "source": "fashionberater",
+      "target": "warenpraesentation",
+      "type": "scene",
+      "label": "Объявление E: бутик одежды"
+    },
+    {
+      "source": "fashionberater",
+      "target": "serviceorientiert",
+      "type": "collocation",
+      "label": "serviceorientiertes Auftreten"
+    },
+    {
+      "source": "warenpraesentation",
+      "target": "verkaufsraum",
+      "type": "collocation",
+      "label": "Warenpräsentation im Verkaufsraum"
+    },
+    {
+      "source": "verkaufsraum",
+      "target": "schuhgeschaeft",
+      "type": "scene",
+      "label": "Торговый зал и магазин"
+    },
+    {
+      "source": "verstaerkung",
+      "target": "krippe",
+      "type": "scene",
+      "label": "Объявление F: Kita ищет пополнение"
+    },
+    {
+      "source": "verstaerkung",
+      "target": "kinderpfleger",
+      "type": "scene",
+      "label": "Вакансия в яслях"
+    },
+    {
+      "source": "krippe",
+      "target": "krippen_bereich",
+      "type": "root",
+      "label": "Krippe → Krippen-Bereich"
+    },
+    {
+      "source": "krippen_bereich",
+      "target": "kooperation",
+      "type": "scene",
+      "label": "Работа с родителями в яслях"
+    },
+    {
+      "source": "kooperation",
+      "target": "kinderpfleger",
+      "type": "scene",
+      "label": "Задачи в детском саду"
+    },
+    {
+      "source": "kinderpfleger",
+      "target": "eigenverantwortlich",
+      "type": "scene",
+      "label": "Требования к помощнику воспитателя"
+    },
+    {
+      "source": "eigenverantwortlich",
+      "target": "arbeitsweise",
+      "type": "collocation",
+      "label": "eigenverantwortliche Arbeitsweise"
+    },
+    {
+      "source": "arbeitsweise",
+      "target": "profil",
+      "type": "scene",
+      "label": "Описание вакансии"
+    },
+    {
+      "source": "sich_ueberlegen",
+      "target": "schuhgeschaeft",
+      "type": "scene",
+      "label": "Мнения о своём деле"
+    },
+    {
+      "source": "sich_ueberlegen",
+      "target": "tagesmutter",
+      "type": "scene",
+      "label": "Решение Римы стать самозанятой"
+    },
+    {
+      "source": "sich_ueberlegen",
+      "target": "renovierung",
+      "type": "scene",
+      "label": "Папа поможет с ремонтом"
+    },
+    {
+      "source": "schuhgeschaeft",
+      "target": "gewerbeflaeche",
+      "type": "scene",
+      "label": "Свой магазин или мини-сад"
+    }
+  ],
+  "challenges": [
+    {
+      "id": "b01",
+      "mode": "builder",
+      "nodeIds": [
+        "tagesmutter"
+      ],
+      "contextTag": "Словообразование · S. 189",
+      "prompt": "Соберите слово «домашняя няня-воспитатель» (ж. р.):",
+      "before": "Tages",
+      "after": "",
+      "options": [
+        "mutter",
+        "stelle",
+        "pflege",
+        "kurs"
+      ],
+      "answerIndex": 0,
+      "hint": "die Tagesmutter (¨) / der Tagesvater (¨) = der Tag + es + die Mutter."
+    },
+    {
+      "id": "b02",
+      "mode": "builder",
+      "nodeIds": [
+        "kinderarzt"
+      ],
+      "contextTag": "Словообразование · S. 189",
+      "prompt": "Соберите слово «педиатр, детский врач»:",
+      "before": "Kinder",
+      "after": "",
+      "options": [
+        "arzt",
+        "pfleger",
+        "krippe",
+        "raum"
+      ],
+      "answerIndex": 0,
+      "hint": "der Kinderarzt (¨e) / die Kinderärztin (-nen) = Kinder + der Arzt."
+    },
+    {
+      "id": "b03",
+      "mode": "builder",
+      "nodeIds": [
+        "sportlehrer"
+      ],
+      "contextTag": "Словообразование · S. 189",
+      "prompt": "Соберите слово «учитель физкультуры»:",
+      "before": "Sport",
+      "after": "",
+      "options": [
+        "lehrer",
+        "berater",
+        "helfer",
+        "pfleger"
+      ],
+      "answerIndex": 0,
+      "hint": "der Sportlehrer (–) / die Sportlehrerin (-nen) = der Sport + der Lehrer."
+    },
+    {
+      "id": "b04",
+      "mode": "builder",
+      "nodeIds": [
+        "kindertagesstaette"
+      ],
+      "contextTag": "Словообразование · S. 189",
+      "prompt": "Соберите полное слово для Kita («детский сад»):",
+      "before": "Kindertages",
+      "after": "",
+      "options": [
+        "stätte",
+        "pflege",
+        "stelle",
+        "krippe"
+      ],
+      "answerIndex": 0,
+      "hint": "die Kindertagesstätte (-n) → сокращённо die Kita!"
+    },
+    {
+      "id": "b05",
+      "mode": "builder",
+      "nodeIds": [
+        "arbeitsagentur"
+      ],
+      "contextTag": "Словообразование · S. 190",
+      "prompt": "Соберите слово «агентство по трудоустройству»:",
+      "before": "Arbeits",
+      "after": "",
+      "options": [
+        "agentur",
+        "weise",
+        "stelle",
+        "amt"
+      ],
+      "answerIndex": 0,
+      "hint": "die Arbeitsagentur (Sg.) = die Arbeit + s + die Agentur."
+    },
+    {
+      "id": "b06",
+      "mode": "builder",
+      "nodeIds": [
+        "stellengesuch"
+      ],
+      "contextTag": "Словообразование · S. 190",
+      "prompt": "Соберите слово «объявление о поиске работы» (от соискателя):",
+      "before": "Stellen",
+      "after": "",
+      "options": [
+        "gesuch",
+        "angebot",
+        "platz",
+        "börse"
+      ],
+      "answerIndex": 0,
+      "hint": "das Stellengesuch (-e) = die Stelle + n + das Gesuch."
+    },
+    {
+      "id": "b07",
+      "mode": "builder",
+      "nodeIds": [
+        "stellenangebot"
+      ],
+      "contextTag": "Словообразование · S. 190",
+      "prompt": "Соберите слово «вакансия, предложение о работе»:",
+      "before": "Stellen",
+      "after": "",
+      "options": [
+        "angebot",
+        "gesuch",
+        "platz",
+        "messe"
+      ],
+      "answerIndex": 0,
+      "hint": "das Stellenangebot (-e) = die Stelle + n + das Angebot."
+    },
+    {
+      "id": "b08",
+      "mode": "builder",
+      "nodeIds": [
+        "jobboerse"
+      ],
+      "contextTag": "Словообразование · S. 190",
+      "prompt": "Соберите слово «биржа / портал вакансий»:",
+      "before": "Job",
+      "after": "",
+      "options": [
+        "börse",
+        "messe",
+        "center",
+        "kurs"
+      ],
+      "answerIndex": 0,
+      "hint": "die Jobbörse (-n) = der Job + die Börse."
+    },
+    {
+      "id": "b09",
+      "mode": "builder",
+      "nodeIds": [
+        "jobmesse"
+      ],
+      "contextTag": "Словообразование · S. 190",
+      "prompt": "Соберите слово «ярмарка вакансий»:",
+      "before": "Job",
+      "after": "",
+      "options": [
+        "messe",
+        "börse",
+        "center",
+        "stelle"
+      ],
+      "answerIndex": 0,
+      "hint": "die Jobmesse (-n) = der Job + die Messe."
+    },
+    {
+      "id": "b10",
+      "mode": "builder",
+      "nodeIds": [
+        "initiativbewerbung"
+      ],
+      "contextTag": "Словообразование · S. 190",
+      "prompt": "Соберите слово «инициативное резюме»:",
+      "before": "Initiativ",
+      "after": "",
+      "options": [
+        "bewerbung",
+        "beratung",
+        "bildung",
+        "betreuung"
+      ],
+      "answerIndex": 0,
+      "hint": "die Initiativbewerbung (-en) = initiativ + die Bewerbung."
+    },
+    {
+      "id": "b11",
+      "mode": "builder",
+      "nodeIds": [
+        "vorstellungsgespraech"
+      ],
+      "contextTag": "Словообразование · S. 190",
+      "prompt": "Соберите слово «собеседование»:",
+      "before": "Vorstellungs",
+      "after": "",
+      "options": [
+        "gespräch",
+        "gesuch",
+        "angebot",
+        "profil"
+      ],
+      "answerIndex": 0,
+      "hint": "das Vorstellungsgespräch (-e) = die Vorstellung + s + das Gespräch."
+    },
+    {
+      "id": "b12",
+      "mode": "builder",
+      "nodeIds": [
+        "sachbearbeiter"
+      ],
+      "contextTag": "Словообразование · S. 191",
+      "prompt": "Соберите слово «специалист-консультант в ведомстве»:",
+      "before": "Sach",
+      "after": "",
+      "options": [
+        "bearbeiter",
+        "berater",
+        "pfleger",
+        "halter"
+      ],
+      "answerIndex": 0,
+      "hint": "der Sachbearbeiter (–) / die Sachbearbeiterin (-nen)."
+    },
+    {
+      "id": "b13",
+      "mode": "builder",
+      "nodeIds": [
+        "online_kurs"
+      ],
+      "contextTag": "Словообразование · S. 191",
+      "prompt": "Соберите слово «онлайн-курс»:",
+      "before": "Online-",
+      "after": "",
+      "options": [
+        "Kurs",
+        "Center",
+        "Börse",
+        "Amt"
+      ],
+      "answerIndex": 0,
+      "hint": "der Online-Kurs (-e)."
+    },
+    {
+      "id": "b14",
+      "mode": "builder",
+      "nodeIds": [
+        "pflegeerlaubnis"
+      ],
+      "contextTag": "Словообразование · S. 192",
+      "prompt": "Соберите слово «разрешение на уход за детьми»:",
+      "before": "Pflege",
+      "after": "",
+      "options": [
+        "erlaubnis",
+        "bildung",
+        "beratung",
+        "betreuung"
+      ],
+      "answerIndex": 0,
+      "hint": "die Pflegeerlaubnis (Sg.) = die Pflege + die Erlaubnis."
+    },
+    {
+      "id": "b15",
+      "mode": "builder",
+      "nodeIds": [
+        "jugendamt"
+      ],
+      "contextTag": "Словообразование · S. 192",
+      "prompt": "Соберите слово «ведомство по делам молодёжи»:",
+      "before": "Jugend",
+      "after": "",
+      "options": [
+        "amt",
+        "center",
+        "agentur",
+        "stelle"
+      ],
+      "answerIndex": 0,
+      "hint": "das Jugendamt (¨er) = die Jugend + das Amt."
+    },
+    {
+      "id": "b16",
+      "mode": "builder",
+      "nodeIds": [
+        "kindgerecht"
+      ],
+      "contextTag": "Словообразование · S. 192",
+      "prompt": "Соберите прилагательное «приспособленный для детей»:",
+      "before": "kind",
+      "after": "",
+      "options": [
+        "gerecht",
+        "frei",
+        "voll",
+        "bar"
+      ],
+      "answerIndex": 0,
+      "hint": "kindgerecht = das Kind + gerecht (sauber und kindgerecht)."
+    },
+    {
+      "id": "b17",
+      "mode": "builder",
+      "nodeIds": [
+        "fortbildung"
+      ],
+      "contextTag": "Словообразование · S. 192",
+      "prompt": "Соберите слово «повышение квалификации, курс»:",
+      "before": "Fort",
+      "after": "",
+      "options": [
+        "bildung",
+        "wicklung",
+        "nährung",
+        "stimmung"
+      ],
+      "answerIndex": 0,
+      "hint": "die Fortbildung (-en) = fort + die Bildung."
+    },
+    {
+      "id": "b18",
+      "mode": "builder",
+      "nodeIds": [
+        "liebevoll"
+      ],
+      "contextTag": "Словообразование · S. 192",
+      "prompt": "Соберите прилагательное «любящий, заботливый»:",
+      "before": "liebe",
+      "after": "",
+      "options": [
+        "voll",
+        "bar",
+        "lich",
+        "gerecht"
+      ],
+      "answerIndex": 0,
+      "hint": "liebevoll = die Liebe + -voll."
+    },
+    {
+      "id": "b19",
+      "mode": "builder",
+      "nodeIds": [
+        "belastbar"
+      ],
+      "contextTag": "Словообразование · S. 192",
+      "prompt": "Соберите прилагательное «стрессоустойчивый, выносливый»:",
+      "before": "belast",
+      "after": "",
+      "options": [
+        "bar",
+        "voll",
+        "lich",
+        "frei"
+      ],
+      "answerIndex": 0,
+      "hint": "belastbar = belasten + -bar."
+    },
+    {
+      "id": "b20",
+      "mode": "builder",
+      "nodeIds": [
+        "halbtagsstelle"
+      ],
+      "contextTag": "Словообразование · S. 194",
+      "prompt": "Соберите слово «работа на полставки / полдня»:",
+      "before": "Halbtags",
+      "after": "",
+      "options": [
+        "stelle",
+        "fläche",
+        "pflege",
+        "weise"
+      ],
+      "answerIndex": 0,
+      "hint": "die Halbtagsstelle (-n) = halbtags + die Stelle."
+    },
+    {
+      "id": "b21",
+      "mode": "builder",
+      "nodeIds": [
+        "gewerbeflaeche"
+      ],
+      "contextTag": "Словообразование · S. 194",
+      "prompt": "Соберите слово «коммерческая площадь»:",
+      "before": "Gewerbe",
+      "after": "",
+      "options": [
+        "fläche",
+        "stelle",
+        "tür",
+        "raum"
+      ],
+      "answerIndex": 0,
+      "hint": "die Gewerbefläche (-n) = das Gewerbe + die Fläche."
+    },
+    {
+      "id": "b22",
+      "mode": "builder",
+      "nodeIds": [
+        "gewerbeimmobilie"
+      ],
+      "contextTag": "Словообразование · S. 194",
+      "prompt": "Соберите слово «коммерческая недвижимость»:",
+      "before": "Gewerbe",
+      "after": "",
+      "options": [
+        "immobilie",
+        "agentur",
+        "börse",
+        "krippe"
+      ],
+      "answerIndex": 0,
+      "hint": "die Gewerbeimmobilie (-n) = das Gewerbe + die Immobilie."
+    },
+    {
+      "id": "b23",
+      "mode": "builder",
+      "nodeIds": [
+        "kindertagespflege"
+      ],
+      "contextTag": "Словообразование · S. 194",
+      "prompt": "Соберите слово «дневной уход за детьми»:",
+      "before": "Kindertages",
+      "after": "",
+      "options": [
+        "pflege",
+        "stelle",
+        "krippe",
+        "hilfe"
+      ],
+      "answerIndex": 0,
+      "hint": "die Kindertagespflege (Sg.) = формат работы Tagesmutter."
+    },
+    {
+      "id": "b24",
+      "mode": "builder",
+      "nodeIds": [
+        "nebenraum"
+      ],
+      "contextTag": "Словообразование · S. 194",
+      "prompt": "Соберите слово «подсобное / смежное помещение»:",
+      "before": "Neben",
+      "after": "",
+      "options": [
+        "raum",
+        "platz",
+        "tür",
+        "bereich"
+      ],
+      "answerIndex": 0,
+      "hint": "der Nebenraum (¨e) = neben + der Raum."
+    },
+    {
+      "id": "b25",
+      "mode": "builder",
+      "nodeIds": [
+        "stellplatz"
+      ],
+      "contextTag": "Словообразование · S. 194",
+      "prompt": "Соберите слово «парковочное место»:",
+      "before": "Stell",
+      "after": "",
+      "options": [
+        "platz",
+        "raum",
+        "gesuch",
+        "angebot"
+      ],
+      "answerIndex": 0,
+      "hint": "der Stellplatz (¨e) = stellen + der Platz."
+    },
+    {
+      "id": "b26",
+      "mode": "builder",
+      "nodeIds": [
+        "barrierefrei"
+      ],
+      "contextTag": "Словообразование · S. 194",
+      "prompt": "Соберите прилагательное «безбарьерный»:",
+      "before": "barriere",
+      "after": "",
+      "options": [
+        "frei",
+        "bedürftig",
+        "gerecht",
+        "orientiert"
+      ],
+      "answerIndex": 0,
+      "hint": "barrierefrei = die Barriere + -frei (удобно для детских и инвалидных колясок)."
+    },
+    {
+      "id": "b27",
+      "mode": "builder",
+      "nodeIds": [
+        "renovierungsbeduerftig",
+        "renovierung"
+      ],
+      "contextTag": "Словообразование · S. 194",
+      "prompt": "Соберите слово «требующий ремонта»:",
+      "before": "renovierungs",
+      "after": "",
+      "options": [
+        "bedürftig",
+        "frei",
+        "orientiert",
+        "verantwortlich"
+      ],
+      "answerIndex": 0,
+      "hint": "renovierungsbedürftig = die Renovierung + s + bedürftig."
+    },
+    {
+      "id": "b28",
+      "mode": "builder",
+      "nodeIds": [
+        "mietfrei"
+      ],
+      "contextTag": "Словообразование · S. 194",
+      "prompt": "Соберите слово «без арендной платы»:",
+      "before": "miet",
+      "after": "",
+      "options": [
+        "frei",
+        "gerecht",
+        "bar",
+        "voll"
+      ],
+      "answerIndex": 0,
+      "hint": "mietfrei = die Miete + -frei (например, 1 Monat mietfrei)."
+    },
+    {
+      "id": "b29",
+      "mode": "builder",
+      "nodeIds": [
+        "privathaushalt"
+      ],
+      "contextTag": "Словообразование · S. 194",
+      "prompt": "Соберите слово «частное домохозяйство / семья»:",
+      "before": "Privat",
+      "after": "",
+      "options": [
+        "haushalt",
+        "raum",
+        "geschäft",
+        "bereich"
+      ],
+      "answerIndex": 0,
+      "hint": "der Privathaushalt (-e) = privat + der Haushalt."
+    },
+    {
+      "id": "b30",
+      "mode": "builder",
+      "nodeIds": [
+        "nachmittagsbetreuung"
+      ],
+      "contextTag": "Словообразование · S. 194",
+      "prompt": "Соберите слово «присмотр за детьми после обеда»:",
+      "before": "Nachmittags",
+      "after": "",
+      "options": [
+        "betreuung",
+        "abholung",
+        "bildung",
+        "beratung"
+      ],
+      "answerIndex": 0,
+      "hint": "die Nachmittagsbetreuung (Sg.) = der Nachmittag + s + die Betreuung."
+    },
+    {
+      "id": "b31",
+      "mode": "builder",
+      "nodeIds": [
+        "warenpraesentation"
+      ],
+      "contextTag": "Словообразование · S. 194",
+      "prompt": "Соберите слово «выкладка и презентация товара»:",
+      "before": "Waren",
+      "after": "",
+      "options": [
+        "präsentation",
+        "kooperation",
+        "renovierung",
+        "abholung"
+      ],
+      "answerIndex": 0,
+      "hint": "die Warenpräsentation (Sg.) = die Waren + die Präsentation."
+    },
+    {
+      "id": "b32",
+      "mode": "builder",
+      "nodeIds": [
+        "verkaufsraum"
+      ],
+      "contextTag": "Словообразование · S. 194",
+      "prompt": "Соберите слово «торговый зал»:",
+      "before": "Verkaufs",
+      "after": "",
+      "options": [
+        "raum",
+        "platz",
+        "tür",
+        "bereich"
+      ],
+      "answerIndex": 0,
+      "hint": "der Verkaufsraum (¨e) = der Verkauf + s + der Raum."
+    },
+    {
+      "id": "b33",
+      "mode": "builder",
+      "nodeIds": [
+        "serviceorientiert"
+      ],
+      "contextTag": "Словообразование · S. 194",
+      "prompt": "Соберите прилагательное «ориентированный на сервис»:",
+      "before": "service",
+      "after": "",
+      "options": [
+        "orientiert",
+        "gerecht",
+        "bedürftig",
+        "verantwortlich"
+      ],
+      "answerIndex": 0,
+      "hint": "serviceorientiert = der Service + orientiert."
+    },
+    {
+      "id": "b34",
+      "mode": "builder",
+      "nodeIds": [
+        "kinderpfleger"
+      ],
+      "contextTag": "Словообразование · S. 194",
+      "prompt": "Соберите слово «помощник воспитателя (специалист по уходу за детьми)»:",
+      "before": "Kinder",
+      "after": "",
+      "options": [
+        "pfleger",
+        "arzt",
+        "berater",
+        "halter"
+      ],
+      "answerIndex": 0,
+      "hint": "der Kinderpfleger (–) / die Kinderpflegerin (-nen)."
+    },
+    {
+      "id": "b35",
+      "mode": "builder",
+      "nodeIds": [
+        "eigenverantwortlich"
+      ],
+      "contextTag": "Словообразование · S. 194",
+      "prompt": "Соберите прилагательное «самостоятельный и ответственный»:",
+      "before": "eigen",
+      "after": "",
+      "options": [
+        "verantwortlich",
+        "orientiert",
+        "gerecht",
+        "bedürftig"
+      ],
+      "answerIndex": 0,
+      "hint": "eigenverantwortlich = eigen + verantwortlich (eigenverantwortliche Arbeitsweise)."
+    },
+    {
+      "id": "b36",
+      "mode": "builder",
+      "nodeIds": [
+        "arbeitsweise"
+      ],
+      "contextTag": "Словообразование · S. 194",
+      "prompt": "Соберите слово «стиль / способ работы»:",
+      "before": "Arbeits",
+      "after": "",
+      "options": [
+        "weise",
+        "stelle",
+        "agentur",
+        "raum"
+      ],
+      "answerIndex": 0,
+      "hint": "die Arbeitsweise (-n) = die Arbeit + s + die Weise."
+    },
+    {
+      "id": "b37",
+      "mode": "builder",
+      "nodeIds": [
+        "schuhgeschaeft"
+      ],
+      "contextTag": "Словообразование · S. 195",
+      "prompt": "Соберите слово «обувной магазин»:",
+      "before": "Schuh",
+      "after": "",
+      "options": [
+        "geschäft",
+        "raum",
+        "haushalt",
+        "amt"
+      ],
+      "answerIndex": 0,
+      "hint": "das Schuhgeschäft (-e) = der Schuh + das Geschäft."
+    },
+    {
+      "id": "b38",
+      "mode": "builder",
+      "nodeIds": [
+        "krippen_bereich",
+        "krippe"
+      ],
+      "contextTag": "Словообразование · S. 194",
+      "prompt": "Соберите слово «ясельное отделение»:",
+      "before": "Krippen-",
+      "after": "",
+      "options": [
+        "Bereich",
+        "Raum",
+        "Platz",
+        "Kurs"
+      ],
+      "answerIndex": 0,
+      "hint": "der Krippen-Bereich (-e) = die Krippe + n + der Bereich."
+    },
+    {
+      "id": "s01",
+      "mode": "sniper",
+      "nodeIds": [
+        "erzieher",
+        "kindertagesstaette"
+      ],
+      "contextTag": "Контекст · S. 189",
+      "prompt": "Die ___ arbeitet in einer Kindertagesstätte und hat eine Ausbildung gemacht.",
+      "options": [
+        "Erzieherin",
+        "Kinderärztin",
+        "Fashionberaterin",
+        "Haushälterin"
+      ],
+      "answerIndex": 0,
+      "hint": "der Erzieher / die Erzieherin = воспитатель в детском саду."
+    },
+    {
+      "id": "s02",
+      "mode": "sniper",
+      "nodeIds": [
+        "kinderarzt"
+      ],
+      "contextTag": "Контекст · S. 189",
+      "prompt": "Der ___ hat Medizin studiert und untersucht kranke Kinder in seiner Praxis.",
+      "options": [
+        "Kinderarzt",
+        "Sportlehrer",
+        "Sachbearbeiter",
+        "Kinderpfleger"
+      ],
+      "answerIndex": 0,
+      "hint": "der Kinderarzt (¨e) = педиатр."
+    },
+    {
+      "id": "s03",
+      "mode": "sniper",
+      "nodeIds": [
+        "tagesmutter",
+        "betreuen"
+      ],
+      "contextTag": "Контекст · S. 189",
+      "prompt": "Eine selbstständige ___ betreut bis zu fünf Kinder bei sich zu Hause.",
+      "options": [
+        "Tagesmutter",
+        "Sportlehrerin",
+        "Sachbearbeiterin",
+        "Verstärkung"
+      ],
+      "answerIndex": 0,
+      "hint": "die Tagesmutter (¨) = домашняя воспитательница."
+    },
+    {
+      "id": "s04",
+      "mode": "sniper",
+      "nodeIds": [
+        "sportlehrer"
+      ],
+      "contextTag": "Контекст · S. 189",
+      "prompt": "Die ___ trainiert Kinder und Jugendliche in einer Schule oder im Verein.",
+      "options": [
+        "Sportlehrerin",
+        "Tagesmutter",
+        "Haushälterin",
+        "Kinderpflegerin"
+      ],
+      "answerIndex": 0,
+      "hint": "der Sportlehrer / die Sportlehrerin = учитель физкультуры."
+    },
+    {
+      "id": "s05",
+      "mode": "sniper",
+      "nodeIds": [
+        "gehalt",
+        "nutzen"
+      ],
+      "contextTag": "Контекст · S. 189",
+      "prompt": "Wer angestellt ist, bekommt jeden Monat ein festes ___.",
+      "options": [
+        "Gehalt",
+        "Jugendamt",
+        "Profil",
+        "Stellengesuch"
+      ],
+      "answerIndex": 0,
+      "hint": "das Gehalt (¨er) = оклад, зарплата."
+    },
+    {
+      "id": "s06",
+      "mode": "sniper",
+      "nodeIds": [
+        "nutzen"
+      ],
+      "contextTag": "Контекст · S. 189",
+      "prompt": "Rima möchte ihre Erfahrungen als Mutter für den Beruf ___.",
+      "options": [
+        "nutzen",
+        "malen",
+        "aufhängen",
+        "vorbeigehen"
+      ],
+      "answerIndex": 0,
+      "hint": "Erfahrungen nutzen = использовать опыт."
+    },
+    {
+      "id": "s07",
+      "mode": "sniper",
+      "nodeIds": [
+        "arbeitsagentur",
+        "arbeitsstelle"
+      ],
+      "contextTag": "Контекст · S. 190",
+      "prompt": "Die ___ berät Menschen bei der Arbeitssuche und vermittelt Arbeitsstellen.",
+      "options": [
+        "Arbeitsagentur",
+        "Kindertagesstätte",
+        "Warenpräsentation",
+        "Pflegeerlaubnis"
+      ],
+      "answerIndex": 0,
+      "hint": "die Arbeitsagentur = агентство по трудоустройству."
+    },
+    {
+      "id": "s08",
+      "mode": "sniper",
+      "nodeIds": [
+        "stellengesuch",
+        "aufhaengen"
+      ],
+      "contextTag": "Контекст · S. 190",
+      "prompt": "Man kann selbst ein ___ schreiben und es im Supermarkt aufhängen.",
+      "options": [
+        "Stellengesuch",
+        "Vorstellungsgespräch",
+        "Jobcenter",
+        "Schuhgeschäft"
+      ],
+      "answerIndex": 0,
+      "hint": "das Stellengesuch (-e) = объявление соискателя о поиске работы."
+    },
+    {
+      "id": "s09",
+      "mode": "sniper",
+      "nodeIds": [
+        "jobboerse",
+        "stellenangebot"
+      ],
+      "contextTag": "Контекст · S. 190",
+      "prompt": "In einer Online-___ gibt es hunderte aktuelle Stellenangebote.",
+      "options": [
+        "Jobbörse",
+        "Krippe",
+        "Haustür",
+        "Renovierung"
+      ],
+      "answerIndex": 0,
+      "hint": "die Jobbörse (-n) = портал вакансий."
+    },
+    {
+      "id": "s10",
+      "mode": "sniper",
+      "nodeIds": [
+        "jobmesse"
+      ],
+      "contextTag": "Контекст · S. 190",
+      "prompt": "Auf einer ___ können Arbeitssuchende direkt mit Firmen sprechen.",
+      "options": [
+        "Jobmesse",
+        "Ernährung",
+        "Kooperation",
+        "Abholung"
+      ],
+      "answerIndex": 0,
+      "hint": "die Jobmesse (-n) = ярмарка вакансий."
+    },
+    {
+      "id": "s11",
+      "mode": "sniper",
+      "nodeIds": [
+        "soziale_netzwerke"
+      ],
+      "contextTag": "Контекст · S. 190",
+      "prompt": "Viele Leute finden heute über soziale ___ einen neuen Job.",
+      "options": [
+        "Netzwerke",
+        "Bestimmungen",
+        "Empfehlungen",
+        "Stellplätze"
+      ],
+      "answerIndex": 0,
+      "hint": "die sozialen Netzwerke (Pl.) = социальные сети."
+    },
+    {
+      "id": "s12",
+      "mode": "sniper",
+      "nodeIds": [
+        "initiativbewerbung",
+        "vorstellungsgespraech"
+      ],
+      "contextTag": "Контекст · S. 190",
+      "prompt": "Auch wenn es kein Stellenangebot gibt, kann man eine ___ schicken.",
+      "options": [
+        "Initiativbewerbung",
+        "Nachmittagsbetreuung",
+        "Gewerbefläche",
+        "Warenpräsentation"
+      ],
+      "answerIndex": 0,
+      "hint": "die Initiativbewerbung (-en) = инициативное резюме."
+    },
+    {
+      "id": "s13",
+      "mode": "sniper",
+      "nodeIds": [
+        "vorbeigehen"
+      ],
+      "contextTag": "Контекст · S. 190",
+      "prompt": "Man kann persönlich bei einer Firma ___ und nach Arbeit fragen.",
+      "options": [
+        "vorbeigehen",
+        "aufhängen",
+        "betreuen",
+        "malen"
+      ],
+      "answerIndex": 0,
+      "hint": "bei einer Firma vorbeigehen = зайти в фирму лично."
+    },
+    {
+      "id": "s14",
+      "mode": "sniper",
+      "nodeIds": [
+        "vorstellungsgespraech"
+      ],
+      "contextTag": "Контекст · S. 190",
+      "prompt": "Wenn der Firma die Bewerbung gefällt, wird man zu einem ___ eingeladen.",
+      "options": [
+        "Vorstellungsgespräch",
+        "Stellengesuch",
+        "Privathaushalt",
+        "Online-Kurs"
+      ],
+      "answerIndex": 0,
+      "hint": "das Vorstellungsgespräch (-e) = собеседование."
+    },
+    {
+      "id": "s15",
+      "mode": "sniper",
+      "nodeIds": [
+        "sachbearbeiter",
+        "jobcenter"
+      ],
+      "contextTag": "Контекст · S. 191",
+      "prompt": "Rima spricht mit dem ___ in der Arbeitsagentur über ihre beruflichen Pläne.",
+      "options": [
+        "Sachbearbeiter",
+        "Kinderarzt",
+        "Sportlehrer",
+        "Fashionberater"
+      ],
+      "answerIndex": 0,
+      "hint": "der Sachbearbeiter (–) = консультант в ведомстве."
+    },
+    {
+      "id": "s16",
+      "mode": "sniper",
+      "nodeIds": [
+        "online_kurs"
+      ],
+      "contextTag": "Косвенный вопрос · S. 191",
+      "prompt": "Rima fragt den Sachbearbeiter, ___ es auch einen Online-Kurs gibt.",
+      "options": [
+        "ob",
+        "wie",
+        "was",
+        "wo"
+      ],
+      "answerIndex": 0,
+      "hint": "Для косвенных вопросов без вопросительного слова (Да/Нет) всегда используется ob!"
+    },
+    {
+      "id": "s17",
+      "mode": "sniper",
+      "nodeIds": [
+        "jobcenter"
+      ],
+      "contextTag": "Контекст · S. 191",
+      "prompt": "Frau Akram hat einen Termin beim ___ und möchte sich beraten lassen.",
+      "options": [
+        "Jobcenter",
+        "Jugendamt",
+        "Schuhgeschäft",
+        "Verkaufsraum"
+      ],
+      "answerIndex": 0,
+      "hint": "das Jobcenter (–) = центр занятости."
+    },
+    {
+      "id": "s18",
+      "mode": "sniper",
+      "nodeIds": [
+        "gesetzlich",
+        "bestimmung"
+      ],
+      "contextTag": "Контекст · S. 192",
+      "prompt": "Eine Pflegeerlaubnis ist keine Empfehlung, sondern eine ___ Bestimmung.",
+      "options": [
+        "gesetzliche",
+        "interkulturelle",
+        "ebenerdige",
+        "mietfreie"
+      ],
+      "answerIndex": 0,
+      "hint": "gesetzliche Bestimmung = законодательная норма / предписание."
+    },
+    {
+      "id": "s19",
+      "mode": "sniper",
+      "nodeIds": [
+        "empfehlung",
+        "fortbildung"
+      ],
+      "contextTag": "Контекст · S. 192",
+      "prompt": "Unsere ___: Besuchen Sie eine Fortbildung, um sich gut vorzubereiten.",
+      "options": [
+        "Empfehlung",
+        "Abholung",
+        "Haustür",
+        "Renovierung"
+      ],
+      "answerIndex": 0,
+      "hint": "die Empfehlung (-en) = рекомендация."
+    },
+    {
+      "id": "s20",
+      "mode": "sniper",
+      "nodeIds": [
+        "fachlich",
+        "erste_hilfe"
+      ],
+      "contextTag": "Контекст · S. 192",
+      "prompt": "Kenntnisse in Erster Hilfe gehören zu den ___ Voraussetzungen.",
+      "options": [
+        "fachlichen",
+        "mietfreien",
+        "ebenerdigen",
+        "renovierungsbedürftigen"
+      ],
+      "answerIndex": 0,
+      "hint": "fachliche Voraussetzungen = профессиональные требования."
+    },
+    {
+      "id": "s21",
+      "mode": "sniper",
+      "nodeIds": [
+        "geduldig",
+        "liebevoll"
+      ],
+      "contextTag": "Контекст · S. 192",
+      "prompt": "Eine gute Tagesmutter muss ___ und liebevoll sein, damit Kinder sich wohlfühlen.",
+      "options": [
+        "geduldig",
+        "mietfrei",
+        "ebenerdig",
+        "barrierefrei"
+      ],
+      "answerIndex": 0,
+      "hint": "geduldig = терпеливый."
+    },
+    {
+      "id": "s22",
+      "mode": "sniper",
+      "nodeIds": [
+        "belastbar"
+      ],
+      "contextTag": "Контекст · S. 192",
+      "prompt": "Wenn fünf kleine Kinder gleichzeitig weinen, muss man sehr ___ sein.",
+      "options": [
+        "belastbar",
+        "mietfrei",
+        "ebenerdig",
+        "gesetzlich"
+      ],
+      "answerIndex": 0,
+      "hint": "belastbar = стрессоустойчивый, выносливый."
+    },
+    {
+      "id": "s23",
+      "mode": "sniper",
+      "nodeIds": [
+        "ernaehrung",
+        "entwicklung"
+      ],
+      "contextTag": "Контекст · S. 192",
+      "prompt": "Im Kurs lernt man Wichtiges über gesunde ___ und Kinderentwicklung.",
+      "options": [
+        "Ernährung",
+        "Renovierung",
+        "Abholung",
+        "Verstärkung"
+      ],
+      "answerIndex": 0,
+      "hint": "die Ernährung (Sg.) = питание."
+    },
+    {
+      "id": "s24",
+      "mode": "sniper",
+      "nodeIds": [
+        "pflegeerlaubnis",
+        "jugendamt"
+      ],
+      "contextTag": "Контекст · S. 192",
+      "prompt": "Damit du Kinder betreuen darfst, brauchst du eine ___ vom Jugendamt.",
+      "options": [
+        "Pflegeerlaubnis",
+        "Initiativbewerbung",
+        "Warenpräsentation",
+        "Jobbörse"
+      ],
+      "answerIndex": 0,
+      "hint": "die Pflegeerlaubnis (Sg.) = разрешение на уход за детьми."
+    },
+    {
+      "id": "s25",
+      "mode": "sniper",
+      "nodeIds": [
+        "jugendamt",
+        "geeignet"
+      ],
+      "contextTag": "Контекст · S. 192",
+      "prompt": "Das ___ kontrolliert, ob die Person für die Arbeit mit Kindern geeignet ist.",
+      "options": [
+        "Jugendamt",
+        "Jobcenter",
+        "Schuhgeschäft",
+        "Profil"
+      ],
+      "answerIndex": 0,
+      "hint": "das Jugendamt (¨er) = ведомство по делам молодёжи."
+    },
+    {
+      "id": "s26",
+      "mode": "sniper",
+      "nodeIds": [
+        "kindgerecht"
+      ],
+      "contextTag": "Контекст · S. 192",
+      "prompt": "Die Wohnung muss sauber, sicher und ___ eingerichtet sein.",
+      "options": [
+        "kindgerecht",
+        "renovierungsbedürftig",
+        "interkulturell",
+        "mietfrei"
+      ],
+      "answerIndex": 0,
+      "hint": "kindgerecht = приспособленный и безопасный для детей."
+    },
+    {
+      "id": "s27",
+      "mode": "sniper",
+      "nodeIds": [
+        "malen"
+      ],
+      "contextTag": "Финальное придаточное · S. 193",
+      "prompt": "Man braucht viele Stifte, ___ die Kinder malen können.",
+      "options": [
+        "damit",
+        "um",
+        "ob",
+        "weil"
+      ],
+      "answerIndex": 0,
+      "hint": "Разные подлежащие (man ≠ die Kinder) → ТОЛЬКО damit!"
+    },
+    {
+      "id": "s28",
+      "mode": "sniper",
+      "nodeIds": [
+        "malen",
+        "fortbildung"
+      ],
+      "contextTag": "Финальное придаточное · S. 193",
+      "prompt": "Rima macht eine Fortbildung, ___ den Beruf als Tagesmutter zu lernen.",
+      "options": [
+        "um",
+        "damit",
+        "ob",
+        "dass"
+      ],
+      "answerIndex": 0,
+      "hint": "Одно и то же подлежащее (Rima) + инфинитив с zu → um … zu!"
+    },
+    {
+      "id": "s29",
+      "mode": "sniper",
+      "nodeIds": [
+        "renovierung"
+      ],
+      "contextTag": "Контекст · S. 194",
+      "prompt": "Rimas Vater ist Handwerker — eine ___ der Räume ist für sie kein Problem.",
+      "options": [
+        "Renovierung",
+        "Ernährung",
+        "Entwicklung",
+        "Empathie"
+      ],
+      "answerIndex": 0,
+      "hint": "die Renovierung (Sg.) = ремонт."
+    },
+    {
+      "id": "s30",
+      "mode": "sniper",
+      "nodeIds": [
+        "halbtagsstelle"
+      ],
+      "contextTag": "Контекст · S. 194",
+      "prompt": "Rima überlegt, zuerst eine ___ mit festen Arbeitszeiten anzunehmen.",
+      "options": [
+        "Halbtagsstelle",
+        "Haustür",
+        "Krippe",
+        "Pflegeerlaubnis"
+      ],
+      "answerIndex": 0,
+      "hint": "die Halbtagsstelle (-n) = работа на полставки."
+    },
+    {
+      "id": "s31",
+      "mode": "sniper",
+      "nodeIds": [
+        "gewerbeflaeche",
+        "kindertagespflege"
+      ],
+      "contextTag": "Контекст · S. 194",
+      "prompt": "Gesucht wird eine große ___ für Kindertagespflege ab 100 Quadratmetern.",
+      "options": [
+        "Gewerbefläche",
+        "Arbeitsweise",
+        "Verstärkung",
+        "Empfehlung"
+      ],
+      "answerIndex": 0,
+      "hint": "die Gewerbefläche (-n) = коммерческая площадь."
+    },
+    {
+      "id": "s32",
+      "mode": "sniper",
+      "nodeIds": [
+        "nebenraum",
+        "stellplatz"
+      ],
+      "contextTag": "Контекст · S. 194",
+      "prompt": "Die Wohnung hat zwei große Spielzimmer, eine Küche und einen ___.",
+      "options": [
+        "Nebenraum",
+        "Einstieg",
+        "Privathaushalt",
+        "Online-Kurs"
+      ],
+      "answerIndex": 0,
+      "hint": "der Nebenraum (¨e) = смежное / подсобное помещение."
+    },
+    {
+      "id": "s33",
+      "mode": "sniper",
+      "nodeIds": [
+        "stellplatz",
+        "haustuer"
+      ],
+      "contextTag": "Контекст · S. 194",
+      "prompt": "Für die Eltern gibt es praktische ___ direkt vor der Haustür.",
+      "options": [
+        "Stellplätze",
+        "Gehälter",
+        "Profile",
+        "Krippen"
+      ],
+      "answerIndex": 0,
+      "hint": "der Stellplatz (¨e) = парковочное место."
+    },
+    {
+      "id": "s34",
+      "mode": "sniper",
+      "nodeIds": [
+        "barrierefrei",
+        "ebenerdig"
+      ],
+      "contextTag": "Контекст · S. 194",
+      "prompt": "Das Erdgeschoss ist ebenerdig und ___ — man kommt leicht mit dem Kinderwagen hinein.",
+      "options": [
+        "barrierefrei",
+        "renovierungsbedürftig",
+        "belastbar",
+        "fachlich"
+      ],
+      "answerIndex": 0,
+      "hint": "barrierefrei = безбарьерный."
+    },
+    {
+      "id": "s35",
+      "mode": "sniper",
+      "nodeIds": [
+        "karriere",
+        "einstieg"
+      ],
+      "contextTag": "Контекст · S. 194",
+      "prompt": "Du willst im Hotel arbeiten? Starte deine ___ bei uns — Einstieg ab sofort!",
+      "options": [
+        "Karriere",
+        "Renovierung",
+        "Abholung",
+        "Bestimmung"
+      ],
+      "answerIndex": 0,
+      "hint": "Karriere starten = начать карьеру."
+    },
+    {
+      "id": "s36",
+      "mode": "sniper",
+      "nodeIds": [
+        "profil",
+        "empathie"
+      ],
+      "contextTag": "Контекст · S. 194",
+      "prompt": "Dein ___ für den Hoteljob: Empathie, Engagement und Flexibilität.",
+      "options": [
+        "Profil",
+        "Gehalt",
+        "Stellengesuch",
+        "Jugendamt"
+      ],
+      "answerIndex": 0,
+      "hint": "das Profil (-e) = профиль требований к кандидату."
+    },
+    {
+      "id": "s37",
+      "mode": "sniper",
+      "nodeIds": [
+        "interkulturell",
+        "kompetenz"
+      ],
+      "contextTag": "Контекст · S. 194",
+      "prompt": "Im internationalen Hotel braucht man viel interkulturelle ___.",
+      "options": [
+        "Kompetenz",
+        "Gewerbefläche",
+        "Haustür",
+        "Krippe"
+      ],
+      "answerIndex": 0,
+      "hint": "interkulturelle Kompetenz = межкультурная компетентность."
+    },
+    {
+      "id": "s38",
+      "mode": "sniper",
+      "nodeIds": [
+        "einstieg"
+      ],
+      "contextTag": "Контекст · S. 194",
+      "prompt": "In der Anzeige steht: Ein ___ in Vollzeit oder Teilzeit ist ab sofort möglich.",
+      "options": [
+        "Einstieg",
+        "Nebenraum",
+        "Stellplatz",
+        "Verkaufsraum"
+      ],
+      "answerIndex": 0,
+      "hint": "der Einstieg (Sg.) = начало работы, выход на работу."
+    },
+    {
+      "id": "s39",
+      "mode": "sniper",
+      "nodeIds": [
+        "gewerbeimmobilie",
+        "renovierungsbeduerftig"
+      ],
+      "contextTag": "Контекст · S. 194",
+      "prompt": "Die ___ in der Nähe des Einkaufsparks hat 105 qm und einen Garten.",
+      "options": [
+        "Gewerbeimmobilie",
+        "Halbtagsstelle",
+        "Initiativbewerbung",
+        "Kooperation"
+      ],
+      "answerIndex": 0,
+      "hint": "die Gewerbeimmobilie (-n) = коммерческая недвижимость."
+    },
+    {
+      "id": "s40",
+      "mode": "sniper",
+      "nodeIds": [
+        "mietfrei"
+      ],
+      "contextTag": "Контекст · S. 194",
+      "prompt": "Weil die Räume renovierungsbedürftig sind, ist der erste Monat ___.",
+      "options": [
+        "mietfrei",
+        "kindgerecht",
+        "geduldig",
+        "serviceorientiert"
+      ],
+      "answerIndex": 0,
+      "hint": "mietfrei = без арендной платы."
+    },
+    {
+      "id": "s41",
+      "mode": "sniper",
+      "nodeIds": [
+        "haushaelter",
+        "privathaushalt"
+      ],
+      "contextTag": "Контекст · S. 194",
+      "prompt": "Eine Familie sucht eine zuverlässige ___ für ihren 4-Personen-Privathaushalt.",
+      "options": [
+        "Haushälterin",
+        "Kinderärztin",
+        "Sportlehrerin",
+        "Fashionberaterin"
+      ],
+      "answerIndex": 0,
+      "hint": "der Haushälter / die Haushälterin = помощница по хозяйству."
+    },
+    {
+      "id": "s42",
+      "mode": "sniper",
+      "nodeIds": [
+        "abholung",
+        "nachmittagsbetreuung"
+      ],
+      "contextTag": "Контекст · S. 194",
+      "prompt": "Zu den Aufgaben gehören die ___ der Kinder aus der Schule und die Nachmittagsbetreuung.",
+      "options": [
+        "Abholung",
+        "Warenpräsentation",
+        "Renovierung",
+        "Verstärkung"
+      ],
+      "answerIndex": 0,
+      "hint": "die Abholung (Sg.) = забирание детей из школы / детсада."
+    },
+    {
+      "id": "s43",
+      "mode": "sniper",
+      "nodeIds": [
+        "fashionberater",
+        "warenpraesentation"
+      ],
+      "contextTag": "Контекст · S. 194",
+      "prompt": "Für unsere Boutique suchen wir einen ___ in Teilzeit.",
+      "options": [
+        "Fashionberater",
+        "Kinderpfleger",
+        "Sachbearbeiter",
+        "Kinderarzt"
+      ],
+      "answerIndex": 0,
+      "hint": "der Fashionberater / die Fashionberaterin = консультант по моде."
+    },
+    {
+      "id": "s44",
+      "mode": "sniper",
+      "nodeIds": [
+        "verkaufsraum",
+        "serviceorientiert"
+      ],
+      "contextTag": "Контекст · S. 194",
+      "prompt": "Sie sind zuständig für die Warenpräsentation im ___ und die Kundenberatung.",
+      "options": [
+        "Verkaufsraum",
+        "Krippen-Bereich",
+        "Privathaushalt",
+        "Jobcenter"
+      ],
+      "answerIndex": 0,
+      "hint": "der Verkaufsraum (¨e) = торговый зал."
+    },
+    {
+      "id": "s45",
+      "mode": "sniper",
+      "nodeIds": [
+        "verstaerkung",
+        "krippe"
+      ],
+      "contextTag": "Контекст · S. 194",
+      "prompt": "Unsere kleine Kita sucht ab sofort ___ für den Krippen-Bereich!",
+      "options": [
+        "Verstärkung",
+        "Renovierung",
+        "Ernährung",
+        "Haustür"
+      ],
+      "answerIndex": 0,
+      "hint": "Verstärkung suchen = искать пополнение в команду."
+    },
+    {
+      "id": "s46",
+      "mode": "sniper",
+      "nodeIds": [
+        "kooperation",
+        "kinderpfleger"
+      ],
+      "contextTag": "Контекст · S. 194",
+      "prompt": "In der Kita gehört die enge ___ mit den Eltern zu den wichtigsten Aufgaben.",
+      "options": [
+        "Kooperation",
+        "Abholung",
+        "Gewerbeimmobilie",
+        "Jobmesse"
+      ],
+      "answerIndex": 0,
+      "hint": "die Kooperation (-en) = сотрудничество."
+    },
+    {
+      "id": "s47",
+      "mode": "sniper",
+      "nodeIds": [
+        "eigenverantwortlich",
+        "arbeitsweise"
+      ],
+      "contextTag": "Контекст · S. 194",
+      "prompt": "Wir erwarten eine zuverlässige und eigenverantwortliche ___.",
+      "options": [
+        "Arbeitsweise",
+        "Gewerbefläche",
+        "Pflegeerlaubnis",
+        "Jobbörse"
+      ],
+      "answerIndex": 0,
+      "hint": "die Arbeitsweise (-n) = стиль / метод работы."
+    },
+    {
+      "id": "s48",
+      "mode": "sniper",
+      "nodeIds": [
+        "sich_ueberlegen"
+      ],
+      "contextTag": "Контекст · S. 195",
+      "prompt": "Danke für eure Hilfe! Ich muss mir alles in Ruhe gut ___.",
+      "options": [
+        "überlegen",
+        "aufhängen",
+        "vorbeigehen",
+        "malen"
+      ],
+      "answerIndex": 0,
+      "hint": "sich (Dat.) etwas überlegen = хорошо обдумать для себя."
+    },
+    {
+      "id": "s49",
+      "mode": "sniper",
+      "nodeIds": [
+        "schuhgeschaeft"
+      ],
+      "contextTag": "Контекст · S. 195",
+      "prompt": "Früher hatte ich ein eigenes ___ — ich war gern mein eigener Chef.",
+      "options": [
+        "Schuhgeschäft",
+        "Jugendamt",
+        "Jobcenter",
+        "Stellengesuch"
+      ],
+      "answerIndex": 0,
+      "hint": "das Schuhgeschäft (-e) = обувной магазин."
+    },
+    {
+      "id": "s50",
+      "mode": "sniper",
+      "nodeIds": [
+        "empathie",
+        "interkulturell"
+      ],
+      "contextTag": "Контекст · S. 194",
+      "prompt": "Wer gut mit Menschen aus vielen Ländern umgeht, zeigt viel ___.",
+      "options": [
+        "Empathie",
+        "Renovierung",
+        "Abholung",
+        "Haustür"
+      ],
+      "answerIndex": 0,
+      "hint": "die Empathie = эмпатия, чуткость."
+    },
+    {
+      "id": "s51",
+      "mode": "sniper",
+      "nodeIds": [
+        "ebenerdig",
+        "haustuer"
+      ],
+      "contextTag": "Контекст · S. 194",
+      "prompt": "Die Räume liegen ___, man braucht also keinen Aufzug.",
+      "options": [
+        "ebenerdig",
+        "belastbar",
+        "geduldig",
+        "gesetzlich"
+      ],
+      "answerIndex": 0,
+      "hint": "ebenerdig = на уровне земли (на первом этаже без ступенек)."
+    },
+    {
+      "id": "s52",
+      "mode": "sniper",
+      "nodeIds": [
+        "serviceorientiert",
+        "warenpraesentation"
+      ],
+      "contextTag": "Контекст · S. 194",
+      "prompt": "Für unsere Boutique wünschen wir uns ein sehr ___ Auftreten.",
+      "options": [
+        "serviceorientiertes",
+        "renovierungsbedürftiges",
+        "ebenerdiges",
+        "mietfreies"
+      ],
+      "answerIndex": 0,
+      "hint": "serviceorientiert = ориентированный на сервис и клиента."
+    },
+    {
+      "id": "h01",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "online_kurs"
+      ],
+      "contextTag": "Ловушка · Косвенный вопрос (ob vs wenn)",
+      "tokens": [
+        "Rima",
+        "fragt,",
+        "wenn",
+        "es",
+        "auch",
+        "einen",
+        "Online-Kurs",
+        "gibt."
+      ],
+      "bugTokenIndex": 2,
+      "correction": "ob",
+      "hint": "В косвенном вопросе Да/Нет («ли») всегда используется союз ob (НЕ wenn!)."
+    },
+    {
+      "id": "h02",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "tagesmutter",
+        "sachbearbeiter"
+      ],
+      "contextTag": "Ловушка · Косвенный вопрос (ob vs dass)",
+      "tokens": [
+        "Der",
+        "Sachbearbeiter",
+        "fragt",
+        "Rima,",
+        "dass",
+        "sie",
+        "Tagesmutter",
+        "werden",
+        "möchte."
+      ],
+      "bugTokenIndex": 4,
+      "correction": "ob",
+      "hint": "После глагола fragen для вопроса Да/Нет нужен союз ob («хочет ли она»)!"
+    },
+    {
+      "id": "h03",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "erzieher"
+      ],
+      "contextTag": "Ловушка · Косвенный вопрос (W-Frage: wie)",
+      "tokens": [
+        "Rima",
+        "möchte",
+        "wissen,",
+        "ob",
+        "lange",
+        "die",
+        "Ausbildung",
+        "dauert."
+      ],
+      "bugTokenIndex": 3,
+      "correction": "wie",
+      "hint": "С вопросительным словом (wie lange?) используется само слово wie, а не ob!"
+    },
+    {
+      "id": "h04",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "jobcenter"
+      ],
+      "contextTag": "Ловушка · Косвенный вопрос (ob vs was)",
+      "tokens": [
+        "Sie",
+        "fragt",
+        "im",
+        "Jobcenter,",
+        "was",
+        "der",
+        "Kurs",
+        "in",
+        "Teilzeit",
+        "möglich",
+        "ist."
+      ],
+      "bugTokenIndex": 4,
+      "correction": "ob",
+      "hint": "Это вопрос Да/Нет («возможен ли курс?»), поэтому нужен союз ob!"
+    },
+    {
+      "id": "h05",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "sich_ueberlegen"
+      ],
+      "contextTag": "Ловушка · Косвенный вопрос (ob vs weil)",
+      "tokens": [
+        "Rima",
+        "überlegt",
+        "sich,",
+        "weil",
+        "sie",
+        "sich",
+        "selbstständig",
+        "machen",
+        "soll."
+      ],
+      "bugTokenIndex": 3,
+      "correction": "ob",
+      "hint": "sich überlegen, ob … = раздумывать, стоит ли …"
+    },
+    {
+      "id": "h06",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "geeignet",
+        "jugendamt"
+      ],
+      "contextTag": "Ловушка · Косвенный вопрос (ob vs denn)",
+      "tokens": [
+        "Das",
+        "Jugendamt",
+        "prüft,",
+        "denn",
+        "die",
+        "Räume",
+        "für",
+        "Kinder",
+        "geeignet",
+        "sind."
+      ],
+      "bugTokenIndex": 3,
+      "correction": "ob",
+      "hint": "prüfen, ob … = проверять, подходят ли …"
+    },
+    {
+      "id": "h07",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "malen"
+      ],
+      "contextTag": "Ловушка · damit vs um … zu (разные подлежащие)",
+      "tokens": [
+        "Man",
+        "braucht",
+        "viele",
+        "Stifte,",
+        "um",
+        "die",
+        "Kinder",
+        "malen",
+        "können."
+      ],
+      "bugTokenIndex": 4,
+      "correction": "damit",
+      "hint": "Подлежащие разные (man ≠ die Kinder) → здесь возможен ТОЛЬКО союз damit!"
+    },
+    {
+      "id": "h08",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "geduldig"
+      ],
+      "contextTag": "Ловушка · damit vs um … zu (разные подлежащие)",
+      "tokens": [
+        "Ich",
+        "muss",
+        "geduldig",
+        "sein,",
+        "um",
+        "die",
+        "Kinder",
+        "gerne",
+        "bei",
+        "mir",
+        "sind."
+      ],
+      "bugTokenIndex": 4,
+      "correction": "damit",
+      "hint": "Подлежащие разные (ich ≠ die Kinder) → нужен союз damit!"
+    },
+    {
+      "id": "h09",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "fortbildung"
+      ],
+      "contextTag": "Ловушка · um … zu (после um нужен zu)",
+      "tokens": [
+        "Rima",
+        "macht",
+        "eine",
+        "Fortbildung,",
+        "damit",
+        "den",
+        "Beruf",
+        "zu",
+        "lernen."
+      ],
+      "bugTokenIndex": 4,
+      "correction": "um",
+      "hint": "С инфинитивом с zu используется um … zu (а не damit)!"
+    },
+    {
+      "id": "h10",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "pflegeerlaubnis",
+        "betreuen"
+      ],
+      "contextTag": "Ловушка · um … zu (одно подлежащее)",
+      "tokens": [
+        "Sie",
+        "braucht",
+        "eine",
+        "Pflegeerlaubnis,",
+        "damit",
+        "Kinder",
+        "betreuen",
+        "zu",
+        "dürfen."
+      ],
+      "bugTokenIndex": 4,
+      "correction": "um",
+      "hint": "С инфинитивом «betreuen zu dürfen» используется um … zu!"
+    },
+    {
+      "id": "h11",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "ernaehrung"
+      ],
+      "contextTag": "Ловушка · damit (разные подлежащие)",
+      "tokens": [
+        "Gesunde",
+        "Ernährung",
+        "ist",
+        "wichtig,",
+        "um",
+        "die",
+        "Kinder",
+        "gesund",
+        "bleiben."
+      ],
+      "bugTokenIndex": 4,
+      "correction": "damit",
+      "hint": "Разные подлежащие (Ernährung ≠ die Kinder) → нужен союз damit!"
+    },
+    {
+      "id": "h12",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "nutzen"
+      ],
+      "contextTag": "Ловушка · um … zu (отделяемая приставка)",
+      "tokens": [
+        "Sie",
+        "besucht",
+        "den",
+        "Kurs,",
+        "um",
+        "sich",
+        "gut",
+        "zuvorbereiten."
+      ],
+      "bugTokenIndex": 7,
+      "correction": "vorzubereiten.",
+      "hint": "У отделяемого глагола vorbereiten частица zu стоит внутри: vorzubereiten!"
+    },
+    {
+      "id": "h13",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "sich_ueberlegen"
+      ],
+      "contextTag": "Ловушка · Dativ-Reflexiv (ich → mir)",
+      "tokens": [
+        "Ich",
+        "muss",
+        "sich",
+        "das",
+        "Angebot",
+        "noch",
+        "genau",
+        "überlegen."
+      ],
+      "bugTokenIndex": 2,
+      "correction": "mir",
+      "hint": "С ich используется возвратное местоимение в Dativ: Ich muss mir das überlegen."
+    },
+    {
+      "id": "h14",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "aufhaengen"
+      ],
+      "contextTag": "Ловушка · Partizip II (отделяемое aufhängen)",
+      "tokens": [
+        "Er",
+        "hat",
+        "sein",
+        "Stellengesuch",
+        "im",
+        "Supermarkt",
+        "geaufhängt."
+      ],
+      "bugTokenIndex": 6,
+      "correction": "aufgehängt.",
+      "hint": "У отделяемого глагола aufhängen приставка ge- вставляется внутрь: aufgehängt!"
+    },
+    {
+      "id": "h15",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "vorbeigehen"
+      ],
+      "contextTag": "Ловушка · Infinitiv mit zu (vorbeigehen)",
+      "tokens": [
+        "Manchmal",
+        "hilft",
+        "es,",
+        "persönlich",
+        "bei",
+        "einer",
+        "Firma",
+        "zuvorbeigehen."
+      ],
+      "bugTokenIndex": 7,
+      "correction": "vorbeizugehen.",
+      "hint": "У отделяемого глагола vorbeigehen частица zu вставляется внутрь: vorbeizugehen!"
+    },
+    {
+      "id": "h16",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "betreuen"
+      ],
+      "contextTag": "Ловушка · Partizip II (без ge- на be-)",
+      "tokens": [
+        "Die",
+        "Tagesmutter",
+        "hat",
+        "fünf",
+        "Kinder",
+        "sehr",
+        "liebevoll",
+        "gebetreut."
+      ],
+      "bugTokenIndex": 7,
+      "correction": "betreut.",
+      "hint": "У глаголов с неотделяемой приставкой be- НЕТ ge-: betreut!"
+    },
+    {
+      "id": "h17",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "gehalt"
+      ],
+      "contextTag": "Ловушка · Артикль (das Gehalt)",
+      "tokens": [
+        "Die",
+        "Erzieherin",
+        "bekommt",
+        "jeden",
+        "Monat",
+        "einen",
+        "festes",
+        "Gehalt."
+      ],
+      "bugTokenIndex": 5,
+      "correction": "ein",
+      "hint": "das Gehalt среднего рода → ein festes Gehalt!"
+    },
+    {
+      "id": "h18",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "stellengesuch"
+      ],
+      "contextTag": "Ловушка · Артикль (das Stellengesuch)",
+      "tokens": [
+        "Er",
+        "hat",
+        "eine",
+        "Stellengesuch",
+        "geschrieben",
+        "und",
+        "aufgehängt."
+      ],
+      "bugTokenIndex": 2,
+      "correction": "ein",
+      "hint": "das Stellengesuch среднего рода → ein Stellengesuch!"
+    },
+    {
+      "id": "h19",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "stellenangebot"
+      ],
+      "contextTag": "Ловушка · Артикль (das Stellenangebot)",
+      "tokens": [
+        "Auf",
+        "der",
+        "Jobbörse",
+        "gibt",
+        "es",
+        "eine",
+        "gutes",
+        "Stellenangebot."
+      ],
+      "bugTokenIndex": 5,
+      "correction": "ein",
+      "hint": "das Stellenangebot среднего рода → ein gutes Stellenangebot!"
+    },
+    {
+      "id": "h20",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "vorstellungsgespraech"
+      ],
+      "contextTag": "Ловушка · Артикль (das Vorstellungsgespräch)",
+      "tokens": [
+        "Rima",
+        "freut",
+        "sich",
+        "über",
+        "die",
+        "Einladung",
+        "zu",
+        "einer",
+        "Vorstellungsgespräch."
+      ],
+      "bugTokenIndex": 7,
+      "correction": "einem",
+      "hint": "das Vorstellungsgespräch среднего рода → Dativ: zu einem Vorstellungsgespräch!"
+    },
+    {
+      "id": "h21",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "jugendamt"
+      ],
+      "contextTag": "Ловушка · Артикль (das Jugendamt)",
+      "tokens": [
+        "Die",
+        "Jugendamt",
+        "prüft",
+        "alle",
+        "Räume",
+        "für",
+        "die",
+        "Kindertagespflege."
+      ],
+      "bugTokenIndex": 0,
+      "correction": "Das",
+      "hint": "das Jugendamt среднего рода (по слову das Amt) → Das Jugendamt!"
+    },
+    {
+      "id": "h22",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "profil"
+      ],
+      "contextTag": "Ловушка · Артикль (das Profil)",
+      "tokens": [
+        "In",
+        "der",
+        "Anzeige",
+        "passt",
+        "der",
+        "Profil",
+        "genau",
+        "zu",
+        "Rima."
+      ],
+      "bugTokenIndex": 4,
+      "correction": "das",
+      "hint": "das Profil среднего рода → das Profil!"
+    },
+    {
+      "id": "h23",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "schuhgeschaeft"
+      ],
+      "contextTag": "Ловушка · Артикль (das Schuhgeschäft)",
+      "tokens": [
+        "Früher",
+        "hatte",
+        "er",
+        "einen",
+        "eigenes",
+        "Schuhgeschäft",
+        "in",
+        "der",
+        "Stadtmitte."
+      ],
+      "bugTokenIndex": 3,
+      "correction": "ein",
+      "hint": "das Schuhgeschäft среднего рода (das Geschäft) → ein eigenes Schuhgeschäft!"
+    },
+    {
+      "id": "h24",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "nebenraum"
+      ],
+      "contextTag": "Ловушка · Артикль (der Nebenraum)",
+      "tokens": [
+        "Die",
+        "Gewerbeimmobilie",
+        "hat",
+        "eine",
+        "großen",
+        "Nebenraum",
+        "für",
+        "Spielzeug."
+      ],
+      "bugTokenIndex": 3,
+      "correction": "einen",
+      "hint": "der Nebenraum мужского рода → Akkusativ: einen großen Nebenraum!"
+    },
+    {
+      "id": "h25",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "stellplatz"
+      ],
+      "contextTag": "Ловушка · Артикль (der Stellplatz)",
+      "tokens": [
+        "Direkt",
+        "vor",
+        "der",
+        "Haustür",
+        "gibt",
+        "es",
+        "eine",
+        "Stellplatz."
+      ],
+      "bugTokenIndex": 6,
+      "correction": "einen",
+      "hint": "der Stellplatz мужского рода → Akkusativ: einen Stellplatz!"
+    },
+    {
+      "id": "h26",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "einstieg"
+      ],
+      "contextTag": "Ловушка · Артикль (der Einstieg)",
+      "tokens": [
+        "Die",
+        "Einstieg",
+        "als",
+        "Rezeptionistin",
+        "ist",
+        "ab",
+        "sofort",
+        "möglich."
+      ],
+      "bugTokenIndex": 0,
+      "correction": "Der",
+      "hint": "der Einstieg мужского рода → Der Einstieg!"
+    },
+    {
+      "id": "h27",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "privathaushalt"
+      ],
+      "contextTag": "Ловушка · Артикль (der Privathaushalt)",
+      "tokens": [
+        "Sie",
+        "arbeitet",
+        "als",
+        "Haushälterin",
+        "in",
+        "einer",
+        "Privathaushalt."
+      ],
+      "bugTokenIndex": 5,
+      "correction": "einem",
+      "hint": "der Privathaushalt мужского рода → Dativ: in einem Privathaushalt!"
+    },
+    {
+      "id": "h28",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "verkaufsraum"
+      ],
+      "contextTag": "Ловушка · Артикль (der Verkaufsraum)",
+      "tokens": [
+        "Die",
+        "Fashionberaterin",
+        "dekoriert",
+        "das",
+        "Verkaufsraum",
+        "jeden",
+        "Morgen."
+      ],
+      "bugTokenIndex": 3,
+      "correction": "den",
+      "hint": "der Verkaufsraum мужского рода → Akkusativ: den Verkaufsraum!"
+    },
+    {
+      "id": "h29",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "pflegeerlaubnis"
+      ],
+      "contextTag": "Ловушка · Артикль (die Pflegeerlaubnis)",
+      "tokens": [
+        "Für",
+        "die",
+        "Kindertagespflege",
+        "braucht",
+        "Rima",
+        "einen",
+        "Pflegeerlaubnis."
+      ],
+      "bugTokenIndex": 5,
+      "correction": "eine",
+      "hint": "die Pflegeerlaubnis женского рода (die Erlaubnis) → eine Pflegeerlaubnis!"
+    },
+    {
+      "id": "h30",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "kompetenz",
+        "interkulturell"
+      ],
+      "contextTag": "Ловушка · Артикль (die Kompetenz)",
+      "tokens": [
+        "Für",
+        "den",
+        "Job",
+        "im",
+        "Hotel",
+        "braucht",
+        "man",
+        "interkultureller",
+        "Kompetenz."
+      ],
+      "bugTokenIndex": 7,
+      "correction": "interkulturelle",
+      "hint": "die Kompetenz женского рода → Akkusativ: interkulturelle Kompetenz!"
+    },
+    {
+      "id": "h31",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "krippe",
+        "krippen_bereich"
+      ],
+      "contextTag": "Ловушка · Артикль (die Krippe)",
+      "tokens": [
+        "In",
+        "einem",
+        "Krippe",
+        "werden",
+        "Kinder",
+        "unter",
+        "drei",
+        "Jahren",
+        "betreut."
+      ],
+      "bugTokenIndex": 1,
+      "correction": "einer",
+      "hint": "die Krippe женского рода → Dativ: in einer Krippe!"
+    },
+    {
+      "id": "h32",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "kooperation"
+      ],
+      "contextTag": "Ловушка · Артикль (die Kooperation)",
+      "tokens": [
+        "Der",
+        "Kooperation",
+        "mit",
+        "den",
+        "Eltern",
+        "funktioniert",
+        "sehr",
+        "gut."
+      ],
+      "bugTokenIndex": 0,
+      "correction": "Die",
+      "hint": "Все слова на -tion женского рода → Die Kooperation!"
+    },
+    {
+      "id": "h33",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "arbeitsweise",
+        "eigenverantwortlich"
+      ],
+      "contextTag": "Ловушка · Артикль (die Arbeitsweise)",
+      "tokens": [
+        "Die",
+        "Kita",
+        "sucht",
+        "jemanden",
+        "mit",
+        "einem",
+        "eigenverantwortlichen",
+        "Arbeitsweise."
+      ],
+      "bugTokenIndex": 5,
+      "correction": "einer",
+      "hint": "die Arbeitsweise женского рода → Dativ: mit einer eigenverantwortlichen Arbeitsweise!"
+    },
+    {
+      "id": "h34",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "soziale_netzwerke"
+      ],
+      "contextTag": "Ловушка · Множественное число (Netzwerke)",
+      "tokens": [
+        "Über",
+        "soziale",
+        "Netzwerke",
+        "findet",
+        "viele",
+        "Menschen",
+        "eine",
+        "Arbeitsstelle."
+      ],
+      "bugTokenIndex": 3,
+      "correction": "finden",
+      "hint": "Подлежащее «viele Menschen» во множественном числе → глагол finden!"
+    }
+  ],
+  "boss": {
+    "title": "Путь Римы к своему делу: от Arbeitsagentur до открытия мини-сада",
+    "subtitle": "4 сцены · 12 решений: поиск работы, косвенные вопросы в Arbeitsagentur, требования Jugendamt, damit / um … zu и выбор помещения",
+    "victoryTitle": "Финал учебника Linie 1 Beruf B1 пройден — Рима готова к старту!",
+    "victorySummary": "Поздравляем! Вы прошли все 8 глав учебника и уверенно владеете косвенными вопросами, конструкциями damit / um … zu и лексикой поиска работы и самозанятости!",
+    "scenes": [
+      {
+        "id": "sc1",
+        "title": "Сцена 1 · Консультация в Arbeitsagentur",
+        "setting": "Кабинет консультанта · Рима ищет новую профессию",
+        "steps": [
+          {
+            "id": "boss8_01",
+            "speaker": "Рима → Sachbearbeiter",
+            "prompt": "„Ich habe drei Kinder und möchte meine Erfahrungen als Mutter ___ — vielleicht als Erzieherin?“",
+            "options": [
+              "nutzen",
+              "malen",
+              "aufhängen",
+              "vorbeigehen"
+            ],
+            "answerIndex": 0,
+            "hint": "Erfahrungen nutzen = использовать свой опыт.",
+            "nodeIds": [
+              "nutzen",
+              "erzieher",
+              "arbeitsagentur",
+              "sachbearbeiter"
+            ]
+          },
+          {
+            "id": "boss8_02",
+            "speaker": "Рима → Sachbearbeiter",
+            "prompt": "„Können Sie mir sagen, ___ lange die Ausbildung zur Erzieherin dauert?“",
+            "options": [
+              "wie",
+              "ob",
+              "was",
+              "dass"
+            ],
+            "answerIndex": 0,
+            "hint": "Косвенный вопрос с вопросительным словом: wie lange … dauert.",
+            "nodeIds": [
+              "erzieher",
+              "tagesmutter"
+            ]
+          },
+          {
+            "id": "boss8_03",
+            "speaker": "Рима → Sachbearbeiter",
+            "prompt": "„Ich möchte noch wissen, ___ es für Tagesmütter auch einen Online-Kurs gibt.“",
+            "options": [
+              "ob",
+              "wenn",
+              "wie",
+              "weil"
+            ],
+            "answerIndex": 0,
+            "hint": "Косвенный вопрос Да/Нет («есть ли…») → всегда ob!",
+            "nodeIds": [
+              "online_kurs",
+              "jobcenter",
+              "tagesmutter"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sc2",
+        "title": "Сцена 2 · Требования Jugendamt и курс",
+        "setting": "Рима составляет чек-лист для работы Tagesmutter",
+        "steps": [
+          {
+            "id": "boss8_04",
+            "speaker": "Чек-лист Tagesmutter",
+            "prompt": "„Damit du Kinder betreuen darfst, brauchst du eine ___ vom Jugendamt.“",
+            "options": [
+              "Pflegeerlaubnis",
+              "Initiativbewerbung",
+              "Warenpräsentation",
+              "Halbtagsstelle"
+            ],
+            "answerIndex": 0,
+            "hint": "die Pflegeerlaubnis vom Jugendamt = обязательное разрешение на уход за детьми.",
+            "nodeIds": [
+              "pflegeerlaubnis",
+              "jugendamt",
+              "gesetzlich",
+              "bestimmung"
+            ]
+          },
+          {
+            "id": "boss8_05",
+            "speaker": "Чек-лист Tagesmutter",
+            "prompt": "„Man braucht viele bunte Stifte, ___ die Kinder malen können.“",
+            "options": [
+              "damit",
+              "um",
+              "ob",
+              "denn"
+            ],
+            "answerIndex": 0,
+            "hint": "Разные подлежащие (man ≠ die Kinder) → ТОЛЬКО damit!",
+            "nodeIds": [
+              "malen",
+              "geduldig",
+              "liebevoll",
+              "kindgerecht"
+            ]
+          },
+          {
+            "id": "boss8_06",
+            "speaker": "Рима",
+            "prompt": "„Ich besuche eine 160-Stunden-Fortbildung, ___ mich gut auf den Beruf vorzubereiten.“",
+            "options": [
+              "um",
+              "damit",
+              "ob",
+              "weil"
+            ],
+            "answerIndex": 0,
+            "hint": "Одно и то же подлежащее (ich) + инфинитив с zu → um … zu!",
+            "nodeIds": [
+              "fortbildung",
+              "empfehlung",
+              "fachlich",
+              "erste_hilfe"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sc3",
+        "title": "Сцена 3 · Чтение объявлений с мамой",
+        "setting": "Кухня Римы · поиск помещения и альтернативных вакансий",
+        "steps": [
+          {
+            "id": "boss8_07",
+            "speaker": "Объявление C (105 qm)",
+            "prompt": "„Gewerbeimmobilie: ebenerdig und ___, Parkplatz vor der Haustür, 1 Monat mietfrei!“",
+            "options": [
+              "barrierefrei",
+              "belastbar",
+              "interkulturell",
+              "geduldig"
+            ],
+            "answerIndex": 0,
+            "hint": "ebenerdig und barrierefrei = на первом этаже и без барьеров (для колясок).",
+            "nodeIds": [
+              "gewerbeimmobilie",
+              "gewerbeflaeche",
+              "ebenerdig",
+              "barrierefrei",
+              "mietfrei"
+            ]
+          },
+          {
+            "id": "boss8_08",
+            "speaker": "Объявление B (Отель)",
+            "prompt": "„Starte deine Karriere! Dein ___: Empathie, interkulturelle Kompetenz, Einstieg ab sofort.“",
+            "options": [
+              "Profil",
+              "Gehalt",
+              "Stellengesuch",
+              "Jugendamt"
+            ],
+            "answerIndex": 0,
+            "hint": "das Profil (-e) = профиль требований к кандидату.",
+            "nodeIds": [
+              "karriere",
+              "profil",
+              "empathie",
+              "interkulturell",
+              "kompetenz",
+              "einstieg"
+            ]
+          },
+          {
+            "id": "boss8_09",
+            "speaker": "Объявление F (Детсад)",
+            "prompt": "„Unsere kleine Kita sucht ___ im Krippen-Bereich! Voraussetzung: eigenverantwortliche Arbeitsweise.“",
+            "options": [
+              "Verstärkung",
+              "Renovierung",
+              "Abholung",
+              "Ernährung"
+            ],
+            "answerIndex": 0,
+            "hint": "Verstärkung suchen = искать пополнение в команду.",
+            "nodeIds": [
+              "verstaerkung",
+              "krippe",
+              "krippen_bereich",
+              "eigenverantwortlich",
+              "arbeitsweise"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sc4",
+        "title": "Сцена 4 · Семейный совет о самозанятости",
+        "setting": "Чат семьи · плюсы, минусы и поддержка близких",
+        "steps": [
+          {
+            "id": "boss8_10",
+            "speaker": "Подруга Римы",
+            "prompt": "„Als Selbstständige hat man erst einmal hohe Kosten — such dir lieber eine ___!“",
+            "options": [
+              "Halbtagsstelle",
+              "Gewerbefläche",
+              "Pflegeerlaubnis",
+              "Haustür"
+            ],
+            "answerIndex": 0,
+            "hint": "die Halbtagsstelle (-n) = работа на полставки с фиксированным графиком.",
+            "nodeIds": [
+              "halbtagsstelle",
+              "arbeitsstelle",
+              "jobboerse"
+            ]
+          },
+          {
+            "id": "boss8_11",
+            "speaker": "Папа Римы",
+            "prompt": "„Ich helfe dir auch bei der ___ der Räume! Aber überleg es dir gut.“",
+            "options": [
+              "Renovierung",
+              "Abholung",
+              "Warenpräsentation",
+              "Jobmesse"
+            ],
+            "answerIndex": 0,
+            "hint": "die Renovierung (Sg.) = ремонт помещения.",
+            "nodeIds": [
+              "renovierung",
+              "renovierungsbeduerftig",
+              "sich_ueberlegen"
+            ]
+          },
+          {
+            "id": "boss8_12",
+            "speaker": "Рима (в чате семье)",
+            "prompt": "„Danke für eure Unterstützung! Ich muss ___ alles in Ruhe gut überlegen.“",
+            "options": [
+              "mir",
+              "mich",
+              "sich",
+              "uns"
+            ],
+            "answerIndex": 0,
+            "hint": "sich (Dativ!) etwas überlegen → с ich всегда mir: Ich muss mir alles gut überlegen.",
+            "nodeIds": [
+              "sich_ueberlegen",
+              "schuhgeschaeft",
+              "kindertagespflege"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -86,8 +86,9 @@
       "titleRu": "Открытие своего дела",
       "kursbuchPage": 189,
       "lernwortschatzPage": 202,
-      "wordCount": null,
-      "status": "upcoming"
+      "wordCount": 73,
+      "file": "kapitel_08.json",
+      "status": "active"
     }
   ]
 }
