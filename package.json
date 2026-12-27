@@ -5,8 +5,8 @@
   "type": "module",
   "description": "Dopamine-driven anti-Anki German vocabulary graph & sprint trainer for Linie 1 Beruf B1",
   "scripts": {
-    "validate": "node scripts/validate_pack.mjs data/kapitel_01.json",
+    "validate": "node scripts/validate_pack.mjs data/kapitel_01.json 72 && node scripts/validate_pack.mjs data/kapitel_02.json 89",
     "test": "node --test tests/matchmaker.test.mjs tests/storage.test.mjs",
-    "build:artifact": "node scripts/build_artifact.mjs"
+    "build:artifact": "node scripts/build_artifact.mjs kap_02"
   }
 }

@@ -3,6 +3,10 @@ const DB_VERSION = 1;
 const STORE_NAME = "kv";
 const STATE_KEY = "kap_01_state";
 
+export function chapterStateKey(chapterId = "kap_01") {
+  return `${chapterId}_state`;
+}
+
 let memoryFallback = null;
 
 function openIndexedDb() {

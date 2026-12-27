@@ -130,7 +130,8 @@ export class LexicalGraph {
         rc("--wn-c3", isLight ? "#B45309" : "#FBBF24"),
         rc("--wn-c4", isLight ? "#0F766E" : "#2DD4BF"),
         rc("--wn-c5", isLight ? "#1D4ED8" : "#60A5FA"),
-        rc("--wn-c6", isLight ? "#4D7C0F" : "#A3E635")
+        rc("--wn-c6", isLight ? "#4D7C0F" : "#A3E635"),
+        rc("--wn-c7", isLight ? "#7C3AED" : "#C084FC")
       ]
     };
   }
@@ -141,6 +142,10 @@ export class LexicalGraph {
   }
 
   _computeLayout() {
+    this.positions.clear();
+    this.sectionCenters.clear();
+    this.nodeRadii.clear();
+
     const sections = this.pack.sections;
     const secIdxMap = new Map(sections.map((s, i) => [s.id, i]));
     const secNodes = new Map(sections.map((s) => [s.id, []]));
@@ -148,16 +153,23 @@ export class LexicalGraph {
       secNodes.get(n.section)?.push(n);
     }
 
-    // Place 6 biomes in an airy constellation ring
-    const ringRadius = 440;
+    // Place biomes in an airy constellation ring scaled to node/section count
+    const ringRadius = sections.length > 6 || this.pack.nodes.length > 80 ? 540 : 440;
     sections.forEach((s, i) => {
-      const angle = (i / sections.length) * Math.PI * 2 - Math.PI * 0.68;
-      const dist = s.id === "s5" ? ringRadius * 1.12 : ringRadius * 0.96;
-      const cx = Math.cos(angle) * dist;
-      const cy = Math.sin(angle) * dist * 0.72;
-      this.sectionCenters.set(s.id, { x: cx, y: cy, minY: cy - 90, radius: 130, colorIdx: i % 6, title: s.shortTitle });
-
       const list = secNodes.get(s.id) || [];
+      const angle = (i / sections.length) * Math.PI * 2 - Math.PI * 0.68;
+      const dist = list.length >= 18 ? ringRadius * 1.14 : list.length <= 6 ? ringRadius * 0.86 : ringRadius * 0.98;
+      const cx = Math.cos(angle) * dist;
+      const cy = Math.sin(angle) * dist * 0.74;
+      this.sectionCenters.set(s.id, {
+        x: cx,
+        y: cy,
+        minY: cy - 90,
+        radius: 130,
+        colorIdx: i % this.theme.biomeColors.length,
+        title: s.shortTitle
+      });
+
       list.forEach((node, j) => {
         const subAngle = (j / Math.max(1, list.length)) * Math.PI * 2 + i * 0.45;
         const shell = node.starter ? 14 : list.length > 14 ? (j % 2 === 0 ? 96 : 162) : 78 + (j % 2) * 44;
@@ -274,6 +286,20 @@ export class LexicalGraph {
     this.render();
   }
 
+  setPack(pack, progress = {}) {
+    this.pack = pack;
+    this.adj = buildAdjacency(pack);
+    this.progress = progress;
+    this.edgeFilter = "all";
+    this.sectionFilter = null;
+    this.hoveredId = null;
+    this.selectedId = null;
+    this.ripples = [];
+    this._computeLayout();
+    this.fitView(true);
+    this.render();
+  }
+
   triggerRipples(nodeIds) {
     const now = performance.now();
     for (const id of nodeIds || []) {
@@ -326,7 +352,7 @@ export class LexicalGraph {
     const padY = w < 520 ? 110 : 120;
     const zx = w / Math.max(300, maxX - minX + padX);
     const zy = h / Math.max(300, maxY - minY + padY);
-    this.targetZoom = Math.max(0.38, Math.min(1.25, Math.min(zx, zy)));
+    this.targetZoom = Math.max(0.32, Math.min(1.25, Math.min(zx, zy)));
     this.targetCamX = (minX + maxX) / 2;
     this.targetCamY = (minY + maxY) / 2;
     if (immediate) {
@@ -337,7 +363,7 @@ export class LexicalGraph {
   }
 
   zoomBy(factor) {
-    this.targetZoom = Math.max(0.35, Math.min(2.6, this.targetZoom * factor));
+    this.targetZoom = Math.max(0.28, Math.min(2.6, this.targetZoom * factor));
   }
 
   resize() {

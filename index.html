@@ -4,8 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="description" content="WortNetz — лексический граф и 5-минутные контекстные забеги по учебнику Linie 1 Beruf B1 (Kapitel 1: Neu am Arbeitsplatz) без карточек и долгов." />
-    <title>WortNetz · Kapitel 1: Neu am Arbeitsplatz | Linie 1 Beruf B1</title>
+    <meta name="description" content="WortNetz — лексический граф и 5-минутные контекстные забеги по учебнику Linie 1 Beruf B1 (главы 1–2) без карточек и долгов." />
+    <title>WortNetz · Linie 1 Beruf B1</title>
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="stylesheet" href="./src/styles.css" />
   </head>
@@ -25,7 +25,7 @@
           </div>
           <div style="min-inline-size: 0">
             <h1 class="brand-title">WortNetz</h1>
-            <p class="brand-sub">Linie 1 Beruf B1 · Глава 1: <span lang="de">Neu am Arbeitsplatz</span></p>
+            <p class="brand-sub" id="brand-sub">Linie 1 Beruf B1 · Глава 1: <span lang="de">Neu am Arbeitsplatz</span></p>
           </div>
         </div>
 
@@ -85,7 +85,7 @@
               id="graph-canvas"
               class="graph-canvas"
               role="img"
-              aria-label="Интерактивная карта 72 слов главы 1. Используйте вкладку Словарь для табличного просмотра."
+              aria-label="Интерактивная карта слов главы. Используйте вкладку Словарь для табличного просмотра."
             ></canvas>
 
             <div class="graph-filter-bar" role="group" aria-label="Фильтр связей">
@@ -118,21 +118,21 @@
         </section>
 
         <!-- BOSS VIEW -->
-        <section id="view-boss" class="view-panel" aria-label="Босс главы 1" hidden>
+        <section id="view-boss" class="view-panel" aria-label="Босс главы" hidden>
           <div class="arena-wrap" id="boss-root"></div>
         </section>
 
         <!-- DICTIONARY VIEW -->
-        <section id="view-dict" class="view-panel" aria-label="Словарь главы 1" hidden>
+        <section id="view-dict" class="view-panel" aria-label="Словарь главы" hidden>
           <div class="dict-wrap">
             <div>
-              <h2 style="font-size: 1.3rem; font-weight: 800">Словарь · <span lang="de">Lernwortschatz</span> (72 слова)</h2>
-              <p style="color: var(--wn-muted); font-size: 0.9rem">Точный список со стр. 22 учебника <span lang="de">Linie 1 Beruf B1</span> — без счётчиков просроченных долгов.</p>
+              <h2 id="dict-title" style="font-size: 1.3rem; font-weight: 800">Словарь · <span lang="de">Lernwortschatz</span> (72 слова)</h2>
+              <p id="dict-sub" style="color: var(--wn-muted); font-size: 0.9rem">Точный список со стр. 22 учебника <span lang="de">Linie 1 Beruf B1</span> — без счётчиков просроченных долгов.</p>
             </div>
             <div class="dict-controls">
               <div class="field-group">
                 <label class="field-label" for="dict-search">Поиск (немецкий или русский)</label>
-                <input id="dict-search" type="search" class="text-input" placeholder="Например: Schlüssel, страховка, stellen..." />
+                <input id="dict-search" type="search" class="text-input" placeholder="Например: Barbier, заказ, lassen..." />
               </div>
               <div class="field-group" style="max-inline-size: 260px">
                 <label class="field-label" for="dict-section">Раздел</label>

@@ -10,6 +10,7 @@
       "kursbuchPage": 9,
       "lernwortschatzPage": 22,
       "wordCount": 72,
+      "file": "kapitel_01.json",
       "status": "active"
     },
     {
@@ -19,8 +20,9 @@
       "titleRu": "Трудовые отношения",
       "kursbuchPage": 33,
       "lernwortschatzPage": 46,
-      "wordCount": null,
-      "status": "upcoming"
+      "wordCount": 89,
+      "file": "kapitel_02.json",
+      "status": "active"
     },
     {
       "id": "kap_03",

@@ -1,0 +1,4974 @@
+{
+  "id": "kap_02",
+  "number": 2,
+  "bookTitle": "Linie 1 Beruf B1",
+  "titleDe": "2. Arbeitsverhältnisse",
+  "titleRu": "Трудовые отношения",
+  "sourcePages": "KB S. 33–47 · Lernwortschatz S. 46",
+  "sections": [
+    {
+      "id": "s1",
+      "shortTitle": "1. Команда",
+      "titleRu": "1. Кто чем занимается?",
+      "titleDe": "Wer macht was?",
+      "colorKey": "chart-1"
+    },
+    {
+      "id": "s2",
+      "shortTitle": "2. Формат работы",
+      "titleRu": "2. График и занятость",
+      "titleDe": "So arbeite ich.",
+      "colorKey": "chart-2"
+    },
+    {
+      "id": "s3",
+      "shortTitle": "3. Путь Джошуа",
+      "titleRu": "3. Карьера: путь Джошуа",
+      "titleDe": "Berufliche Entwicklung: Joshuas Weg",
+      "colorKey": "chart-3"
+    },
+    {
+      "id": "s4",
+      "shortTitle": "4. Услуги салона",
+      "titleRu": "4. Желания и услуги",
+      "titleDe": "Wunsch und Angebot",
+      "colorKey": "chart-4"
+    },
+    {
+      "id": "s5",
+      "shortTitle": "5. Заказ и жалоба",
+      "titleRu": "5. Жалоба или заказ?",
+      "titleDe": "Beschwerde oder Bestellung?",
+      "colorKey": "chart-5"
+    },
+    {
+      "id": "s6",
+      "shortTitle": "6. Поручения",
+      "titleRu": "6. Что нужно сделать?",
+      "titleDe": "Was soll er oder sie machen?",
+      "colorKey": "chart-6"
+    },
+    {
+      "id": "s7",
+      "shortTitle": "7. Просьбы коллег",
+      "titleRu": "7. Командные просьбы",
+      "titleDe": "Kannst du bitte …?",
+      "colorKey": "chart-7"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "arbeitsverhaeltnis",
+      "lemma": "Arbeitsverhältnis",
+      "article": "das",
+      "plural": "-se",
+      "pos": "noun",
+      "ru": "трудовые отношения, формат занятости",
+      "section": "s1",
+      "root": "arbeit",
+      "example": "Wie ist Ihr Arbeitsverhältnis im Barbershop?",
+      "exampleRu": "Какой у вас формат трудовых отношений в барбершопе?",
+      "starter": true
+    },
+    {
+      "id": "barbier",
+      "lemma": "Barbier / Barbierin",
+      "article": "der/die",
+      "plural": "-e / -nen",
+      "pos": "noun",
+      "ru": "барбер",
+      "section": "s1",
+      "root": "barbier",
+      "example": "Joshua, Dunja und Mike arbeiten als Barbier und Barbierin.",
+      "exampleRu": "Джошуа, Дуня и Майк работают барберами.",
+      "starter": false
+    },
+    {
+      "id": "bart",
+      "lemma": "Bart",
+      "article": "der",
+      "plural": "¨e",
+      "pos": "noun",
+      "ru": "борода",
+      "section": "s1",
+      "root": "bart",
+      "example": "Wir schneiden Haare und machen Ihre Bärte schön!",
+      "exampleRu": "Мы стрижём волосы и приводим ваши бороды в порядок!",
+      "starter": false
+    },
+    {
+      "id": "inhaber",
+      "lemma": "Inhaber / Inhaberin",
+      "article": "der/die",
+      "plural": "– / -nen",
+      "pos": "noun",
+      "ru": "владелец / владелица",
+      "section": "s1",
+      "root": "chef",
+      "example": "Joshua ist der Inhaber vom Barbershop HAAR UND MEHR.",
+      "exampleRu": "Джошуа — владелец барбершопа HAAR UND MEHR.",
+      "starter": false
+    },
+    {
+      "id": "tattoo_artist",
+      "lemma": "Tattoo Artist",
+      "article": "der",
+      "plural": "-s",
+      "pos": "noun",
+      "ru": "тату-мастер",
+      "section": "s1",
+      "root": "kunst",
+      "example": "Der Tattoo Artist arbeitet auch im Studio.",
+      "exampleRu": "Тату-мастер тоже работает в студии.",
+      "starter": false
+    },
+    {
+      "id": "kosmetiker",
+      "lemma": "Kosmetiker / Kosmetikerin",
+      "article": "der/die",
+      "plural": "– / -nen",
+      "pos": "noun",
+      "ru": "косметолог",
+      "section": "s1",
+      "root": "kosmetik",
+      "example": "Ilhan hat eine Ausbildung als Friseur und Kosmetiker.",
+      "exampleRu": "У Ильхана образование парикмахера и косметолога.",
+      "starter": false
+    },
+    {
+      "id": "beurlaubt",
+      "lemma": "beurlaubt",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "в отпуске (в т.ч. декретном)",
+      "section": "s1",
+      "root": "urlaub",
+      "example": "Unsere Friseurin Silke ist gerade beurlaubt.",
+      "exampleRu": "Наша парикмахерша Зильке сейчас в отпуске.",
+      "starter": false
+    },
+    {
+      "id": "reinigungskraft",
+      "lemma": "Reinigungskraft",
+      "article": "die",
+      "plural": "¨e",
+      "pos": "noun",
+      "ru": "уборщик / специалист по уборке",
+      "section": "s1",
+      "root": "pflege",
+      "example": "Joanna arbeitet als Reinigungskraft im Salon.",
+      "exampleRu": "Йоанна работает уборщицей в салоне.",
+      "starter": false
+    },
+    {
+      "id": "zeichnen",
+      "lemma": "zeichnen",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "рисовать (эскиз, мотив)",
+      "section": "s1",
+      "root": "kunst",
+      "example": "Er zeichnet tolle Motive direkt auf die Haut.",
+      "exampleRu": "Он рисует отличные эскизы прямо на коже.",
+      "starter": false
+    },
+    {
+      "id": "motiv",
+      "lemma": "Motiv",
+      "article": "das",
+      "plural": "-e",
+      "pos": "noun",
+      "ru": "рисунок, мотив (татуировки)",
+      "section": "s1",
+      "root": "kunst",
+      "example": "Der Kunde hat sich ein cooles Motiv ausgesucht.",
+      "exampleRu": "Клиент выбрал себе классный эскиз.",
+      "starter": false
+    },
+    {
+      "id": "haut",
+      "lemma": "Haut",
+      "article": "die",
+      "plural": "¨e",
+      "pos": "noun",
+      "ru": "кожа",
+      "section": "s1",
+      "root": "koerper",
+      "example": "Nach der Rasur pflegt die Creme die Haut.",
+      "exampleRu": "После бритья крем ухаживает за кожей.",
+      "starter": false
+    },
+    {
+      "id": "koerperpflege",
+      "lemma": "Körperpflege",
+      "article": "die",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "уход за телом",
+      "section": "s1",
+      "root": "pflege",
+      "example": "Im Bereich Körperpflege gibt es viele Berufe.",
+      "exampleRu": "В сфере ухода за телом много профессий.",
+      "starter": false
+    },
+    {
+      "id": "kosmetikstudio",
+      "lemma": "Kosmetikstudio",
+      "article": "das",
+      "plural": "-s",
+      "pos": "noun",
+      "ru": "косметический салон",
+      "section": "s1",
+      "root": "kosmetik",
+      "example": "Am Freitag habe ich einen Termin im Kosmetikstudio.",
+      "exampleRu": "В пятницу у меня запись в косметическом салоне.",
+      "starter": false
+    },
+    {
+      "id": "nagelstudio",
+      "lemma": "Nagelstudio",
+      "article": "das",
+      "plural": "-s",
+      "pos": "noun",
+      "ru": "маникюрный салон",
+      "section": "s1",
+      "root": "studio",
+      "example": "Meine Schwester möchte in einem Nagelstudio arbeiten.",
+      "exampleRu": "Моя сестра хочет работать в маникюрном салоне.",
+      "starter": false
+    },
+    {
+      "id": "solarium",
+      "lemma": "Solarium",
+      "article": "das",
+      "plural": "die Solarien",
+      "pos": "noun",
+      "ru": "солярий",
+      "section": "s1",
+      "root": "studio",
+      "example": "Ich möchte einen Job im Solarium oder im Kosmetikstudio.",
+      "exampleRu": "Я хочу работу в солярии или в косметическом салоне.",
+      "starter": false
+    },
+    {
+      "id": "halbtags",
+      "lemma": "halbtags",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "на полдня / на полставки",
+      "section": "s2",
+      "root": "zeit",
+      "example": "Dunja arbeitet halbtags, nur am Vormittag.",
+      "exampleRu": "Дуня работает на полдня, только до обеда.",
+      "starter": false
+    },
+    {
+      "id": "samstags",
+      "lemma": "samstags",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "по субботам",
+      "section": "s2",
+      "root": "zeit",
+      "example": "Ilhan arbeitet im Barbershop nur samstags.",
+      "exampleRu": "Ильхан работает в барбершопе только по субботам.",
+      "starter": false
+    },
+    {
+      "id": "friseurmeister",
+      "lemma": "Friseurmeister / Friseurmeisterin",
+      "article": "der/die",
+      "plural": "– / -nen",
+      "pos": "noun",
+      "ru": "мастер-парикмахер (Meister)",
+      "section": "s2",
+      "root": "beruf",
+      "example": "Joshua hat den Friseurmeister gemacht, damit er selbstständig sein kann.",
+      "exampleRu": "Джошуа получил диплом мастера-парикмахера, чтобы работать на себя.",
+      "starter": false
+    },
+    {
+      "id": "barbershop",
+      "lemma": "Barbershop",
+      "article": "der",
+      "plural": "-s",
+      "pos": "noun",
+      "ru": "барбершоп",
+      "section": "s2",
+      "root": "barbier",
+      "example": "Vor zwölf Jahren habe ich meinen Barbershop eröffnet.",
+      "exampleRu": "Двенадцать лет назад я открыл свой барбершоп.",
+      "starter": true
+    },
+    {
+      "id": "eroeffnen",
+      "lemma": "eröffnen",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "открывать (бизнес, салон)",
+      "section": "s2",
+      "root": "chef",
+      "example": "Nach dem Meister hat er seinen eigenen Shop eröffnet.",
+      "exampleRu": "После получения мастера он открыл собственный салон.",
+      "starter": false
+    },
+    {
+      "id": "eigen",
+      "lemma": "eigen, eigene",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "собственный, свой",
+      "section": "s2",
+      "root": "chef",
+      "example": "Joshua ist selbstständig, weil er sein eigener Chef sein will.",
+      "exampleRu": "Джошуа работает на себя, потому что хочет быть сам себе начальником.",
+      "starter": false
+    },
+    {
+      "id": "verantwortung",
+      "lemma": "Verantwortung",
+      "article": "die",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "ответственность",
+      "section": "s2",
+      "root": "chef",
+      "example": "Ich bin sehr oft im Laden, weil ich die Verantwortung habe.",
+      "exampleRu": "Я очень часто бываю в салоне, потому что несу ответственность.",
+      "starter": false
+    },
+    {
+      "id": "teilzeit",
+      "lemma": "Teilzeit",
+      "article": "die",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "неполная занятость",
+      "section": "s2",
+      "root": "zeit",
+      "example": "Ich arbeite in Teilzeit, nur vormittags.",
+      "exampleRu": "Я работаю на неполной занятости, только в первой половине дня.",
+      "starter": false
+    },
+    {
+      "id": "vormittags",
+      "lemma": "vormittags",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "в первой половине дня (до обеда)",
+      "section": "s2",
+      "root": "zeit",
+      "example": "Dunja arbeitet nur vormittags, weil sie nachmittags bei den Kindern ist.",
+      "exampleRu": "Дуня работает только до обеда, потому что после обеда она с детьми.",
+      "starter": false
+    },
+    {
+      "id": "vertreten",
+      "lemma": "vertreten",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "замещать (коллегу)",
+      "section": "s2",
+      "root": "arbeit",
+      "example": "Ich vertrete unsere Kollegin Silke, weil sie ein Kind bekommt.",
+      "exampleRu": "Я замещаю нашу коллегу Зильке, потому что она ждёт ребёнка.",
+      "starter": false
+    },
+    {
+      "id": "zurueckkommen",
+      "lemma": "zurückkommen",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "возвращаться",
+      "section": "s2",
+      "root": "kommen",
+      "example": "Meine Kollegin will in zwei Jahren zurückkommen.",
+      "exampleRu": "Моя коллега хочет вернуться через два года.",
+      "starter": false
+    },
+    {
+      "id": "vollzeit",
+      "lemma": "Vollzeit",
+      "article": "die",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "полная занятость",
+      "section": "s2",
+      "root": "zeit",
+      "example": "Mike arbeitet in Vollzeit, 40 Stunden in der Woche.",
+      "exampleRu": "Майк работает на полную занятость, 40 часов в неделю.",
+      "starter": false
+    },
+    {
+      "id": "montags",
+      "lemma": "montags",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "по понедельникам",
+      "section": "s2",
+      "root": "zeit",
+      "example": "Montags muss ich nicht arbeiten, weil wir Ruhetag haben.",
+      "exampleRu": "По понедельникам мне не нужно работать, потому что у нас выходной день.",
+      "starter": false
+    },
+    {
+      "id": "ruhetag",
+      "lemma": "Ruhetag",
+      "article": "der",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "выходной день салона",
+      "section": "s2",
+      "root": "zeit",
+      "example": "Am Montag hat der Barbershop Ruhetag.",
+      "exampleRu": "В понедельник у барбершопа выходной день.",
+      "starter": false
+    },
+    {
+      "id": "fest_angestellt",
+      "lemma": "fest angestellt",
+      "article": null,
+      "plural": null,
+      "pos": "phrase",
+      "ru": "в штате (постоянный договор)",
+      "section": "s2",
+      "root": "arbeit",
+      "example": "Mike ist schon seit zwölf Jahren fest angestellt.",
+      "exampleRu": "Майк уже двенадцать лет работает в штате.",
+      "starter": false
+    },
+    {
+      "id": "aushilfe",
+      "lemma": "Aushilfe",
+      "article": "die",
+      "plural": "-n",
+      "pos": "noun",
+      "ru": "подработка / временный помощник",
+      "section": "s2",
+      "root": "hilfe",
+      "example": "Ilhan arbeitet hier nur samstags als Aushilfe.",
+      "exampleRu": "Ильхан работает здесь только по субботам как помощник на подработке.",
+      "starter": false
+    },
+    {
+      "id": "fitnesscenter",
+      "lemma": "Fitnesscenter",
+      "article": "das",
+      "plural": "–",
+      "pos": "noun",
+      "ru": "фитнес-центр",
+      "section": "s2",
+      "root": "studio",
+      "example": "Von Montag bis Freitag arbeitet Ilhan in einem Fitnesscenter.",
+      "exampleRu": "С понедельника по пятницу Ильхан работает в фитнес-центре.",
+      "starter": false
+    },
+    {
+      "id": "aushelfen",
+      "lemma": "aushelfen",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "подрабатывать, выручать",
+      "section": "s2",
+      "root": "hilfe",
+      "example": "Ich helfe im Barbershop aus, weil ich Geld für eine neue Küche brauche.",
+      "exampleRu": "Я подрабатываю в барбершопе, потому что мне нужны деньги на новую кухню.",
+      "starter": false
+    },
+    {
+      "id": "selbststaendig",
+      "lemma": "selbstständig",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "самозанятый, работающий на себя",
+      "section": "s2",
+      "root": "chef",
+      "example": "Joshua ist selbstständig und trägt die Verantwortung für das Team.",
+      "exampleRu": "Джошуа работает на себя и отвечает за команду.",
+      "starter": true
+    },
+    {
+      "id": "beruflich",
+      "lemma": "beruflich",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "профессиональный, по работе",
+      "section": "s3",
+      "root": "beruf",
+      "example": "Erzählen Sie kurz über Ihre berufliche Entwicklung.",
+      "exampleRu": "Расскажите коротко о вашем профессиональном развитии.",
+      "starter": false
+    },
+    {
+      "id": "entwicklung",
+      "lemma": "Entwicklung",
+      "article": "die",
+      "plural": "-en",
+      "pos": "noun",
+      "ru": "развитие (карьерное)",
+      "section": "s3",
+      "root": "beruf",
+      "example": "Joshuas berufliche Entwicklung begann im Salon seines Vaters.",
+      "exampleRu": "Карьерный путь Джошуа начался в салоне его отца.",
+      "starter": false
+    },
+    {
+      "id": "aufwachsen",
+      "lemma": "aufwachsen",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "вырастать, расти",
+      "section": "s3",
+      "root": "leben",
+      "example": "Joshua ist in Rio de Janeiro geboren und aufgewachsen.",
+      "exampleRu": "Джошуа родился и вырос в Рио-де-Жанейро.",
+      "starter": false
+    },
+    {
+      "id": "verliebt",
+      "lemma": "verliebt",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "влюблённый",
+      "section": "s3",
+      "root": "leben",
+      "example": "Er war verliebt und ist in Deutschland geblieben.",
+      "exampleRu": "Он был влюблён и остался в Германии.",
+      "starter": false
+    },
+    {
+      "id": "bestehen",
+      "lemma": "bestehen (eine Prüfung bestehen)",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "сдавать (экзамен успешно)",
+      "section": "s3",
+      "root": "beruf",
+      "example": "Nach dem Kurs hat Joshua die B1-Prüfung bestanden.",
+      "exampleRu": "После курса Джошуа успешно сдал экзамен B1.",
+      "starter": false
+    },
+    {
+      "id": "augenbraue",
+      "lemma": "Augenbraue",
+      "article": "die",
+      "plural": "-n",
+      "pos": "noun",
+      "ru": "бровь",
+      "section": "s4",
+      "root": "koerper",
+      "example": "Meine Tochter möchte ihre Augenbrauen zupfen lassen.",
+      "exampleRu": "Моя дочь хочет выщипать брови у мастера.",
+      "starter": false
+    },
+    {
+      "id": "zupfen",
+      "lemma": "zupfen",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "выщипывать (брови)",
+      "section": "s4",
+      "root": "pflege",
+      "example": "Augenbrauen zupfen kostet bei uns 6 Euro.",
+      "exampleRu": "Выщипывание бровей стоит у нас 6 евро.",
+      "starter": false
+    },
+    {
+      "id": "massieren",
+      "lemma": "massieren",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "массировать",
+      "section": "s4",
+      "root": "massage",
+      "example": "Kann ich mir heute den Kopf massieren lassen?",
+      "exampleRu": "Можно мне сегодня сделать массаж головы?",
+      "starter": false
+    },
+    {
+      "id": "rasieren",
+      "lemma": "rasieren",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "брить",
+      "section": "s4",
+      "root": "bart",
+      "example": "Ich möchte meinen Bart kurz rasieren lassen.",
+      "exampleRu": "Я хочу побрить бороду у мастера.",
+      "starter": false
+    },
+    {
+      "id": "ohrhaare",
+      "lemma": "Ohrhaare",
+      "article": "Pl.",
+      "plural": "(Pl.)",
+      "pos": "noun",
+      "ru": "волосы в ушах",
+      "section": "s4",
+      "root": "haar",
+      "example": "Das Entfernen der Ohrhaare kostet nur 4 Euro.",
+      "exampleRu": "Удаление волос в ушах стоит всего 4 евро.",
+      "starter": false
+    },
+    {
+      "id": "entfernen",
+      "lemma": "entfernen",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "удалять",
+      "section": "s4",
+      "root": "pflege",
+      "example": "Wir entfernen Ohrhaare und Nasenhaare schnell und sauber.",
+      "exampleRu": "Мы быстро и аккуратно удаляем волосы в ушах и носу.",
+      "starter": false
+    },
+    {
+      "id": "faerben",
+      "lemma": "färben",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "красить (волосы)",
+      "section": "s4",
+      "root": "haar",
+      "example": "Ich lasse meine Haare heute nicht blau färben.",
+      "exampleRu": "Я сегодня не буду красить волосы в синий цвет.",
+      "starter": false
+    },
+    {
+      "id": "stress",
+      "lemma": "Stress",
+      "article": "der",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "стресс",
+      "section": "s4",
+      "root": "massage",
+      "example": "Mein Freund hat im Moment sehr viel Stress bei der Arbeit.",
+      "exampleRu": "У моего парня сейчас очень сильный стресс на работе.",
+      "starter": false
+    },
+    {
+      "id": "jungs",
+      "lemma": "Jungs",
+      "article": "Pl.",
+      "plural": "(Pl.)",
+      "pos": "noun",
+      "ru": "ребята, мальчики",
+      "section": "s4",
+      "root": "kunde",
+      "example": "Die anderen Jungs in der Klasse haben auch kurze Haare.",
+      "exampleRu": "У других ребят в классе тоже короткие волосы.",
+      "starter": false
+    },
+    {
+      "id": "cool",
+      "lemma": "cool",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "крутой, классный",
+      "section": "s4",
+      "root": "kunde",
+      "example": "Blau ist nicht mehr cool, ich will eine neue Farbe.",
+      "exampleRu": "Синий уже не крутой, я хочу новый цвет.",
+      "starter": false
+    },
+    {
+      "id": "wellness",
+      "lemma": "Wellness",
+      "article": "die",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "велнес, оздоровительный отдых",
+      "section": "s4",
+      "root": "massage",
+      "example": "Alexa sucht einen Wellness-Gutschein als Geschenk.",
+      "exampleRu": "Алекса ищет велнес-сертификат в подарок.",
+      "starter": false
+    },
+    {
+      "id": "gutschein",
+      "lemma": "Gutschein",
+      "article": "der",
+      "plural": "-e",
+      "pos": "noun",
+      "ru": "подарочный сертификат",
+      "section": "s4",
+      "root": "service",
+      "example": "Alle Angebote im Barbershop gibt es auch als Gutschein.",
+      "exampleRu": "Все предложения в барбершопе есть и в виде подарочного сертификата.",
+      "starter": false
+    },
+    {
+      "id": "haarfarbe",
+      "lemma": "Haarfarbe",
+      "article": "die",
+      "plural": "-n",
+      "pos": "noun",
+      "ru": "цвет / краска для волос",
+      "section": "s4",
+      "root": "haar",
+      "example": "Tian möchte eine neue Haarfarbe ausprobieren.",
+      "exampleRu": "Тянь хочет попробовать новый цвет волос.",
+      "starter": false
+    },
+    {
+      "id": "haarschnitt",
+      "lemma": "Haarschnitt",
+      "article": "der",
+      "plural": "-e",
+      "pos": "noun",
+      "ru": "стрижка",
+      "section": "s4",
+      "root": "haar",
+      "example": "Roberto hat wenig Zeit und braucht sofort einen Haarschnitt.",
+      "exampleRu": "У Роберто мало времени, и ему срочно нужна стрижка.",
+      "starter": false
+    },
+    {
+      "id": "lassen",
+      "lemma": "lassen",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "делать не самому (заказывать услугу)",
+      "section": "s4",
+      "root": "service",
+      "example": "Ich schneide meine Haare nicht selbst, ich lasse sie schneiden.",
+      "exampleRu": "Я не стригу волосы сам, я стригусь у мастера.",
+      "starter": false
+    },
+    {
+      "id": "dienstleistung",
+      "lemma": "Dienstleistung",
+      "article": "die",
+      "plural": "-en",
+      "pos": "noun",
+      "ru": "услуга, сервис",
+      "section": "s4",
+      "root": "service",
+      "example": "Auf dem Plakat stehen alle Dienstleistungen und Preise.",
+      "exampleRu": "На плакате указаны все услуги и цены.",
+      "starter": true
+    },
+    {
+      "id": "stylen",
+      "lemma": "stylen",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "укладывать (волосы), делать стайлинг",
+      "section": "s4",
+      "root": "haar",
+      "example": "Waschen, Schneiden und Stylen kostet 24 Euro.",
+      "exampleRu": "Мытьё, стрижка и укладка стоят 24 евро.",
+      "starter": false
+    },
+    {
+      "id": "kinderhaarschnitt",
+      "lemma": "Kinderhaarschnitt",
+      "article": "der",
+      "plural": "-e",
+      "pos": "noun",
+      "ru": "детская стрижка",
+      "section": "s4",
+      "root": "haar",
+      "example": "Ein Kinderhaarschnitt bis 13 Jahre kostet 14 Euro.",
+      "exampleRu": "Детская стрижка до 13 лет стоит 14 евро.",
+      "starter": false
+    },
+    {
+      "id": "pinzette",
+      "lemma": "Pinzette",
+      "article": "die",
+      "plural": "-n",
+      "pos": "noun",
+      "ru": "пинцет",
+      "section": "s4",
+      "root": "pflege",
+      "example": "Wir zupfen die Augenbrauen vorsichtig mit einer Pinzette.",
+      "exampleRu": "Мы аккуратно выщипываем брови пинцетом.",
+      "starter": false
+    },
+    {
+      "id": "rasur",
+      "lemma": "Rasur",
+      "article": "die",
+      "plural": "-en",
+      "pos": "noun",
+      "ru": "бритьё (услуга)",
+      "section": "s4",
+      "root": "bart",
+      "example": "Eine komplette Kopfrasur kostet 20 Euro.",
+      "exampleRu": "Полное бритьё головы стоит 20 евро.",
+      "starter": false
+    },
+    {
+      "id": "kopfmassage",
+      "lemma": "Kopfmassage",
+      "article": "die",
+      "plural": "-n",
+      "pos": "noun",
+      "ru": "массаж головы",
+      "section": "s4",
+      "root": "massage",
+      "example": "Die Kopfmassage hilft gut gegen Stress.",
+      "exampleRu": "Массаж головы хорошо помогает от стресса.",
+      "starter": false
+    },
+    {
+      "id": "gesichtsmassage",
+      "lemma": "Gesichtsmassage",
+      "article": "die",
+      "plural": "-n",
+      "pos": "noun",
+      "ru": "массаж лица",
+      "section": "s4",
+      "root": "massage",
+      "example": "Eine entspannende Gesichtsmassage kostet 28 Euro.",
+      "exampleRu": "Расслабляющий массаж лица стоит 28 евро.",
+      "starter": false
+    },
+    {
+      "id": "beschwerde",
+      "lemma": "Beschwerde",
+      "article": "die",
+      "plural": "-n",
+      "pos": "noun",
+      "ru": "жалоба, рекламация",
+      "section": "s5",
+      "root": "service",
+      "example": "Das ist eine Beschwerde von Herrn Jacobi.",
+      "exampleRu": "Это жалоба от господина Якоби.",
+      "starter": true
+    },
+    {
+      "id": "bestellung",
+      "lemma": "Bestellung",
+      "article": "die",
+      "plural": "-en",
+      "pos": "noun",
+      "ru": "заказ",
+      "section": "s5",
+      "root": "service",
+      "example": "Herr Lehmann ruft wegen einer neuen Bestellung an.",
+      "exampleRu": "Господин Леманн звонит по поводу нового заказа.",
+      "starter": false
+    },
+    {
+      "id": "shampoo",
+      "lemma": "Shampoo",
+      "article": "das",
+      "plural": "-s",
+      "pos": "noun",
+      "ru": "шампунь",
+      "section": "s5",
+      "root": "produkt",
+      "example": "Ich habe gestern bei Ihnen eine Flasche Shampoo gekauft.",
+      "exampleRu": "Вчера я купила у вас флакон шампуня.",
+      "starter": false
+    },
+    {
+      "id": "haargel",
+      "lemma": "Haargel",
+      "article": "das",
+      "plural": "-e",
+      "pos": "noun",
+      "ru": "гель для волос",
+      "section": "s5",
+      "root": "produkt",
+      "example": "In der Packung ist Haargel, kein Shampoo!",
+      "exampleRu": "В упаковке гель для волос, а не шампунь!",
+      "starter": false
+    },
+    {
+      "id": "lieferung",
+      "lemma": "Lieferung",
+      "article": "die",
+      "plural": "-en",
+      "pos": "noun",
+      "ru": "доставка, поставка",
+      "section": "s5",
+      "root": "service",
+      "example": "Sie haben die Lieferung an meine Firmenadresse geschickt.",
+      "exampleRu": "Вы отправили доставку на адрес моей фирмы.",
+      "starter": false
+    },
+    {
+      "id": "schieflaufen",
+      "lemma": "schieflaufen",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "пойти не так",
+      "section": "s5",
+      "root": "problem",
+      "example": "Leider ist bei der Lieferung etwas schiefgelaufen.",
+      "exampleRu": "К сожалению, при доставке что-то пошло не так.",
+      "starter": false
+    },
+    {
+      "id": "feststellen",
+      "lemma": "feststellen",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "обнаружить, установить",
+      "section": "s5",
+      "root": "problem",
+      "example": "Wir haben festgestellt, dass eine Flasche fehlt.",
+      "exampleRu": "Мы обнаружили, что одного флакона не хватает.",
+      "starter": false
+    },
+    {
+      "id": "rasierwasser",
+      "lemma": "Rasierwasser",
+      "article": "das",
+      "plural": "–",
+      "pos": "noun",
+      "ru": "лосьон после бритья",
+      "section": "s5",
+      "root": "produkt",
+      "example": "Herr Jacobi hat drei Flaschen Rasierwasser bestellt.",
+      "exampleRu": "Господин Якоби заказал три флакона лосьона после бритья.",
+      "starter": false
+    },
+    {
+      "id": "packung",
+      "lemma": "Packung",
+      "article": "die",
+      "plural": "-en",
+      "pos": "noun",
+      "ru": "упаковка, пачка",
+      "section": "s5",
+      "root": "produkt",
+      "example": "Herr Lehmann braucht 8 Packungen Rasiercreme.",
+      "exampleRu": "Господину Леманну нужно 8 упаковок крема для бритья.",
+      "starter": false
+    },
+    {
+      "id": "parfuem",
+      "lemma": "Parfüm",
+      "article": "das",
+      "plural": "-s",
+      "pos": "noun",
+      "ru": "парфюм, духи",
+      "section": "s5",
+      "root": "produkt",
+      "example": "In einer Packung war Parfüm statt Rasierwasser.",
+      "exampleRu": "В одной упаковке оказался парфюм вместо лосьона после бритья.",
+      "starter": false
+    },
+    {
+      "id": "zurueckrufen",
+      "lemma": "zurückrufen",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "перезванивать",
+      "section": "s5",
+      "root": "telefon",
+      "example": "Bitte rufen Sie mich heute Nachmittag zurück.",
+      "exampleRu": "Пожалуйста, перезвоните мне сегодня после обеда.",
+      "starter": false
+    },
+    {
+      "id": "speziell",
+      "lemma": "speziell",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "специальный, особый",
+      "section": "s5",
+      "root": "produkt",
+      "example": "Er möchte Ihre spezielle Rasiercreme als Geschenk kaufen.",
+      "exampleRu": "Он хочет купить ваш специальный крем для бритья в подарок.",
+      "starter": false
+    },
+    {
+      "id": "rasiercreme",
+      "lemma": "Rasiercreme",
+      "article": "die",
+      "plural": "-s",
+      "pos": "noun",
+      "ru": "крем для бритья",
+      "section": "s5",
+      "root": "produkt",
+      "example": "Ilhan soll neue Rasiercreme aus dem Keller holen.",
+      "exampleRu": "Ильхан должен принести новый крем для бритья из подвала.",
+      "starter": false
+    },
+    {
+      "id": "verpacken",
+      "lemma": "verpacken",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "упаковывать",
+      "section": "s5",
+      "root": "produkt",
+      "example": "Können Sie die acht Packungen als Geschenke verpacken?",
+      "exampleRu": "Вы можете упаковать восемь упаковок как подарки?",
+      "starter": false
+    },
+    {
+      "id": "vereinbaren",
+      "lemma": "vereinbaren (einen Termin vereinbaren)",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "договариваться (о термине)",
+      "section": "s6",
+      "root": "termin",
+      "example": "Ilhan soll mit Herrn Mahani einen neuen Termin vereinbaren.",
+      "exampleRu": "Ильхан должен договориться с господином Махани о новом визите.",
+      "starter": false
+    },
+    {
+      "id": "frei_nehmen",
+      "lemma": "frei nehmen",
+      "article": null,
+      "plural": null,
+      "pos": "phrase",
+      "ru": "брать выходной / отгул",
+      "section": "s6",
+      "root": "zeit",
+      "example": "Dunja will heute Nachmittag frei nehmen.",
+      "exampleRu": "Дуня хочет взять отгул сегодня после обеда.",
+      "starter": false
+    },
+    {
+      "id": "drehen",
+      "lemma": "drehen",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "поворачивать (голову)",
+      "section": "s6",
+      "root": "salon",
+      "example": "Die Kundin soll ihren Kopf etwas nach links drehen.",
+      "exampleRu": "Клиентка должна немного повернуть голову влево.",
+      "starter": false
+    },
+    {
+      "id": "aufraeumen",
+      "lemma": "aufräumen",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "наводить порядок, убирать",
+      "section": "s6",
+      "root": "pflege",
+      "example": "Kannst du heute Abend noch das Regal aufräumen?",
+      "exampleRu": "Можешь сегодня вечером ещё убрать на полке?",
+      "starter": false
+    },
+    {
+      "id": "buchhaltung",
+      "lemma": "Buchhaltung",
+      "article": "die",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "бухгалтерия",
+      "section": "s7",
+      "root": "buero",
+      "example": "Ich mache diese Woche die Buchhaltung und bin im Büro.",
+      "exampleRu": "На этой неделе я занимаюсь бухгалтерией и сижу в офисе.",
+      "starter": false
+    },
+    {
+      "id": "shop",
+      "lemma": "Shop",
+      "article": "der",
+      "plural": "-s",
+      "pos": "noun",
+      "ru": "магазин, салон",
+      "section": "s7",
+      "root": "barbier",
+      "example": "Ich bin alleine im Shop und das Telefon ist kaputt.",
+      "exampleRu": "Я одна в салоне, и телефон сломан.",
+      "starter": false
+    },
+    {
+      "id": "sich_melden",
+      "lemma": "sich melden",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "выйти на связь, откликнуться",
+      "section": "s7",
+      "root": "telefon",
+      "example": "Bitte melde dich so schnell wie möglich bei mir.",
+      "exampleRu": "Пожалуйста, свяжись со мной как можно скорее.",
+      "starter": false
+    },
+    {
+      "id": "feierabend",
+      "lemma": "Feierabend",
+      "article": "der",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "конец рабочего дня",
+      "section": "s7",
+      "root": "zeit",
+      "example": "Hast du nächsten Freitag nach Feierabend Zeit?",
+      "exampleRu": "У тебя есть время в следующую пятницу после работы?",
+      "starter": true
+    },
+    {
+      "id": "funktionieren",
+      "lemma": "funktionieren",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "работать, функционировать (о технике)",
+      "section": "s7",
+      "root": "technik",
+      "example": "Das Telefon funktioniert seit heute Morgen nicht mehr.",
+      "exampleRu": "Телефон больше не работает с сегодняшнего утра.",
+      "starter": false
+    },
+    {
+      "id": "vorbereiten",
+      "lemma": "vorbereiten",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "подготавливать",
+      "section": "s7",
+      "root": "team",
+      "example": "Wir haben die kleine Party für Dunja schon vorbereitet.",
+      "exampleRu": "Мы уже подготовили небольшую вечеринку для Дуни.",
+      "starter": false
+    },
+    {
+      "id": "zaehlen",
+      "lemma": "zählen",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "считать, пересчитывать",
+      "section": "s7",
+      "root": "buero",
+      "example": "Kannst du bitte zählen, wie viele Flaschen Shampoo noch da sind?",
+      "exampleRu": "Можешь, пожалуйста, посчитать, сколько флаконов шампуня ещё осталось?",
+      "starter": false
+    },
+    {
+      "id": "techniker",
+      "lemma": "Techniker / Technikerin",
+      "article": "der/die",
+      "plural": "– / -nen",
+      "pos": "noun",
+      "ru": "техник, мастер по ремонту",
+      "section": "s7",
+      "root": "technik",
+      "example": "Die Spülmaschine ist kaputt. Ruf bitte den Techniker an.",
+      "exampleRu": "Посудомоечная машина сломана. Позвони, пожалуйста, технику.",
+      "starter": false
+    },
+    {
+      "id": "warten_auf",
+      "lemma": "warten auf + Akk.",
+      "article": null,
+      "plural": null,
+      "pos": "phrase",
+      "ru": "ждать кого-л./что-л.",
+      "section": "s7",
+      "root": "service",
+      "example": "Der Kunde wartet dringend auf seine Bestellung.",
+      "exampleRu": "Клиент срочно ждёт свой заказ.",
+      "starter": false
+    },
+    {
+      "id": "baustelle",
+      "lemma": "Baustelle",
+      "article": "die",
+      "plural": "-n",
+      "pos": "noun",
+      "ru": "стройка, дорожные работы",
+      "section": "s7",
+      "root": "ort",
+      "example": "Vor dem Haus ist eine Baustelle, kommen Sie besser mit dem Bus.",
+      "exampleRu": "Перед домом стройка, лучше приезжайте на автобусе.",
+      "starter": false
+    }
+  ],
+  "edges": [
+    {
+      "source": "arbeitsverhaeltnis",
+      "target": "inhaber",
+      "type": "scene",
+      "label": "владелец и штат"
+    },
+    {
+      "source": "arbeitsverhaeltnis",
+      "target": "barbier",
+      "type": "scene",
+      "label": "формат работы барбера"
+    },
+    {
+      "source": "arbeitsverhaeltnis",
+      "target": "beurlaubt",
+      "type": "collocation",
+      "label": "статус отсутствия"
+    },
+    {
+      "source": "barbier",
+      "target": "bart",
+      "type": "collocation",
+      "label": "стричь бороду"
+    },
+    {
+      "source": "barbier",
+      "target": "inhaber",
+      "type": "scene",
+      "label": "Джошуа: барбер и владелец"
+    },
+    {
+      "source": "bart",
+      "target": "haut",
+      "type": "scene",
+      "label": "лицо и кожа"
+    },
+    {
+      "source": "inhaber",
+      "target": "reinigungskraft",
+      "type": "scene",
+      "label": "команда салона"
+    },
+    {
+      "source": "tattoo_artist",
+      "target": "zeichnen",
+      "type": "collocation",
+      "label": "рисует эскизы"
+    },
+    {
+      "source": "tattoo_artist",
+      "target": "motiv",
+      "type": "collocation",
+      "label": "создаёт мотивы"
+    },
+    {
+      "source": "tattoo_artist",
+      "target": "haut",
+      "type": "scene",
+      "label": "тату на коже"
+    },
+    {
+      "source": "zeichnen",
+      "target": "motiv",
+      "type": "collocation",
+      "label": "рисовать мотив"
+    },
+    {
+      "source": "motiv",
+      "target": "haut",
+      "type": "scene",
+      "label": "эскиз на коже"
+    },
+    {
+      "source": "kosmetiker",
+      "target": "haut",
+      "type": "scene",
+      "label": "уход за кожей"
+    },
+    {
+      "source": "kosmetiker",
+      "target": "kosmetikstudio",
+      "type": "root",
+      "label": "корень Kosmetik-"
+    },
+    {
+      "source": "kosmetiker",
+      "target": "koerperpflege",
+      "type": "scene",
+      "label": "сфера ухода"
+    },
+    {
+      "source": "koerperpflege",
+      "target": "kosmetikstudio",
+      "type": "scene",
+      "label": "салон ухода"
+    },
+    {
+      "source": "koerperpflege",
+      "target": "nagelstudio",
+      "type": "scene",
+      "label": "маникюрный салон"
+    },
+    {
+      "source": "koerperpflege",
+      "target": "solarium",
+      "type": "scene",
+      "label": "загар и уход"
+    },
+    {
+      "source": "kosmetikstudio",
+      "target": "nagelstudio",
+      "type": "root",
+      "label": "корень -studio"
+    },
+    {
+      "source": "nagelstudio",
+      "target": "solarium",
+      "type": "scene",
+      "label": "заведения красоты"
+    },
+    {
+      "source": "beurlaubt",
+      "target": "reinigungskraft",
+      "type": "scene",
+      "label": "персонал и смены"
+    },
+    {
+      "source": "barbershop",
+      "target": "friseurmeister",
+      "type": "scene",
+      "label": "квалификация владельца"
+    },
+    {
+      "source": "barbershop",
+      "target": "eroeffnen",
+      "type": "collocation",
+      "label": "открыть барбершоп"
+    },
+    {
+      "source": "barbershop",
+      "target": "ruhetag",
+      "type": "scene",
+      "label": "режим работы салона"
+    },
+    {
+      "source": "eroeffnen",
+      "target": "eigen",
+      "type": "collocation",
+      "label": "свой собственный бизнес"
+    },
+    {
+      "source": "eroeffnen",
+      "target": "selbststaendig",
+      "type": "scene",
+      "label": "стать самозанятым"
+    },
+    {
+      "source": "eigen",
+      "target": "selbststaendig",
+      "type": "collocation",
+      "label": "sein eigener Chef"
+    },
+    {
+      "source": "selbststaendig",
+      "target": "verantwortung",
+      "type": "collocation",
+      "label": "нести ответственность"
+    },
+    {
+      "source": "selbststaendig",
+      "target": "fest_angestellt",
+      "type": "confusable",
+      "label": "сам себе босс vs в штате"
+    },
+    {
+      "source": "verantwortung",
+      "target": "friseurmeister",
+      "type": "scene",
+      "label": "диплом мастера и руководство"
+    },
+    {
+      "source": "halbtags",
+      "target": "teilzeit",
+      "type": "confusable",
+      "label": "синоним неполного дня"
+    },
+    {
+      "source": "halbtags",
+      "target": "vormittags",
+      "type": "collocation",
+      "label": "работать до обеда"
+    },
+    {
+      "source": "teilzeit",
+      "target": "vollzeit",
+      "type": "confusable",
+      "label": "частичная vs полная занятость"
+    },
+    {
+      "source": "teilzeit",
+      "target": "vormittags",
+      "type": "scene",
+      "label": "график Дуни"
+    },
+    {
+      "source": "teilzeit",
+      "target": "vertreten",
+      "type": "scene",
+      "label": "замена коллеги на полставки"
+    },
+    {
+      "source": "vertreten",
+      "target": "zurueckkommen",
+      "type": "scene",
+      "label": "пока коллега не вернётся"
+    },
+    {
+      "source": "zurueckkommen",
+      "target": "vollzeit",
+      "type": "scene",
+      "label": "возвращение в график"
+    },
+    {
+      "source": "vollzeit",
+      "target": "fest_angestellt",
+      "type": "collocation",
+      "label": "постоянная полная ставка"
+    },
+    {
+      "source": "vollzeit",
+      "target": "montags",
+      "type": "scene",
+      "label": "со вторника по субботу"
+    },
+    {
+      "source": "montags",
+      "target": "ruhetag",
+      "type": "collocation",
+      "label": "по понедельникам выходной"
+    },
+    {
+      "source": "montags",
+      "target": "samstags",
+      "type": "root",
+      "label": "дни недели с -s"
+    },
+    {
+      "source": "samstags",
+      "target": "aushilfe",
+      "type": "scene",
+      "label": "подработка по субботам"
+    },
+    {
+      "source": "aushilfe",
+      "target": "aushelfen",
+      "type": "root",
+      "label": "корень helf-/hilf-"
+    },
+    {
+      "source": "aushilfe",
+      "target": "fitnesscenter",
+      "type": "scene",
+      "label": "основная работа Ильхана"
+    },
+    {
+      "source": "aushelfen",
+      "target": "fitnesscenter",
+      "type": "scene",
+      "label": "совмещать две работы"
+    },
+    {
+      "source": "ruhetag",
+      "target": "samstags",
+      "type": "scene",
+      "label": "рабочая неделя в салоне"
+    },
+    {
+      "source": "beruflich",
+      "target": "entwicklung",
+      "type": "collocation",
+      "label": "berufliche Entwicklung"
+    },
+    {
+      "source": "entwicklung",
+      "target": "aufwachsen",
+      "type": "scene",
+      "label": "детство и начало пути"
+    },
+    {
+      "source": "entwicklung",
+      "target": "bestehen",
+      "type": "scene",
+      "label": "сдать экзамен на пути"
+    },
+    {
+      "source": "aufwachsen",
+      "target": "verliebt",
+      "type": "scene",
+      "label": "история Джошуа"
+    },
+    {
+      "source": "verliebt",
+      "target": "bestehen",
+      "type": "scene",
+      "label": "остаться в Германии и сдать B1"
+    },
+    {
+      "source": "dienstleistung",
+      "target": "haarschnitt",
+      "type": "scene",
+      "label": "основная услуга"
+    },
+    {
+      "source": "dienstleistung",
+      "target": "gutschein",
+      "type": "collocation",
+      "label": "услуга в подарок"
+    },
+    {
+      "source": "dienstleistung",
+      "target": "lassen",
+      "type": "collocation",
+      "label": "заказывать услугу"
+    },
+    {
+      "source": "dienstleistung",
+      "target": "rasur",
+      "type": "scene",
+      "label": "услуга бритья"
+    },
+    {
+      "source": "augenbraue",
+      "target": "zupfen",
+      "type": "collocation",
+      "label": "выщипывать брови"
+    },
+    {
+      "source": "zupfen",
+      "target": "pinzette",
+      "type": "collocation",
+      "label": "инструмент — пинцет"
+    },
+    {
+      "source": "augenbraue",
+      "target": "pinzette",
+      "type": "scene",
+      "label": "уход за бровями"
+    },
+    {
+      "source": "ohrhaare",
+      "target": "entfernen",
+      "type": "collocation",
+      "label": "удалять волосы в ушах"
+    },
+    {
+      "source": "entfernen",
+      "target": "pinzette",
+      "type": "scene",
+      "label": "точное удаление"
+    },
+    {
+      "source": "massieren",
+      "target": "kopfmassage",
+      "type": "root",
+      "label": "корень mass-"
+    },
+    {
+      "source": "massieren",
+      "target": "gesichtsmassage",
+      "type": "root",
+      "label": "корень mass-"
+    },
+    {
+      "source": "kopfmassage",
+      "target": "gesichtsmassage",
+      "type": "root",
+      "label": "корень -massage"
+    },
+    {
+      "source": "kopfmassage",
+      "target": "wellness",
+      "type": "scene",
+      "label": "услуга wellness"
+    },
+    {
+      "source": "gesichtsmassage",
+      "target": "wellness",
+      "type": "scene",
+      "label": "релакс-пакет"
+    },
+    {
+      "source": "wellness",
+      "target": "stress",
+      "type": "scene",
+      "label": "отдых от стресса"
+    },
+    {
+      "source": "wellness",
+      "target": "gutschein",
+      "type": "collocation",
+      "label": "Wellness-Gutschein"
+    },
+    {
+      "source": "stress",
+      "target": "gutschein",
+      "type": "scene",
+      "label": "подарок для друга в стрессе"
+    },
+    {
+      "source": "rasieren",
+      "target": "rasur",
+      "type": "root",
+      "label": "корень ras-"
+    },
+    {
+      "source": "faerben",
+      "target": "haarfarbe",
+      "type": "root",
+      "label": "корень färb-/farb-"
+    },
+    {
+      "source": "faerben",
+      "target": "cool",
+      "type": "scene",
+      "label": "синий уже не модно"
+    },
+    {
+      "source": "haarfarbe",
+      "target": "cool",
+      "type": "scene",
+      "label": "модный оттенок"
+    },
+    {
+      "source": "haarschnitt",
+      "target": "kinderhaarschnitt",
+      "type": "root",
+      "label": "корень -haarschnitt"
+    },
+    {
+      "source": "haarschnitt",
+      "target": "stylen",
+      "type": "collocation",
+      "label": "стрижка и укладка"
+    },
+    {
+      "source": "kinderhaarschnitt",
+      "target": "jungs",
+      "type": "scene",
+      "label": "стрижка для мальчиков"
+    },
+    {
+      "source": "jungs",
+      "target": "cool",
+      "type": "scene",
+      "label": "короткие стрижки у ребят"
+    },
+    {
+      "source": "lassen",
+      "target": "stylen",
+      "type": "collocation",
+      "label": "сделать укладку у мастера"
+    },
+    {
+      "source": "lassen",
+      "target": "faerben",
+      "type": "collocation",
+      "label": "покрасить волосы в салоне"
+    },
+    {
+      "source": "lassen",
+      "target": "rasieren",
+      "type": "collocation",
+      "label": "побриться у барбера"
+    },
+    {
+      "source": "ohrhaare",
+      "target": "rasur",
+      "type": "scene",
+      "label": "дополнительный уход"
+    },
+    {
+      "source": "beschwerde",
+      "target": "bestellung",
+      "type": "confusable",
+      "label": "жалоба vs заказ"
+    },
+    {
+      "source": "beschwerde",
+      "target": "schieflaufen",
+      "type": "collocation",
+      "label": "что-то пошло не так"
+    },
+    {
+      "source": "beschwerde",
+      "target": "feststellen",
+      "type": "collocation",
+      "label": "обнаружить ошибку"
+    },
+    {
+      "source": "beschwerde",
+      "target": "zurueckrufen",
+      "type": "collocation",
+      "label": "попросить перезвонить"
+    },
+    {
+      "source": "bestellung",
+      "target": "lieferung",
+      "type": "collocation",
+      "label": "доставка заказа"
+    },
+    {
+      "source": "bestellung",
+      "target": "packung",
+      "type": "collocation",
+      "label": "количество упаковок"
+    },
+    {
+      "source": "bestellung",
+      "target": "verpacken",
+      "type": "collocation",
+      "label": "упаковать заказ"
+    },
+    {
+      "source": "shampoo",
+      "target": "haargel",
+      "type": "confusable",
+      "label": "перепутали в коробке"
+    },
+    {
+      "source": "shampoo",
+      "target": "lieferung",
+      "type": "scene",
+      "label": "доставка косметики"
+    },
+    {
+      "source": "haargel",
+      "target": "packung",
+      "type": "scene",
+      "label": "в упаковке оказался гель"
+    },
+    {
+      "source": "rasierwasser",
+      "target": "parfuem",
+      "type": "confusable",
+      "label": "перепутали в посылке"
+    },
+    {
+      "source": "rasierwasser",
+      "target": "lieferung",
+      "type": "scene",
+      "label": "поставка для клиента"
+    },
+    {
+      "source": "rasierwasser",
+      "target": "rasiercreme",
+      "type": "root",
+      "label": "корень Rasier-"
+    },
+    {
+      "source": "rasiercreme",
+      "target": "speziell",
+      "type": "collocation",
+      "label": "spezielle Rasiercreme"
+    },
+    {
+      "source": "rasiercreme",
+      "target": "verpacken",
+      "type": "collocation",
+      "label": "упаковать как подарок"
+    },
+    {
+      "source": "speziell",
+      "target": "parfuem",
+      "type": "scene",
+      "label": "особые товары салона"
+    },
+    {
+      "source": "schieflaufen",
+      "target": "feststellen",
+      "type": "scene",
+      "label": "причина жалобы"
+    },
+    {
+      "source": "feststellen",
+      "target": "zurueckrufen",
+      "type": "scene",
+      "label": "сообщить и перезвонить"
+    },
+    {
+      "source": "vereinbaren",
+      "target": "frei_nehmen",
+      "type": "scene",
+      "label": "согласование времени"
+    },
+    {
+      "source": "vereinbaren",
+      "target": "drehen",
+      "type": "scene",
+      "label": "процедура по записи"
+    },
+    {
+      "source": "drehen",
+      "target": "aufraeumen",
+      "type": "scene",
+      "label": "поручения в салоне"
+    },
+    {
+      "source": "frei_nehmen",
+      "target": "aufraeumen",
+      "type": "scene",
+      "label": "задачи на смену"
+    },
+    {
+      "source": "feierabend",
+      "target": "vorbereiten",
+      "type": "scene",
+      "label": "праздник после смены"
+    },
+    {
+      "source": "feierabend",
+      "target": "sich_melden",
+      "type": "scene",
+      "label": "отписаться коллегам"
+    },
+    {
+      "source": "buchhaltung",
+      "target": "zaehlen",
+      "type": "scene",
+      "label": "учёт и инвентаризация"
+    },
+    {
+      "source": "buchhaltung",
+      "target": "shop",
+      "type": "scene",
+      "label": "работа в офисе и салоне"
+    },
+    {
+      "source": "shop",
+      "target": "sich_melden",
+      "type": "scene",
+      "label": "помощь в магазине"
+    },
+    {
+      "source": "shop",
+      "target": "funktionieren",
+      "type": "scene",
+      "label": "телефон в салоне"
+    },
+    {
+      "source": "funktionieren",
+      "target": "techniker",
+      "type": "collocation",
+      "label": "сломалось → вызвать техника"
+    },
+    {
+      "source": "techniker",
+      "target": "warten_auf",
+      "type": "scene",
+      "label": "ждать мастера или заказ"
+    },
+    {
+      "source": "warten_auf",
+      "target": "baustelle",
+      "type": "scene",
+      "label": "задержка из-за дороги"
+    },
+    {
+      "source": "baustelle",
+      "target": "vorbereiten",
+      "type": "scene",
+      "label": "учесть дорогу заранее"
+    },
+    {
+      "source": "zaehlen",
+      "target": "vorbereiten",
+      "type": "scene",
+      "label": "проверка запасов"
+    },
+    {
+      "source": "barbier",
+      "target": "barbershop",
+      "type": "root",
+      "label": "корень Barb-"
+    },
+    {
+      "source": "barbershop",
+      "target": "shop",
+      "type": "root",
+      "label": "корень Shop"
+    },
+    {
+      "source": "inhaber",
+      "target": "buchhaltung",
+      "type": "scene",
+      "label": "владелец ведёт учёт"
+    },
+    {
+      "source": "inhaber",
+      "target": "verantwortung",
+      "type": "scene",
+      "label": "ответственность шефа"
+    },
+    {
+      "source": "arbeitsverhaeltnis",
+      "target": "teilzeit",
+      "type": "scene",
+      "label": "тип занятости"
+    },
+    {
+      "source": "arbeitsverhaeltnis",
+      "target": "vollzeit",
+      "type": "scene",
+      "label": "тип занятости"
+    },
+    {
+      "source": "arbeitsverhaeltnis",
+      "target": "selbststaendig",
+      "type": "scene",
+      "label": "формат бизнеса"
+    },
+    {
+      "source": "beurlaubt",
+      "target": "vertreten",
+      "type": "collocation",
+      "label": "замещать в отпуске"
+    },
+    {
+      "source": "reinigungskraft",
+      "target": "aufraeumen",
+      "type": "scene",
+      "label": "уборка и порядок"
+    },
+    {
+      "source": "bart",
+      "target": "rasieren",
+      "type": "collocation",
+      "label": "брить бороду"
+    },
+    {
+      "source": "haut",
+      "target": "gesichtsmassage",
+      "type": "scene",
+      "label": "уход за лицом"
+    },
+    {
+      "source": "koerperpflege",
+      "target": "dienstleistung",
+      "type": "scene",
+      "label": "сфера услуг"
+    },
+    {
+      "source": "friseurmeister",
+      "target": "bestehen",
+      "type": "scene",
+      "label": "сдать экзамен Meister"
+    },
+    {
+      "source": "friseurmeister",
+      "target": "beruflich",
+      "type": "scene",
+      "label": "профессиональный уровень"
+    },
+    {
+      "source": "entwicklung",
+      "target": "selbststaendig",
+      "type": "scene",
+      "label": "путь к своему делу"
+    },
+    {
+      "source": "aufwachsen",
+      "target": "barbershop",
+      "type": "scene",
+      "label": "рос в салоне отца"
+    },
+    {
+      "source": "zurueckkommen",
+      "target": "zurueckrufen",
+      "type": "root",
+      "label": "приставка zurück-"
+    },
+    {
+      "source": "ruhetag",
+      "target": "feierabend",
+      "type": "scene",
+      "label": "время отдыха"
+    },
+    {
+      "source": "ruhetag",
+      "target": "frei_nehmen",
+      "type": "scene",
+      "label": "свободный день"
+    },
+    {
+      "source": "rasieren",
+      "target": "rasierwasser",
+      "type": "root",
+      "label": "корень rasier-"
+    },
+    {
+      "source": "rasieren",
+      "target": "rasiercreme",
+      "type": "root",
+      "label": "корень rasier-"
+    },
+    {
+      "source": "stylen",
+      "target": "haargel",
+      "type": "scene",
+      "label": "гель для укладки"
+    },
+    {
+      "source": "shampoo",
+      "target": "zaehlen",
+      "type": "collocation",
+      "label": "посчитать флаконы"
+    },
+    {
+      "source": "beschwerde",
+      "target": "dienstleistung",
+      "type": "scene",
+      "label": "жалоба на сервис"
+    },
+    {
+      "source": "bestellung",
+      "target": "warten_auf",
+      "type": "collocation",
+      "label": "ждать свой заказ"
+    },
+    {
+      "source": "zurueckrufen",
+      "target": "sich_melden",
+      "type": "confusable",
+      "label": "перезвонить vs выйти на связь"
+    },
+    {
+      "source": "vereinbaren",
+      "target": "dienstleistung",
+      "type": "scene",
+      "label": "запись на услугу"
+    },
+    {
+      "source": "drehen",
+      "target": "haarschnitt",
+      "type": "scene",
+      "label": "повернуть голову при стрижке"
+    },
+    {
+      "source": "fest_angestellt",
+      "target": "arbeitsverhaeltnis",
+      "type": "collocation",
+      "label": "постоянный контракт"
+    },
+    {
+      "source": "aushelfen",
+      "target": "aufraeumen",
+      "type": "scene",
+      "label": "помочь с уборкой"
+    },
+    {
+      "source": "verpacken",
+      "target": "gutschein",
+      "type": "scene",
+      "label": "упаковать как подарок"
+    }
+  ],
+  "challenges": [
+    {
+      "id": "b01",
+      "mode": "builder",
+      "nodeIds": [
+        "arbeitsverhaeltnis"
+      ],
+      "contextTag": "Словообразование · Arbeit-",
+      "prompt": "«Трудовые отношения» — выберите вторую часть:",
+      "before": "das ",
+      "after": "verhältnis",
+      "options": [
+        "Arbeits",
+        "Ruhe",
+        "Teil",
+        "Feier"
+      ],
+      "answerIndex": 0,
+      "hint": "Arbeit + s + Verhältnis → das Arbeitsverhältnis (-se)."
+    },
+    {
+      "id": "b02",
+      "mode": "builder",
+      "nodeIds": [
+        "reinigungskraft"
+      ],
+      "contextTag": "Словообразование · -kraft",
+      "prompt": "«Уборщик / сотрудница по уборке»:",
+      "before": "die ",
+      "after": "kraft",
+      "options": [
+        "Reinigungs",
+        "Dienst",
+        "Körper",
+        "Friseur"
+      ],
+      "answerIndex": 0,
+      "hint": "die Reinigung + s + Kraft → die Reinigungskraft (¨e)."
+    },
+    {
+      "id": "b03",
+      "mode": "builder",
+      "nodeIds": [
+        "koerperpflege"
+      ],
+      "contextTag": "Словообразование · Pflege",
+      "prompt": "«Уход за телом» — соберите слово:",
+      "before": "die ",
+      "after": "pflege",
+      "options": [
+        "Körper",
+        "Nagel",
+        "Gesichts",
+        "Kopf"
+      ],
+      "answerIndex": 0,
+      "hint": "der Körper + die Pflege → die Körperpflege (Sg.)."
+    },
+    {
+      "id": "b04",
+      "mode": "builder",
+      "nodeIds": [
+        "kosmetikstudio"
+      ],
+      "contextTag": "Словообразование · -studio",
+      "prompt": "«Косметический салон»:",
+      "before": "das ",
+      "after": "studio",
+      "options": [
+        "Kosmetik",
+        "Fitness",
+        "Barber",
+        "Ruhe"
+      ],
+      "answerIndex": 0,
+      "hint": "das Kosmetikstudio (-s)."
+    },
+    {
+      "id": "b05",
+      "mode": "builder",
+      "nodeIds": [
+        "nagelstudio"
+      ],
+      "contextTag": "Словообразование · -studio",
+      "prompt": "«Маникюрный салон»:",
+      "before": "das ",
+      "after": "studio",
+      "options": [
+        "Nagel",
+        "Bart",
+        "Haar",
+        "Shop"
+      ],
+      "answerIndex": 0,
+      "hint": "der Nagel + das Studio → das Nagelstudio (-s)."
+    },
+    {
+      "id": "b06",
+      "mode": "builder",
+      "nodeIds": [
+        "barbershop"
+      ],
+      "contextTag": "Словообразование · Shop",
+      "prompt": "«Барбершоп» — выберите первую часть:",
+      "before": "der ",
+      "after": "shop",
+      "options": [
+        "Barber",
+        "Nagel",
+        "Wellness",
+        "Bau"
+      ],
+      "answerIndex": 0,
+      "hint": "der Barbershop (-s) — мужская парикмахерская."
+    },
+    {
+      "id": "b07",
+      "mode": "builder",
+      "nodeIds": [
+        "friseurmeister"
+      ],
+      "contextTag": "Словообразование · Meister",
+      "prompt": "«Мастер-парикмахер» (квалификация для открытия салона):",
+      "before": "der ",
+      "after": "meister",
+      "options": [
+        "Friseur",
+        "Technik",
+        "Inhaber",
+        "Barber"
+      ],
+      "answerIndex": 0,
+      "hint": "der Friseurmeister (–) даёт право открыть свой Barbershop."
+    },
+    {
+      "id": "b08",
+      "mode": "builder",
+      "nodeIds": [
+        "halbtags"
+      ],
+      "contextTag": "Наречие времени · -tags",
+      "prompt": "«На полдня / полставки»:",
+      "before": "",
+      "after": "tags",
+      "options": [
+        "halb",
+        "vormit",
+        "sams",
+        "mon"
+      ],
+      "answerIndex": 0,
+      "hint": "halbtags = работать половину рабочего дня."
+    },
+    {
+      "id": "b09",
+      "mode": "builder",
+      "nodeIds": [
+        "samstags"
+      ],
+      "contextTag": "Наречие времени · -s",
+      "prompt": "«По субботам» (каждую субботу):",
+      "before": "",
+      "after": "tags",
+      "options": [
+        "sams",
+        "mon",
+        "halb",
+        "mitt"
+      ],
+      "answerIndex": 0,
+      "hint": "samstags (с маленькой буквы!) = каждую субботу."
+    },
+    {
+      "id": "b10",
+      "mode": "builder",
+      "nodeIds": [
+        "montags"
+      ],
+      "contextTag": "Наречие времени · -s",
+      "prompt": "«По понедельникам»:",
+      "before": "",
+      "after": "tags",
+      "options": [
+        "mon",
+        "sams",
+        "frei",
+        "halb"
+      ],
+      "answerIndex": 0,
+      "hint": "montags = каждый понедельник (в салоне выходной)."
+    },
+    {
+      "id": "b11",
+      "mode": "builder",
+      "nodeIds": [
+        "vormittags"
+      ],
+      "contextTag": "Наречие времени · -s",
+      "prompt": "«В первой половине дня (до обеда)»:",
+      "before": "",
+      "after": "mittags",
+      "options": [
+        "vor",
+        "nach",
+        "halb",
+        "voll"
+      ],
+      "answerIndex": 0,
+      "hint": "vormittags = каждое утро до обеда."
+    },
+    {
+      "id": "b12",
+      "mode": "builder",
+      "nodeIds": [
+        "teilzeit"
+      ],
+      "contextTag": "Словообразование · -zeit",
+      "prompt": "«Неполная занятость»:",
+      "before": "die ",
+      "after": "zeit",
+      "options": [
+        "Teil",
+        "Voll",
+        "Feier",
+        "Ruhe"
+      ],
+      "answerIndex": 0,
+      "hint": "die Teilzeit — противоположность die Vollzeit."
+    },
+    {
+      "id": "b13",
+      "mode": "builder",
+      "nodeIds": [
+        "vollzeit"
+      ],
+      "contextTag": "Словообразование · -zeit",
+      "prompt": "«Полная занятость (40 часов)»:",
+      "before": "die ",
+      "after": "zeit",
+      "options": [
+        "Voll",
+        "Teil",
+        "Halb",
+        "Aus"
+      ],
+      "answerIndex": 0,
+      "hint": "die Vollzeit (Sg.) — полная рабочая неделя."
+    },
+    {
+      "id": "b14",
+      "mode": "builder",
+      "nodeIds": [
+        "ruhetag"
+      ],
+      "contextTag": "Словообразование · -tag",
+      "prompt": "«Выходной день салона»:",
+      "before": "der ",
+      "after": "tag",
+      "options": [
+        "Ruhe",
+        "Feier",
+        "Arbeits",
+        "Sams"
+      ],
+      "answerIndex": 0,
+      "hint": "der Ruhetag — день, когда заведение закрыто."
+    },
+    {
+      "id": "b15",
+      "mode": "builder",
+      "nodeIds": [
+        "fitnesscenter"
+      ],
+      "contextTag": "Словообразование · Center",
+      "prompt": "«Фитнес-центр»:",
+      "before": "das ",
+      "after": "center",
+      "options": [
+        "Fitness",
+        "Kosmetik",
+        "Barber",
+        "Nagel"
+      ],
+      "answerIndex": 0,
+      "hint": "das Fitnesscenter (–)."
+    },
+    {
+      "id": "b16",
+      "mode": "builder",
+      "nodeIds": [
+        "selbststaendig"
+      ],
+      "contextTag": "Словообразование · Adj.",
+      "prompt": "«Самозанятый, работающий на себя»:",
+      "before": "selbst",
+      "after": "ig",
+      "options": [
+        "ständ",
+        "zeit",
+        "lich",
+        "bar"
+      ],
+      "answerIndex": 0,
+      "hint": "selbst + ständig → selbstständig."
+    },
+    {
+      "id": "b17",
+      "mode": "builder",
+      "nodeIds": [
+        "verantwortung"
+      ],
+      "contextTag": "Неотделяемая приставка · ver-",
+      "prompt": "«Ответственность» — соберите существительное:",
+      "before": "",
+      "after": "antwortung",
+      "options": [
+        "Ver",
+        "Be",
+        "Er",
+        "Ent"
+      ],
+      "answerIndex": 0,
+      "hint": "die Verantwortung (Sg.) — безударная приставка ver-."
+    },
+    {
+      "id": "b18",
+      "mode": "builder",
+      "nodeIds": [
+        "eroeffnen"
+      ],
+      "contextTag": "Неотделяемая приставка · er-",
+      "prompt": "«Открывать (салон, бизнес)»:",
+      "before": "",
+      "after": "öffnen",
+      "options": [
+        "er",
+        "ver",
+        "be",
+        "ent"
+      ],
+      "answerIndex": 0,
+      "hint": "eröffnen — приставка er- не отделяется и не ударная."
+    },
+    {
+      "id": "b19",
+      "mode": "builder",
+      "nodeIds": [
+        "vertreten"
+      ],
+      "contextTag": "Неотделяемая приставка · ver-",
+      "prompt": "«Замещать (коллегу)»:",
+      "before": "",
+      "after": "treten",
+      "options": [
+        "ver",
+        "auf",
+        "aus",
+        "vor"
+      ],
+      "answerIndex": 0,
+      "hint": "vertreten (er vertritt) — приставка ver- не отделяется."
+    },
+    {
+      "id": "b20",
+      "mode": "builder",
+      "nodeIds": [
+        "aushelfen"
+      ],
+      "contextTag": "Отделяемая приставка · aus-",
+      "prompt": "«Подрабатывать, выручать»:",
+      "before": "",
+      "after": "helfen",
+      "options": [
+        "aus",
+        "ver",
+        "ent",
+        "be"
+      ],
+      "answerIndex": 0,
+      "hint": "aushelfen → ich helfe im Barbershop aus (ударение на aus-)."
+    },
+    {
+      "id": "b21",
+      "mode": "builder",
+      "nodeIds": [
+        "aushilfe"
+      ],
+      "contextTag": "Словообразование · aus-",
+      "prompt": "«Временный помощник / подработка»:",
+      "before": "die ",
+      "after": "hilfe",
+      "options": [
+        "Aus",
+        "Vor",
+        "Ver",
+        "Nach"
+      ],
+      "answerIndex": 0,
+      "hint": "aushelfen → die Aushilfe (-n)."
+    },
+    {
+      "id": "b22",
+      "mode": "builder",
+      "nodeIds": [
+        "zurueckkommen"
+      ],
+      "contextTag": "Отделяемая приставка · zurück-",
+      "prompt": "«Возвращаться»:",
+      "before": "",
+      "after": "kommen",
+      "options": [
+        "zurück",
+        "vor",
+        "aus",
+        "auf"
+      ],
+      "answerIndex": 0,
+      "hint": "zurückkommen (Perfekt с sein: ist zurückgekommen)."
+    },
+    {
+      "id": "b23",
+      "mode": "builder",
+      "nodeIds": [
+        "aufwachsen"
+      ],
+      "contextTag": "Отделяемая приставка · auf-",
+      "prompt": "«Вырастать, расти»:",
+      "before": "",
+      "after": "wachsen",
+      "options": [
+        "auf",
+        "aus",
+        "ent",
+        "ver"
+      ],
+      "answerIndex": 0,
+      "hint": "aufwachsen (Perfekt с sein: ist aufgewachsen)."
+    },
+    {
+      "id": "b24",
+      "mode": "builder",
+      "nodeIds": [
+        "bestehen"
+      ],
+      "contextTag": "Неотделяемая приставка · be-",
+      "prompt": "«Успешно сдать (экзамен)»:",
+      "before": "",
+      "after": "stehen",
+      "options": [
+        "be",
+        "ver",
+        "ent",
+        "er"
+      ],
+      "answerIndex": 0,
+      "hint": "eine Prüfung bestehen (hat bestanden) — приставка be-."
+    },
+    {
+      "id": "b25",
+      "mode": "builder",
+      "nodeIds": [
+        "beruflich"
+      ],
+      "contextTag": "Суффикс · -lich",
+      "prompt": "«Профессиональный, по работе»:",
+      "before": "beruf",
+      "after": "",
+      "options": [
+        "lich",
+        "ig",
+        "ung",
+        "heit"
+      ],
+      "answerIndex": 0,
+      "hint": "der Beruf → beruflich (berufliche Entwicklung)."
+    },
+    {
+      "id": "b26",
+      "mode": "builder",
+      "nodeIds": [
+        "entwicklung"
+      ],
+      "contextTag": "Словообразование · -ung",
+      "prompt": "«Развитие (карьерное)»:",
+      "before": "die ",
+      "after": "wicklung",
+      "options": [
+        "Ent",
+        "Ver",
+        "Er",
+        "Be"
+      ],
+      "answerIndex": 0,
+      "hint": "die Entwicklung (-en) — всегда женского рода на -ung."
+    },
+    {
+      "id": "b27",
+      "mode": "builder",
+      "nodeIds": [
+        "beurlaubt"
+      ],
+      "contextTag": "Приставка · be-",
+      "prompt": "«В отпуске (в т.ч. в декрете)»:",
+      "before": "",
+      "after": "urlaubt",
+      "options": [
+        "be",
+        "ver",
+        "er",
+        "ent"
+      ],
+      "answerIndex": 0,
+      "hint": "beurlaubt sein — быть официально в отпуске."
+    },
+    {
+      "id": "b28",
+      "mode": "builder",
+      "nodeIds": [
+        "augenbraue"
+      ],
+      "contextTag": "Словообразование · Körper",
+      "prompt": "«Бровь» — соберите слово:",
+      "before": "die ",
+      "after": "braue",
+      "options": [
+        "Augen",
+        "Ohr",
+        "Haar",
+        "Nasen"
+      ],
+      "answerIndex": 0,
+      "hint": "die Augenbraue (-n)."
+    },
+    {
+      "id": "b29",
+      "mode": "builder",
+      "nodeIds": [
+        "ohrhaare"
+      ],
+      "contextTag": "Словообразование · -haare",
+      "prompt": "«Волосы в ушах»:",
+      "before": "die ",
+      "after": "haare",
+      "options": [
+        "Ohr",
+        "Bart",
+        "Kopf",
+        "Augen"
+      ],
+      "answerIndex": 0,
+      "hint": "die Ohrhaare (Pl.)."
+    },
+    {
+      "id": "b30",
+      "mode": "builder",
+      "nodeIds": [
+        "entfernen"
+      ],
+      "contextTag": "Неотделяемая приставка · ent-",
+      "prompt": "«Удалять» (волосы, пятна):",
+      "before": "",
+      "after": "fernen",
+      "options": [
+        "ent",
+        "ver",
+        "er",
+        "aus"
+      ],
+      "answerIndex": 0,
+      "hint": "entfernen — безударная приставка ent-."
+    },
+    {
+      "id": "b31",
+      "mode": "builder",
+      "nodeIds": [
+        "gutschein"
+      ],
+      "contextTag": "Словообразование · -schein",
+      "prompt": "«Подарочный сертификат»:",
+      "before": "der ",
+      "after": "schein",
+      "options": [
+        "Gut",
+        "Feier",
+        "Ruhe",
+        "Dienst"
+      ],
+      "answerIndex": 0,
+      "hint": "der Gutschein (-e) — сертификат на услугу."
+    },
+    {
+      "id": "b32",
+      "mode": "builder",
+      "nodeIds": [
+        "haarfarbe"
+      ],
+      "contextTag": "Словообразование · Haar-",
+      "prompt": "«Цвет / краска для волос»:",
+      "before": "die ",
+      "after": "farbe",
+      "options": [
+        "Haar",
+        "Haut",
+        "Bart",
+        "Kopf"
+      ],
+      "answerIndex": 0,
+      "hint": "die Haarfarbe (-n)."
+    },
+    {
+      "id": "b33",
+      "mode": "builder",
+      "nodeIds": [
+        "haarschnitt"
+      ],
+      "contextTag": "Словообразование · Haar-",
+      "prompt": "«Стрижка» — выберите вторую часть:",
+      "before": "der Haar",
+      "after": "",
+      "options": [
+        "schnitt",
+        "gel",
+        "farbe",
+        "rasur"
+      ],
+      "answerIndex": 0,
+      "hint": "der Haarschnitt (-e) — мужского рода."
+    },
+    {
+      "id": "b34",
+      "mode": "builder",
+      "nodeIds": [
+        "kinderhaarschnitt"
+      ],
+      "contextTag": "Словообразование · 3 корня",
+      "prompt": "«Детская стрижка»:",
+      "before": "der ",
+      "after": "haarschnitt",
+      "options": [
+        "Kinder",
+        "Herren",
+        "Damen",
+        "Kopf"
+      ],
+      "answerIndex": 0,
+      "hint": "der Kinderhaarschnitt (-e)."
+    },
+    {
+      "id": "b35",
+      "mode": "builder",
+      "nodeIds": [
+        "dienstleistung"
+      ],
+      "contextTag": "Словообразование · Dienst-",
+      "prompt": "«Услуга, сервис»:",
+      "before": "die Dienst",
+      "after": "",
+      "options": [
+        "leistung",
+        "haltung",
+        "stellung",
+        "meldung"
+      ],
+      "answerIndex": 0,
+      "hint": "die Dienstleistung (-en)."
+    },
+    {
+      "id": "b36",
+      "mode": "builder",
+      "nodeIds": [
+        "kopfmassage"
+      ],
+      "contextTag": "Словообразование · -massage",
+      "prompt": "«Массаж головы»:",
+      "before": "die ",
+      "after": "massage",
+      "options": [
+        "Kopf",
+        "Gesichts",
+        "Haut",
+        "Ohr"
+      ],
+      "answerIndex": 0,
+      "hint": "die Kopfmassage (-n)."
+    },
+    {
+      "id": "b37",
+      "mode": "builder",
+      "nodeIds": [
+        "gesichtsmassage"
+      ],
+      "contextTag": "Словообразование · -massage",
+      "prompt": "«Массаж лица»:",
+      "before": "die ",
+      "after": "massage",
+      "options": [
+        "Gesichts",
+        "Kopf",
+        "Bart",
+        "Haar"
+      ],
+      "answerIndex": 0,
+      "hint": "die Gesichtsmassage (-n)."
+    },
+    {
+      "id": "b38",
+      "mode": "builder",
+      "nodeIds": [
+        "haargel"
+      ],
+      "contextTag": "Словообразование · Haar-",
+      "prompt": "«Гель для волос»:",
+      "before": "das ",
+      "after": "gel",
+      "options": [
+        "Haar",
+        "Rasier",
+        "Haut",
+        "Bart"
+      ],
+      "answerIndex": 0,
+      "hint": "das Haargel (-e) — среднего рода."
+    },
+    {
+      "id": "b39",
+      "mode": "builder",
+      "nodeIds": [
+        "rasierwasser"
+      ],
+      "contextTag": "Словообразование · Rasier-",
+      "prompt": "«Лосьон после бритья»:",
+      "before": "das ",
+      "after": "wasser",
+      "options": [
+        "Rasier",
+        "Haar",
+        "Kopf",
+        "Wellness"
+      ],
+      "answerIndex": 0,
+      "hint": "das Rasierwasser (–)."
+    },
+    {
+      "id": "b40",
+      "mode": "builder",
+      "nodeIds": [
+        "rasiercreme"
+      ],
+      "contextTag": "Словообразование · Rasier-",
+      "prompt": "«Крем для бритья»:",
+      "before": "die ",
+      "after": "creme",
+      "options": [
+        "Rasier",
+        "Gesichts",
+        "Haar",
+        "Haut"
+      ],
+      "answerIndex": 0,
+      "hint": "die Rasiercreme (-s)."
+    },
+    {
+      "id": "b41",
+      "mode": "builder",
+      "nodeIds": [
+        "schieflaufen"
+      ],
+      "contextTag": "Отделяемая приставка · schief-",
+      "prompt": "«Пойти не так»:",
+      "before": "",
+      "after": "laufen",
+      "options": [
+        "schief",
+        "fest",
+        "zurück",
+        "auf"
+      ],
+      "answerIndex": 0,
+      "hint": "schieflaufen → Da ist etwas schiefgelaufen."
+    },
+    {
+      "id": "b42",
+      "mode": "builder",
+      "nodeIds": [
+        "feststellen"
+      ],
+      "contextTag": "Отделяемая приставка · fest-",
+      "prompt": "«Обнаружить, установить»:",
+      "before": "",
+      "after": "stellen",
+      "options": [
+        "fest",
+        "vor",
+        "be",
+        "er"
+      ],
+      "answerIndex": 0,
+      "hint": "feststellen → Wir haben festgestellt, dass …"
+    },
+    {
+      "id": "b43",
+      "mode": "builder",
+      "nodeIds": [
+        "zurueckrufen"
+      ],
+      "contextTag": "Отделяемая приставка · zurück-",
+      "prompt": "«Перезванивать»:",
+      "before": "",
+      "after": "rufen",
+      "options": [
+        "zurück",
+        "aus",
+        "auf",
+        "ver"
+      ],
+      "answerIndex": 0,
+      "hint": "zurückrufen → Bitte rufen Sie mich zurück."
+    },
+    {
+      "id": "b44",
+      "mode": "builder",
+      "nodeIds": [
+        "verpacken"
+      ],
+      "contextTag": "Неотделяемая приставка · ver-",
+      "prompt": "«Упаковывать» (как подарок):",
+      "before": "",
+      "after": "packen",
+      "options": [
+        "ver",
+        "ent",
+        "vor",
+        "auf"
+      ],
+      "answerIndex": 0,
+      "hint": "verpacken (als Geschenk verpacken) — приставка ver-."
+    },
+    {
+      "id": "b45",
+      "mode": "builder",
+      "nodeIds": [
+        "aufraeumen"
+      ],
+      "contextTag": "Отделяемая приставка · auf-",
+      "prompt": "«Наводить порядок, убирать»:",
+      "before": "",
+      "after": "räumen",
+      "options": [
+        "auf",
+        "aus",
+        "vor",
+        "ent"
+      ],
+      "answerIndex": 0,
+      "hint": "aufräumen → Ilhan soll das Regal aufräumen."
+    },
+    {
+      "id": "b46",
+      "mode": "builder",
+      "nodeIds": [
+        "buchhaltung"
+      ],
+      "contextTag": "Словообразование · Buch-",
+      "prompt": "«Бухгалтерия»:",
+      "before": "die ",
+      "after": "haltung",
+      "options": [
+        "Buch",
+        "Dienst",
+        "Bestell",
+        "Beschwer"
+      ],
+      "answerIndex": 0,
+      "hint": "die Buchhaltung (Sg.)."
+    },
+    {
+      "id": "b47",
+      "mode": "builder",
+      "nodeIds": [
+        "feierabend"
+      ],
+      "contextTag": "Словообразование · Abend",
+      "prompt": "«Конец рабочего дня»:",
+      "before": "der ",
+      "after": "abend",
+      "options": [
+        "Feier",
+        "Ruhe",
+        "Arbeits",
+        "Vor"
+      ],
+      "answerIndex": 0,
+      "hint": "der Feierabend (Sg.) — время после окончания смены."
+    },
+    {
+      "id": "b48",
+      "mode": "builder",
+      "nodeIds": [
+        "vorbereiten"
+      ],
+      "contextTag": "Отделяемая приставка · vor-",
+      "prompt": "«Подготавливать» (вечеринку, заказ):",
+      "before": "",
+      "after": "bereiten",
+      "options": [
+        "vor",
+        "auf",
+        "aus",
+        "ver"
+      ],
+      "answerIndex": 0,
+      "hint": "vorbereiten → Wir haben alles vorbereitet."
+    },
+    {
+      "id": "b49",
+      "mode": "builder",
+      "nodeIds": [
+        "baustelle"
+      ],
+      "contextTag": "Словообразование · -stelle",
+      "prompt": "«Стройка, дорожные работы»:",
+      "before": "die ",
+      "after": "stelle",
+      "options": [
+        "Bau",
+        "Aus",
+        "Voll",
+        "Teil"
+      ],
+      "answerIndex": 0,
+      "hint": "die Baustelle (-n)."
+    },
+    {
+      "id": "s01",
+      "mode": "sniper",
+      "nodeIds": [
+        "barbier",
+        "bart"
+      ],
+      "contextTag": "Контекст · S. 33",
+      "prompt": "Joshua, Dunja und Mike schneiden Haare und machen Ihre ___ schön.",
+      "options": [
+        "Bärte",
+        "Motive",
+        "Packungen",
+        "Baustellen"
+      ],
+      "answerIndex": 0,
+      "hint": "der Bart (¨e) — борода."
+    },
+    {
+      "id": "s02",
+      "mode": "sniper",
+      "nodeIds": [
+        "inhaber"
+      ],
+      "contextTag": "Контекст · S. 33",
+      "prompt": "Joshua gehört der Barbershop. Er ist der ___.",
+      "options": [
+        "Inhaber",
+        "Techniker",
+        "Azubi",
+        "Kunde"
+      ],
+      "answerIndex": 0,
+      "hint": "der Inhaber / die Inhaberin = владелец бизнеса."
+    },
+    {
+      "id": "s03",
+      "mode": "sniper",
+      "nodeIds": [
+        "tattoo_artist",
+        "zeichnen",
+        "motiv"
+      ],
+      "contextTag": "Контекст · S. 33",
+      "prompt": "Der Tattoo Artist ___ tolle Motive auf die Haut.",
+      "options": [
+        "zeichnet",
+        "zupft",
+        "zählt",
+        "verpackt"
+      ],
+      "answerIndex": 0,
+      "hint": "zeichnen = рисовать эскиз / мотив."
+    },
+    {
+      "id": "s04",
+      "mode": "sniper",
+      "nodeIds": [
+        "motiv",
+        "tattoo_artist"
+      ],
+      "contextTag": "Контекст · S. 33",
+      "prompt": "Der Kunde bringt ein eigenes ___ für das Tattoo mit.",
+      "options": [
+        "Motiv",
+        "Parfüm",
+        "Gutschein",
+        "Shampoo"
+      ],
+      "answerIndex": 0,
+      "hint": "das Motiv (-e) = рисунок, мотив."
+    },
+    {
+      "id": "s05",
+      "mode": "sniper",
+      "nodeIds": [
+        "haut",
+        "tattoo_artist"
+      ],
+      "contextTag": "Контекст · S. 33",
+      "prompt": "Tattoos zeichnet man mit spezieller Farbe auf die ___.",
+      "options": [
+        "Haut",
+        "Lieferung",
+        "Buchhaltung",
+        "Baustelle"
+      ],
+      "answerIndex": 0,
+      "hint": "die Haut (¨e) = кожа."
+    },
+    {
+      "id": "s06",
+      "mode": "sniper",
+      "nodeIds": [
+        "kosmetiker",
+        "kosmetikstudio"
+      ],
+      "contextTag": "Контекст · S. 33",
+      "prompt": "Ilhan ist gelernter Friseur und ___.",
+      "options": [
+        "Kosmetiker",
+        "Inhaber",
+        "Techniker",
+        "Buchhalter"
+      ],
+      "answerIndex": 0,
+      "hint": "der Kosmetiker / die Kosmetikerin — косметолог."
+    },
+    {
+      "id": "s07",
+      "mode": "sniper",
+      "nodeIds": [
+        "beurlaubt"
+      ],
+      "contextTag": "Контекст · S. 33",
+      "prompt": "Silke arbeitet gerade nicht, weil sie ___ ist.",
+      "options": [
+        "beurlaubt",
+        "verliebt",
+        "cool",
+        "speziell"
+      ],
+      "answerIndex": 0,
+      "hint": "beurlaubt = в отпуске (в т.ч. в декретном)."
+    },
+    {
+      "id": "s08",
+      "mode": "sniper",
+      "nodeIds": [
+        "reinigungskraft"
+      ],
+      "contextTag": "Контекст · S. 33",
+      "prompt": "Joanna putzt jeden Abend den Laden. Sie ist unsere ___.",
+      "options": [
+        "Reinigungskraft",
+        "Inhaberin",
+        "Aushilfe",
+        "Technikerin"
+      ],
+      "answerIndex": 0,
+      "hint": "die Reinigungskraft (¨e) — специалист по уборке."
+    },
+    {
+      "id": "s09",
+      "mode": "sniper",
+      "nodeIds": [
+        "koerperpflege"
+      ],
+      "contextTag": "Контекст · S. 33",
+      "prompt": "Friseur, Kosmetik und Nagelstudio gehören zur ___.",
+      "options": [
+        "Körperpflege",
+        "Buchhaltung",
+        "Lieferung",
+        "Baustelle"
+      ],
+      "answerIndex": 0,
+      "hint": "die Körperpflege = сфера ухода за телом."
+    },
+    {
+      "id": "s10",
+      "mode": "sniper",
+      "nodeIds": [
+        "kosmetikstudio"
+      ],
+      "contextTag": "Контекст · S. 33",
+      "prompt": "Für eine Gesichtspflege gehe ich ins ___.",
+      "options": [
+        "Kosmetikstudio",
+        "Fitnesscenter",
+        "Lager",
+        "Regal"
+      ],
+      "answerIndex": 0,
+      "hint": "das Kosmetikstudio (-s)."
+    },
+    {
+      "id": "s11",
+      "mode": "sniper",
+      "nodeIds": [
+        "nagelstudio"
+      ],
+      "contextTag": "Контекст · S. 33",
+      "prompt": "Für schöne Fingernägel hat sie einen Termin im ___.",
+      "options": [
+        "Nagelstudio",
+        "Solarium",
+        "Barbershop",
+        "Fitnesscenter"
+      ],
+      "answerIndex": 0,
+      "hint": "das Nagelstudio (-s) — маникюрный салон."
+    },
+    {
+      "id": "s12",
+      "mode": "sniper",
+      "nodeIds": [
+        "solarium"
+      ],
+      "contextTag": "Контекст · S. 33",
+      "prompt": "Im Winter möchte ich einen Job im ___ ausprobieren.",
+      "options": [
+        "Solarium",
+        "Haarschnitt",
+        "Gutschein",
+        "Feierabend"
+      ],
+      "answerIndex": 0,
+      "hint": "das Solarium (Pl. die Solarien)."
+    },
+    {
+      "id": "s13",
+      "mode": "sniper",
+      "nodeIds": [
+        "barbershop",
+        "eroeffnen"
+      ],
+      "contextTag": "Контекст · S. 34",
+      "prompt": "Vor zwölf Jahren hat Joshua seinen eigenen ___ eröffnet.",
+      "options": [
+        "Barbershop",
+        "Ruhetag",
+        "Feierabend",
+        "Stress"
+      ],
+      "answerIndex": 0,
+      "hint": "der Barbershop (-s) — барбершоп."
+    },
+    {
+      "id": "s14",
+      "mode": "sniper",
+      "nodeIds": [
+        "eigen",
+        "selbststaendig"
+      ],
+      "contextTag": "Контекст · S. 34",
+      "prompt": "Joshua ist selbstständig, weil er sein ___ Chef sein will.",
+      "options": [
+        "eigener",
+        "cooler",
+        "spezieller",
+        "beruflicher"
+      ],
+      "answerIndex": 0,
+      "hint": "sein eigener Chef sein = быть сам себе начальником."
+    },
+    {
+      "id": "s15",
+      "mode": "sniper",
+      "nodeIds": [
+        "verantwortung"
+      ],
+      "contextTag": "Контекст · S. 34",
+      "prompt": "Ich bin oft im Laden, weil ich hier die ___ habe.",
+      "options": [
+        "Verantwortung",
+        "Beschwerde",
+        "Packung",
+        "Pinzette"
+      ],
+      "answerIndex": 0,
+      "hint": "die Verantwortung tragen / haben = нести ответственность."
+    },
+    {
+      "id": "s16",
+      "mode": "sniper",
+      "nodeIds": [
+        "vertreten",
+        "teilzeit"
+      ],
+      "contextTag": "Контекст · S. 34",
+      "prompt": "Dunja ___ ihre Kollegin Silke, weil Silke ein Kind bekommt.",
+      "options": [
+        "vertritt",
+        "verpackt",
+        "entfernt",
+        "färbt"
+      ],
+      "answerIndex": 0,
+      "hint": "vertreten (er/sie vertritt) = замещать коллегу."
+    },
+    {
+      "id": "s17",
+      "mode": "sniper",
+      "nodeIds": [
+        "zurueckkommen"
+      ],
+      "contextTag": "Контекст · S. 34",
+      "prompt": "In zwei Jahren will Silke in den Barbershop ___.",
+      "options": [
+        "zurückkommen",
+        "schieflaufen",
+        "aufwachsen",
+        "aufräumen"
+      ],
+      "answerIndex": 0,
+      "hint": "zurückkommen = возвращаться."
+    },
+    {
+      "id": "s18",
+      "mode": "sniper",
+      "nodeIds": [
+        "fest_angestellt",
+        "vollzeit"
+      ],
+      "contextTag": "Контекст · S. 34",
+      "prompt": "Mike arbeitet schon seit 12 Jahren hier und ist ___.",
+      "options": [
+        "fest angestellt",
+        "frei genommen",
+        "beurlaubt",
+        "verliebt"
+      ],
+      "answerIndex": 0,
+      "hint": "fest angestellt = работать в штате по постоянному договору."
+    },
+    {
+      "id": "s19",
+      "mode": "sniper",
+      "nodeIds": [
+        "aushilfe",
+        "samstags"
+      ],
+      "contextTag": "Контекст · S. 34",
+      "prompt": "Ilhan arbeitet hier nur samstags als ___.",
+      "options": [
+        "Aushilfe",
+        "Inhaber",
+        "Lieferung",
+        "Entwicklung"
+      ],
+      "answerIndex": 0,
+      "hint": "als Aushilfe arbeiten = подрабатывать."
+    },
+    {
+      "id": "s20",
+      "mode": "sniper",
+      "nodeIds": [
+        "aushelfen",
+        "fitnesscenter"
+      ],
+      "contextTag": "Контекст · S. 34",
+      "prompt": "Ich ___ im Barbershop ___, weil ich Geld für eine neue Küche brauche.",
+      "options": [
+        "helfe … aus",
+        "räume … auf",
+        "rufe … zurück",
+        "nehme … frei"
+      ],
+      "answerIndex": 0,
+      "hint": "aushelfen — отделяемая приставка aus- уходит в конец."
+    },
+    {
+      "id": "s21",
+      "mode": "sniper",
+      "nodeIds": [
+        "beruflich",
+        "entwicklung"
+      ],
+      "contextTag": "Контекст · S. 35",
+      "prompt": "Erzählen Sie bitte etwas über Ihre ___ Entwicklung.",
+      "options": [
+        "berufliche",
+        "spezielle",
+        "eigene",
+        "verliebte"
+      ],
+      "answerIndex": 0,
+      "hint": "die berufliche Entwicklung = профессиональный путь."
+    },
+    {
+      "id": "s22",
+      "mode": "sniper",
+      "nodeIds": [
+        "aufwachsen"
+      ],
+      "contextTag": "Контекст · S. 35",
+      "prompt": "Joshua ist in Rio de Janeiro geboren und ___.",
+      "options": [
+        "aufgewachsen",
+        "zurückgerufen",
+        "aufgeräumt",
+        "verpackt"
+      ],
+      "answerIndex": 0,
+      "hint": "aufwachsen → Partizip II: aufgewachsen (с sein)."
+    },
+    {
+      "id": "s23",
+      "mode": "sniper",
+      "nodeIds": [
+        "verliebt"
+      ],
+      "contextTag": "Контекст · S. 35",
+      "prompt": "Joshua hat seine Frau kennengelernt, war ___ und blieb hier.",
+      "options": [
+        "verliebt",
+        "beurlaubt",
+        "halbtags",
+        "selbstständig"
+      ],
+      "answerIndex": 0,
+      "hint": "verliebt = влюблённый."
+    },
+    {
+      "id": "s24",
+      "mode": "sniper",
+      "nodeIds": [
+        "bestehen"
+      ],
+      "contextTag": "Контекст · S. 35",
+      "prompt": "Nach dem Integrationskurs hat er die B1-Prüfung ___.",
+      "options": [
+        "bestanden",
+        "entfernt",
+        "verpackt",
+        "gezählt"
+      ],
+      "answerIndex": 0,
+      "hint": "eine Prüfung bestehen → hat bestanden."
+    },
+    {
+      "id": "s25",
+      "mode": "sniper",
+      "nodeIds": [
+        "augenbraue",
+        "zupfen"
+      ],
+      "contextTag": "Контекст · S. 36",
+      "prompt": "Meine Tochter möchte ihre ___ zupfen lassen.",
+      "options": [
+        "Augenbrauen",
+        "Ohrhaare",
+        "Baustellen",
+        "Lieferungen"
+      ],
+      "answerIndex": 0,
+      "hint": "die Augenbraue (-n) = бровь."
+    },
+    {
+      "id": "s26",
+      "mode": "sniper",
+      "nodeIds": [
+        "zupfen",
+        "pinzette"
+      ],
+      "contextTag": "Контекст · S. 36",
+      "prompt": "Wir ___ die Augenbrauen vorsichtig mit einer Pinzette.",
+      "options": [
+        "zupfen",
+        "zählen",
+        "drehen",
+        "färben"
+      ],
+      "answerIndex": 0,
+      "hint": "zupfen = выщипывать."
+    },
+    {
+      "id": "s27",
+      "mode": "sniper",
+      "nodeIds": [
+        "massieren",
+        "kopfmassage"
+      ],
+      "contextTag": "Контекст · S. 36",
+      "prompt": "Kann ich heute meinen Kopf ___ lassen?",
+      "options": [
+        "massieren",
+        "verpacken",
+        "zeichnen",
+        "zählen"
+      ],
+      "answerIndex": 0,
+      "hint": "massieren = массировать."
+    },
+    {
+      "id": "s28",
+      "mode": "sniper",
+      "nodeIds": [
+        "rasieren",
+        "bart"
+      ],
+      "contextTag": "Контекст · S. 36",
+      "prompt": "Ich möchte meinen Bart kurz ___ lassen.",
+      "options": [
+        "rasieren",
+        "aufräumen",
+        "eröffnen",
+        "vorbereiten"
+      ],
+      "answerIndex": 0,
+      "hint": "rasieren = брить."
+    },
+    {
+      "id": "s29",
+      "mode": "sniper",
+      "nodeIds": [
+        "ohrhaare",
+        "entfernen"
+      ],
+      "contextTag": "Контекст · S. 36",
+      "prompt": "Das Entfernen der ___ kostet im Barbershop 4 Euro.",
+      "options": [
+        "Ohrhaare",
+        "Packungen",
+        "Gutschein",
+        "Motive"
+      ],
+      "answerIndex": 0,
+      "hint": "die Ohrhaare (Pl.) = волосы в ушах."
+    },
+    {
+      "id": "s30",
+      "mode": "sniper",
+      "nodeIds": [
+        "faerben",
+        "haarfarbe"
+      ],
+      "contextTag": "Контекст · S. 36",
+      "prompt": "Blau gefällt Tian nicht mehr. Er will die Haare neu ___.",
+      "options": [
+        "färben",
+        "zählen",
+        "melden",
+        "vereinbaren"
+      ],
+      "answerIndex": 0,
+      "hint": "Haare färben = красить волосы."
+    },
+    {
+      "id": "s31",
+      "mode": "sniper",
+      "nodeIds": [
+        "stress",
+        "wellness"
+      ],
+      "contextTag": "Контекст · S. 36",
+      "prompt": "Alexas Freund hat viel ___ und braucht dringend Entspannung.",
+      "options": [
+        "Stress",
+        "Ruhetag",
+        "Bart",
+        "Shop"
+      ],
+      "answerIndex": 0,
+      "hint": "der Stress (Sg.) = стресс."
+    },
+    {
+      "id": "s32",
+      "mode": "sniper",
+      "nodeIds": [
+        "jungs",
+        "kinderhaarschnitt"
+      ],
+      "contextTag": "Контекст · S. 36",
+      "prompt": "Die anderen ___ in der Schule haben alle kurze Haare.",
+      "options": [
+        "Jungs",
+        "Solarien",
+        "Inhaber",
+        "Techniker"
+      ],
+      "answerIndex": 0,
+      "hint": "die Jungs (Pl.) = ребята, мальчики."
+    },
+    {
+      "id": "s33",
+      "mode": "sniper",
+      "nodeIds": [
+        "cool"
+      ],
+      "contextTag": "Контекст · S. 36",
+      "prompt": "Blau ist nicht mehr ___. Jetzt möchte ich Braun.",
+      "options": [
+        "cool",
+        "beurlaubt",
+        "fest",
+        "halbtags"
+      ],
+      "answerIndex": 0,
+      "hint": "cool = крутой, модный."
+    },
+    {
+      "id": "s34",
+      "mode": "sniper",
+      "nodeIds": [
+        "wellness",
+        "gutschein"
+      ],
+      "contextTag": "Контекст · S. 36",
+      "prompt": "Alexa kauft einen ___-Gutschein mit Kopfmassage.",
+      "options": [
+        "Wellness",
+        "Baustelle",
+        "Beschwerde",
+        "Buchhaltung"
+      ],
+      "answerIndex": 0,
+      "hint": "die Wellness (Sg.) — велнес, отдых и релакс."
+    },
+    {
+      "id": "s35",
+      "mode": "sniper",
+      "nodeIds": [
+        "lassen",
+        "dienstleistung"
+      ],
+      "contextTag": "Контекст · S. 36",
+      "prompt": "Ich färbe meine Haare nicht selbst — ich ___ sie färben.",
+      "options": [
+        "lasse",
+        "stelle",
+        "melde",
+        "drehe"
+      ],
+      "answerIndex": 0,
+      "hint": "lassen + Infinitiv = не делать самому, а заказывать услугу."
+    },
+    {
+      "id": "s36",
+      "mode": "sniper",
+      "nodeIds": [
+        "stylen",
+        "haarschnitt"
+      ],
+      "contextTag": "Контекст · S. 36",
+      "prompt": "Waschen, Schneiden und ___ kostet zusammen 24 Euro.",
+      "options": [
+        "Stylen",
+        "Zählen",
+        "Verpacken",
+        "Aufräumen"
+      ],
+      "answerIndex": 0,
+      "hint": "stylen = укладывать волосы."
+    },
+    {
+      "id": "s37",
+      "mode": "sniper",
+      "nodeIds": [
+        "pinzette"
+      ],
+      "contextTag": "Контекст · S. 36",
+      "prompt": "Für die Augenbrauen benutzt die Kosmetikerin eine ___.",
+      "options": [
+        "Pinzette",
+        "Baustelle",
+        "Buchhaltung",
+        "Lieferung"
+      ],
+      "answerIndex": 0,
+      "hint": "die Pinzette (-n) = пинцет."
+    },
+    {
+      "id": "s38",
+      "mode": "sniper",
+      "nodeIds": [
+        "rasur"
+      ],
+      "contextTag": "Контекст · S. 36",
+      "prompt": "Eine komplette Kopf___ kostet 20 Euro.",
+      "options": [
+        "rasur",
+        "massage",
+        "farbe",
+        "pause"
+      ],
+      "answerIndex": 0,
+      "hint": "die Rasur (-en) — бритьё (услуга)."
+    },
+    {
+      "id": "s39",
+      "mode": "sniper",
+      "nodeIds": [
+        "beschwerde",
+        "schieflaufen"
+      ],
+      "contextTag": "Контекст · S. 37",
+      "prompt": "„In der Packung ist Parfüm statt Rasierwasser!“ Das ist eine ___.",
+      "options": [
+        "Beschwerde",
+        "Bestellung",
+        "Entwicklung",
+        "Wellness"
+      ],
+      "answerIndex": 0,
+      "hint": "die Beschwerde (-n) = жалоба клиента."
+    },
+    {
+      "id": "s40",
+      "mode": "sniper",
+      "nodeIds": [
+        "bestellung",
+        "packung"
+      ],
+      "contextTag": "Контекст · S. 37",
+      "prompt": "Herr Lehmann ruft an: „Ich brauche 8 Packungen.“ Das ist eine ___.",
+      "options": [
+        "Bestellung",
+        "Beschwerde",
+        "Rasur",
+        "Pause"
+      ],
+      "answerIndex": 0,
+      "hint": "die Bestellung (-en) = заказ."
+    },
+    {
+      "id": "s41",
+      "mode": "sniper",
+      "nodeIds": [
+        "shampoo",
+        "haargel"
+      ],
+      "contextTag": "Контекст · S. 37",
+      "prompt": "Ich wasche meine Haare jeden Morgen mit ___, nicht mit Gel.",
+      "options": [
+        "Shampoo",
+        "Rasierwasser",
+        "Parfüm",
+        "Gutschein"
+      ],
+      "answerIndex": 0,
+      "hint": "das Shampoo (-s) = шампунь."
+    },
+    {
+      "id": "s42",
+      "mode": "sniper",
+      "nodeIds": [
+        "lieferung"
+      ],
+      "contextTag": "Контекст · S. 37",
+      "prompt": "Sie haben die ___ an meine Firmenadresse geschickt.",
+      "options": [
+        "Lieferung",
+        "Entwicklung",
+        "Verantwortung",
+        "Baustelle"
+      ],
+      "answerIndex": 0,
+      "hint": "die Lieferung (-en) = доставка, поставка."
+    },
+    {
+      "id": "s43",
+      "mode": "sniper",
+      "nodeIds": [
+        "rasierwasser",
+        "parfuem"
+      ],
+      "contextTag": "Контекст · S. 37",
+      "prompt": "Ich benutze kein ___ — ich habe drei Flaschen Rasierwasser bestellt!",
+      "options": [
+        "Parfüm",
+        "Shampoo",
+        "Haargel",
+        "Wasser"
+      ],
+      "answerIndex": 0,
+      "hint": "das Parfüm (-s) = духи, парфюм."
+    },
+    {
+      "id": "s44",
+      "mode": "sniper",
+      "nodeIds": [
+        "packung",
+        "speziell"
+      ],
+      "contextTag": "Контекст · S. 37",
+      "prompt": "Bitte verpacken Sie alle acht ___ Rasiercreme als Geschenk.",
+      "options": [
+        "Packungen",
+        "Baustellen",
+        "Prüfungen",
+        "Augenbrauen"
+      ],
+      "answerIndex": 0,
+      "hint": "die Packung (-en) = упаковка."
+    },
+    {
+      "id": "s45",
+      "mode": "sniper",
+      "nodeIds": [
+        "speziell",
+        "rasiercreme"
+      ],
+      "contextTag": "Контекст · S. 37",
+      "prompt": "Ich möchte Ihre ___ Rasiercreme auch für meine Kunden kaufen.",
+      "options": [
+        "spezielle",
+        "verliebte",
+        "beurlaubte",
+        "halbe"
+      ],
+      "answerIndex": 0,
+      "hint": "speziell = специальный, особый."
+    },
+    {
+      "id": "s46",
+      "mode": "sniper",
+      "nodeIds": [
+        "vereinbaren"
+      ],
+      "contextTag": "Контекст · S. 38",
+      "prompt": "Ilhan soll mit Herrn Mahani einen neuen Termin ___.",
+      "options": [
+        "vereinbaren",
+        "entfernen",
+        "zeichnen",
+        "zählen"
+      ],
+      "answerIndex": 0,
+      "hint": "einen Termin vereinbaren = договориться о времени визита."
+    },
+    {
+      "id": "s47",
+      "mode": "sniper",
+      "nodeIds": [
+        "frei_nehmen"
+      ],
+      "contextTag": "Контекст · S. 38",
+      "prompt": "Dunja möchte heute Nachmittag ___, weil ihr Kind krank ist.",
+      "options": [
+        "frei nehmen",
+        "sich melden",
+        "aushelfen",
+        "schieflaufen"
+      ],
+      "answerIndex": 0,
+      "hint": "frei nehmen = взять отгул / выходной."
+    },
+    {
+      "id": "s48",
+      "mode": "sniper",
+      "nodeIds": [
+        "drehen"
+      ],
+      "contextTag": "Контекст · S. 38",
+      "prompt": "Bitte ___ Sie Ihren Kopf ein bisschen nach rechts.",
+      "options": [
+        "drehen",
+        "zupfen",
+        "zählen",
+        "verpacken"
+      ],
+      "answerIndex": 0,
+      "hint": "den Kopf drehen = повернуть голову."
+    },
+    {
+      "id": "s49",
+      "mode": "sniper",
+      "nodeIds": [
+        "shop",
+        "funktionieren"
+      ],
+      "contextTag": "Контекст · S. 39",
+      "prompt": "Hilfe, das Telefon im ___ funktioniert nicht mehr!",
+      "options": [
+        "Shop",
+        "Stress",
+        "Ruhetag",
+        "Bart"
+      ],
+      "answerIndex": 0,
+      "hint": "der Shop (-s) = магазин / салон."
+    },
+    {
+      "id": "s50",
+      "mode": "sniper",
+      "nodeIds": [
+        "sich_melden"
+      ],
+      "contextTag": "Контекст · S. 39",
+      "prompt": "Bitte ___ dich so schnell wie möglich bei mir!",
+      "options": [
+        "melde",
+        "drehe",
+        "zähle",
+        "räume"
+      ],
+      "answerIndex": 0,
+      "hint": "sich melden = выйти на связь / откликнуться."
+    },
+    {
+      "id": "s51",
+      "mode": "sniper",
+      "nodeIds": [
+        "zaehlen",
+        "shampoo"
+      ],
+      "contextTag": "Контекст · S. 39",
+      "prompt": "Manuel, kannst du bitte ___ , wie viele Flaschen noch da sind?",
+      "options": [
+        "zählen",
+        "zeichnen",
+        "rasieren",
+        "massieren"
+      ],
+      "answerIndex": 0,
+      "hint": "zählen = пересчитать количество."
+    },
+    {
+      "id": "s52",
+      "mode": "sniper",
+      "nodeIds": [
+        "techniker",
+        "warten_auf"
+      ],
+      "contextTag": "Контекст · S. 39",
+      "prompt": "Die Spülmaschine ist kaputt. Ruf bitte sofort den ___ an!",
+      "options": [
+        "Techniker",
+        "Barbier",
+        "Kosmetiker",
+        "Inhaber"
+      ],
+      "answerIndex": 0,
+      "hint": "der Techniker / die Technikerin = мастер по ремонту."
+    },
+    {
+      "id": "h01",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "aufwachsen"
+      ],
+      "contextTag": "Ловушка · Perfekt mit sein",
+      "tokens": [
+        "Joshua",
+        "hat",
+        "in",
+        "Rio",
+        "de",
+        "Janeiro",
+        "aufgewachsen."
+      ],
+      "bugTokenIndex": 1,
+      "correction": "ist",
+      "hint": "aufwachsen (изменение/развитие) образует Perfekt с sein: ist aufgewachsen."
+    },
+    {
+      "id": "h02",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "zurueckkommen"
+      ],
+      "contextTag": "Ловушка · Perfekt mit sein",
+      "tokens": [
+        "Unsere",
+        "Kollegin",
+        "hat",
+        "gestern",
+        "aus",
+        "dem",
+        "Urlaub",
+        "zurückgekommen."
+      ],
+      "bugTokenIndex": 2,
+      "correction": "ist",
+      "hint": "Глаголы движения (zurückkommen) образуют Perfekt с sein."
+    },
+    {
+      "id": "h03",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "bestehen"
+      ],
+      "contextTag": "Ловушка · Perfekt mit haben",
+      "tokens": [
+        "Joshua",
+        "ist",
+        "die",
+        "B1-Prüfung",
+        "mit",
+        "Erfolg",
+        "bestanden."
+      ],
+      "bugTokenIndex": 1,
+      "correction": "hat",
+      "hint": "bestehen с дополнением (die Prüfung) образует Perfekt с haben."
+    },
+    {
+      "id": "h04",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "aushelfen"
+      ],
+      "contextTag": "Ловушка · Satzklammer (trennbar)",
+      "tokens": [
+        "Ilhan",
+        "helft",
+        "am",
+        "Samstag",
+        "im",
+        "Barbershop",
+        "aus."
+      ],
+      "bugTokenIndex": 1,
+      "correction": "hilft",
+      "hint": "aushelfen меняет корневую гласную (e→i) и отделяет приставку aus-: er hilft … aus."
+    },
+    {
+      "id": "h05",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "lassen"
+      ],
+      "contextTag": "Ловушка · lassen (e→ä)",
+      "tokens": [
+        "Er",
+        "lasst",
+        "seine",
+        "Haare",
+        "beim",
+        "Barbier",
+        "schneiden."
+      ],
+      "bugTokenIndex": 1,
+      "correction": "lässt",
+      "hint": "У глагола lassen в формах du/er/sie/es появляется умлаут: er lässt."
+    },
+    {
+      "id": "h06",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "lassen",
+        "faerben"
+      ],
+      "contextTag": "Ловушка · lassen + Infinitiv",
+      "tokens": [
+        "Tanja",
+        "lässt",
+        "ihre",
+        "Haare",
+        "gefärbt."
+      ],
+      "bugTokenIndex": 4,
+      "correction": "färben.",
+      "hint": "В конструкции lassen + действие всегда используется чистый Infinitiv: lässt … färben."
+    },
+    {
+      "id": "h07",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "warten_auf"
+      ],
+      "contextTag": "Ловушка · Предлог warten auf + Akk.",
+      "tokens": [
+        "Der",
+        "Kunde",
+        "wartet",
+        "für",
+        "seine",
+        "Bestellung."
+      ],
+      "bugTokenIndex": 3,
+      "correction": "auf",
+      "hint": "Глагол warten всегда требует предлог auf + Akkusativ: warten auf seine Bestellung."
+    },
+    {
+      "id": "h08",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "solarium"
+      ],
+      "contextTag": "Ловушка · Артикль (das)",
+      "tokens": [
+        "Sie",
+        "arbeitet",
+        "seit",
+        "Mai",
+        "in",
+        "der",
+        "Solarium."
+      ],
+      "bugTokenIndex": 5,
+      "correction": "dem",
+      "hint": "das Solarium среднего рода → Dativ: in dem (im) Solarium."
+    },
+    {
+      "id": "h09",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "shampoo"
+      ],
+      "contextTag": "Ловушка · Артикль (das Shampoo)",
+      "tokens": [
+        "Ich",
+        "habe",
+        "einen",
+        "Shampoo",
+        "für",
+        "Sie",
+        "bestellt."
+      ],
+      "bugTokenIndex": 2,
+      "correction": "ein",
+      "hint": "das Shampoo среднего рода → Akkusativ: ein Shampoo."
+    },
+    {
+      "id": "h10",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "haargel"
+      ],
+      "contextTag": "Ловушка · Артикль (das Haargel)",
+      "tokens": [
+        "Wo",
+        "steht",
+        "die",
+        "Haargel",
+        "für",
+        "die",
+        "Kunden?"
+      ],
+      "bugTokenIndex": 2,
+      "correction": "das",
+      "hint": "das Haargel среднего рода: Wo steht das Haargel?"
+    },
+    {
+      "id": "h11",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "beschwerde"
+      ],
+      "contextTag": "Ловушка · Артикль (die Beschwerde)",
+      "tokens": [
+        "Das",
+        "ist",
+        "ein",
+        "Beschwerde",
+        "von",
+        "Herrn",
+        "Jacobi."
+      ],
+      "bugTokenIndex": 2,
+      "correction": "eine",
+      "hint": "Слова на -e почти всегда женского рода: die Beschwerde → eine Beschwerde."
+    },
+    {
+      "id": "h12",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "bestellung",
+        "beschwerde"
+      ],
+      "contextTag": "Ловушка · Похожие слова",
+      "tokens": [
+        "Herr",
+        "Lehmann",
+        "möchte",
+        "8",
+        "Packungen",
+        "kaufen.",
+        "Das",
+        "ist",
+        "eine",
+        "Beschwerde."
+      ],
+      "bugTokenIndex": 9,
+      "correction": "Bestellung.",
+      "hint": "Покупка товара — это Bestellung (заказ), а Beschwerde — жалоба."
+    },
+    {
+      "id": "h13",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "rasierwasser"
+      ],
+      "contextTag": "Ловушка · Артикль (das)",
+      "tokens": [
+        "Herr",
+        "Jacobi",
+        "hat",
+        "drei",
+        "Flaschen",
+        "bestellt.",
+        "Er",
+        "braucht",
+        "den",
+        "Rasierwasser."
+      ],
+      "bugTokenIndex": 8,
+      "correction": "das",
+      "hint": "das Rasierwasser среднего рода (по последнему слову das Wasser)."
+    },
+    {
+      "id": "h14",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "rasiercreme"
+      ],
+      "contextTag": "Ловушка · Артикль (die)",
+      "tokens": [
+        "Ilhan,",
+        "hol",
+        "bitte",
+        "einen",
+        "Rasiercreme",
+        "aus",
+        "dem",
+        "Keller."
+      ],
+      "bugTokenIndex": 3,
+      "correction": "eine",
+      "hint": "die Rasiercreme женского рода → Akkusativ: eine Rasiercreme."
+    },
+    {
+      "id": "h15",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "parfuem"
+      ],
+      "contextTag": "Ловушка · Артикль (das Parfüm)",
+      "tokens": [
+        "Paul",
+        "Jacobi",
+        "benutzt",
+        "keine",
+        "Parfüm."
+      ],
+      "bugTokenIndex": 3,
+      "correction": "kein",
+      "hint": "das Parfüm среднего рода → kein Parfüm."
+    },
+    {
+      "id": "h16",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "verantwortung"
+      ],
+      "contextTag": "Ловушка · Артикль (die -ung)",
+      "tokens": [
+        "Joshua",
+        "hat",
+        "der",
+        "Verantwortung",
+        "für",
+        "den",
+        "Salon."
+      ],
+      "bugTokenIndex": 2,
+      "correction": "die",
+      "hint": "Существительные на -ung всегда женского рода → die Verantwortung."
+    },
+    {
+      "id": "h17",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "dienstleistung"
+      ],
+      "contextTag": "Ловушка · Артикль (die -ung)",
+      "tokens": [
+        "Das",
+        "ist",
+        "ein",
+        "gute",
+        "Dienstleistung",
+        "für",
+        "unsere",
+        "Kunden."
+      ],
+      "bugTokenIndex": 2,
+      "correction": "eine",
+      "hint": "die Dienstleistung (-ung) женского рода → eine gute Dienstleistung."
+    },
+    {
+      "id": "h18",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "lieferung"
+      ],
+      "contextTag": "Ловушка · Артикль (die -ung)",
+      "tokens": [
+        "Bei",
+        "Ihren",
+        "Lieferung",
+        "fehlt",
+        "noch",
+        "eine",
+        "Flasche."
+      ],
+      "bugTokenIndex": 1,
+      "correction": "Ihrer",
+      "hint": "die Lieferung → в Dativ (bei + Dat.): bei Ihrer Lieferung."
+    },
+    {
+      "id": "h19",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "schieflaufen"
+      ],
+      "contextTag": "Ловушка · Perfekt mit sein",
+      "tokens": [
+        "Bei",
+        "der",
+        "Bestellung",
+        "hat",
+        "etwas",
+        "schiefgelaufen."
+      ],
+      "bugTokenIndex": 3,
+      "correction": "ist",
+      "hint": "laufen и schieflaufen образуют Perfekt с sein: Da ist etwas schiefgelaufen."
+    },
+    {
+      "id": "h20",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "feststellen"
+      ],
+      "contextTag": "Ловушка · Приставка fest-",
+      "tokens": [
+        "Wir",
+        "haben",
+        "gestellt,",
+        "dass",
+        "Haargel",
+        "in",
+        "der",
+        "Packung",
+        "ist."
+      ],
+      "bugTokenIndex": 2,
+      "correction": "festgestellt,",
+      "hint": "feststellen (отделяемая приставка) → Partizip II: festgestellt."
+    },
+    {
+      "id": "h21",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "zurueckrufen"
+      ],
+      "contextTag": "Ловушка · Модальный + trennbar",
+      "tokens": [
+        "Können",
+        "Sie",
+        "mich",
+        "bitte",
+        "bald",
+        "rufen?"
+      ],
+      "bugTokenIndex": 5,
+      "correction": "zurückrufen?",
+      "hint": "Смысл «перезвонить» — отделяемая приставка zurück- слитно в инфинитиве: zurückrufen."
+    },
+    {
+      "id": "h22",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "vereinbaren"
+      ],
+      "contextTag": "Ловушка · Modalverb + Infinitiv",
+      "tokens": [
+        "Ilhan",
+        "soll",
+        "einen",
+        "Termin",
+        "vereinbart."
+      ],
+      "bugTokenIndex": 4,
+      "correction": "vereinbaren.",
+      "hint": "После модального глагола (soll) в конце стоит Infinitiv: vereinbaren."
+    },
+    {
+      "id": "h23",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "frei_nehmen"
+      ],
+      "contextTag": "Ловушка · Modalverb + Infinitiv",
+      "tokens": [
+        "Dunja",
+        "will",
+        "heute",
+        "frei",
+        "nimmt."
+      ],
+      "bugTokenIndex": 4,
+      "correction": "nehmen.",
+      "hint": "С модальным глаголом will нужен Infinitiv на конце: frei nehmen."
+    },
+    {
+      "id": "h24",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "drehen"
+      ],
+      "contextTag": "Ловушка · Вежливый императив",
+      "tokens": [
+        "Bitte",
+        "dreht",
+        "Sie",
+        "Ihren",
+        "Kopf",
+        "nach",
+        "links."
+      ],
+      "bugTokenIndex": 1,
+      "correction": "drehen",
+      "hint": "При обращении на Sie всегда окончание -en: Bitte drehen Sie."
+    },
+    {
+      "id": "h25",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "aufraeumen"
+      ],
+      "contextTag": "Ловушка · Modalverb + trennbar",
+      "tokens": [
+        "Kannst",
+        "du",
+        "heute",
+        "das",
+        "Regal",
+        "räumen?"
+      ],
+      "bugTokenIndex": 5,
+      "correction": "aufräumen?",
+      "hint": "При модальном глаголе приставка пишется слитно с инфинитивом: aufräumen."
+    },
+    {
+      "id": "h26",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "ruhetag",
+        "montags"
+      ],
+      "contextTag": "Ловушка · Временное наречие",
+      "tokens": [
+        "Am",
+        "montags",
+        "ist",
+        "der",
+        "Barbershop",
+        "geschlossen."
+      ],
+      "bugTokenIndex": 1,
+      "correction": "Montag",
+      "hint": "Либо «am Montag» (с предлогом и с большой буквы), либо просто «montags» без am."
+    },
+    {
+      "id": "h27",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "halbtags",
+        "vormittags"
+      ],
+      "contextTag": "Ловушка · Союз weil",
+      "tokens": [
+        "Dunja",
+        "arbeitet",
+        "vormittags,",
+        "denn",
+        "sie",
+        "nachmittags",
+        "bei",
+        "den",
+        "Kindern",
+        "ist."
+      ],
+      "bugTokenIndex": 3,
+      "correction": "weil",
+      "hint": "Если глагол (ist) стоит в конце предложения, нужен союз weil, а не denn."
+    },
+    {
+      "id": "h28",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "teilzeit",
+        "vollzeit"
+      ],
+      "contextTag": "Ловушка · Предлог in Teilzeit",
+      "tokens": [
+        "Mike",
+        "arbeitet",
+        "40",
+        "Stunden",
+        "in",
+        "Teilzeit."
+      ],
+      "bugTokenIndex": 5,
+      "correction": "Vollzeit.",
+      "hint": "40 часов в неделю — это полная занятость (in Vollzeit), а не Teilzeit."
+    },
+    {
+      "id": "h29",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "vertreten"
+      ],
+      "contextTag": "Ловушка · Сильная форма (e→i)",
+      "tokens": [
+        "Dunja",
+        "vertrete",
+        "unsere",
+        "Kollegin",
+        "Silke."
+      ],
+      "bugTokenIndex": 1,
+      "correction": "vertritt",
+      "hint": "В 3-м лице ед. числа глагол vertreten меняет гласную: sie vertritt."
+    },
+    {
+      "id": "h30",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "eroeffnen"
+      ],
+      "contextTag": "Ловушка · Partizip II без ge-",
+      "tokens": [
+        "Er",
+        "hat",
+        "seinen",
+        "Barbershop",
+        "geeröffnet."
+      ],
+      "bugTokenIndex": 4,
+      "correction": "eröffnet.",
+      "hint": "У глаголов с неотделяемой приставкой er- в Partizip II НЕТ ge-: eröffnet."
+    },
+    {
+      "id": "h31",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "buchhaltung"
+      ],
+      "contextTag": "Ловушка · Артикль (die -ung)",
+      "tokens": [
+        "Joshua",
+        "macht",
+        "diese",
+        "Woche",
+        "den",
+        "Buchhaltung."
+      ],
+      "bugTokenIndex": 4,
+      "correction": "die",
+      "hint": "die Buchhaltung (-ung) женского рода → die Buchhaltung."
+    },
+    {
+      "id": "h32",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "feierabend"
+      ],
+      "contextTag": "Ловушка · Артикль (der Feierabend)",
+      "tokens": [
+        "Hast",
+        "du",
+        "nach",
+        "der",
+        "Feierabend",
+        "noch",
+        "Zeit?"
+      ],
+      "bugTokenIndex": 3,
+      "correction": "dem",
+      "hint": "der Feierabend мужского рода → Dativ после nach: nach dem Feierabend."
+    },
+    {
+      "id": "h33",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "funktionieren"
+      ],
+      "contextTag": "Ловушка · Согласование глагола",
+      "tokens": [
+        "Das",
+        "Telefon",
+        "funktionieren",
+        "heute",
+        "nicht."
+      ],
+      "bugTokenIndex": 2,
+      "correction": "funktioniert",
+      "hint": "Подлежащее das Telefon (3 л. ед. ч.) → funktioniert."
+    },
+    {
+      "id": "h34",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "vorbereiten"
+      ],
+      "contextTag": "Ловушка · Partizip II (trennbar)",
+      "tokens": [
+        "Wir",
+        "haben",
+        "die",
+        "Party",
+        "schon",
+        "gevorbereitet."
+      ],
+      "bugTokenIndex": 5,
+      "correction": "vorbereitet.",
+      "hint": "У отделяемой приставки vor- частица -ge- стоит ВНУТРИ: vorbereitet."
+    },
+    {
+      "id": "h35",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "baustelle"
+      ],
+      "contextTag": "Ловушка · Артикль (die Baustelle)",
+      "tokens": [
+        "Vor",
+        "dem",
+        "Haus",
+        "ist",
+        "ein",
+        "große",
+        "Baustelle."
+      ],
+      "bugTokenIndex": 4,
+      "correction": "eine",
+      "hint": "die Baustelle женского рода → eine große Baustelle."
+    },
+    {
+      "id": "h36",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "sich_melden"
+      ],
+      "contextTag": "Ловушка · Возвратное местоимение",
+      "tokens": [
+        "Bitte",
+        "melde",
+        "sich",
+        "so",
+        "schnell",
+        "wie",
+        "möglich."
+      ],
+      "bugTokenIndex": 2,
+      "correction": "dich",
+      "hint": "При обращении на du (melde!) возвратное местоимение — dich."
+    },
+    {
+      "id": "h37",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "zaehlen"
+      ],
+      "contextTag": "Ловушка · Модальный глагол",
+      "tokens": [
+        "Kannst",
+        "du",
+        "bitte",
+        "die",
+        "Flaschen",
+        "gezählt?"
+      ],
+      "bugTokenIndex": 5,
+      "correction": "zählen?",
+      "hint": "После kannst в конце предложения всегда стоит Infinitiv: zählen."
+    },
+    {
+      "id": "h38",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "haarschnitt",
+        "kinderhaarschnitt"
+      ],
+      "contextTag": "Ловушка · Артикль (der Haarschnitt)",
+      "tokens": [
+        "Ein",
+        "Kinderhaarschnitt",
+        "kostet",
+        "14",
+        "Euro.",
+        "Er",
+        "braucht",
+        "eine",
+        "Haarschnitt."
+      ],
+      "bugTokenIndex": 7,
+      "correction": "einen",
+      "hint": "der Haarschnitt мужского рода → Akkusativ: einen Haarschnitt."
+    },
+    {
+      "id": "h39",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "kopfmassage",
+        "gesichtsmassage"
+      ],
+      "contextTag": "Ловушка · Артикль (die)",
+      "tokens": [
+        "Der",
+        "Kopfmassage",
+        "tut",
+        "wirklich",
+        "gut!"
+      ],
+      "bugTokenIndex": 0,
+      "correction": "Die",
+      "hint": "die Kopfmassage и die Gesichtsmassage женского рода."
+    }
+  ],
+  "boss": {
+    "title": "Субботняя смена в HAAR UND MEHR",
+    "subtitle": "Интерактивный босс-рейд · 4 сцены по диалогам главы 2",
+    "victoryTitle": "Смена в HAAR UND MEHR закрыта!",
+    "victorySummary": "Все ключевые ситуации главы 2 — рабочие графики, предложения с weil, Perfekt с haben/sein, конструкция lassen + Infinitiv, жалобы и заказы — пройдены.",
+    "scenes": [
+      {
+        "id": "sc1",
+        "title": "Сцена 1 · Планёрка с командой",
+        "setting": "Барбершоп HAAR UND MEHR · утро перед открытием",
+        "steps": [
+          {
+            "id": "boss2_01",
+            "speaker": "Джошуа",
+            "prompt": "„Ich bin ___, weil ich mein eigener Chef sein will und die Verantwortung habe.“",
+            "options": [
+              "selbstständig",
+              "beurlaubt",
+              "verliebt",
+              "cool"
+            ],
+            "answerIndex": 0,
+            "hint": "selbstständig = работать на себя; в предложении с weil глагол will уходит в конец.",
+            "nodeIds": [
+              "selbststaendig",
+              "eigen",
+              "verantwortung",
+              "inhaber"
+            ]
+          },
+          {
+            "id": "boss2_02",
+            "speaker": "Дуня",
+            "prompt": "„Ich arbeite in Teilzeit und ___ unsere Kollegin Silke, weil sie beurlaubt ist.“",
+            "options": [
+              "vertrete",
+              "entferne",
+              "verpacke",
+              "zeichne"
+            ],
+            "answerIndex": 0,
+            "hint": "vertreten = замещать коллегу; Silke сейчас в декретном отпуске (beurlaubt).",
+            "nodeIds": [
+              "teilzeit",
+              "vertreten",
+              "beurlaubt",
+              "zurueckkommen"
+            ]
+          },
+          {
+            "id": "boss2_03",
+            "speaker": "Ильхан",
+            "prompt": "„Am Montag habt ihr ___, deshalb helfe ich euch samstags als Aushilfe aus.“",
+            "options": [
+              "Ruhetag",
+              "Feierabend",
+              "Gutschein",
+              "Stress"
+            ],
+            "answerIndex": 0,
+            "hint": "der Ruhetag = выходной день заведения (по понедельникам).",
+            "nodeIds": [
+              "ruhetag",
+              "samstags",
+              "aushilfe",
+              "aushelfen"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sc2",
+        "title": "Сцена 2 · Клиенты на стойке",
+        "setting": "Ресепшн салона · запись и консультация гостей",
+        "steps": [
+          {
+            "id": "boss2_04",
+            "speaker": "Алекса",
+            "prompt": "„Mein Freund hat viel Stress. Ich suche einen Wellness-___ mit Kopfmassage.“",
+            "options": [
+              "Gutschein",
+              "Haarschnitt",
+              "Bart",
+              "Shop"
+            ],
+            "answerIndex": 0,
+            "hint": "der Gutschein (-e) = подарочный сертификат на услугу.",
+            "nodeIds": [
+              "stress",
+              "wellness",
+              "gutschein",
+              "kopfmassage"
+            ]
+          },
+          {
+            "id": "boss2_05",
+            "speaker": "Тянь",
+            "prompt": "„Blau ist nicht mehr cool. Ich möchte meine Haare braun färben ___.“",
+            "options": [
+              "lassen",
+              "zählen",
+              "melden",
+              "warten"
+            ],
+            "answerIndex": 0,
+            "hint": "lassen + Infinitiv (без zu!) = сделать услугу у мастера, а не самому.",
+            "nodeIds": [
+              "cool",
+              "haarfarbe",
+              "faerben",
+              "lassen"
+            ]
+          },
+          {
+            "id": "boss2_06",
+            "speaker": "Мануэль",
+            "prompt": "„Für die Augenbrauen nehmen wir eine ___ — das kostet 6 Euro.“",
+            "options": [
+              "Pinzette",
+              "Packung",
+              "Lieferung",
+              "Baustelle"
+            ],
+            "answerIndex": 0,
+            "hint": "die Pinzette (-n) — пинцет для выщипывания бровей (Augenbrauen zupfen).",
+            "nodeIds": [
+              "augenbraue",
+              "zupfen",
+              "pinzette",
+              "dienstleistung"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sc3",
+        "title": "Сцена 3 · Автоответчик: жалоба и заказ",
+        "setting": "Кабинет Джошуа · два голосовых сообщения",
+        "steps": [
+          {
+            "id": "boss2_07",
+            "speaker": "Пауль Якоби (Computer Fink)",
+            "prompt": "„Da ist etwas ___: In der Packung ist Parfüm, kein Rasierwasser!“",
+            "options": [
+              "schiefgelaufen",
+              "aufgewachsen",
+              "zurückgekommen",
+              "vorbereitet"
+            ],
+            "answerIndex": 0,
+            "hint": "schieflaufen → ist schiefgelaufen (что-то пошло не так).",
+            "nodeIds": [
+              "beschwerde",
+              "schieflaufen",
+              "parfuem",
+              "rasierwasser"
+            ]
+          },
+          {
+            "id": "boss2_08",
+            "speaker": "Маркус Леманн (Elektroschock)",
+            "prompt": "„Ich brauche 8 Packungen spezielle Rasiercreme. Können Sie sie als Geschenke ___?“",
+            "options": [
+              "verpacken",
+              "entfernen",
+              "rasieren",
+              "drehen"
+            ],
+            "answerIndex": 0,
+            "hint": "verpacken = упаковывать (als Geschenke verpacken).",
+            "nodeIds": [
+              "bestellung",
+              "packung",
+              "speziell",
+              "rasiercreme",
+              "verpacken"
+            ]
+          },
+          {
+            "id": "boss2_09",
+            "speaker": "Вы → Джошуа",
+            "prompt": "„Herr Jacobi bittet dringend darum, dass Sie ihn noch heute ___.“",
+            "options": [
+              "zurückrufen",
+              "aufräumen",
+              "stylen",
+              "bestehen"
+            ],
+            "answerIndex": 0,
+            "hint": "zurückrufen = перезвонить клиенту по поводу жалобы.",
+            "nodeIds": [
+              "zurueckrufen",
+              "feststellen",
+              "lieferung"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sc4",
+        "title": "Сцена 4 · Чат команды до Feierabend",
+        "setting": "Командный мессенджер · 17:30 перед закрытием",
+        "steps": [
+          {
+            "id": "boss2_10",
+            "speaker": "Джошуа → Ильхан",
+            "prompt": "„Herr Mahani kann am Samstag nicht. Bitte ___ einen neuen Termin mit ihm.“",
+            "options": [
+              "vereinbare",
+              "entferne",
+              "zupfe",
+              "färbe"
+            ],
+            "answerIndex": 0,
+            "hint": "einen Termin vereinbaren = договориться о новом визите.",
+            "nodeIds": [
+              "vereinbaren",
+              "frei_nehmen"
+            ]
+          },
+          {
+            "id": "boss2_11",
+            "speaker": "Дуня → Джошуа",
+            "prompt": "„Das Telefon ___ nicht mehr! Bitte melde dich sofort, ich bin allein im Shop.“",
+            "options": [
+              "funktioniert",
+              "zeichnet",
+              "massiert",
+              "wächst"
+            ],
+            "answerIndex": 0,
+            "hint": "funktionieren = работать (о технике и устройствах).",
+            "nodeIds": [
+              "funktionieren",
+              "sich_melden",
+              "shop",
+              "techniker"
+            ]
+          },
+          {
+            "id": "boss2_12",
+            "speaker": "Команда → Дуня",
+            "prompt": "„Wir wollen nach ___ eine kleine Party machen — wir haben schon alles vorbereitet!“",
+            "options": [
+              "Feierabend",
+              "Beschwerde",
+              "Lieferung",
+              "Baustelle"
+            ],
+            "answerIndex": 0,
+            "hint": "nach Feierabend = после окончания рабочего дня.",
+            "nodeIds": [
+              "feierabend",
+              "vorbereiten",
+              "zaehlen",
+              "buchhaltung"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

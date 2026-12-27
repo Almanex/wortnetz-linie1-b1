@@ -16,7 +16,7 @@ const packPath = process.argv[2]
 
 const STRESS_MARK_RE = /[\u0323\u0331\u0332]/;
 
-export function validatePack(pack, expectedNodeCount = 72) {
+export function validatePack(pack, expectedNodeCount = null) {
   const errors = [];
   const warnings = [];
 
@@ -46,8 +46,12 @@ export function validatePack(pack, expectedNodeCount = 72) {
   const challenges = pack.challenges || [];
   const boss = pack.boss;
 
-  if (expectedNodeCount && nodes.length !== expectedNodeCount) {
-    errors.push(`Expected ${expectedNodeCount} nodes, got ${nodes.length}`);
+  if (expectedNodeCount) {
+    if (nodes.length !== expectedNodeCount) {
+      errors.push(`Expected ${expectedNodeCount} nodes, got ${nodes.length}`);
+    }
+  } else if (nodes.length < 20) {
+    errors.push(`Expected at least 20 nodes, got ${nodes.length}`);
   }
 
   const sectionIds = new Set(sections.map((s) => s.id));
@@ -250,7 +254,8 @@ const isDirectRun =
 
 if (isDirectRun) {
   const pack = JSON.parse(fs.readFileSync(packPath, "utf8"));
-  const result = validatePack(pack, 72);
+  const expectedCount = process.argv[3] ? Number(process.argv[3]) : null;
+  const result = validatePack(pack, expectedCount);
   console.log("=== WortNetz Pack Validation ===");
   console.log("Pack:", packPath);
   console.log("Stats:", JSON.stringify(result.stats, null, 2));

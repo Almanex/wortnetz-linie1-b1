@@ -7,7 +7,7 @@ import {
   recordAnswer,
   computeChapterStats
 } from "./matchmaker.js";
-import { loadState, saveState, resetProgress, exportBackupJSON, importBackupJSON } from "./storage.js";
+import { loadState, saveState, resetProgress, exportBackupJSON, importBackupJSON, chapterStateKey } from "./storage.js";
 import {
   setMuted,
   isMuted,
@@ -124,6 +124,26 @@ function modeLabelRu(mode) {
   return "Поиск бага";
 }
 
+function wordsCountRu(n) {
+  const mod100 = n % 100;
+  const mod10 = n % 10;
+  if (mod100 >= 11 && mod100 <= 14) return `${n} слов`;
+  if (mod10 === 1) return `${n} слово`;
+  if (mod10 >= 2 && mod10 <= 4) return `${n} слова`;
+  return `${n} слов`;
+}
+
+function defaultMeta() {
+  return {
+    bestCombo: 1,
+    sprintsDone: 0,
+    bossBestRank: null,
+    bossDone: false,
+    muted: false,
+    theme: "auto"
+  };
+}
+
 function announce(text) {
   const el = document.getElementById("live-announcer");
   if (!el) return;
@@ -135,16 +155,17 @@ function announce(text) {
 
 // ====== Main App State ======
 const state = {
+  packs: {},
+  activeChapterId: "kap_01",
+  defaultChapterId: "kap_01",
   pack: null,
   campaign: null,
   nodeMap: new Map(),
   adj: new Map(),
   progress: {},
-  meta: {
-    bestCombo: 1,
-    sprintsDone: 0,
-    bossBestRank: null,
-    bossDone: false,
+  meta: defaultMeta(),
+  prefs: {
+    activeChapterId: "kap_01",
     muted: false,
     theme: "auto"
   },
@@ -161,21 +182,192 @@ const state = {
 
 async function loadData() {
   if (window.__WORTNETZ_EMBEDDED_DATA__) {
-    return window.__WORTNETZ_EMBEDDED_DATA__;
+    const emb = window.__WORTNETZ_EMBEDDED_DATA__;
+    if (emb.packs) {
+      return {
+        campaign: emb.campaign,
+        packs: emb.packs,
+        defaultChapterId: emb.defaultChapterId || Object.keys(emb.packs)[0]
+      };
+    }
+    const id = emb.pack?.id || "kap_01";
+    return {
+      campaign: emb.campaign,
+      packs: { [id]: emb.pack },
+      defaultChapterId: id
+    };
   }
-  const [packRes, campRes] = await Promise.all([
-    fetch("./data/kapitel_01.json"),
-    fetch("./data/campaign.json")
-  ]);
-  const [pack, campaign] = await Promise.all([packRes.json(), campRes.json()]);
-  return { pack, campaign };
+
+  const campRes = await fetch("./data/campaign.json");
+  const campaign = await campRes.json();
+  const activeChapters = campaign.chapters.filter((ch) => ch.status === "active" && ch.file);
+  const loaded = await Promise.all(
+    activeChapters.map(async (ch) => {
+      const res = await fetch(`./data/${ch.file}`);
+      const pack = await res.json();
+      return [ch.id, pack];
+    })
+  );
+  const packs = Object.fromEntries(loaded);
+  const defaultChapterId = activeChapters[0]?.id || "kap_01";
+  return { campaign, packs, defaultChapterId };
 }
 
 async function persist() {
-  await saveState({
-    progress: state.progress,
-    meta: state.meta
+  state.prefs = {
+    activeChapterId: state.activeChapterId,
+    muted: Boolean(state.meta.muted),
+    theme: state.meta.theme || "auto"
+  };
+  await Promise.all([
+    saveState(
+      {
+        progress: state.progress,
+        meta: state.meta
+      },
+      chapterStateKey(state.activeChapterId)
+    ),
+    saveState(state.prefs, "app_prefs")
+  ]);
+}
+
+function updateChapterChrome() {
+  const pack = state.pack;
+  if (!pack) return;
+  const chMeta = state.campaign?.chapters?.find((c) => c.id === pack.id);
+  const lwPage = chMeta?.lernwortschatzPage;
+  const cleanTitleDe = pack.titleDe.replace(/^\d+\.\s*/, "");
+
+  document.title = `WortNetz · Kapitel ${pack.number}: ${cleanTitleDe} | Linie 1 Beruf B1`;
+
+  const brandSub = document.getElementById("brand-sub");
+  if (brandSub) {
+    brandSub.innerHTML = `Linie 1 Beruf B1 · Глава ${pack.number}: <span lang="de">${esc(cleanTitleDe)}</span>`;
+  }
+
+  const canvas = document.getElementById("graph-canvas");
+  if (canvas) {
+    canvas.setAttribute(
+      "aria-label",
+      `Интерактивная карта ${wordsCountRu(pack.nodes.length)} главы ${pack.number}. Используйте вкладку Словарь для табличного просмотра.`
+    );
+  }
+
+  const bossPanel = document.getElementById("view-boss");
+  if (bossPanel) bossPanel.setAttribute("aria-label", `Босс главы ${pack.number}`);
+
+  const dictPanel = document.getElementById("view-dict");
+  if (dictPanel) dictPanel.setAttribute("aria-label", `Словарь главы ${pack.number}`);
+
+  const dictTitle = document.getElementById("dict-title");
+  if (dictTitle) {
+    dictTitle.innerHTML = `Словарь · <span lang="de">Lernwortschatz</span> (${wordsCountRu(pack.nodes.length)})`;
+  }
+
+  const dictSub = document.getElementById("dict-sub");
+  if (dictSub) {
+    const pageText = lwPage ? ` со стр. ${lwPage}` : "";
+    dictSub.innerHTML = `Точный список${pageText} учебника <span lang="de">Linie 1 Beruf B1</span> — без счётчиков просроченных долгов.`;
+  }
+
+  const secSelect = document.getElementById("dict-section");
+  if (secSelect) {
+    secSelect.innerHTML = `<option value="">Все разделы (${pack.nodes.length})</option>`;
+    for (const s of pack.sections) {
+      const opt = document.createElement("option");
+      opt.value = s.id;
+      opt.textContent = s.titleRu;
+      secSelect.appendChild(opt);
+    }
+    secSelect.value = "";
+  }
+}
+
+async function activateChapter(chapterId, { persistPref = true, resetView = false } = {}) {
+  const pack = state.packs[chapterId];
+  if (!pack) return;
+
+  state.activeChapterId = chapterId;
+  state.pack = pack;
+  state.nodeMap = new Map(pack.nodes.map((n) => [n.id, n]));
+  state.adj = buildAdjacency(pack);
+
+  const saved = await loadState(chapterStateKey(chapterId));
+  if (saved && saved.progress) {
+    state.progress = { ...createInitialProgress(pack), ...saved.progress };
+    state.meta = {
+      ...defaultMeta(),
+      ...(saved.meta || {}),
+      muted: state.prefs.muted,
+      theme: state.prefs.theme || "auto"
+    };
+  } else {
+    state.progress = createInitialProgress(pack);
+    state.meta = {
+      ...defaultMeta(),
+      muted: state.prefs.muted,
+      theme: state.prefs.theme || "auto"
+    };
+  }
+
+  if (state.resetConfirmTimer) {
+    clearTimeout(state.resetConfirmTimer);
+    state.resetConfirmTimer = null;
+    const resetBtn = document.getElementById("btn-reset");
+    if (resetBtn) resetBtn.textContent = "Сбросить";
+  }
+
+  state.sectionFilter = null;
+  state.edgeFilter = "all";
+  state.sprint = null;
+  state.boss = null;
+  state.pendingRipples = [];
+
+  document.querySelectorAll("[data-edge-filter]").forEach((b) => {
+    b.setAttribute("aria-pressed", String(b.dataset.edgeFilter === "all"));
   });
+
+  const startBtn = document.getElementById("btn-start-sprint");
+  if (startBtn) startBtn.textContent = "Начать забег · 10 задач";
+
+  const statusEl = document.getElementById("dict-status");
+  if (statusEl) {
+    statusEl.hidden = true;
+    statusEl.textContent = "";
+  }
+
+  const searchInput = document.getElementById("dict-search");
+  if (searchInput) searchInput.value = "";
+
+  updateChapterChrome();
+
+  if (state.graph) {
+    state.graph.setPack(state.pack, state.progress);
+  }
+
+  if (persistPref) {
+    state.prefs = {
+      activeChapterId: state.activeChapterId,
+      muted: Boolean(state.meta.muted),
+      theme: state.meta.theme || "auto"
+    };
+    await saveState(state.prefs, "app_prefs");
+  }
+
+  if (resetView) {
+    switchView("map");
+  } else if (state.activeView === "dict") {
+    renderMapHud();
+    renderDictionary();
+  } else if (state.activeView === "sprint") {
+    renderMapHud();
+    startSprint({});
+  } else if (state.activeView === "boss") {
+    renderMapHud();
+    startBoss();
+  } else {
+    renderMapHud();
+  }
 }
 
 function applyTheme(theme) {
@@ -279,16 +471,17 @@ function renderMapHud() {
     "var(--wn-c3)",
     "var(--wn-c4)",
     "var(--wn-c5)",
-    "var(--wn-c6)"
+    "var(--wn-c6)",
+    "var(--wn-c7)"
   ];
 
   const allActive = !state.sectionFilter;
-  let html = `<button type="button" class="biome-chip" data-section="" aria-pressed="${allActive}">Все 6 разделов <span class="biome-pct">${stats.recognitionPct}%</span></button>`;
+  let html = `<button type="button" class="biome-chip" data-section="" aria-pressed="${allActive}">Все ${state.pack.sections.length} разделов <span class="biome-pct">${stats.recognitionPct}%</span></button>`;
   state.pack.sections.forEach((s, i) => {
     const info = stats.bySection[s.id];
     const active = state.sectionFilter === s.id;
     html += `<button type="button" class="biome-chip" data-section="${s.id}" aria-pressed="${active}">
-      <span class="biome-dot" style="background:${biomeColors[i % 6]}" aria-hidden="true"></span>
+      <span class="biome-dot" style="background:${biomeColors[i % biomeColors.length]}" aria-hidden="true"></span>
       <span>${esc(s.shortTitle)}</span>
       <span class="biome-pct">${info.pct}%</span>
     </button>`;
@@ -379,7 +572,10 @@ function openNodeDialog(node) {
   const speakBtn = body.querySelector("#btn-speak-node");
   if (speakBtn) {
     speakBtn.addEventListener("click", () => {
-      const phrase = node.article && node.article !== "Pl." ? `${node.article} ${node.lemma}` : node.lemma;
+      const phrase =
+        node.article && !["Pl.", "der/die", "die/der"].includes(node.article)
+          ? `${node.article} ${node.lemma}`
+          : node.lemma;
       speakGerman(phrase);
     });
   }
@@ -399,38 +595,82 @@ function openNodeDialog(node) {
 }
 
 // ====== Campaign Dialog ======
-function openCampaignDialog() {
+async function openCampaignDialog() {
   playClick();
   const dialog = document.getElementById("dialog-campaign");
   const body = document.getElementById("dialog-campaign-body");
-  const stats = computeChapterStats(state.pack, state.progress);
 
-  const itemsHtml = state.campaign.chapters
-    .map((ch) => {
-      const isActive = ch.status === "active";
-      return `<div class="campaign-item ${isActive ? "active" : ""}">
+  const activeReadyCount = state.campaign.chapters.filter((ch) => ch.status === "active").length;
+  const rows = await Promise.all(
+    state.campaign.chapters.map(async (ch) => {
+      const isActiveStatus = ch.status === "active";
+      const isLoaded = Boolean(state.packs[ch.id]);
+      const isCurrent = ch.id === state.activeChapterId;
+      let pct = 0;
+      let wordCount = ch.wordCount || (isLoaded ? state.packs[ch.id].nodes.length : 0);
+
+      if (isCurrent) {
+        const st = computeChapterStats(state.pack, state.progress);
+        pct = st.recognitionPct;
+        wordCount = st.total;
+      } else if (isLoaded) {
+        const chPack = state.packs[ch.id];
+        const saved = await loadState(chapterStateKey(ch.id));
+        const merged = saved?.progress
+          ? { ...createInitialProgress(chPack), ...saved.progress }
+          : createInitialProgress(chPack);
+        const st = computeChapterStats(chPack, merged);
+        pct = st.recognitionPct;
+        wordCount = st.total;
+      }
+
+      let actionHtml = `<span class="status-badge">Скоро</span>`;
+      if (isCurrent) {
+        actionHtml = `<span class="status-badge active">Текущая · ${pct}% · ${wordCount} сл.</span>`;
+      } else if (isLoaded) {
+        actionHtml = `<button type="button" class="secondary-btn" style="min-block-size:34px;padding:5px 12px;font-size:0.82rem" data-open-chapter="${ch.id}">Открыть · ${pct}%</button>`;
+      } else if (isActiveStatus) {
+        actionHtml = `<span class="status-badge">Готова · ${wordCount} сл.</span>`;
+      }
+
+      return `<div class="campaign-item ${isCurrent ? "active" : ""}">
         <div style="min-inline-size:0">
           <div style="font-weight:800;font-size:0.96rem" lang="de">${esc(ch.titleDe)}</div>
-          <div style="font-size:0.84rem;color:var(--wn-muted)">${esc(ch.titleRu)} · S. ${ch.kursbuchPage} (Wortschatz S. ${ch.lernwortschatzPage})</div>
+          <div style="font-size:0.84rem;color:var(--wn-muted)">${esc(ch.titleRu)} · S. ${ch.kursbuchPage} (Wortschatz S. ${ch.lernwortschatzPage})${wordCount ? ` · ${wordCount} сл.` : ""}</div>
         </div>
-        <span class="status-badge ${isActive ? "active" : ""}">${isActive ? `${stats.recognitionPct}% · 72 сл.` : "Скоро"}</span>
+        <div class="campaign-actions">${actionHtml}</div>
       </div>`;
     })
-    .join("");
+  );
+
+  const nextUpcoming = state.campaign.chapters.find((c) => c.status !== "active");
+  const footerNote = nextUpcoming
+    ? `Напишите «Переходим к Kapitel ${nextUpcoming.number}», чтобы добавить <span lang="de">${esc(nextUpcoming.titleDe)}</span> (стр. ${nextUpcoming.lernwortschatzPage}).`
+    : "Все 8 глав учебника открыты и готовы к тренировке.";
 
   body.innerHTML = `
     <div class="dialog-head">
       <div>
         <h2 id="dialog-campaign-title" style="font-size:1.3rem;font-weight:800">Кампания · Linie 1 Beruf B1</h2>
-        <p style="font-size:0.86rem;color:var(--wn-muted)">8 глав из оглавления учебника. Глава 1 полностью готова к игре.</p>
+        <p style="font-size:0.86rem;color:var(--wn-muted)">8 глав из оглавления учебника. Готово: ${activeReadyCount} из 8. Прогресс каждой главы хранится независимо.</p>
       </div>
       <button type="button" class="icon-btn" id="btn-close-campaign" aria-label="Закрыть">✕</button>
     </div>
-    <div class="campaign-list">${itemsHtml}</div>
-    <p style="font-size:0.82rem;color:var(--wn-muted)">Напишите «добавь главу 2», чтобы разобрать <span lang="de">Kapitel 2: Arbeitsverhältnisse</span> (стр. 46) тем же скриптом.</p>
+    <div class="campaign-list">${rows.join("")}</div>
+    <p style="font-size:0.82rem;color:var(--wn-muted)">${footerNote}</p>
   `;
 
   body.querySelector("#btn-close-campaign").addEventListener("click", () => closeDialogSmooth(dialog));
+  body.querySelectorAll("[data-open-chapter]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const targetId = btn.dataset.openChapter;
+      playClick();
+      await closeDialogSmooth(dialog);
+      await activateChapter(targetId, { persistPref: true, resetView: true });
+      announce(`Открыта глава ${state.pack.number}: ${state.pack.titleRu}.`);
+    });
+  });
+
   if (!dialog.open) dialog.showModal();
 }
 
@@ -457,7 +697,7 @@ function startSprint({ sectionFilter = null, focusNodeId = null, mistakesOnly = 
       ? state.pack.sections.find((s) => s.id === sectionFilter)?.titleRu || ""
       : mistakesOnly
         ? "Работа над ошибками"
-        : "5-минутный забег · Глава 1";
+        : `5-минутный забег · Глава ${state.pack.number}`;
 
   state.sprint = {
     label,
@@ -823,18 +1063,24 @@ function renderBoss() {
   if (bs.done) {
     const pct = Math.round((bs.correctCount / bs.steps.length) * 100);
     const rank = pct >= 90 ? "S" : pct >= 70 ? "A" : "B";
+    const rankOrder = { B: 1, A: 2, S: 3 };
     state.meta.bossDone = true;
-    if (!state.meta.bossBestRank || rank < state.meta.bossBestRank || (state.meta.bossBestRank === "B" && rank !== "B")) {
-      state.meta.bossBestRank = rank === "S" || state.meta.bossBestRank === "S" ? "S" : rank === "A" ? "A" : "B";
+    if (!state.meta.bossBestRank || rankOrder[rank] > (rankOrder[state.meta.bossBestRank] || 0)) {
+      state.meta.bossBestRank = rank;
     }
     persist();
 
+    const victoryTitle = state.pack.boss.victoryTitle || `Глава ${state.pack.number} пройдена!`;
+    const victorySummary =
+      state.pack.boss.victorySummary ||
+      `Все ключевые диалоги и грамматические ловушки главы ${state.pack.number} пройдены.`;
+
     root.innerHTML = `
       <div class="challenge-card" style="align-items:center;text-align:center">
-        <span class="mode-tag">Босс главы 1 пройден</span>
+        <span class="mode-tag">Босс главы ${state.pack.number} пройден</span>
         <div class="rank-stamp" aria-label="Ранг ${rank}">${rank}</div>
-        <h2 style="font-size:1.5rem;font-weight:800">Первый день в SPARPUNKTE закрыт!</h2>
-        <p style="color:var(--wn-muted)">Верных ответов: <strong>${bs.correctCount} / ${bs.steps.length}</strong> (${pct}%). Все ключевые диалоги, Wechselpräpositionen и анкета пройдены.</p>
+        <h2 style="font-size:1.5rem;font-weight:800">${esc(victoryTitle)}</h2>
+        <p style="color:var(--wn-muted)">Верных ответов: <strong>${bs.correctCount} / ${bs.steps.length}</strong> (${pct}%). ${esc(victorySummary)}</p>
         <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding-block-start:8px">
           <button type="button" class="primary-btn" id="btn-boss-map">На карту главы</button>
           <button type="button" class="secondary-btn" id="btn-boss-restart">Пройти снова</button>
@@ -1012,7 +1258,11 @@ function renderDictionary() {
     btn.addEventListener("click", () => {
       const n = state.nodeMap.get(btn.dataset.dictSpeak);
       if (n) {
-        speakGerman(n.article && n.article !== "Pl." ? `${n.article} ${n.lemma}` : n.lemma);
+        speakGerman(
+          n.article && !["Pl.", "der/die", "die/der"].includes(n.article)
+            ? `${n.article} ${n.lemma}`
+            : n.lemma
+        );
       }
     });
   });
@@ -1027,21 +1277,34 @@ function renderDictionary() {
 
 // ====== Bootstrap ======
 async function init() {
-  const { pack, campaign } = await loadData();
-  state.pack = pack;
+  const { campaign, packs, defaultChapterId } = await loadData();
   state.campaign = campaign;
-  state.nodeMap = new Map(pack.nodes.map((n) => [n.id, n]));
-  state.adj = buildAdjacency(pack);
+  state.packs = packs;
+  state.defaultChapterId = defaultChapterId;
 
-  const saved = await loadState();
-  if (saved && saved.progress) {
-    state.progress = { ...createInitialProgress(pack), ...saved.progress };
-    state.meta = { ...state.meta, ...(saved.meta || {}) };
+  const savedPrefs = await loadState("app_prefs");
+  if (savedPrefs && typeof savedPrefs === "object") {
+    state.prefs = {
+      activeChapterId: savedPrefs.activeChapterId || defaultChapterId,
+      muted: Boolean(savedPrefs.muted),
+      theme: ["auto", "light", "dark"].includes(savedPrefs.theme) ? savedPrefs.theme : "auto"
+    };
   } else {
-    state.progress = createInitialProgress(pack);
+    state.prefs = { activeChapterId: defaultChapterId, muted: false, theme: "auto" };
   }
 
-  setMuted(state.meta.muted);
+  const urlChapter =
+    typeof location !== "undefined" ? new URLSearchParams(location.search).get("chapter") : null;
+  const initialChapterId =
+    urlChapter && packs[urlChapter]
+      ? urlChapter
+      : packs[state.prefs.activeChapterId]
+        ? state.prefs.activeChapterId
+        : defaultChapterId;
+
+  await activateChapter(initialChapterId, { persistPref: false, resetView: false });
+
+  setMuted(Boolean(state.meta.muted));
   updateSoundButton();
   applyTheme(state.meta.theme || "auto");
 
@@ -1125,7 +1388,7 @@ async function init() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `wortnetz-kapitel-1-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `wortnetz-kapitel-${state.pack.number}-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
     showTransferStatus("Резервная копия JSON сохранена. Её можно загрузить на другом устройстве.", "ok");
@@ -1209,7 +1472,7 @@ async function init() {
     clearTimeout(state.resetConfirmTimer);
     state.resetConfirmTimer = null;
     resetBtn.textContent = "Сбросить";
-    await resetProgress();
+    await resetProgress(chapterStateKey(state.activeChapterId));
     state.progress = createInitialProgress(state.pack);
     state.meta.bestCombo = 1;
     state.meta.sprintsDone = 0;
@@ -1227,7 +1490,7 @@ async function init() {
   // Init Canvas Graph
   const canvas = document.getElementById("graph-canvas");
   const tooltip = document.getElementById("graph-tooltip");
-  state.graph = new LexicalGraph(canvas, pack, {
+  state.graph = new LexicalGraph(canvas, state.pack, {
     onNodeClick: (node) => openNodeDialog(node),
     onHoverChange: (node, pt) => {
       if (!node) {

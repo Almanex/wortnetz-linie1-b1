@@ -41,6 +41,8 @@
   --wn-c5-d: #60a5fa;
   --wn-c6-l: #4d7c0f;
   --wn-c6-d: #a3e635;
+  --wn-c7-l: #7c3aed;
+  --wn-c7-d: #c084fc;
 
   /* Fallback assignments for browsers without light-dark() */
   --wn-bg: var(--wn-bg-l);
@@ -61,6 +63,7 @@
   --wn-c4: var(--wn-c4-l);
   --wn-c5: var(--wn-c5-l);
   --wn-c6: var(--wn-c6-l);
+  --wn-c7: var(--wn-c7-l);
 
   @media (prefers-color-scheme: dark) {
     --wn-bg: var(--wn-bg-d);
@@ -81,6 +84,7 @@
     --wn-c4: var(--wn-c4-d);
     --wn-c5: var(--wn-c5-d);
     --wn-c6: var(--wn-c6-d);
+    --wn-c7: var(--wn-c7-d);
   }
 
   @supports (color: light-dark(white, black)) {
@@ -102,6 +106,7 @@
     --wn-c4: light-dark(var(--wn-c4-l), var(--wn-c4-d));
     --wn-c5: light-dark(var(--wn-c5-l), var(--wn-c5-d));
     --wn-c6: light-dark(var(--wn-c6-l), var(--wn-c6-d));
+    --wn-c7: light-dark(var(--wn-c7-l), var(--wn-c7-d));
   }
 
   --wn-radius-sm: 10px;
@@ -1256,6 +1261,15 @@ dialog.wn-dialog:is([open]):where(:not([data-closing]))::backdrop {
 .campaign-item.active {
   border-color: var(--wn-primary);
   background: color-mix(in srgb, var(--wn-primary) 7%, var(--wn-surface));
+}
+
+.campaign-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-shrink: 0;
 }
 
 .status-badge {

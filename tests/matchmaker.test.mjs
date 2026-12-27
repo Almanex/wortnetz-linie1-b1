@@ -115,3 +115,35 @@ test("fading visual state triggers when previously mastered word decays below 65
   };
   assert.equal(getNodeVisualState("arbeitstag", progress, pack, now), "fading");
 });
+
+test("kapitel_02 pack initializes 6 starters across 7 sections and builds mixed sprints", () => {
+  const pack2 = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../data/kapitel_02.json"), "utf8"));
+  const now = 1_700_000_000_000;
+  const progress = createInitialProgress(pack2, now);
+  const stats = computeChapterStats(pack2, progress, now);
+
+  assert.equal(pack2.sections.length, 7);
+  assert.equal(stats.total, 89);
+  assert.equal(stats.unlocked, 6);
+  assert.equal(stats.unlocked + stats.frontier + stats.fog, 89);
+
+  let seed = 101;
+  const rng = () => {
+    seed = (seed * 1664525 + 1013904223) % 4294967296;
+    return seed / 4294967296;
+  };
+
+  const sprint = buildSprint(pack2, progress, { count: 10, nowMs: now, rng });
+  assert.equal(sprint.length, 10);
+  assert.equal(new Set(sprint.map((c) => c.id)).size, 10);
+  assert.ok(new Set(sprint.map((c) => c.mode)).size >= 2);
+
+  const s4Sprint = buildSprint(pack2, progress, { count: 10, sectionFilter: "s4", nowMs: now, rng });
+  const nodeMap = new Map(pack2.nodes.map((n) => [n.id, n]));
+  assert.equal(s4Sprint.length, 10);
+  assert.ok(s4Sprint.every((c) => c.nodeIds.some((nid) => nodeMap.get(nid).section === "s4")));
+
+  const ch = pack2.challenges.find((c) => c.nodeIds.includes("barbershop"));
+  const res = recordAnswer(progress, ch, pack2, { correct: true, responseMs: 2400, nowMs: now });
+  assert.ok(res.newlyUnlockedIds.length >= 1);
+});
