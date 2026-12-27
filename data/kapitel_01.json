@@ -1,0 +1,4059 @@
+{
+  "id": "kap_01",
+  "number": 1,
+  "bookTitle": "Linie 1 Beruf B1",
+  "titleDe": "1. Neu am Arbeitsplatz",
+  "titleRu": "Новый на рабочем месте",
+  "sourcePages": "KB S. 9–23 · Lernwortschatz S. 22",
+  "sections": [
+    {
+      "id": "s1",
+      "shortTitle": "1. Первый день",
+      "titleRu": "1. Первый рабочий день",
+      "titleDe": "Was passiert am ersten Arbeitstag?",
+      "colorKey": "chart-1"
+    },
+    {
+      "id": "s2",
+      "shortTitle": "2. Знакомство",
+      "titleRu": "2. Знакомство в команде",
+      "titleDe": "Ich möchte mich vorstellen.",
+      "colorKey": "chart-2"
+    },
+    {
+      "id": "s3",
+      "shortTitle": "3. Пауза",
+      "titleRu": "3. Комната отдыха",
+      "titleDe": "Gespräche im Pausenraum",
+      "colorKey": "chart-3"
+    },
+    {
+      "id": "s4",
+      "shortTitle": "4. Инструктаж",
+      "titleRu": "4. Вводный инструктаж",
+      "titleDe": "Einstellungsgespräch",
+      "colorKey": "chart-4"
+    },
+    {
+      "id": "s5",
+      "shortTitle": "5. Анкета",
+      "titleRu": "5. Анкета сотрудника",
+      "titleDe": "Der Personalbogen",
+      "colorKey": "chart-5"
+    },
+    {
+      "id": "s6",
+      "shortTitle": "6. Папка",
+      "titleRu": "6. Папка новичка",
+      "titleDe": "Die Willkommensmappe",
+      "colorKey": "chart-6"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "arbeitstag",
+      "lemma": "Arbeitstag",
+      "article": "der",
+      "plural": "-e",
+      "pos": "noun",
+      "ru": "рабочий день",
+      "section": "s1",
+      "root": "arbeit",
+      "example": "Wie war Ihr erster halber Arbeitstag?",
+      "exampleRu": "Как прошёл ваш первый неполный рабочий день?",
+      "starter": true
+    },
+    {
+      "id": "stift",
+      "lemma": "Stift",
+      "article": "der",
+      "plural": "-e",
+      "pos": "noun",
+      "ru": "ручка, карандаш",
+      "section": "s1",
+      "root": "buero",
+      "example": "Nehmen Sie bitte einen Stift mit, wir füllen den Personalbogen aus.",
+      "exampleRu": "Возьмите, пожалуйста, ручку — мы заполним анкету сотрудника.",
+      "starter": false
+    },
+    {
+      "id": "mittagessen",
+      "lemma": "Mittagessen",
+      "article": "das",
+      "plural": "–",
+      "pos": "noun",
+      "ru": "обед",
+      "section": "s1",
+      "root": "pause",
+      "example": "Muss man das Mittagessen mitnehmen oder gibt es eine Kantine?",
+      "exampleRu": "Нужно ли брать обед с собой или есть столовая?",
+      "starter": false
+    },
+    {
+      "id": "anziehen",
+      "lemma": "anziehen",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "надевать (одежду)",
+      "section": "s1",
+      "root": "kleidung",
+      "example": "Was soll ich am ersten Arbeitstag anziehen?",
+      "exampleRu": "Что мне надеть в первый рабочий день?",
+      "starter": false
+    },
+    {
+      "id": "einstellungsgespraech",
+      "lemma": "Einstellungsgespräch",
+      "article": "das",
+      "plural": "-e",
+      "pos": "noun",
+      "ru": "собеседование при приёме на работу",
+      "section": "s1",
+      "root": "arbeit",
+      "example": "Beim Einstellungsgespräch bespricht Frau Kern alle wichtigen Regeln.",
+      "exampleRu": "На вводном собеседовании фрау Керн обсуждает все важные правила.",
+      "starter": false
+    },
+    {
+      "id": "dienstplan",
+      "lemma": "Dienstplan",
+      "article": "der",
+      "plural": "¨e",
+      "pos": "noun",
+      "ru": "график смен / дежурств",
+      "section": "s1",
+      "root": "zeit",
+      "example": "Frau Gabler macht den Dienstplan. Den gebe ich Ihnen gleich.",
+      "exampleRu": "Фрау Габлер составляет график смен. Я вам его сейчас дам.",
+      "starter": false
+    },
+    {
+      "id": "arbeitszeit",
+      "lemma": "Arbeitszeit",
+      "article": "die",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "рабочее время",
+      "section": "s1",
+      "root": "arbeit",
+      "example": "Wie sind denn meine Arbeitszeiten? Wir haben zwei Schichten.",
+      "exampleRu": "Какой у меня график рабочего времени? У нас две смены.",
+      "starter": false
+    },
+    {
+      "id": "personalbogen",
+      "lemma": "Personalbogen",
+      "article": "der",
+      "plural": "¨",
+      "pos": "noun",
+      "ru": "анкета / личный листок сотрудника",
+      "section": "s1",
+      "root": "person",
+      "example": "Bitte gehen Sie ins Büro und füllen Sie den Personalbogen aus.",
+      "exampleRu": "Пройдите, пожалуйста, в офис и заполните анкету сотрудника.",
+      "starter": true
+    },
+    {
+      "id": "personalausweis",
+      "lemma": "Personalausweis",
+      "article": "der",
+      "plural": "-e",
+      "pos": "noun",
+      "ru": "удостоверение личности (ID-карта)",
+      "section": "s1",
+      "root": "person",
+      "example": "Am ersten Tag bringen Sie bitte Ihren Personalausweis mit.",
+      "exampleRu": "В первый день принесите, пожалуйста, удостоверение личности.",
+      "starter": false
+    },
+    {
+      "id": "buchhalter",
+      "lemma": "Buchhalterin / Buchhalter",
+      "article": "die/der",
+      "plural": "-nen / –",
+      "pos": "noun",
+      "ru": "бухгалтер",
+      "section": "s2",
+      "root": "rolle",
+      "example": "Frau Gabler macht die Buchhaltung, sie ist die Buchhalterin.",
+      "exampleRu": "Фрау Габлер ведёт бухгалтерию, она бухгалтер.",
+      "starter": false
+    },
+    {
+      "id": "marktleiter",
+      "lemma": "Marktleiterin / Marktleiter",
+      "article": "die/der",
+      "plural": "-nen / –",
+      "pos": "noun",
+      "ru": "управляющий магазином / супермаркетом",
+      "section": "s2",
+      "root": "rolle",
+      "example": "Frau Bauer leitet den Supermarkt, sie ist die Marktleiterin.",
+      "exampleRu": "Фрау Бауэр руководит супермаркетом, она управляющая.",
+      "starter": false
+    },
+    {
+      "id": "sich_vorstellen",
+      "lemma": "sich vorstellen",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "представляться",
+      "section": "s2",
+      "root": "stellen",
+      "example": "Guten Tag, ich möchte mich gern kurz vorstellen.",
+      "exampleRu": "Добрый день, я хотел бы коротко представиться.",
+      "starter": true
+    },
+    {
+      "id": "vorstellen_akk",
+      "lemma": "vorstellen (+ Akk.)",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "представлять (кого-либо кому-либо)",
+      "section": "s2",
+      "root": "stellen",
+      "example": "Greta, ich möchte dir gern unseren neuen Kollegen Nazar vorstellen.",
+      "exampleRu": "Грета, я хочу представить тебе нашего нового коллегу Назара.",
+      "starter": false
+    },
+    {
+      "id": "anbieten",
+      "lemma": "anbieten (das Du anbieten)",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "предлагать (перейти на «ты»)",
+      "section": "s2",
+      "root": "kontakt",
+      "example": "Die Chefin bietet dem neuen Mitarbeiter das Du an.",
+      "exampleRu": "Начальница предлагает новому сотруднику перейти на «ты».",
+      "starter": false
+    },
+    {
+      "id": "duzen",
+      "lemma": "duzen",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "обращаться на «ты»",
+      "section": "s2",
+      "root": "kontakt",
+      "example": "Wir duzen uns alle im Team. Wollen wir Du sagen?",
+      "exampleRu": "В команде мы все на «ты». Давай перейдём на «ты»?",
+      "starter": false
+    },
+    {
+      "id": "team",
+      "lemma": "Team",
+      "article": "das",
+      "plural": "-s",
+      "pos": "noun",
+      "ru": "команда, коллектив",
+      "section": "s2",
+      "root": "kontakt",
+      "example": "Wir stellen uns heute im Team vor.",
+      "exampleRu": "Сегодня мы представляемся в команде.",
+      "starter": false
+    },
+    {
+      "id": "pausenraum",
+      "lemma": "Pausenraum",
+      "article": "der",
+      "plural": "¨e",
+      "pos": "noun",
+      "ru": "комната отдыха",
+      "section": "s3",
+      "root": "pause",
+      "example": "Den Pausenraum mit Kaffeeküche kennen Sie ja schon.",
+      "exampleRu": "Комнату отдыха с кухней вы уже знаете.",
+      "starter": true
+    },
+    {
+      "id": "kaffeepause",
+      "lemma": "Kaffeepause",
+      "article": "die",
+      "plural": "-n",
+      "pos": "noun",
+      "ru": "кофе-пауза, перерыв на кофе",
+      "section": "s3",
+      "root": "pause",
+      "example": "In der Kaffeepause sprechen die Kollegen über Arbeit und Freizeit.",
+      "exampleRu": "Во время кофе-паузы коллеги говорят о работе и свободном времени.",
+      "starter": false
+    },
+    {
+      "id": "herkunft",
+      "lemma": "Herkunft",
+      "article": "die",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "происхождение (откуда человек)",
+      "section": "s3",
+      "root": "person",
+      "example": "Die Kollegen fragen freundlich nach seiner Herkunft.",
+      "exampleRu": "Коллеги дружелюбно спрашивают о его происхождении.",
+      "starter": false
+    },
+    {
+      "id": "arbeitssuche",
+      "lemma": "Arbeitssuche",
+      "article": "die",
+      "plural": "-n",
+      "pos": "noun",
+      "ru": "поиск работы",
+      "section": "s3",
+      "root": "arbeit",
+      "example": "Bei der Arbeitssuche habe ich im Internet nach Stellen gesucht.",
+      "exampleRu": "Во время поиска работы я искал вакансии в интернете.",
+      "starter": false
+    },
+    {
+      "id": "feinkost",
+      "lemma": "Feinkost",
+      "article": "die",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "деликатесы, гастрономия",
+      "section": "s3",
+      "root": "handel",
+      "example": "Er hat früher drei Jahre bei Maxi-Feinkost gearbeitet.",
+      "exampleRu": "Раньше он три года работал в отделе деликатесов Maxi-Feinkost.",
+      "starter": false
+    },
+    {
+      "id": "feinkostgeschaeft",
+      "lemma": "Feinkostgeschäft",
+      "article": "das",
+      "plural": "-e",
+      "pos": "noun",
+      "ru": "магазин деликатесов",
+      "section": "s3",
+      "root": "handel",
+      "example": "Seine Ausbildung hat er in einem Feinkostgeschäft in Köln gemacht.",
+      "exampleRu": "Обучение он прошёл в магазине деликатесов в Кёльне.",
+      "starter": false
+    },
+    {
+      "id": "stelle",
+      "lemma": "Stelle",
+      "article": "die",
+      "plural": "-n",
+      "pos": "noun",
+      "ru": "вакансия, рабочее место",
+      "section": "s3",
+      "root": "stellen",
+      "example": "Ich habe im Internet nach einer Stelle als Verkäufer gesucht.",
+      "exampleRu": "Я искал в интернете вакансию продавца.",
+      "starter": false
+    },
+    {
+      "id": "arbeitskleidung",
+      "lemma": "Arbeitskleidung",
+      "article": "die",
+      "plural": "-en",
+      "pos": "noun",
+      "ru": "рабочая одежда, спецодежда",
+      "section": "s4",
+      "root": "kleidung",
+      "example": "Eine Frage zur Arbeitskleidung: Muss ich die Hemden selber kaufen?",
+      "exampleRu": "Вопрос про спецодежду: нужно ли мне покупать рубашки самому?",
+      "starter": false
+    },
+    {
+      "id": "willkommensmappe",
+      "lemma": "Willkommensmappe",
+      "article": "die",
+      "plural": "-n",
+      "pos": "noun",
+      "ru": "приветственная папка новичка",
+      "section": "s4",
+      "root": "willkommen",
+      "example": "Zuerst möchte ich Ihnen Ihre Willkommensmappe geben.",
+      "exampleRu": "Сначала я хочу дать вам папку новичка.",
+      "starter": true
+    },
+    {
+      "id": "spuelmaschine",
+      "lemma": "Spülmaschine",
+      "article": "die",
+      "plural": "-n",
+      "pos": "noun",
+      "ru": "посудомоечная машина",
+      "section": "s4",
+      "root": "kueche",
+      "example": "Stellen Sie Ihr schmutziges Geschirr bitte in die Spülmaschine.",
+      "exampleRu": "Поставьте грязную посуду, пожалуйста, в посудомоечную машину.",
+      "starter": false
+    },
+    {
+      "id": "buerotuer",
+      "lemma": "Bürotür",
+      "article": "die",
+      "plural": "-en",
+      "pos": "noun",
+      "ru": "дверь офиса",
+      "section": "s4",
+      "root": "buero",
+      "example": "Hier neben der Bürotür hängen die Schlüssel für das Lager.",
+      "exampleRu": "Вот здесь, рядом с дверью офиса, висят ключи от склада.",
+      "starter": false
+    },
+    {
+      "id": "schluesselbrett",
+      "lemma": "Schlüsselbrett",
+      "article": "das",
+      "plural": "-er",
+      "pos": "noun",
+      "ru": "доска для ключей (ключница)",
+      "section": "s4",
+      "root": "buero",
+      "example": "Bitte hängen Sie den Schlüssel immer an das Schlüsselbrett.",
+      "exampleRu": "Пожалуйста, всегда вешайте ключ на доску для ключей.",
+      "starter": false
+    },
+    {
+      "id": "regal",
+      "lemma": "Regal",
+      "article": "das",
+      "plural": "-e",
+      "pos": "noun",
+      "ru": "полка, стеллаж",
+      "section": "s4",
+      "root": "buero",
+      "example": "Die Arbeitshemden liegen hier im Regal.",
+      "exampleRu": "Рабочие рубашки лежат здесь на полке.",
+      "starter": false
+    },
+    {
+      "id": "wasserflasche",
+      "lemma": "Wasserflasche",
+      "article": "die",
+      "plural": "-n",
+      "pos": "noun",
+      "ru": "бутылка воды",
+      "section": "s4",
+      "root": "kueche",
+      "example": "Wo ist die Wasserflasche? Sie steht auf dem Tisch.",
+      "exampleRu": "Где бутылка воды? Она стоит на столе.",
+      "starter": false
+    },
+    {
+      "id": "laptop",
+      "lemma": "Laptop",
+      "article": "der",
+      "plural": "-s",
+      "pos": "noun",
+      "ru": "ноутбук",
+      "section": "s4",
+      "root": "technik",
+      "example": "Der Stift liegt neben dem Laptop auf dem Schreibtisch.",
+      "exampleRu": "Ручка лежит рядом с ноутбуком на письменном столе.",
+      "starter": false
+    },
+    {
+      "id": "wlan",
+      "lemma": "WLAN",
+      "article": "das",
+      "plural": "-s",
+      "pos": "noun",
+      "ru": "Wi-Fi, беспроводная сеть",
+      "section": "s4",
+      "root": "technik",
+      "example": "Gibt es hier WLAN? Ja, das Passwort steht in der Mappe.",
+      "exampleRu": "Здесь есть Wi-Fi? Да, пароль указан в папке.",
+      "starter": false
+    },
+    {
+      "id": "passwort",
+      "lemma": "Passwort",
+      "article": "das",
+      "plural": "-wörter",
+      "pos": "noun",
+      "ru": "пароль",
+      "section": "s4",
+      "root": "technik",
+      "example": "Das Passwort für das WLAN lautet „Supermarkt“.",
+      "exampleRu": "Пароль от Wi-Fi — «Supermarkt».",
+      "starter": false
+    },
+    {
+      "id": "krankenversicherung",
+      "lemma": "Krankenversicherung",
+      "article": "die",
+      "plural": "-en",
+      "pos": "noun",
+      "ru": "медицинская страховка",
+      "section": "s5",
+      "root": "krank",
+      "example": "Im dritten Teil des Personalbogens steht Ihre Krankenversicherung.",
+      "exampleRu": "В третьем разделе анкеты указывается ваша медстраховка.",
+      "starter": false
+    },
+    {
+      "id": "bankverbindung",
+      "lemma": "Bankverbindung",
+      "article": "die",
+      "plural": "-en",
+      "pos": "noun",
+      "ru": "банковские реквизиты",
+      "section": "s5",
+      "root": "bank",
+      "example": "Für die Gehaltszahlung brauchen wir Ihre Bankverbindung.",
+      "exampleRu": "Для выплаты зарплаты нам нужны ваши банковские реквизиты.",
+      "starter": false
+    },
+    {
+      "id": "persoenliche_angaben",
+      "lemma": "persönlichen Angaben",
+      "article": "Pl.",
+      "plural": "(Pl.)",
+      "pos": "noun",
+      "ru": "личные сведения / анкетные данные",
+      "section": "s5",
+      "root": "person",
+      "example": "Bitte tragen Sie zuerst Ihre persönlichen Angaben ein.",
+      "exampleRu": "Сначала внесите, пожалуйста, ваши личные сведения.",
+      "starter": false
+    },
+    {
+      "id": "personalnummer",
+      "lemma": "Personalnummer",
+      "article": "die",
+      "plural": "-n",
+      "pos": "noun",
+      "ru": "табельный номер сотрудника",
+      "section": "s5",
+      "root": "nummer",
+      "example": "Auf dem Bogen steht oben die Personalnummer 4720003001.",
+      "exampleRu": "Вверху анкеты указан табельный номер 4720003001.",
+      "starter": false
+    },
+    {
+      "id": "hausnummer",
+      "lemma": "Hausnummer",
+      "article": "die",
+      "plural": "-n",
+      "pos": "noun",
+      "ru": "номер дома",
+      "section": "s5",
+      "root": "nummer",
+      "example": "Tragen Sie hier bitte Straße und Hausnummer ein.",
+      "exampleRu": "Впишите здесь, пожалуйста, улицу и номер дома.",
+      "starter": false
+    },
+    {
+      "id": "plz",
+      "lemma": "PLZ",
+      "article": "die",
+      "plural": "–",
+      "pos": "noun",
+      "ru": "почтовый индекс",
+      "section": "s5",
+      "root": "adresse",
+      "example": "Es gibt einen Fehler bei der PLZ: Richtig ist 50678 Köln.",
+      "exampleRu": "В почтовом индексе ошибка: правильно 50678 Кёльн.",
+      "starter": false
+    },
+    {
+      "id": "geburtsdatum",
+      "lemma": "Geburtsdatum",
+      "article": "das",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "дата рождения",
+      "section": "s5",
+      "root": "datum",
+      "example": "Wann sind Sie geboren? Schreiben Sie Ihr Geburtsdatum hierhin.",
+      "exampleRu": "Когда вы родились? Запишите здесь дату рождения.",
+      "starter": false
+    },
+    {
+      "id": "geschlecht",
+      "lemma": "Geschlecht",
+      "article": "das",
+      "plural": "-er",
+      "pos": "noun",
+      "ru": "пол (мужской / женский / иной)",
+      "section": "s5",
+      "root": "person",
+      "example": "Beim Geschlecht gibt es drei Optionen: männlich, weiblich, divers.",
+      "exampleRu": "В графе «пол» три варианта: мужской, женский, иной.",
+      "starter": false
+    },
+    {
+      "id": "divers",
+      "lemma": "divers",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "иной, небинарный (в анкетах)",
+      "section": "s5",
+      "root": "person",
+      "example": "Im Personalbogen wählt man männlich, weiblich oder divers.",
+      "exampleRu": "В анкете сотрудника выбирают: мужской, женский или иной.",
+      "starter": false
+    },
+    {
+      "id": "staatsangehoerigkeit",
+      "lemma": "Staatsangehörigkeit",
+      "article": "die",
+      "plural": "-en",
+      "pos": "noun",
+      "ru": "гражданство",
+      "section": "s5",
+      "root": "person",
+      "example": "Aus welchem Land kommen Sie? Das ist Ihre Staatsangehörigkeit.",
+      "exampleRu": "Из какой вы страны? Это ваше гражданство.",
+      "starter": false
+    },
+    {
+      "id": "kontonummer",
+      "lemma": "Kontonummer",
+      "article": "die",
+      "plural": "-n",
+      "pos": "noun",
+      "ru": "номер счёта",
+      "section": "s5",
+      "root": "bank",
+      "example": "Unter Bankverbindung tragen Sie Kontonummer und IBAN ein.",
+      "exampleRu": "В графе реквизитов указывают номер счёта и IBAN.",
+      "starter": false
+    },
+    {
+      "id": "iban",
+      "lemma": "IBAN",
+      "article": "die",
+      "plural": "-s",
+      "pos": "noun",
+      "ru": "международный номер банковского счёта",
+      "section": "s5",
+      "root": "bank",
+      "example": "Ihre IBAN beginnt in Deutschland mit DE und hat 22 Zeichen.",
+      "exampleRu": "В Германии ваш IBAN начинается с DE и содержит 22 символа.",
+      "starter": false
+    },
+    {
+      "id": "krankenkasse",
+      "lemma": "Krankenkasse",
+      "article": "die",
+      "plural": "-n",
+      "pos": "noun",
+      "ru": "больничная касса (мед. страховая)",
+      "section": "s5",
+      "root": "krank",
+      "example": "Bei welcher Krankenkasse sind Sie versichert?",
+      "exampleRu": "В какой больничной кассе вы застрахованы?",
+      "starter": false
+    },
+    {
+      "id": "versichertennummer",
+      "lemma": "Versichertennummer",
+      "article": "die",
+      "plural": "-n",
+      "pos": "noun",
+      "ru": "номер застрахованного",
+      "section": "s5",
+      "root": "krank",
+      "example": "Meine Versichertennummer steht auf meiner Krankenkassenkarte.",
+      "exampleRu": "Мой номер застрахованного указан на карте медстраховки.",
+      "starter": false
+    },
+    {
+      "id": "arbeitgeber",
+      "lemma": "Arbeitgeber",
+      "article": "der",
+      "plural": "–",
+      "pos": "noun",
+      "ru": "работодатель",
+      "section": "s5",
+      "root": "arbeit",
+      "example": "Dieser untere Teil ist vom Arbeitgeber auszufüllen.",
+      "exampleRu": "Эту нижнюю часть должен заполнить работодатель.",
+      "starter": false
+    },
+    {
+      "id": "eintrittsdatum",
+      "lemma": "Eintrittsdatum",
+      "article": "das",
+      "plural": "(Sg.)",
+      "pos": "noun",
+      "ru": "дата начала работы / приёма",
+      "section": "s5",
+      "root": "datum",
+      "example": "Ihr Eintrittsdatum bei uns ist der 1. Juni.",
+      "exampleRu": "Ваша дата выхода на работу к нам — 1 июня.",
+      "starter": false
+    },
+    {
+      "id": "betriebsstaette",
+      "lemma": "Betriebsstätte",
+      "article": "die",
+      "plural": "-n",
+      "pos": "noun",
+      "ru": "филиал, производственная площадка",
+      "section": "s5",
+      "root": "arbeit",
+      "example": "Die Betriebsstätte ist die Filiale in der Aachener Straße.",
+      "exampleRu": "Рабочая площадка — филиал на Aachener Straße.",
+      "starter": false
+    },
+    {
+      "id": "taetigkeit",
+      "lemma": "Tätigkeit",
+      "article": "die",
+      "plural": "-en",
+      "pos": "noun",
+      "ru": "род деятельности, трудовые функции",
+      "section": "s5",
+      "root": "tun",
+      "example": "Ausgeübte Tätigkeit: Verkäufer im Supermarkt.",
+      "exampleRu": "Выполняемая работа: продавец в супермаркете.",
+      "starter": false
+    },
+    {
+      "id": "ausueben",
+      "lemma": "ausüben",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "выполнять, осуществлять (деятельность)",
+      "section": "s5",
+      "root": "tun",
+      "example": "Welche Tätigkeit üben Sie in der Firma aus?",
+      "exampleRu": "Какую деятельность вы выполняете в компании?",
+      "starter": false
+    },
+    {
+      "id": "woechentlich",
+      "lemma": "wöchentlich",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "еженедельный, в неделю",
+      "section": "s5",
+      "root": "zeit",
+      "example": "Wie hoch ist Ihre wöchentliche Arbeitszeit?",
+      "exampleRu": "Сколько часов составляет ваша еженедельная норма?",
+      "starter": false
+    },
+    {
+      "id": "verteilung",
+      "lemma": "Verteilung",
+      "article": "die",
+      "plural": "–",
+      "pos": "noun",
+      "ru": "распределение",
+      "section": "s5",
+      "root": "zeit",
+      "example": "Die Verteilung der Arbeitszeit gilt von Montag bis Samstag.",
+      "exampleRu": "Распределение рабочего времени действует с понедельника по субботу.",
+      "starter": false
+    },
+    {
+      "id": "krankenkassenkarte",
+      "lemma": "Krankenkassenkarte",
+      "article": "die",
+      "plural": "-n",
+      "pos": "noun",
+      "ru": "карточка медстрахования",
+      "section": "s5",
+      "root": "krank",
+      "example": "Haben Sie Ihre Krankenkassenkarte dabei?",
+      "exampleRu": "У вас с собой карточка медстрахования?",
+      "starter": false
+    },
+    {
+      "id": "werbung",
+      "lemma": "Werbung",
+      "article": "die",
+      "plural": "–",
+      "pos": "noun",
+      "ru": "реклама",
+      "section": "s6",
+      "root": "handel",
+      "example": "Der Supermarkt macht keine Werbung, er begrüßt neue Mitarbeitende.",
+      "exampleRu": "Супермаркет не даёт рекламу — он приветствует новых сотрудников.",
+      "starter": false
+    },
+    {
+      "id": "preiswert",
+      "lemma": "preiswert",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "недорогой, выгодный по цене",
+      "section": "s6",
+      "root": "handel",
+      "example": "SPARPUNKTE bietet seit 40 Jahren preiswerte Lebensmittel an.",
+      "exampleRu": "SPARPUNKTE уже 40 лет предлагает недорогие продукты питания.",
+      "starter": false
+    },
+    {
+      "id": "backware",
+      "lemma": "Backware",
+      "article": "die",
+      "plural": "-n",
+      "pos": "noun",
+      "ru": "выпечка, хлебобулочные изделия",
+      "section": "s6",
+      "root": "handel",
+      "example": "Wir verkaufen täglich frische Backwaren wie Brot und Brötchen.",
+      "exampleRu": "Мы ежедневно продаём свежую выпечку: хлеб и булочки.",
+      "starter": false
+    },
+    {
+      "id": "taeglich",
+      "lemma": "täglich",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "ежедневный, ежедневно",
+      "section": "s6",
+      "root": "zeit",
+      "example": "Die Bäckerei liefert täglich frisches Brot.",
+      "exampleRu": "Пекарня ежедневно доставляет свежий хлеб.",
+      "starter": false
+    },
+    {
+      "id": "bio",
+      "lemma": "bio",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "органический, био-",
+      "section": "s6",
+      "root": "handel",
+      "example": "Wir bieten frisches Obst und Gemüse, auch bio.",
+      "exampleRu": "Мы предлагаем свежие овощи и фрукты, в том числе био.",
+      "starter": false
+    },
+    {
+      "id": "region",
+      "lemma": "Region",
+      "article": "die",
+      "plural": "-en",
+      "pos": "noun",
+      "ru": "регион, окрестности",
+      "section": "s6",
+      "root": "ort",
+      "example": "Fleisch und Wurst kommen direkt aus der Region.",
+      "exampleRu": "Мясо и колбаса поставляются прямо из нашего региона.",
+      "starter": false
+    },
+    {
+      "id": "nuetzlich",
+      "lemma": "nützlich",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "ru": "полезный",
+      "section": "s6",
+      "root": "willkommen",
+      "example": "In der Mappe finden Sie viele nützliche Informationen.",
+      "exampleRu": "В папке вы найдёте много полезной информации.",
+      "starter": false
+    },
+    {
+      "id": "erstellen",
+      "lemma": "erstellen",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "ru": "создавать, составлять (документ)",
+      "section": "s6",
+      "root": "stellen",
+      "example": "Dafür haben wir diese Willkommensmappe erstellt.",
+      "exampleRu": "Для этого мы создали эту приветственную папку.",
+      "starter": false
+    },
+    {
+      "id": "zuschuss",
+      "lemma": "Zuschuss",
+      "article": "der",
+      "plural": "¨e",
+      "pos": "noun",
+      "ru": "доплата, субсидия",
+      "section": "s6",
+      "root": "bank",
+      "example": "Bekomme ich einen Zuschuss für meine Monatskarte?",
+      "exampleRu": "Получу ли я доплату на месячный проездной?",
+      "starter": false
+    },
+    {
+      "id": "persoenliche_daten",
+      "lemma": "persönlichen Daten",
+      "article": "Pl.",
+      "plural": "(Pl.)",
+      "pos": "noun",
+      "ru": "персональные данные",
+      "section": "s6",
+      "root": "person",
+      "example": "Was mache ich, wenn sich meine persönlichen Daten ändern?",
+      "exampleRu": "Что делать, если изменятся мои персональные данные?",
+      "starter": false
+    },
+    {
+      "id": "konflikt",
+      "lemma": "Konflikt",
+      "article": "der",
+      "plural": "-e",
+      "pos": "noun",
+      "ru": "конфликт",
+      "section": "s6",
+      "root": "kontakt",
+      "example": "Wo bekomme ich Hilfe bei einem Konflikt am Arbeitsplatz?",
+      "exampleRu": "Где получить помощь при конфликте на рабочем месте?",
+      "starter": false
+    },
+    {
+      "id": "weiterbildung",
+      "lemma": "Weiterbildung",
+      "article": "die",
+      "plural": "-en",
+      "pos": "noun",
+      "ru": "повышение квалификации",
+      "section": "s6",
+      "root": "arbeit",
+      "example": "Ich möchte eine Weiterbildung machen. Wen kann ich fragen?",
+      "exampleRu": "Я хочу пройти повышение квалификации. Кого можно спросить?",
+      "starter": false
+    },
+    {
+      "id": "kontaktperson",
+      "lemma": "Kontaktperson",
+      "article": "die",
+      "plural": "-en",
+      "pos": "noun",
+      "ru": "контактное лицо",
+      "section": "s6",
+      "root": "kontakt",
+      "example": "Hier finden Sie alle Kontaktpersonen mit Telefonnummer.",
+      "exampleRu": "Здесь вы найдёте всех контактных лиц с номерами телефонов.",
+      "starter": false
+    },
+    {
+      "id": "telefonnummer",
+      "lemma": "Telefonnummer",
+      "article": "die",
+      "plural": "-n",
+      "pos": "noun",
+      "ru": "номер телефона",
+      "section": "s6",
+      "root": "nummer",
+      "example": "Notieren Sie bitte die Telefonnummer der Personalabteilung.",
+      "exampleRu": "Запишите, пожалуйста, номер телефона отдела кадров.",
+      "starter": false
+    },
+    {
+      "id": "oeffnungszeiten",
+      "lemma": "Öffnungszeiten",
+      "article": "Pl.",
+      "plural": "(Pl.)",
+      "pos": "noun",
+      "ru": "часы работы (заведения)",
+      "section": "s6",
+      "root": "zeit",
+      "example": "Wie sind die Öffnungszeiten der Cafeteria?",
+      "exampleRu": "Какие часы работы у кафетерия?",
+      "starter": false
+    },
+    {
+      "id": "cafeteria",
+      "lemma": "Cafeteria",
+      "article": "die",
+      "plural": "-s",
+      "pos": "noun",
+      "ru": "кафетерий, буфет",
+      "section": "s6",
+      "root": "pause",
+      "example": "Die Cafeteria hat von 8 bis 15 Uhr geöffnet.",
+      "exampleRu": "Кафетерий открыт с 8 до 15 часов.",
+      "starter": false
+    },
+    {
+      "id": "kursort",
+      "lemma": "Kursort",
+      "article": "der",
+      "plural": "-e",
+      "pos": "noun",
+      "ru": "место проведения курса",
+      "section": "s6",
+      "root": "ort",
+      "example": "In der Infomappe stehen wichtige Details zum Kursort.",
+      "exampleRu": "В инфопапке указаны важные детали о месте проведения курса.",
+      "starter": false
+    }
+  ],
+  "edges": [
+    {
+      "source": "arbeitstag",
+      "target": "arbeitszeit",
+      "type": "root",
+      "label": "корень Arbeit-"
+    },
+    {
+      "source": "arbeitstag",
+      "target": "einstellungsgespraech",
+      "type": "scene",
+      "label": "первый день"
+    },
+    {
+      "source": "arbeitstag",
+      "target": "dienstplan",
+      "type": "scene",
+      "label": "график дня"
+    },
+    {
+      "source": "arbeitstag",
+      "target": "mittagessen",
+      "type": "scene",
+      "label": "перерыв дня"
+    },
+    {
+      "source": "arbeitstag",
+      "target": "anziehen",
+      "type": "scene",
+      "label": "утром на смену"
+    },
+    {
+      "source": "arbeitstag",
+      "target": "personalbogen",
+      "type": "scene",
+      "label": "оформление"
+    },
+    {
+      "source": "arbeitstag",
+      "target": "arbeitssuche",
+      "type": "root",
+      "label": "корень Arbeit-"
+    },
+    {
+      "source": "stift",
+      "target": "personalbogen",
+      "type": "collocation",
+      "label": "заполнять ручкой"
+    },
+    {
+      "source": "stift",
+      "target": "laptop",
+      "type": "scene",
+      "label": "рабочий стол"
+    },
+    {
+      "source": "mittagessen",
+      "target": "pausenraum",
+      "type": "scene",
+      "label": "обед в паузу"
+    },
+    {
+      "source": "mittagessen",
+      "target": "kaffeepause",
+      "type": "root",
+      "label": "перерывы"
+    },
+    {
+      "source": "anziehen",
+      "target": "arbeitskleidung",
+      "type": "collocation",
+      "label": "anziehen + Kleidung"
+    },
+    {
+      "source": "einstellungsgespraech",
+      "target": "willkommensmappe",
+      "type": "scene",
+      "label": "вручают на встрече"
+    },
+    {
+      "source": "einstellungsgespraech",
+      "target": "personalausweis",
+      "type": "scene",
+      "label": "документ с собой"
+    },
+    {
+      "source": "dienstplan",
+      "target": "arbeitszeit",
+      "type": "collocation",
+      "label": "часы в графике"
+    },
+    {
+      "source": "dienstplan",
+      "target": "verteilung",
+      "type": "scene",
+      "label": "распределение смен"
+    },
+    {
+      "source": "arbeitszeit",
+      "target": "woechentlich",
+      "type": "collocation",
+      "label": "wöchentliche Arbeitszeit"
+    },
+    {
+      "source": "arbeitszeit",
+      "target": "oeffnungszeiten",
+      "type": "confusable",
+      "label": "работа vs часы работы"
+    },
+    {
+      "source": "personalbogen",
+      "target": "personalausweis",
+      "type": "root",
+      "label": "корень Personal-"
+    },
+    {
+      "source": "personalbogen",
+      "target": "personalnummer",
+      "type": "root",
+      "label": "корень Personal-"
+    },
+    {
+      "source": "personalbogen",
+      "target": "persoenliche_angaben",
+      "type": "root",
+      "label": "корень Person-"
+    },
+    {
+      "source": "personalbogen",
+      "target": "krankenversicherung",
+      "type": "scene",
+      "label": "раздел анкеты"
+    },
+    {
+      "source": "personalbogen",
+      "target": "bankverbindung",
+      "type": "scene",
+      "label": "раздел анкеты"
+    },
+    {
+      "source": "personalausweis",
+      "target": "staatsangehoerigkeit",
+      "type": "scene",
+      "label": "данные из ID"
+    },
+    {
+      "source": "personalausweis",
+      "target": "geburtsdatum",
+      "type": "scene",
+      "label": "данные из ID"
+    },
+    {
+      "source": "sich_vorstellen",
+      "target": "vorstellen_akk",
+      "type": "root",
+      "label": "корень stellen"
+    },
+    {
+      "source": "sich_vorstellen",
+      "target": "team",
+      "type": "scene",
+      "label": "знакомство в команде"
+    },
+    {
+      "source": "sich_vorstellen",
+      "target": "arbeitstag",
+      "type": "scene",
+      "label": "приветствие"
+    },
+    {
+      "source": "sich_vorstellen",
+      "target": "anbieten",
+      "type": "scene",
+      "label": "этикет знакомства"
+    },
+    {
+      "source": "vorstellen_akk",
+      "target": "erstellen",
+      "type": "root",
+      "label": "корень stellen"
+    },
+    {
+      "source": "vorstellen_akk",
+      "target": "stelle",
+      "type": "root",
+      "label": "корень stellen"
+    },
+    {
+      "source": "vorstellen_akk",
+      "target": "buchhalter",
+      "type": "scene",
+      "label": "представить коллегу"
+    },
+    {
+      "source": "buchhalter",
+      "target": "marktleiter",
+      "type": "scene",
+      "label": "руководство и офис"
+    },
+    {
+      "source": "buchhalter",
+      "target": "dienstplan",
+      "type": "scene",
+      "label": "оформляет документы"
+    },
+    {
+      "source": "marktleiter",
+      "target": "einstellungsgespraech",
+      "type": "scene",
+      "label": "проводит интервью"
+    },
+    {
+      "source": "marktleiter",
+      "target": "team",
+      "type": "scene",
+      "label": "управляет командой"
+    },
+    {
+      "source": "anbieten",
+      "target": "duzen",
+      "type": "collocation",
+      "label": "das Du anbieten"
+    },
+    {
+      "source": "duzen",
+      "target": "team",
+      "type": "collocation",
+      "label": "duzen im Team"
+    },
+    {
+      "source": "duzen",
+      "target": "kaffeepause",
+      "type": "scene",
+      "label": "разговор на «ты»"
+    },
+    {
+      "source": "pausenraum",
+      "target": "kaffeepause",
+      "type": "root",
+      "label": "корень Pause-"
+    },
+    {
+      "source": "pausenraum",
+      "target": "spuelmaschine",
+      "type": "scene",
+      "label": "кухня в комнате отдыха"
+    },
+    {
+      "source": "pausenraum",
+      "target": "cafeteria",
+      "type": "scene",
+      "label": "места для паузы"
+    },
+    {
+      "source": "pausenraum",
+      "target": "herkunft",
+      "type": "scene",
+      "label": "small talk в паузе"
+    },
+    {
+      "source": "kaffeepause",
+      "target": "wasserflasche",
+      "type": "scene",
+      "label": "напитки в паузу"
+    },
+    {
+      "source": "herkunft",
+      "target": "staatsangehoerigkeit",
+      "type": "confusable",
+      "label": "откуда vs паспорт"
+    },
+    {
+      "source": "arbeitssuche",
+      "target": "stelle",
+      "type": "collocation",
+      "label": "nach Stellen suchen"
+    },
+    {
+      "source": "arbeitssuche",
+      "target": "arbeitgeber",
+      "type": "root",
+      "label": "корень Arbeit-"
+    },
+    {
+      "source": "feinkost",
+      "target": "feinkostgeschaeft",
+      "type": "root",
+      "label": "корень Feinkost-"
+    },
+    {
+      "source": "feinkost",
+      "target": "backware",
+      "type": "scene",
+      "label": "ассортимент"
+    },
+    {
+      "source": "feinkostgeschaeft",
+      "target": "betriebsstaette",
+      "type": "scene",
+      "label": "торговая точка"
+    },
+    {
+      "source": "feinkostgeschaeft",
+      "target": "stelle",
+      "type": "scene",
+      "label": "прошлый опыт"
+    },
+    {
+      "source": "stelle",
+      "target": "taetigkeit",
+      "type": "confusable",
+      "label": "позиция vs функции"
+    },
+    {
+      "source": "arbeitskleidung",
+      "target": "regal",
+      "type": "scene",
+      "label": "рубашки на полке"
+    },
+    {
+      "source": "arbeitskleidung",
+      "target": "arbeitstag",
+      "type": "root",
+      "label": "корень Arbeit-"
+    },
+    {
+      "source": "willkommensmappe",
+      "target": "nuetzlich",
+      "type": "collocation",
+      "label": "nützliche Infos"
+    },
+    {
+      "source": "willkommensmappe",
+      "target": "erstellen",
+      "type": "collocation",
+      "label": "Mappe erstellen"
+    },
+    {
+      "source": "willkommensmappe",
+      "target": "passwort",
+      "type": "scene",
+      "label": "пароль внутри папки"
+    },
+    {
+      "source": "willkommensmappe",
+      "target": "kontaktperson",
+      "type": "scene",
+      "label": "контакты в папке"
+    },
+    {
+      "source": "willkommensmappe",
+      "target": "weiterbildung",
+      "type": "scene",
+      "label": "раздел про обучение"
+    },
+    {
+      "source": "spuelmaschine",
+      "target": "wasserflasche",
+      "type": "scene",
+      "label": "посуда на кухне"
+    },
+    {
+      "source": "buerotuer",
+      "target": "schluesselbrett",
+      "type": "collocation",
+      "label": "an das Schlüsselbrett (рядом с дверью)"
+    },
+    {
+      "source": "buerotuer",
+      "target": "regal",
+      "type": "scene",
+      "label": "ориентиры в офисе"
+    },
+    {
+      "source": "schluesselbrett",
+      "target": "laptop",
+      "type": "scene",
+      "label": "инвентарь офиса"
+    },
+    {
+      "source": "regal",
+      "target": "schluesselbrett",
+      "type": "scene",
+      "label": "Wo? Dat vs Wohin? Akk"
+    },
+    {
+      "source": "wasserflasche",
+      "target": "mittagessen",
+      "type": "scene",
+      "label": "еда и напитки"
+    },
+    {
+      "source": "laptop",
+      "target": "wlan",
+      "type": "scene",
+      "label": "подключение к сети"
+    },
+    {
+      "source": "wlan",
+      "target": "passwort",
+      "type": "collocation",
+      "label": "Passwort für WLAN"
+    },
+    {
+      "source": "passwort",
+      "target": "laptop",
+      "type": "scene",
+      "label": "вход в систему"
+    },
+    {
+      "source": "krankenversicherung",
+      "target": "krankenkasse",
+      "type": "root",
+      "label": "корень Krank-"
+    },
+    {
+      "source": "krankenversicherung",
+      "target": "versichertennummer",
+      "type": "collocation",
+      "label": "страховка и номер"
+    },
+    {
+      "source": "krankenkasse",
+      "target": "krankenkassenkarte",
+      "type": "root",
+      "label": "корень Krankenkasse-"
+    },
+    {
+      "source": "krankenkasse",
+      "target": "versichertennummer",
+      "type": "scene",
+      "label": "данные на карте"
+    },
+    {
+      "source": "krankenkassenkarte",
+      "target": "versichertennummer",
+      "type": "collocation",
+      "label": "номер на карточке"
+    },
+    {
+      "source": "bankverbindung",
+      "target": "kontonummer",
+      "type": "scene",
+      "label": "часть реквизитов"
+    },
+    {
+      "source": "bankverbindung",
+      "target": "iban",
+      "type": "scene",
+      "label": "часть реквизитов"
+    },
+    {
+      "source": "kontonummer",
+      "target": "iban",
+      "type": "collocation",
+      "label": "Kontonummer (IBAN)"
+    },
+    {
+      "source": "kontonummer",
+      "target": "personalnummer",
+      "type": "root",
+      "label": "-nummer"
+    },
+    {
+      "source": "persoenliche_angaben",
+      "target": "persoenliche_daten",
+      "type": "confusable",
+      "label": "Angaben vs Daten"
+    },
+    {
+      "source": "persoenliche_angaben",
+      "target": "hausnummer",
+      "type": "scene",
+      "label": "адрес в анкете"
+    },
+    {
+      "source": "persoenliche_angaben",
+      "target": "plz",
+      "type": "scene",
+      "label": "индекс в анкете"
+    },
+    {
+      "source": "persoenliche_angaben",
+      "target": "geburtsdatum",
+      "type": "scene",
+      "label": "дата рождения"
+    },
+    {
+      "source": "persoenliche_angaben",
+      "target": "geschlecht",
+      "type": "scene",
+      "label": "графа «пол»"
+    },
+    {
+      "source": "personalnummer",
+      "target": "hausnummer",
+      "type": "root",
+      "label": "-nummer"
+    },
+    {
+      "source": "hausnummer",
+      "target": "plz",
+      "type": "collocation",
+      "label": "улица, дом, индекс"
+    },
+    {
+      "source": "hausnummer",
+      "target": "telefonnummer",
+      "type": "root",
+      "label": "-nummer"
+    },
+    {
+      "source": "plz",
+      "target": "region",
+      "type": "scene",
+      "label": "география адреса"
+    },
+    {
+      "source": "geburtsdatum",
+      "target": "eintrittsdatum",
+      "type": "root",
+      "label": "-datum"
+    },
+    {
+      "source": "geschlecht",
+      "target": "divers",
+      "type": "collocation",
+      "label": "m / w / divers"
+    },
+    {
+      "source": "divers",
+      "target": "staatsangehoerigkeit",
+      "type": "scene",
+      "label": "личные поля анкеты"
+    },
+    {
+      "source": "arbeitgeber",
+      "target": "eintrittsdatum",
+      "type": "scene",
+      "label": "заполняет фирма"
+    },
+    {
+      "source": "arbeitgeber",
+      "target": "betriebsstaette",
+      "type": "root",
+      "label": "блок работодателя"
+    },
+    {
+      "source": "arbeitgeber",
+      "target": "zuschuss",
+      "type": "scene",
+      "label": "доплата от фирмы"
+    },
+    {
+      "source": "eintrittsdatum",
+      "target": "taetigkeit",
+      "type": "scene",
+      "label": "блок работодателя"
+    },
+    {
+      "source": "betriebsstaette",
+      "target": "taetigkeit",
+      "type": "scene",
+      "label": "место и должность"
+    },
+    {
+      "source": "taetigkeit",
+      "target": "ausueben",
+      "type": "collocation",
+      "label": "Tätigkeit ausüben"
+    },
+    {
+      "source": "ausueben",
+      "target": "arbeitgeber",
+      "type": "scene",
+      "label": "работа у работодателя"
+    },
+    {
+      "source": "woechentlich",
+      "target": "taeglich",
+      "type": "confusable",
+      "label": "в неделю vs каждый день"
+    },
+    {
+      "source": "woechentlich",
+      "target": "verteilung",
+      "type": "collocation",
+      "label": "часы по дням недели"
+    },
+    {
+      "source": "verteilung",
+      "target": "arbeitszeit",
+      "type": "collocation",
+      "label": "Verteilung der Arbeitszeit"
+    },
+    {
+      "source": "werbung",
+      "target": "preiswert",
+      "type": "scene",
+      "label": "маркетинг и цены"
+    },
+    {
+      "source": "werbung",
+      "target": "willkommensmappe",
+      "type": "confusable",
+      "label": "приветствие, не реклама"
+    },
+    {
+      "source": "preiswert",
+      "target": "backware",
+      "type": "scene",
+      "label": "ассортимент магазина"
+    },
+    {
+      "source": "preiswert",
+      "target": "zuschuss",
+      "type": "scene",
+      "label": "экономия"
+    },
+    {
+      "source": "backware",
+      "target": "taeglich",
+      "type": "collocation",
+      "label": "täglich frische Backwaren"
+    },
+    {
+      "source": "backware",
+      "target": "bio",
+      "type": "scene",
+      "label": "свежие эко-продукты"
+    },
+    {
+      "source": "bio",
+      "target": "region",
+      "type": "collocation",
+      "label": "bio & aus der Region"
+    },
+    {
+      "source": "bio",
+      "target": "feinkost",
+      "type": "scene",
+      "label": "качество продуктов"
+    },
+    {
+      "source": "region",
+      "target": "kursort",
+      "type": "scene",
+      "label": "локация"
+    },
+    {
+      "source": "nuetzlich",
+      "target": "erstellen",
+      "type": "scene",
+      "label": "полезные материалы"
+    },
+    {
+      "source": "zuschuss",
+      "target": "iban",
+      "type": "scene",
+      "label": "перевод на счёт"
+    },
+    {
+      "source": "persoenliche_daten",
+      "target": "telefonnummer",
+      "type": "scene",
+      "label": "контактные данные"
+    },
+    {
+      "source": "persoenliche_daten",
+      "target": "konflikt",
+      "type": "scene",
+      "label": "вопросы из папки"
+    },
+    {
+      "source": "konflikt",
+      "target": "kontaktperson",
+      "type": "scene",
+      "label": "к кому идти при ссоре"
+    },
+    {
+      "source": "konflikt",
+      "target": "team",
+      "type": "scene",
+      "label": "отношения в команде"
+    },
+    {
+      "source": "weiterbildung",
+      "target": "kursort",
+      "type": "scene",
+      "label": "где проходит курс"
+    },
+    {
+      "source": "weiterbildung",
+      "target": "kontaktperson",
+      "type": "scene",
+      "label": "вопрос куратору"
+    },
+    {
+      "source": "kontaktperson",
+      "target": "telefonnummer",
+      "type": "collocation",
+      "label": "контакт + телефон"
+    },
+    {
+      "source": "telefonnummer",
+      "target": "oeffnungszeiten",
+      "type": "scene",
+      "label": "звонить в часы работы"
+    },
+    {
+      "source": "oeffnungszeiten",
+      "target": "cafeteria",
+      "type": "collocation",
+      "label": "часы работы буфета"
+    },
+    {
+      "source": "cafeteria",
+      "target": "kursort",
+      "type": "scene",
+      "label": "инфо о месте курса"
+    }
+  ],
+  "challenges": [
+    {
+      "id": "b01",
+      "mode": "builder",
+      "nodeIds": [
+        "arbeitstag"
+      ],
+      "contextTag": "Словообразование · Arbeit-",
+      "prompt": "«Первый рабочий день» — соберите сложное слово:",
+      "before": "der ",
+      "after": "stag",
+      "options": [
+        "Arbeit",
+        "Dienst",
+        "Kurs",
+        "Pausen"
+      ],
+      "answerIndex": 0,
+      "hint": "Arbeit + s + Tag → der Arbeitstag (соединительная -s-)."
+    },
+    {
+      "id": "b02",
+      "mode": "builder",
+      "nodeIds": [
+        "arbeitszeit"
+      ],
+      "contextTag": "Словообразование · Arbeit-",
+      "prompt": "«Рабочее время» — выберите основу:",
+      "before": "die ",
+      "after": "szeit",
+      "options": [
+        "Pause",
+        "Arbeit",
+        "Öffnung",
+        "Geburt"
+      ],
+      "answerIndex": 1,
+      "hint": "die Arbeitszeit (Sg.) — время вашей смены (в отличие от Öffnungszeiten)."
+    },
+    {
+      "id": "b03",
+      "mode": "builder",
+      "nodeIds": [
+        "arbeitskleidung"
+      ],
+      "contextTag": "Словообразование · Arbeit-",
+      "prompt": "«Спецодежда» — какой корень подходит?",
+      "before": "die ",
+      "after": "skleidung",
+      "options": [
+        "Arbeit",
+        "Personal",
+        "Betrieb",
+        "Markt"
+      ],
+      "answerIndex": 0,
+      "hint": "die Arbeitskleidung — рубашка/форма от работодателя."
+    },
+    {
+      "id": "b04",
+      "mode": "builder",
+      "nodeIds": [
+        "arbeitssuche"
+      ],
+      "contextTag": "Словообразование · Arbeit-",
+      "prompt": "«Поиск работы» — подставьте первую часть:",
+      "before": "die ",
+      "after": "ssuche",
+      "options": [
+        "Stelle",
+        "Team",
+        "Arbeit",
+        "Region"
+      ],
+      "answerIndex": 2,
+      "hint": "die Arbeitssuche — двойная s (Arbeit-s-suche)."
+    },
+    {
+      "id": "b05",
+      "mode": "builder",
+      "nodeIds": [
+        "arbeitgeber"
+      ],
+      "contextTag": "Словообразование · Arbeit-",
+      "prompt": "«Работодатель» — это тот, кто ДАЁТ работу:",
+      "before": "der Arbeit",
+      "after": "",
+      "options": [
+        "geber",
+        "nehmer",
+        "leiter",
+        "halter"
+      ],
+      "answerIndex": 0,
+      "hint": "der Arbeitgeber (без -s-!) — фирма; Arbeitnehmer — сотрудник."
+    },
+    {
+      "id": "b06",
+      "mode": "builder",
+      "nodeIds": [
+        "anziehen"
+      ],
+      "contextTag": "Приставка глагола",
+      "prompt": "«Was soll ich morgen ___?» — надеть одежду:",
+      "before": "",
+      "after": "ziehen",
+      "options": [
+        "an",
+        "aus",
+        "vor",
+        "er"
+      ],
+      "answerIndex": 0,
+      "hint": "anziehen = надеть, ausziehen = снять."
+    },
+    {
+      "id": "b07",
+      "mode": "builder",
+      "nodeIds": [
+        "sich_vorstellen"
+      ],
+      "contextTag": "Приставка глагола",
+      "prompt": "«Ich möchte mich kurz ___» — представиться:",
+      "before": "",
+      "after": "stellen",
+      "options": [
+        "er",
+        "vor",
+        "an",
+        "um"
+      ],
+      "answerIndex": 1,
+      "hint": "sich vorstellen = представиться (отделяемая приставка: ich stelle mich vor)."
+    },
+    {
+      "id": "b08",
+      "mode": "builder",
+      "nodeIds": [
+        "vorstellen_akk"
+      ],
+      "contextTag": "Приставка глагола",
+      "prompt": "«Ich ___ dir meinen Kollegen ___» — представить кого-то:",
+      "before": "ich stelle dir Nazar ",
+      "after": "",
+      "options": [
+        "an",
+        "aus",
+        "vor",
+        "auf"
+      ],
+      "answerIndex": 2,
+      "hint": "jemandem (Dat) jemanden (Akk) vorstellen — приставка уходит в конец."
+    },
+    {
+      "id": "b09",
+      "mode": "builder",
+      "nodeIds": [
+        "anbieten"
+      ],
+      "contextTag": "Приставка глагола",
+      "prompt": "«Das Du ___» — предложить перейти на «ты»:",
+      "before": "",
+      "after": "bieten",
+      "options": [
+        "an",
+        "er",
+        "aus",
+        "vor"
+      ],
+      "answerIndex": 0,
+      "hint": "anbieten (er bietet an / hat angeboten) — предлагать."
+    },
+    {
+      "id": "b10",
+      "mode": "builder",
+      "nodeIds": [
+        "ausueben"
+      ],
+      "contextTag": "Приставка глагола",
+      "prompt": "«Eine Tätigkeit ___» — выполнять работу:",
+      "before": "",
+      "after": "üben",
+      "options": [
+        "an",
+        "vor",
+        "aus",
+        "er"
+      ],
+      "answerIndex": 2,
+      "hint": "ausüben — устойчиво с Tätigkeit (ausgeübte Tätigkeit в анкете)."
+    },
+    {
+      "id": "b11",
+      "mode": "builder",
+      "nodeIds": [
+        "erstellen"
+      ],
+      "contextTag": "Приставка глагола",
+      "prompt": "«Eine Willkommensmappe ___» — составить/создать папку:",
+      "before": "",
+      "after": "stellen",
+      "options": [
+        "er",
+        "vor",
+        "an",
+        "aus"
+      ],
+      "answerIndex": 0,
+      "hint": "erstellen — неотделяемая приставка (wir haben die Mappe erstellt)."
+    },
+    {
+      "id": "b12",
+      "mode": "builder",
+      "nodeIds": [
+        "personalbogen"
+      ],
+      "contextTag": "Кластер Personal-",
+      "prompt": "«Анкета сотрудника» — вторая часть слова:",
+      "before": "der Personal",
+      "after": "",
+      "options": [
+        "bogen",
+        "ausweis",
+        "nummer",
+        "plan"
+      ],
+      "answerIndex": 0,
+      "hint": "der Personalbogen (м.р.!) — бумажная анкета с личными данными."
+    },
+    {
+      "id": "b13",
+      "mode": "builder",
+      "nodeIds": [
+        "personalausweis"
+      ],
+      "contextTag": "Кластер Personal-",
+      "prompt": "«Удостоверение личности» — дополните:",
+      "before": "der Personal",
+      "after": "",
+      "options": [
+        "schein",
+        "ausweis",
+        "bogen",
+        "plan"
+      ],
+      "answerIndex": 1,
+      "hint": "der Personalausweis — пластиковая ID-карта гражданина/резидента."
+    },
+    {
+      "id": "b14",
+      "mode": "builder",
+      "nodeIds": [
+        "personalnummer"
+      ],
+      "contextTag": "Кластер Personal-",
+      "prompt": "«Табельный номер сотрудника»:",
+      "before": "die Personal",
+      "after": "",
+      "options": [
+        "karte",
+        "nummer",
+        "daten",
+        "adresse"
+      ],
+      "answerIndex": 1,
+      "hint": "Все слова на -nummer имеют женский род (die)."
+    },
+    {
+      "id": "b15",
+      "mode": "builder",
+      "nodeIds": [
+        "hausnummer"
+      ],
+      "contextTag": "Кластер -nummer",
+      "prompt": "«Straße und ___» — номер дома:",
+      "before": "die ",
+      "after": "nummer",
+      "options": [
+        "Konto",
+        "Haus",
+        "Telefon",
+        "Personal"
+      ],
+      "answerIndex": 1,
+      "hint": "die Hausnummer — записывается сразу после улицы."
+    },
+    {
+      "id": "b16",
+      "mode": "builder",
+      "nodeIds": [
+        "kontonummer"
+      ],
+      "contextTag": "Кластер -nummer",
+      "prompt": "«Номер банковского счёта»:",
+      "before": "die ",
+      "after": "nummer",
+      "options": [
+        "Bank",
+        "Versicherten",
+        "Konto",
+        "Haus"
+      ],
+      "answerIndex": 2,
+      "hint": "die Kontonummer — в Германии сегодня заменяется IBAN."
+    },
+    {
+      "id": "b17",
+      "mode": "builder",
+      "nodeIds": [
+        "versichertennummer"
+      ],
+      "contextTag": "Кластер -nummer",
+      "prompt": "«Номер застрахованного на карте»:",
+      "before": "die ",
+      "after": "nummer",
+      "options": [
+        "Kranken",
+        "Versicherten",
+        "Telefon",
+        "Personal"
+      ],
+      "answerIndex": 1,
+      "hint": "die Versichertennummer — указана на Krankenkassenkarte."
+    },
+    {
+      "id": "b18",
+      "mode": "builder",
+      "nodeIds": [
+        "telefonnummer"
+      ],
+      "contextTag": "Кластер -nummer",
+      "prompt": "«Контактный номер телефона»:",
+      "before": "die ",
+      "after": "nummer",
+      "options": [
+        "Telefon",
+        "Konto",
+        "Haus",
+        "Kurs"
+      ],
+      "answerIndex": 0,
+      "hint": "die Telefonnummer — есть в Willkommensmappe у каждой контактной персоны."
+    },
+    {
+      "id": "b19",
+      "mode": "builder",
+      "nodeIds": [
+        "einstellungsgespraech"
+      ],
+      "contextTag": "Словообразование",
+      "prompt": "«Собеседование при приёме»:",
+      "before": "das ",
+      "after": "sgespräch",
+      "options": [
+        "Einstellung",
+        "Willkommen",
+        "Pause",
+        "Weiterbildung"
+      ],
+      "answerIndex": 0,
+      "hint": "das Einstellungsgespräch — от einstellen (принимать на работу)."
+    },
+    {
+      "id": "b20",
+      "mode": "builder",
+      "nodeIds": [
+        "dienstplan"
+      ],
+      "contextTag": "Словообразование",
+      "prompt": "«График смен»:",
+      "before": "der ",
+      "after": "plan",
+      "options": [
+        "Dienst",
+        "Kurs",
+        "Team",
+        "Markt"
+      ],
+      "answerIndex": 0,
+      "hint": "der Dienstplan, ¨e — составляет фрау Габлер."
+    },
+    {
+      "id": "b21",
+      "mode": "builder",
+      "nodeIds": [
+        "mittagessen"
+      ],
+      "contextTag": "Словообразование",
+      "prompt": "«Обед»:",
+      "before": "das ",
+      "after": "essen",
+      "options": [
+        "Pause",
+        "Mittag",
+        "Morgen",
+        "Dienst"
+      ],
+      "answerIndex": 1,
+      "hint": "das Mittagessen — средний род (от das Essen)."
+    },
+    {
+      "id": "b22",
+      "mode": "builder",
+      "nodeIds": [
+        "pausenraum"
+      ],
+      "contextTag": "Кластер Pause-",
+      "prompt": "«Комната отдыха»:",
+      "before": "der ",
+      "after": "raum",
+      "options": [
+        "Büro",
+        "Pause",
+        "Kurs",
+        "Pausen"
+      ],
+      "answerIndex": 3,
+      "hint": "Нужна соединительная -n-: der Pausenraum (мн.ч. die Pausenräume)."
+    },
+    {
+      "id": "b23",
+      "mode": "builder",
+      "nodeIds": [
+        "kaffeepause"
+      ],
+      "contextTag": "Кластер Pause-",
+      "prompt": "«Кофе-пауза»:",
+      "before": "die ",
+      "after": "pause",
+      "options": [
+        "Kaffee",
+        "Tee",
+        "Wasser",
+        "Büro"
+      ],
+      "answerIndex": 0,
+      "hint": "die Kaffeepause, -n — короткий перерыв на кофе с коллегами."
+    },
+    {
+      "id": "b24",
+      "mode": "builder",
+      "nodeIds": [
+        "feinkostgeschaeft"
+      ],
+      "contextTag": "Кластер Feinkost",
+      "prompt": "«Магазин деликатесов»:",
+      "before": "das Feinkost",
+      "after": "",
+      "options": [
+        "geschäft",
+        "plan",
+        "raum",
+        "brett"
+      ],
+      "answerIndex": 0,
+      "hint": "das Feinkostgeschäft (das Geschäft задаёт средний род)."
+    },
+    {
+      "id": "b25",
+      "mode": "builder",
+      "nodeIds": [
+        "willkommensmappe"
+      ],
+      "contextTag": "Словообразование",
+      "prompt": "«Папка новичка»:",
+      "before": "die ",
+      "after": "smappe",
+      "options": [
+        "Willkommen",
+        "Personal",
+        "Arbeit",
+        "Kontakt"
+      ],
+      "answerIndex": 0,
+      "hint": "die Willkommensmappe — с соединительной -s-."
+    },
+    {
+      "id": "b26",
+      "mode": "builder",
+      "nodeIds": [
+        "spuelmaschine"
+      ],
+      "contextTag": "Словообразование",
+      "prompt": "«Посудомоечная машина»:",
+      "before": "die ",
+      "after": "maschine",
+      "options": [
+        "Wasch",
+        "Spül",
+        "Kaffee",
+        "Back"
+      ],
+      "answerIndex": 1,
+      "hint": "spülen = полоскать/мыть посуду → die Spülmaschine."
+    },
+    {
+      "id": "b27",
+      "mode": "builder",
+      "nodeIds": [
+        "buerotuer"
+      ],
+      "contextTag": "Словообразование",
+      "prompt": "«Дверь офиса»:",
+      "before": "die ",
+      "after": "tür",
+      "options": [
+        "Markt",
+        "Büro",
+        "Kurs",
+        "Pause"
+      ],
+      "answerIndex": 1,
+      "hint": "die Bürotür — рядом с ней висят ключи."
+    },
+    {
+      "id": "b28",
+      "mode": "builder",
+      "nodeIds": [
+        "schluesselbrett"
+      ],
+      "contextTag": "Словообразование",
+      "prompt": "«Доска для ключей»:",
+      "before": "das ",
+      "after": "brett",
+      "options": [
+        "Dienst",
+        "Schlüssel",
+        "Büro",
+        "Regal"
+      ],
+      "answerIndex": 1,
+      "hint": "das Schlüsselbrett (das Brett — доска → средний род)."
+    },
+    {
+      "id": "b29",
+      "mode": "builder",
+      "nodeIds": [
+        "wasserflasche"
+      ],
+      "contextTag": "Словообразование",
+      "prompt": "«Бутылка воды»:",
+      "before": "die ",
+      "after": "flasche",
+      "options": [
+        "Kaffee",
+        "Wasser",
+        "Tee",
+        "Milch"
+      ],
+      "answerIndex": 1,
+      "hint": "die Wasserflasche, -n — стоит на столе (auf dem Tisch)."
+    },
+    {
+      "id": "b30",
+      "mode": "builder",
+      "nodeIds": [
+        "passwort"
+      ],
+      "contextTag": "Словообразование",
+      "prompt": "«Пароль»:",
+      "before": "das ",
+      "after": "wort",
+      "options": [
+        "Team",
+        "Pass",
+        "Kurs",
+        "WLAN"
+      ],
+      "answerIndex": 1,
+      "hint": "das Passwort (мн.ч. die Passwörter)."
+    },
+    {
+      "id": "b31",
+      "mode": "builder",
+      "nodeIds": [
+        "krankenversicherung"
+      ],
+      "contextTag": "Кластер Krank-",
+      "prompt": "«Медицинская страховка»:",
+      "before": "die ",
+      "after": "versicherung",
+      "options": [
+        "Kranken",
+        "Arbeits",
+        "Bank",
+        "Personal"
+      ],
+      "answerIndex": 0,
+      "hint": "die Krankenversicherung — обязательная страховка в Германии."
+    },
+    {
+      "id": "b32",
+      "mode": "builder",
+      "nodeIds": [
+        "krankenkasse",
+        "krankenkassenkarte"
+      ],
+      "contextTag": "Кластер Krank-",
+      "prompt": "«Карточка больничной кассы»:",
+      "before": "die Krankenkassen",
+      "after": "",
+      "options": [
+        "mappe",
+        "karte",
+        "nummer",
+        "bogen"
+      ],
+      "answerIndex": 1,
+      "hint": "die Krankenkassenkarte — на ней указана Versichertennummer."
+    },
+    {
+      "id": "b33",
+      "mode": "builder",
+      "nodeIds": [
+        "bankverbindung"
+      ],
+      "contextTag": "Словообразование",
+      "prompt": "«Банковские реквизиты»:",
+      "before": "die Bank",
+      "after": "",
+      "options": [
+        "verbindung",
+        "nummer",
+        "karte",
+        "daten"
+      ],
+      "answerIndex": 0,
+      "hint": "die Bankverbindung — объединяет IBAN и название банка."
+    },
+    {
+      "id": "b34",
+      "mode": "builder",
+      "nodeIds": [
+        "geburtsdatum"
+      ],
+      "contextTag": "Кластер -datum",
+      "prompt": "«Дата рождения»:",
+      "before": "das ",
+      "after": "sdatum",
+      "options": [
+        "Eintritt",
+        "Geburt",
+        "Arbeit",
+        "Kurs"
+      ],
+      "answerIndex": 1,
+      "hint": "das Geburtsdatum — ответ на вопрос «Wann sind Sie geboren?»."
+    },
+    {
+      "id": "b35",
+      "mode": "builder",
+      "nodeIds": [
+        "eintrittsdatum"
+      ],
+      "contextTag": "Кластер -datum",
+      "prompt": "«Дата выхода на работу»:",
+      "before": "das ",
+      "after": "sdatum",
+      "options": [
+        "Geburt",
+        "Eintritt",
+        "Dienst",
+        "Start"
+      ],
+      "answerIndex": 1,
+      "hint": "eintreten (вступать) → das Eintrittsdatum."
+    },
+    {
+      "id": "b36",
+      "mode": "builder",
+      "nodeIds": [
+        "staatsangehoerigkeit"
+      ],
+      "contextTag": "Словообразование",
+      "prompt": "«Гражданство»:",
+      "before": "die ",
+      "after": "sangehörigkeit",
+      "options": [
+        "Staat",
+        "Land",
+        "Region",
+        "Ort"
+      ],
+      "answerIndex": 0,
+      "hint": "der Staat + s + Angehörigkeit → die Staatsangehörigkeit."
+    },
+    {
+      "id": "b37",
+      "mode": "builder",
+      "nodeIds": [
+        "betriebsstaette"
+      ],
+      "contextTag": "Словообразование",
+      "prompt": "«Производственная площадка / филиал»:",
+      "before": "die ",
+      "after": "sstätte",
+      "options": [
+        "Markt",
+        "Betrieb",
+        "Kurs",
+        "Büro"
+      ],
+      "answerIndex": 1,
+      "hint": "der Betrieb (предприятие) → die Betriebsstätte."
+    },
+    {
+      "id": "b38",
+      "mode": "builder",
+      "nodeIds": [
+        "backware"
+      ],
+      "contextTag": "Словообразование",
+      "prompt": "«Хлебобулочные изделия (выпечка)»:",
+      "before": "die ",
+      "after": "ware",
+      "options": [
+        "Fein",
+        "Back",
+        "Frisch",
+        "Bio"
+      ],
+      "answerIndex": 1,
+      "hint": "backen (печь) → die Backware, чаще во мн.ч. Backwaren."
+    },
+    {
+      "id": "b39",
+      "mode": "builder",
+      "nodeIds": [
+        "weiterbildung"
+      ],
+      "contextTag": "Словообразование",
+      "prompt": "«Повышение квалификации»:",
+      "before": "die ",
+      "after": "bildung",
+      "options": [
+        "Weiter",
+        "Aus",
+        "Arbeits",
+        "Neu"
+      ],
+      "answerIndex": 0,
+      "hint": "Ausbildung = профобразование, Weiterbildung = повышение квалификации."
+    },
+    {
+      "id": "b40",
+      "mode": "builder",
+      "nodeIds": [
+        "kontaktperson"
+      ],
+      "contextTag": "Словообразование",
+      "prompt": "«Контактное лицо»:",
+      "before": "die ",
+      "after": "person",
+      "options": [
+        "Team",
+        "Kontakt",
+        "Kurs",
+        "Markt"
+      ],
+      "answerIndex": 1,
+      "hint": "die Kontaktperson — к ней обращаются по важным вопросам из папки."
+    },
+    {
+      "id": "b41",
+      "mode": "builder",
+      "nodeIds": [
+        "oeffnungszeiten"
+      ],
+      "contextTag": "Словообразование",
+      "prompt": "«Часы работы кафетерия»:",
+      "before": "die ",
+      "after": "szeiten",
+      "options": [
+        "Arbeit",
+        "Öffnung",
+        "Pause",
+        "Dienst"
+      ],
+      "answerIndex": 1,
+      "hint": "die Öffnungszeiten (Pl.) — когда открыто место/заведение."
+    },
+    {
+      "id": "b42",
+      "mode": "builder",
+      "nodeIds": [
+        "kursort"
+      ],
+      "contextTag": "Словообразование",
+      "prompt": "«Место проведения курса»:",
+      "before": "der ",
+      "after": "ort",
+      "options": [
+        "Wohn",
+        "Geburts",
+        "Kurs",
+        "Markt"
+      ],
+      "answerIndex": 2,
+      "hint": "Wohnort — город проживания, Geburtsort — место рождения, Kursort — место курса."
+    },
+    {
+      "id": "s01",
+      "mode": "sniper",
+      "nodeIds": [
+        "stift"
+      ],
+      "contextTag": "Контекст · S. 22",
+      "prompt": "Haben Sie einen ___ dabei? Ich muss noch den Namen notieren.",
+      "options": [
+        "Stift",
+        "Dienstplan",
+        "Kursort",
+        "Zuschuss"
+      ],
+      "answerIndex": 0,
+      "hint": "der Stift (-e) = ручка или карандаш."
+    },
+    {
+      "id": "s02",
+      "mode": "sniper",
+      "nodeIds": [
+        "personalbogen"
+      ],
+      "contextTag": "Коллокация · S. 16",
+      "prompt": "Ich muss heute noch den Personalbogen ___.",
+      "options": [
+        "ausfüllen",
+        "anziehen",
+        "duzen",
+        "machen"
+      ],
+      "answerIndex": 0,
+      "hint": "Устойчивая пара: ein Formular / den Personalbogen ausfüllen (не machen!)."
+    },
+    {
+      "id": "s03",
+      "mode": "sniper",
+      "nodeIds": [
+        "mittagessen"
+      ],
+      "contextTag": "Контекст · S. 16",
+      "prompt": "Muss man das ___ mitnehmen oder gibt es eine Cafeteria?",
+      "options": [
+        "Mittagessen",
+        "Passwort",
+        "Geschlecht",
+        "Regal"
+      ],
+      "answerIndex": 0,
+      "hint": "das Mittagessen = обед, который берут с собой или греют в микроволновке."
+    },
+    {
+      "id": "s04",
+      "mode": "sniper",
+      "nodeIds": [
+        "buchhalter"
+      ],
+      "contextTag": "Профессии · S. 16",
+      "prompt": "Frau Gabler macht die Buchhaltung. Sie ist die ___.",
+      "options": [
+        "Buchhalterin",
+        "Marktleiterin",
+        "Kontaktperson",
+        "Verkäuferin"
+      ],
+      "answerIndex": 0,
+      "hint": "Buchhaltung → die Buchhalterin / der Buchhalter."
+    },
+    {
+      "id": "s05",
+      "mode": "sniper",
+      "nodeIds": [
+        "marktleiter"
+      ],
+      "contextTag": "Профессии · S. 16",
+      "prompt": "Frau Bauer leitet den Supermarkt. Sie ist die ___.",
+      "options": [
+        "Marktleiterin",
+        "Buchhalterin",
+        "Cafeteria",
+        "Betriebsstätte"
+      ],
+      "answerIndex": 0,
+      "hint": "den Markt leiten → die Marktleiterin / der Marktleiter."
+    },
+    {
+      "id": "s06",
+      "mode": "sniper",
+      "nodeIds": [
+        "anbieten",
+        "duzen"
+      ],
+      "contextTag": "Этикет · S. 10",
+      "prompt": "„Wir ___ uns alle im Team. Wollen wir Du sagen?“",
+      "options": [
+        "duzen",
+        "erstellen",
+        "ausüben",
+        "anziehen"
+      ],
+      "answerIndex": 0,
+      "hint": "duzen = обращаться на «ты» (антоним: siezen — на «вы»)."
+    },
+    {
+      "id": "s07",
+      "mode": "sniper",
+      "nodeIds": [
+        "team"
+      ],
+      "contextTag": "Контекст · S. 17",
+      "prompt": "„Wir stellen uns heute im ___ vor.“",
+      "options": [
+        "Team",
+        "Regal",
+        "Laptop",
+        "Konflikt"
+      ],
+      "answerIndex": 0,
+      "hint": "das Team (-s) — команда, коллектив (im Team = в команде)."
+    },
+    {
+      "id": "s08",
+      "mode": "sniper",
+      "nodeIds": [
+        "herkunft"
+      ],
+      "contextTag": "Диалог · S. 11",
+      "prompt": "In der Kaffeepause fragen die Kollegen nach seiner ___ (woher er kommt).",
+      "options": [
+        "Herkunft",
+        "Werbung",
+        "Verteilung",
+        "Region"
+      ],
+      "answerIndex": 0,
+      "hint": "die Herkunft — происхождение; в анкете пишут Staatsangehörigkeit."
+    },
+    {
+      "id": "s09",
+      "mode": "sniper",
+      "nodeIds": [
+        "feinkost"
+      ],
+      "contextTag": "Диалог · S. 11",
+      "prompt": "Er hat drei Jahre bei Maxi-___ (edle Lebensmittel) gearbeitet.",
+      "options": [
+        "Feinkost",
+        "Cafeteria",
+        "Werbung",
+        "Tätigkeit"
+      ],
+      "answerIndex": 0,
+      "hint": "die Feinkost (Sg.) = деликатесы, гастрономический отдел."
+    },
+    {
+      "id": "s10",
+      "mode": "sniper",
+      "nodeIds": [
+        "stelle",
+        "arbeitssuche"
+      ],
+      "contextTag": "Коллокация · S. 11",
+      "prompt": "„Ich habe im Internet nach einer ___ gesucht.“",
+      "options": [
+        "Stelle",
+        "IBAN",
+        "Backware",
+        "Kaffeepause"
+      ],
+      "answerIndex": 0,
+      "hint": "nach einer Stelle suchen = искать вакансию/работу."
+    },
+    {
+      "id": "s11",
+      "mode": "sniper",
+      "nodeIds": [
+        "spuelmaschine"
+      ],
+      "contextTag": "Диалог · S. 12",
+      "prompt": "Die schmutzigen Tassen stehen AUF der ___, nicht darin!",
+      "options": [
+        "Spülmaschine",
+        "Wasserflasche",
+        "Willkommensmappe",
+        "Bürotür"
+      ],
+      "answerIndex": 0,
+      "hint": "Фрау Керн просит ставить грязную посуду IN die Spülmaschine."
+    },
+    {
+      "id": "s12",
+      "mode": "sniper",
+      "nodeIds": [
+        "regal"
+      ],
+      "contextTag": "Диалог · S. 12",
+      "prompt": "„Schauen Sie, die Hemden liegen hier im ___.“",
+      "options": [
+        "Regal",
+        "Laptop",
+        "Schlüsselbrett",
+        "Team"
+      ],
+      "answerIndex": 0,
+      "hint": "im Regal = на полке/стеллаже (Wo? → Dativ: in dem = im)."
+    },
+    {
+      "id": "s13",
+      "mode": "sniper",
+      "nodeIds": [
+        "laptop"
+      ],
+      "contextTag": "Контекст · S. 13",
+      "prompt": "Mein Stift liegt direkt neben dem ___ auf dem Tisch.",
+      "options": [
+        "Laptop",
+        "WLAN",
+        "Passwort",
+        "Zuschuss"
+      ],
+      "answerIndex": 0,
+      "hint": "der Laptop (-s) — в дательном падеже: neben dem Laptop."
+    },
+    {
+      "id": "s14",
+      "mode": "sniper",
+      "nodeIds": [
+        "wlan",
+        "passwort"
+      ],
+      "contextTag": "Контекст · S. 13",
+      "prompt": "„Haben Sie hier ___?“ — „Ja, das Passwort ist Supermarkt.“",
+      "options": [
+        "WLAN",
+        "Feinkost",
+        "Werbung",
+        "Herkunft"
+      ],
+      "answerIndex": 0,
+      "hint": "das WLAN — беспроводная сеть (в русском: Wi-Fi)."
+    },
+    {
+      "id": "s15",
+      "mode": "sniper",
+      "nodeIds": [
+        "persoenliche_angaben"
+      ],
+      "contextTag": "Анкета · S. 14",
+      "prompt": "Name, Adresse und Geburtsdatum stehen unter „___“.",
+      "options": [
+        "Persönliche Angaben",
+        "Bankverbindung",
+        "Krankenversicherung",
+        "Öffnungszeiten"
+      ],
+      "answerIndex": 0,
+      "hint": "Первый блок Personalbogen: persönliche Angaben (личные сведения)."
+    },
+    {
+      "id": "s16",
+      "mode": "sniper",
+      "nodeIds": [
+        "plz"
+      ],
+      "contextTag": "Аудио · 1.16",
+      "prompt": "„Da ist ein Fehler bei der ___. Richtig ist 50678 Köln.“",
+      "options": [
+        "PLZ",
+        "IBAN",
+        "Region",
+        "E-Mail"
+      ],
+      "answerIndex": 0,
+      "hint": "die PLZ = Postleitzahl (почтовый индекс)."
+    },
+    {
+      "id": "s17",
+      "mode": "sniper",
+      "nodeIds": [
+        "geschlecht",
+        "divers"
+      ],
+      "contextTag": "Анкета · S. 14",
+      "prompt": "Beim Feld ___ kreuzt man männlich, weiblich oder divers an.",
+      "options": [
+        "Geschlecht",
+        "Familienstand",
+        "Kursort",
+        "Arbeitgeber"
+      ],
+      "answerIndex": 0,
+      "hint": "das Geschlecht (-er) = пол; divers = иной."
+    },
+    {
+      "id": "s18",
+      "mode": "sniper",
+      "nodeIds": [
+        "divers"
+      ],
+      "contextTag": "Анкета · S. 14",
+      "prompt": "Im Personalbogen bedeutet „___“ weder männlich noch weiblich.",
+      "options": [
+        "divers",
+        "wöchentlich",
+        "täglich",
+        "preiswert"
+      ],
+      "answerIndex": 0,
+      "hint": "В немецких анкетах с 2018 года есть третий вариант: divers."
+    },
+    {
+      "id": "s19",
+      "mode": "sniper",
+      "nodeIds": [
+        "iban",
+        "kontonummer"
+      ],
+      "contextTag": "Анкета · S. 14",
+      "prompt": "Für die Überweisung Ihres Gehalts brauchen wir die ___.",
+      "options": [
+        "IBAN",
+        "PLZ",
+        "Tätigkeit",
+        "Werbung"
+      ],
+      "answerIndex": 0,
+      "hint": "die IBAN — международный номер банковского счёта (начинается с DE)."
+    },
+    {
+      "id": "s20",
+      "mode": "sniper",
+      "nodeIds": [
+        "krankenkasse"
+      ],
+      "contextTag": "Анкета · S. 14",
+      "prompt": "„Bei welcher ___ sind Sie versichert?“ (z. B. AOK oder TK)",
+      "options": [
+        "Krankenkasse",
+        "Betriebsstätte",
+        "Cafeteria",
+        "Region"
+      ],
+      "answerIndex": 0,
+      "hint": "die Krankenkasse — страховая компания (AOK, TK, Barmer и др.)."
+    },
+    {
+      "id": "s21",
+      "mode": "sniper",
+      "nodeIds": [
+        "taetigkeit",
+        "ausueben"
+      ],
+      "contextTag": "Коллокация · S. 14",
+      "prompt": "Welche Tätigkeit ___ Sie bei SPARPUNKTE aus?",
+      "options": [
+        "üben",
+        "machen",
+        "legen",
+        "stellen"
+      ],
+      "answerIndex": 0,
+      "hint": "Устойчивый глагол: eine Tätigkeit ausüben."
+    },
+    {
+      "id": "s22",
+      "mode": "sniper",
+      "nodeIds": [
+        "woechentlich"
+      ],
+      "contextTag": "Анкета · S. 14",
+      "prompt": "Meine ___ Arbeitszeit beträgt 38 Stunden (Montag bis Samstag).",
+      "options": [
+        "wöchentliche",
+        "tägliche",
+        "nützliche",
+        "preiswerte"
+      ],
+      "answerIndex": 0,
+      "hint": "38 часов — это в неделю: die wöchentliche Arbeitszeit."
+    },
+    {
+      "id": "s23",
+      "mode": "sniper",
+      "nodeIds": [
+        "verteilung"
+      ],
+      "contextTag": "Анкета · S. 14",
+      "prompt": "Die ___ der wöchentlichen Arbeitszeit zeigt die Stunden pro Tag.",
+      "options": [
+        "Verteilung",
+        "Werbung",
+        "Herkunft",
+        "Weiterbildung"
+      ],
+      "answerIndex": 0,
+      "hint": "die Verteilung — распределение часов по дням (Mo–Sa)."
+    },
+    {
+      "id": "s24",
+      "mode": "sniper",
+      "nodeIds": [
+        "werbung"
+      ],
+      "contextTag": "Чтение · S. 15",
+      "prompt": "Die Willkommensmappe ist keine ___, sie begrüßt neue Mitarbeitende.",
+      "options": [
+        "Werbung",
+        "Stelle",
+        "Ausbildung",
+        "Pause"
+      ],
+      "answerIndex": 0,
+      "hint": "die Werbung = реклама (вопрос из упражнения 6a на стр. 15)."
+    },
+    {
+      "id": "s25",
+      "mode": "sniper",
+      "nodeIds": [
+        "preiswert"
+      ],
+      "contextTag": "Чтение · S. 15",
+      "prompt": "SPARPUNKTE bietet ___ und gesunde Lebensmittel an.",
+      "options": [
+        "preiswerte",
+        "schmutzige",
+        "diverse",
+        "wöchentliche"
+      ],
+      "answerIndex": 0,
+      "hint": "preiswert = недорогой, с хорошим соотношением цены и качества."
+    },
+    {
+      "id": "s26",
+      "mode": "sniper",
+      "nodeIds": [
+        "taeglich"
+      ],
+      "contextTag": "Чтение · S. 15",
+      "prompt": "Bei uns bekommen Kunden ___ (jeden Tag) frisches Brot.",
+      "options": [
+        "täglich",
+        "wöchentlich",
+        "nützlich",
+        "divers"
+      ],
+      "answerIndex": 0,
+      "hint": "täglich = каждый день; wöchentlich = раз в неделю / еженедельно."
+    },
+    {
+      "id": "s27",
+      "mode": "sniper",
+      "nodeIds": [
+        "bio"
+      ],
+      "contextTag": "Чтение · S. 15",
+      "prompt": "Frisches Obst und Gemüse, auch ___, ohne chemische Pestizide.",
+      "options": [
+        "bio",
+        "preiswert",
+        "nützlich",
+        "divers"
+      ],
+      "answerIndex": 0,
+      "hint": "bio (неизменяемое!) — экологически чистый продукт."
+    },
+    {
+      "id": "s28",
+      "mode": "sniper",
+      "nodeIds": [
+        "region"
+      ],
+      "contextTag": "Чтение · S. 15",
+      "prompt": "Fleisch und Wurst kommen direkt aus der ___ (Umgebung).",
+      "options": [
+        "Region",
+        "Cafeteria",
+        "Bankverbindung",
+        "Bürotür"
+      ],
+      "answerIndex": 0,
+      "hint": "aus der Region = местные продукты из окрестностей."
+    },
+    {
+      "id": "s29",
+      "mode": "sniper",
+      "nodeIds": [
+        "nuetzlich"
+      ],
+      "contextTag": "Чтение · S. 15",
+      "prompt": "Die Mappe enthält viele ___ Informationen für den Start.",
+      "options": [
+        "nützliche",
+        "schmutzige",
+        "diverse",
+        "tägliche"
+      ],
+      "answerIndex": 0,
+      "hint": "nützlich = полезный (от der Nutzen — польза)."
+    },
+    {
+      "id": "s30",
+      "mode": "sniper",
+      "nodeIds": [
+        "zuschuss"
+      ],
+      "contextTag": "Коллокация · S. 21",
+      "prompt": "Bekomme ich einen ___ für meine Monatskarte für Bus und Bahn?",
+      "options": [
+        "Zuschuss",
+        "Konflikt",
+        "Stift",
+        "Ausweis"
+      ],
+      "answerIndex": 0,
+      "hint": "einen Zuschuss bekommen = получать доплату/субсидию."
+    },
+    {
+      "id": "s31",
+      "mode": "sniper",
+      "nodeIds": [
+        "persoenliche_daten"
+      ],
+      "contextTag": "Коллокация · S. 21",
+      "prompt": "Was mache ich, wenn sich meine persönlichen ___ ändern?",
+      "options": [
+        "Daten",
+        "Backwaren",
+        "Schlüssel",
+        "Pausen"
+      ],
+      "answerIndex": 0,
+      "hint": "Устойчивая фраза: persönliche Daten ändern (обновить данные при переезде)."
+    },
+    {
+      "id": "s32",
+      "mode": "sniper",
+      "nodeIds": [
+        "konflikt"
+      ],
+      "contextTag": "Чтение · S. 15",
+      "prompt": "Wo bekomme ich Hilfe bei einem ___ mit einem Kollegen?",
+      "options": [
+        "Konflikt",
+        "Mittagessen",
+        "Dienstplan",
+        "Kursort"
+      ],
+      "answerIndex": 0,
+      "hint": "der Konflikt (-e), bei einem Konflikt = при конфликте (Dat)."
+    },
+    {
+      "id": "s33",
+      "mode": "sniper",
+      "nodeIds": [
+        "cafeteria"
+      ],
+      "contextTag": "Контекст · S. 15",
+      "prompt": "In der Pause gehen viele Kursteilnehmer in die ___.",
+      "options": [
+        "Cafeteria",
+        "Spülmaschine",
+        "Krankenkasse",
+        "Betriebsstätte"
+      ],
+      "answerIndex": 0,
+      "hint": "die Cafeteria (-s) — буфет, кафетерий при учебном центре."
+    },
+    {
+      "id": "s34",
+      "mode": "sniper",
+      "nodeIds": [
+        "erstellen"
+      ],
+      "contextTag": "Коллокация · S. 15",
+      "prompt": "Dafür haben wir diese Willkommensmappe ___.",
+      "options": [
+        "erstellt",
+        "geduzt",
+        "angezogen",
+        "geändert"
+      ],
+      "answerIndex": 0,
+      "hint": "eine Mappe / ein Dokument erstellen = составить/создать."
+    },
+    {
+      "id": "s35",
+      "mode": "sniper",
+      "nodeIds": [
+        "dienstplan"
+      ],
+      "contextTag": "Диалог · 1.08",
+      "prompt": "Wenn Sie eine Schicht tauschen, schauen Sie zuerst in den ___.",
+      "options": [
+        "Dienstplan",
+        "Personalausweis",
+        "Kursort",
+        "Laptop"
+      ],
+      "answerIndex": 0,
+      "hint": "den Dienstplan tauschen/besprechen — график смен."
+    },
+    {
+      "id": "s36",
+      "mode": "sniper",
+      "nodeIds": [
+        "schluesselbrett"
+      ],
+      "contextTag": "Wechselpräposition · S. 12",
+      "prompt": "Wohin? Hängen Sie den Schlüssel immer an das ___.",
+      "options": [
+        "Schlüsselbrett",
+        "Regal",
+        "Bürotür",
+        "Pausenraum"
+      ],
+      "answerIndex": 0,
+      "hint": "hängen + an das Schlüsselbrett (Wohin? → Akkusativ)."
+    },
+    {
+      "id": "s37",
+      "mode": "sniper",
+      "nodeIds": [
+        "arbeitgeber"
+      ],
+      "contextTag": "Анкета · S. 14",
+      "prompt": "Den unteren Teil des Personalbogens füllt der ___ aus.",
+      "options": [
+        "Arbeitgeber",
+        "Konflikt",
+        "Stift",
+        "Laptop"
+      ],
+      "answerIndex": 0,
+      "hint": "der Arbeitgeber (–) = работодатель (подписывает график и старт работы)."
+    },
+    {
+      "id": "s38",
+      "mode": "sniper",
+      "nodeIds": [
+        "oeffnungszeiten"
+      ],
+      "contextTag": "Контекст · S. 15",
+      "prompt": "In der Infomappe stehen die ___ der Cafeteria (8–15 Uhr).",
+      "options": [
+        "Öffnungszeiten",
+        "Arbeitszeiten",
+        "Personalnummern",
+        "Backwaren"
+      ],
+      "answerIndex": 0,
+      "hint": "die Öffnungszeiten (Pl.) — часы работы заведения."
+    },
+    {
+      "id": "s39",
+      "mode": "sniper",
+      "nodeIds": [
+        "wasserflasche"
+      ],
+      "contextTag": "Wechselpräposition · S. 13",
+      "prompt": "Wohin stellst du die ___? — Unter den Tisch.",
+      "options": [
+        "Wasserflasche",
+        "Kaffeepause",
+        "Herkunft",
+        "Werbung"
+      ],
+      "answerIndex": 0,
+      "hint": "Die Wasserflasche steht (Wo?) oder man stellt sie (Wohin?)."
+    },
+    {
+      "id": "s40",
+      "mode": "sniper",
+      "nodeIds": [
+        "weiterbildung"
+      ],
+      "contextTag": "Коллокация · S. 21",
+      "prompt": "Ich möchte eine ___ machen und später Filialleiter werden.",
+      "options": [
+        "Weiterbildung",
+        "Hausnummer",
+        "Spülmaschine",
+        "Krankenkasse"
+      ],
+      "answerIndex": 0,
+      "hint": "eine Weiterbildung machen = пройти курс повышения квалификации."
+    },
+    {
+      "id": "s41",
+      "mode": "sniper",
+      "nodeIds": [
+        "kontaktperson"
+      ],
+      "contextTag": "Чтение · S. 15",
+      "prompt": "Bei Fragen hilft Ihnen die ___ aus der Willkommensmappe.",
+      "options": [
+        "Kontaktperson",
+        "Backware",
+        "Arbeitssuche",
+        "Feinkost"
+      ],
+      "answerIndex": 0,
+      "hint": "die Kontaktperson (-en) = контактное лицо."
+    },
+    {
+      "id": "s42",
+      "mode": "sniper",
+      "nodeIds": [
+        "eintrittsdatum"
+      ],
+      "contextTag": "Анкета · S. 14",
+      "prompt": "Der erste Arbeitstag in der Firma ist Ihr ___.",
+      "options": [
+        "Eintrittsdatum",
+        "Geburtsdatum",
+        "Dienstplan",
+        "Kursort"
+      ],
+      "answerIndex": 0,
+      "hint": "das Eintrittsdatum — день вступления в должность."
+    },
+    {
+      "id": "h01",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "schluesselbrett"
+      ],
+      "contextTag": "Ловушка · Wo vs Wohin",
+      "tokens": [
+        "Hängen",
+        "Sie",
+        "den",
+        "Schlüssel",
+        "an",
+        "dem",
+        "Schlüsselbrett."
+      ],
+      "bugTokenIndex": 5,
+      "correction": "das",
+      "hint": "Вопрос «Wohin?» (повесить куда?) → Akkusativ: an das Schlüsselbrett (ans)."
+    },
+    {
+      "id": "h02",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "buerotuer"
+      ],
+      "contextTag": "Ловушка · Wo vs Wohin",
+      "tokens": [
+        "Die",
+        "Schlüssel",
+        "hängen",
+        "neben",
+        "die",
+        "Bürotür."
+      ],
+      "bugTokenIndex": 4,
+      "correction": "der",
+      "hint": "Вопрос «Wo?» (висят где?) → Dativ: die Bürotür → neben der Bürotür."
+    },
+    {
+      "id": "h03",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "spuelmaschine"
+      ],
+      "contextTag": "Ловушка · Wo vs Wohin",
+      "tokens": [
+        "Stellen",
+        "Sie",
+        "das",
+        "Geschirr",
+        "in",
+        "der",
+        "Spülmaschine."
+      ],
+      "bugTokenIndex": 5,
+      "correction": "die",
+      "hint": "Вопрос «Wohin?» (поставить куда?) → Akkusativ: in die Spülmaschine."
+    },
+    {
+      "id": "h04",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "spuelmaschine"
+      ],
+      "contextTag": "Ловушка · Wo vs Wohin",
+      "tokens": [
+        "Die",
+        "Tassen",
+        "stehen",
+        "auf",
+        "die",
+        "Spülmaschine."
+      ],
+      "bugTokenIndex": 4,
+      "correction": "der",
+      "hint": "Вопрос «Wo?» (стоят где?) → Dativ: auf der Spülmaschine."
+    },
+    {
+      "id": "h05",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "regal"
+      ],
+      "contextTag": "Ловушка · Wo vs Wohin",
+      "tokens": [
+        "Die",
+        "Hemden",
+        "liegen",
+        "in",
+        "das",
+        "Regal."
+      ],
+      "bugTokenIndex": 4,
+      "correction": "dem",
+      "hint": "Вопрос «Wo?» (лежат где?) → Dativ: in dem Regal (im Regal)."
+    },
+    {
+      "id": "h06",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "laptop"
+      ],
+      "contextTag": "Ловушка · Wo vs Wohin",
+      "tokens": [
+        "Der",
+        "Stift",
+        "liegt",
+        "neben",
+        "den",
+        "Laptop."
+      ],
+      "bugTokenIndex": 4,
+      "correction": "dem",
+      "hint": "Вопрос «Wo?» (лежит где?) → Dativ: neben dem Laptop."
+    },
+    {
+      "id": "h07",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "wasserflasche"
+      ],
+      "contextTag": "Ловушка · Wo vs Wohin",
+      "tokens": [
+        "Wohin",
+        "stellst",
+        "du",
+        "die",
+        "Wasserflasche?",
+        "Unter",
+        "dem",
+        "Tisch."
+      ],
+      "bugTokenIndex": 6,
+      "correction": "den",
+      "hint": "Вопрос «Wohin?» → Akkusativ: unter den Tisch (der Tisch → den)."
+    },
+    {
+      "id": "h08",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "pausenraum"
+      ],
+      "contextTag": "Ловушка · Wo vs Wohin",
+      "tokens": [
+        "Wir",
+        "gehen",
+        "in",
+        "der",
+        "Pause",
+        "in",
+        "dem",
+        "Pausenraum."
+      ],
+      "bugTokenIndex": 6,
+      "correction": "den",
+      "hint": "Движение внутрь (Wohin?) → Akkusativ: in den Pausenraum."
+    },
+    {
+      "id": "h09",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "sich_vorstellen"
+      ],
+      "contextTag": "Ловушка · Возвратность",
+      "tokens": [
+        "Guten",
+        "Tag,",
+        "ich",
+        "möchte",
+        "mir",
+        "gern",
+        "vorstellen."
+      ],
+      "bugTokenIndex": 4,
+      "correction": "mich",
+      "hint": "sich vorstellen требует Akkusativ без дополнения: ich stelle mich vor."
+    },
+    {
+      "id": "h10",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "vorstellen_akk"
+      ],
+      "contextTag": "Ловушка · Dat vs Akk",
+      "tokens": [
+        "Greta,",
+        "ich",
+        "möchte",
+        "dich",
+        "gern",
+        "Nazar",
+        "vorstellen."
+      ],
+      "bugTokenIndex": 3,
+      "correction": "dir",
+      "hint": "Кому? → Dativ: ich möchte DIR Nazar (Akk) vorstellen."
+    },
+    {
+      "id": "h11",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "vorstellen_akk"
+      ],
+      "contextTag": "Ловушка · Sie-форма",
+      "tokens": [
+        "Herr",
+        "Gurski,",
+        "ich",
+        "möchte",
+        "Sie",
+        "Frau",
+        "Mannich",
+        "vorstellen."
+      ],
+      "bugTokenIndex": 4,
+      "correction": "Ihnen",
+      "hint": "Представить кого-то ВАМ (Dativ) → ich möchte Ihnen Frau Mannich vorstellen."
+    },
+    {
+      "id": "h12",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "anbieten"
+      ],
+      "contextTag": "Ловушка · Артикль",
+      "tokens": [
+        "Die",
+        "Marktleiterin",
+        "bietet",
+        "mir",
+        "die",
+        "Du",
+        "an."
+      ],
+      "bugTokenIndex": 4,
+      "correction": "das",
+      "hint": "Местоимения как существительные всегда среднего рода: das Du anbieten."
+    },
+    {
+      "id": "h13",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "personalbogen"
+      ],
+      "contextTag": "Ловушка · Род существительного",
+      "tokens": [
+        "Bitte",
+        "füllen",
+        "Sie",
+        "die",
+        "Personalbogen",
+        "aus."
+      ],
+      "bugTokenIndex": 3,
+      "correction": "den",
+      "hint": "der Personalbogen (м.р.) → Akkusativ: den Personalbogen ausfüllen."
+    },
+    {
+      "id": "h14",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "personalausweis"
+      ],
+      "contextTag": "Ловушка · Род существительного",
+      "tokens": [
+        "Ich",
+        "habe",
+        "das",
+        "Personalausweis",
+        "vergessen."
+      ],
+      "bugTokenIndex": 2,
+      "correction": "den",
+      "hint": "der Personalausweis (м.р.) → Akkusativ: den Personalausweis."
+    },
+    {
+      "id": "h15",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "dienstplan"
+      ],
+      "contextTag": "Ловушка · Коллокация",
+      "tokens": [
+        "Frau",
+        "Gabler",
+        "erstellt",
+        "jeden",
+        "Monat",
+        "die",
+        "Dienstplan."
+      ],
+      "bugTokenIndex": 5,
+      "correction": "den",
+      "hint": "der Dienstplan (м.р.) → Akkusativ: den Dienstplan erstellen."
+    },
+    {
+      "id": "h16",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "arbeitszeit"
+      ],
+      "contextTag": "Ловушка · Артикль",
+      "tokens": [
+        "Der",
+        "Arbeitszeit",
+        "beginnt",
+        "morgen",
+        "um",
+        "sieben",
+        "Uhr."
+      ],
+      "bugTokenIndex": 0,
+      "correction": "Die",
+      "hint": "die Zeit → die Arbeitszeit (всегда женский род)."
+    },
+    {
+      "id": "h17",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "arbeitskleidung"
+      ],
+      "contextTag": "Ловушка · Род",
+      "tokens": [
+        "Muss",
+        "ich",
+        "mein",
+        "Arbeitskleidung",
+        "selber",
+        "waschen?"
+      ],
+      "bugTokenIndex": 2,
+      "correction": "meine",
+      "hint": "Окончание -ung всегда женского рода: die / meine Arbeitskleidung."
+    },
+    {
+      "id": "h18",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "willkommensmappe"
+      ],
+      "contextTag": "Ловушка · Род",
+      "tokens": [
+        "Lesen",
+        "Sie",
+        "bitte",
+        "den",
+        "Willkommensmappe."
+      ],
+      "bugTokenIndex": 3,
+      "correction": "die",
+      "hint": "die Mappe → die Willkommensmappe (женский род)."
+    },
+    {
+      "id": "h19",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "zuschuss"
+      ],
+      "contextTag": "Ловушка · Род",
+      "tokens": [
+        "Bekomme",
+        "ich",
+        "eine",
+        "Zuschuss",
+        "für",
+        "die",
+        "Monatskarte?"
+      ],
+      "bugTokenIndex": 2,
+      "correction": "einen",
+      "hint": "der Zuschuss (м.р.) → Akkusativ: einen Zuschuss bekommen."
+    },
+    {
+      "id": "h20",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "passwort"
+      ],
+      "contextTag": "Ловушка · Род",
+      "tokens": [
+        "Wie",
+        "heißt",
+        "der",
+        "Passwort",
+        "für",
+        "das",
+        "WLAN?"
+      ],
+      "bugTokenIndex": 2,
+      "correction": "das",
+      "hint": "das Wort → das Passwort (средний род)."
+    },
+    {
+      "id": "h21",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "wlan"
+      ],
+      "contextTag": "Ловушка · Род",
+      "tokens": [
+        "Der",
+        "WLAN",
+        "funktioniert",
+        "heute",
+        "sehr",
+        "gut."
+      ],
+      "bugTokenIndex": 0,
+      "correction": "Das",
+      "hint": "das WLAN (средний род): das Netz → das WLAN."
+    },
+    {
+      "id": "h22",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "geschlecht"
+      ],
+      "contextTag": "Ловушка · Род",
+      "tokens": [
+        "Tragen",
+        "Sie",
+        "bitte",
+        "die",
+        "Geschlecht",
+        "ein."
+      ],
+      "bugTokenIndex": 3,
+      "correction": "das",
+      "hint": "das Geschlecht (-er) — средний род."
+    },
+    {
+      "id": "h23",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "geburtsdatum"
+      ],
+      "contextTag": "Ловушка · Род",
+      "tokens": [
+        "Wann",
+        "ist",
+        "Ihre",
+        "Geburtsdatum?"
+      ],
+      "bugTokenIndex": 2,
+      "correction": "Ihr",
+      "hint": "das Datum → das Geburtsdatum (средний род → Ihr Geburtsdatum)."
+    },
+    {
+      "id": "h24",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "krankenversicherung"
+      ],
+      "contextTag": "Ловушка · -ung",
+      "tokens": [
+        "Ich",
+        "habe",
+        "einen",
+        "Krankenversicherung",
+        "bei",
+        "der",
+        "TK."
+      ],
+      "bugTokenIndex": 2,
+      "correction": "eine",
+      "hint": "Суффикс -ung → всегда die / eine Krankenversicherung."
+    },
+    {
+      "id": "h25",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "bankverbindung"
+      ],
+      "contextTag": "Ловушка · -ung",
+      "tokens": [
+        "Senden",
+        "Sie",
+        "mir",
+        "bitte",
+        "Ihren",
+        "Bankverbindung."
+      ],
+      "bugTokenIndex": 4,
+      "correction": "Ihre",
+      "hint": "Суффикс -ung → женский род: Ihre Bankverbindung."
+    },
+    {
+      "id": "h26",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "persoenliche_daten"
+      ],
+      "contextTag": "Ловушка · Глагол/число",
+      "tokens": [
+        "Wenn",
+        "sich",
+        "meine",
+        "persönlichen",
+        "Daten",
+        "ändert,",
+        "sage",
+        "ich",
+        "Bescheid."
+      ],
+      "bugTokenIndex": 5,
+      "correction": "ändern",
+      "hint": "die persönlichen Daten — всегда Plural → глагол ändern."
+    },
+    {
+      "id": "h27",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "oeffnungszeiten"
+      ],
+      "contextTag": "Ловушка · Число",
+      "tokens": [
+        "Wie",
+        "ist",
+        "die",
+        "Öffnungszeiten",
+        "der",
+        "Cafeteria?"
+      ],
+      "bugTokenIndex": 1,
+      "correction": "sind",
+      "hint": "die Öffnungszeiten — всегда множественное число → Wie SIND ...?"
+    },
+    {
+      "id": "h28",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "taetigkeit"
+      ],
+      "contextTag": "Ловушка · Коллокация",
+      "tokens": [
+        "Welche",
+        "Tätigkeit",
+        "spielen",
+        "Sie",
+        "hier",
+        "aus?"
+      ],
+      "bugTokenIndex": 2,
+      "correction": "üben",
+      "hint": "Устойчивая пара: eine Tätigkeit ausüben (nicht spielen)."
+    },
+    {
+      "id": "h29",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "konflikt"
+      ],
+      "contextTag": "Ловушка · Предлог/падеж",
+      "tokens": [
+        "Wo",
+        "bekomme",
+        "ich",
+        "Hilfe",
+        "bei",
+        "einen",
+        "Konflikt?"
+      ],
+      "bugTokenIndex": 5,
+      "correction": "einem",
+      "hint": "Предлог bei всегда требует Dativ: der Konflikt → bei einem Konflikt."
+    },
+    {
+      "id": "h30",
+      "mode": "bug_hunter",
+      "nodeIds": [
+        "kursort"
+      ],
+      "contextTag": "Ловушка · Род",
+      "tokens": [
+        "Die",
+        "Kursort",
+        "steht",
+        "auf",
+        "der",
+        "ersten",
+        "Seite."
+      ],
+      "bugTokenIndex": 0,
+      "correction": "Der",
+      "hint": "der Ort → der Kursort (мужской род)."
+    }
+  ],
+  "boss": {
+    "title": "Первый день в SPARPUNKTE",
+    "subtitle": "Интерактивный босс-рейд · 4 сцены по диалогам главы 1",
+    "scenes": [
+      {
+        "id": "sc1",
+        "title": "Сцена 1 · Знакомство с командой",
+        "setting": "У входа в супермаркет SPARPUNKTE, 07:00",
+        "steps": [
+          {
+            "id": "boss_01",
+            "speaker": "Вы → фрау Керн",
+            "prompt": "Guten Morgen! Ich bin der neue Kollege und möchte ___ kurz vorstellen.",
+            "options": [
+              "mich",
+              "mir",
+              "ich",
+              "sich"
+            ],
+            "answerIndex": 0,
+            "hint": "sich vorstellen → ich möchte MICH vorstellen (Akkusativ).",
+            "nodeIds": [
+              "sich_vorstellen"
+            ]
+          },
+          {
+            "id": "boss_02",
+            "speaker": "Фрау Керн",
+            "prompt": "„Wir ___ uns alle im Team. Wollen wir Du sagen?“",
+            "options": [
+              "duzen",
+              "siezen",
+              "ausüben",
+              "erstellen"
+            ],
+            "answerIndex": 0,
+            "hint": "duzen = переходить на «ты» внутри команды.",
+            "nodeIds": [
+              "duzen",
+              "anbieten",
+              "team"
+            ]
+          },
+          {
+            "id": "boss_03",
+            "speaker": "Фрау Керн",
+            "prompt": "„Ich möchte ___ noch Frau Gabler vorstellen, sie ist unsere Buchhalterin.“",
+            "options": [
+              "dir",
+              "dich",
+              "du",
+              "dein"
+            ],
+            "answerIndex": 0,
+            "hint": "Кому представить? Dativ → dir (представить кого? Frau Gabler — Akk).",
+            "nodeIds": [
+              "vorstellen_akk",
+              "buchhalter"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sc2",
+        "title": "Сцена 2 · Экскурсия и ключи",
+        "setting": "Коридор у офиса, раздевалка и комната отдыха",
+        "steps": [
+          {
+            "id": "boss_04",
+            "speaker": "Фрау Керн",
+            "prompt": "„Hier neben ___ Bürotür hängen die Schlüssel für das Lager.“",
+            "options": [
+              "der",
+              "die",
+              "das",
+              "den"
+            ],
+            "answerIndex": 0,
+            "hint": "Wo? (висят где?) → Dativ: die Bürotür → neben der Bürotür.",
+            "nodeIds": [
+              "buerotuer"
+            ]
+          },
+          {
+            "id": "boss_05",
+            "speaker": "Фрау Керн",
+            "prompt": "„Bitte hängen Sie den Schlüssel abends immer an ___ Schlüsselbrett.“",
+            "options": [
+              "das",
+              "dem",
+              "der",
+              "den"
+            ],
+            "answerIndex": 0,
+            "hint": "Wohin? (вешать куда?) → Akkusativ: das Schlüsselbrett → an das (ans).",
+            "nodeIds": [
+              "schluesselbrett"
+            ]
+          },
+          {
+            "id": "boss_06",
+            "speaker": "Фрау Керн",
+            "prompt": "„Und bitte stellen Sie Ihr schmutziges Geschirr IN ___ Spülmaschine!“",
+            "options": [
+              "die",
+              "der",
+              "dem",
+              "das"
+            ],
+            "answerIndex": 0,
+            "hint": "Wohin? → Akkusativ: in die Spülmaschine.",
+            "nodeIds": [
+              "spuelmaschine",
+              "pausenraum"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sc3",
+        "title": "Сцена 3 · Анкета у фрау Габлер",
+        "setting": "Кабинет бухгалтерии · заполнение Personalbogen",
+        "steps": [
+          {
+            "id": "boss_07",
+            "speaker": "Фрау Габлер",
+            "prompt": "„Bitte füllen Sie diesen ___ mit einem Stift aus.“",
+            "options": [
+              "Personalbogen",
+              "Dienstplan",
+              "Kursort",
+              "Zuschuss"
+            ],
+            "answerIndex": 0,
+            "hint": "der Personalbogen — анкета нового сотрудника (den Personalbogen ausfüllen).",
+            "nodeIds": [
+              "personalbogen",
+              "stift"
+            ]
+          },
+          {
+            "id": "boss_08",
+            "speaker": "Фрау Габлер",
+            "prompt": "„Ihre Versichertennummer finde ich auf Ihrer ___.“",
+            "options": [
+              "Krankenkassenkarte",
+              "Bankverbindung",
+              "Wasserflasche",
+              "Willkommensmappe"
+            ],
+            "answerIndex": 0,
+            "hint": "Номер застрахованного всегда указан на Krankenkassenkarte.",
+            "nodeIds": [
+              "krankenkassenkarte",
+              "versichertennummer"
+            ]
+          },
+          {
+            "id": "boss_09",
+            "speaker": "Фрау Габлер",
+            "prompt": "„Den unteren Teil über Eintrittsdatum und ausgeübte ___ füllt der Arbeitgeber aus.“",
+            "options": [
+              "Tätigkeit",
+              "Herkunft",
+              "Werbung",
+              "Backware"
+            ],
+            "answerIndex": 0,
+            "hint": "ausgeübte Tätigkeit (от ausüben) — выполняемая работа/должность.",
+            "nodeIds": [
+              "taetigkeit",
+              "ausueben",
+              "arbeitgeber",
+              "eintrittsdatum"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sc4",
+        "title": "Сцена 4 · Вопросы по Willkommensmappe",
+        "setting": "Комната отдыха · первый кофе с папкой новичка",
+        "steps": [
+          {
+            "id": "boss_10",
+            "speaker": "Вы → фрау Керн",
+            "prompt": "„Gibt es WLAN?“ — „Ja, das ___ steht in der Willkommensmappe.“",
+            "options": [
+              "Passwort",
+              "Geschlecht",
+              "Mittagessen",
+              "Regal"
+            ],
+            "answerIndex": 0,
+            "hint": "das Passwort (-wörter) = пароль от сети WLAN.",
+            "nodeIds": [
+              "passwort",
+              "wlan",
+              "willkommensmappe"
+            ]
+          },
+          {
+            "id": "boss_11",
+            "speaker": "Вы → фрау Керн",
+            "prompt": "„Bekomme ich einen ___ für meine Monatskarte für Bus und Bahn?“",
+            "options": [
+              "Zuschuss",
+              "Konflikt",
+              "Personalausweis",
+              "Dienstplan"
+            ],
+            "answerIndex": 0,
+            "hint": "der Zuschuss (¨e) — доплата от работодателя на проездной.",
+            "nodeIds": [
+              "zuschuss"
+            ]
+          },
+          {
+            "id": "boss_12",
+            "speaker": "Фрау Керн",
+            "prompt": "„Bei Fragen zu einer ___ oder einem Konflikt finden Sie hier die Kontaktperson.“",
+            "options": [
+              "Weiterbildung",
+              "Hausnummer",
+              "Feinkost",
+              "PLZ"
+            ],
+            "answerIndex": 0,
+            "hint": "die Weiterbildung — повышение квалификации; все контакты в папке.",
+            "nodeIds": [
+              "weiterbildung",
+              "kontaktperson",
+              "konflikt"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

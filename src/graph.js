@@ -1,0 +1,833 @@
+/**
+ * Custom HiDPI HTML5 <canvas> Lexical Constellation Map for WortNetz.
+ * Zero external libraries: deterministic biome clustering + force relaxation,
+ * animated Fog-of-War, pan/zoom/pinch, hover tooltips, click inspection,
+ * ripple waves on newly unlocked nodes, and live theme synchronization.
+ */
+
+import { buildAdjacency, getEffectiveCharge, getNodeVisualState } from "./matchmaker.js";
+
+function readCssVar(styles, name, fallback) {
+  const val = styles.getPropertyValue(name)?.trim();
+  return val || fallback;
+}
+
+let colorProbeEl = null;
+function resolveCanvasColor(cssValue, fallback) {
+  if (!cssValue) return fallback;
+  if (/^#([0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(cssValue) || /^rgba?\(/i.test(cssValue)) {
+    return cssValue;
+  }
+  try {
+    if (!colorProbeEl && typeof document !== "undefined" && document.body) {
+      colorProbeEl = document.createElement("span");
+      colorProbeEl.style.cssText = "position:fixed;visibility:hidden;pointer-events:none;inline-size:0;block-size:0;";
+      document.body.appendChild(colorProbeEl);
+    }
+    if (colorProbeEl) {
+      colorProbeEl.style.color = "";
+      colorProbeEl.style.color = cssValue;
+      const computed = getComputedStyle(colorProbeEl).color;
+      if (computed && (computed.startsWith("rgb") || computed.startsWith("#"))) {
+        return computed;
+      }
+    }
+  } catch {
+    // Fallback below
+  }
+  return fallback;
+}
+
+function hashStr(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h >>> 0) / 4294967296;
+}
+
+export class LexicalGraph {
+  constructor(canvas, pack, options = {}) {
+    this.canvas = canvas;
+    this.ctx = canvas.getContext("2d");
+    this.pack = pack;
+    this.adj = buildAdjacency(pack);
+    this.onNodeClick = options.onNodeClick || (() => {});
+    this.onHoverChange = options.onHoverChange || (() => {});
+
+    this.progress = {};
+    this.edgeFilter = "all";
+    this.sectionFilter = null;
+    this.hoveredId = null;
+    this.selectedId = null;
+
+    // World space layout (centered around 0,0)
+    this.positions = new Map();
+    this.sectionCenters = new Map();
+    this.nodeRadii = new Map();
+
+    // Camera state
+    this.camX = 0;
+    this.camY = 0;
+    this.zoom = 1;
+    this.targetCamX = 0;
+    this.targetCamY = 0;
+    this.targetZoom = 1;
+
+    // Interaction state
+    this.pointers = new Map();
+    this.isDragging = false;
+    this.dragMoved = false;
+    this.lastPinchDist = null;
+    this.downPoint = null;
+
+    // Effects
+    this.ripples = [];
+    this.animFrame = null;
+    this.reducedMotion = false;
+
+    this.theme = this._readTheme();
+    this._computeLayout();
+    this._bindEvents();
+    this.resize();
+    this.fitView(true);
+    this._startLoop();
+  }
+
+  _readTheme() {
+    const cs = getComputedStyle(document.documentElement);
+    const override = document.documentElement.getAttribute("data-theme");
+    const isLight =
+      override === "light"
+        ? true
+        : override === "dark"
+          ? false
+          : document.documentElement.classList.contains("light") ||
+            (!document.documentElement.classList.contains("dark") &&
+              window.matchMedia &&
+              !window.matchMedia("(prefers-color-scheme: dark)").matches);
+
+    const rc = (varName, fb) => resolveCanvasColor(readCssVar(cs, varName, fb), fb);
+
+    return {
+      isLight,
+      bg: rc("--wn-canvas-bg", isLight ? "#F7F5F0" : "#121417"),
+      card: rc("--wn-surface", isLight ? "#FFFFFF" : "#1B1E23"),
+      fg: rc("--wn-fg", isLight ? "#17191C" : "#F2F0EB"),
+      muted: rc("--wn-muted", isLight ? "#5B626E" : "#9AA2AE"),
+      border: rc("--wn-border", isLight ? "#DDD8CE" : "#2D323B"),
+      primary: rc("--wn-primary", isLight ? "#C86406" : "#F59E0B"),
+      success: rc("--wn-success", isLight ? "#0F766E" : "#2DD4BF"),
+      warning: rc("--wn-warning", isLight ? "#B45309" : "#FBBF24"),
+      error: rc("--wn-error", isLight ? "#BE123C" : "#FB7185"),
+      edgeBase: isLight ? "rgba(23,25,28,0.10)" : "rgba(242,240,235,0.12)",
+      fogNode: isLight ? "rgba(91,98,110,0.22)" : "rgba(154,162,174,0.22)",
+      fogRing: isLight ? "rgba(91,98,110,0.36)" : "rgba(154,162,174,0.34)",
+      biomeColors: [
+        rc("--wn-c1", isLight ? "#0369A1" : "#38BDF8"),
+        rc("--wn-c2", isLight ? "#BE123C" : "#FB7185"),
+        rc("--wn-c3", isLight ? "#B45309" : "#FBBF24"),
+        rc("--wn-c4", isLight ? "#0F766E" : "#2DD4BF"),
+        rc("--wn-c5", isLight ? "#1D4ED8" : "#60A5FA"),
+        rc("--wn-c6", isLight ? "#4D7C0F" : "#A3E635")
+      ]
+    };
+  }
+
+  refreshTheme() {
+    this.theme = this._readTheme();
+    this.render();
+  }
+
+  _computeLayout() {
+    const sections = this.pack.sections;
+    const secIdxMap = new Map(sections.map((s, i) => [s.id, i]));
+    const secNodes = new Map(sections.map((s) => [s.id, []]));
+    for (const n of this.pack.nodes) {
+      secNodes.get(n.section)?.push(n);
+    }
+
+    // Place 6 biomes in an airy constellation ring
+    const ringRadius = 440;
+    sections.forEach((s, i) => {
+      const angle = (i / sections.length) * Math.PI * 2 - Math.PI * 0.68;
+      const dist = s.id === "s5" ? ringRadius * 1.12 : ringRadius * 0.96;
+      const cx = Math.cos(angle) * dist;
+      const cy = Math.sin(angle) * dist * 0.72;
+      this.sectionCenters.set(s.id, { x: cx, y: cy, minY: cy - 90, radius: 130, colorIdx: i % 6, title: s.shortTitle });
+
+      const list = secNodes.get(s.id) || [];
+      list.forEach((node, j) => {
+        const subAngle = (j / Math.max(1, list.length)) * Math.PI * 2 + i * 0.45;
+        const shell = node.starter ? 14 : list.length > 14 ? (j % 2 === 0 ? 96 : 162) : 78 + (j % 2) * 44;
+        const jitterX = (hashStr(node.id + "x") - 0.5) * 30;
+        const jitterY = (hashStr(node.id + "y") - 0.5) * 30;
+        this.positions.set(node.id, {
+          x: cx + Math.cos(subAngle) * shell + jitterX,
+          y: cy + Math.sin(subAngle) * shell + jitterY,
+          vx: 0,
+          vy: 0,
+          secIdx: secIdxMap.get(s.id) ?? 0
+        });
+        const deg = (this.adj.get(node.id) || []).length;
+        this.nodeRadii.set(node.id, node.starter ? 15 : 9.5 + Math.min(4.5, deg * 0.8));
+      });
+    });
+
+    // Deterministic force relaxation (110 iterations) for clean non-overlapping constellations
+    const nodes = this.pack.nodes;
+    const edges = this.pack.edges;
+
+    for (let iter = 0; iter < 110; iter++) {
+      const temp = 1 - iter / 120;
+
+      for (let i = 0; i < nodes.length; i++) {
+        const a = this.positions.get(nodes[i].id);
+        for (let j = i + 1; j < nodes.length; j++) {
+          const b = this.positions.get(nodes[j].id);
+          const dx = b.x - a.x;
+          const dy = b.y - a.y;
+          const distSq = dx * dx + dy * dy + 0.01;
+          const dist = Math.sqrt(distSq);
+          const sameSec = nodes[i].section === nodes[j].section;
+          const minDist = sameSec ? 82 : 112;
+          if (dist < 220) {
+            const force = ((minDist * minDist) / distSq) * 0.82;
+            const fx = (dx / dist) * force;
+            const fy = (dy / dist) * force;
+            a.vx -= fx;
+            a.vy -= fy;
+            b.vx += fx;
+            b.vy += fy;
+          }
+        }
+      }
+
+      for (const e of edges) {
+        const a = this.positions.get(e.source);
+        const b = this.positions.get(e.target);
+        const dx = b.x - a.x;
+        const dy = b.y - a.y;
+        const dist = Math.sqrt(dx * dx + dy * dy) || 1;
+        const sameSec = a.secIdx === b.secIdx;
+        const targetLen = sameSec ? 92 : 260;
+        const k = sameSec ? 0.04 : 0.006;
+        const pull = (dist - targetLen) * k;
+        const fx = (dx / dist) * pull;
+        const fy = (dy / dist) * pull;
+        a.vx += fx;
+        a.vy += fy;
+        b.vx -= fx;
+        b.vy -= fy;
+      }
+
+      for (const n of nodes) {
+        const p = this.positions.get(n.id);
+        const c = this.sectionCenters.get(n.section);
+        p.vx += (c.x - p.x) * 0.025;
+        p.vy += (c.y - p.y) * 0.025;
+
+        const maxStep = 14 * temp + 1.5;
+        const speed = Math.sqrt(p.vx * p.vx + p.vy * p.vy);
+        if (speed > maxStep) {
+          p.vx = (p.vx / speed) * maxStep;
+          p.vy = (p.vy / speed) * maxStep;
+        }
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vx *= 0.62;
+        p.vy *= 0.62;
+      }
+    }
+
+    // Recompute biome visual centroids, top edge, and halo radius
+    for (const s of sections) {
+      const members = nodes.filter((n) => n.section === s.id);
+      let sx = 0, sy = 0, minY = Infinity;
+      for (const m of members) {
+        const p = this.positions.get(m.id);
+        sx += p.x;
+        sy += p.y;
+        if (p.y < minY) minY = p.y;
+      }
+      const cx = sx / Math.max(1, members.length);
+      const cy = sy / Math.max(1, members.length);
+      let maxR = 80;
+      for (const m of members) {
+        const p = this.positions.get(m.id);
+        maxR = Math.max(maxR, Math.hypot(p.x - cx, p.y - cy) + 34);
+      }
+      const prev = this.sectionCenters.get(s.id);
+      prev.x = cx;
+      prev.y = cy;
+      prev.minY = minY;
+      prev.radius = maxR;
+    }
+  }
+
+  setState({ progress, edgeFilter, sectionFilter, selectedId }) {
+    if (progress) this.progress = progress;
+    if (edgeFilter !== undefined) this.edgeFilter = edgeFilter;
+    if (sectionFilter !== undefined) this.sectionFilter = sectionFilter;
+    if (selectedId !== undefined) this.selectedId = selectedId;
+    this.render();
+  }
+
+  triggerRipples(nodeIds) {
+    const now = performance.now();
+    for (const id of nodeIds || []) {
+      const pos = this.positions.get(id);
+      if (pos) {
+        this.ripples.push({ x: pos.x, y: pos.y, start: now, duration: 1500 });
+      }
+    }
+  }
+
+  focusSection(sectionId) {
+    if (!sectionId) {
+      this.fitView(false);
+      return;
+    }
+    const members = this.pack.nodes.filter((n) => n.section === sectionId);
+    if (members.length === 0) return;
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    for (const m of members) {
+      const p = this.positions.get(m.id);
+      minX = Math.min(minX, p.x);
+      maxX = Math.max(maxX, p.x);
+      minY = Math.min(minY, p.y);
+      maxY = Math.max(maxY, p.y);
+    }
+    const w = this.width || 600;
+    const h = this.height || 450;
+    const pad = 120;
+    const zx = w / Math.max(180, maxX - minX + pad);
+    const zy = h / Math.max(180, maxY - minY + pad);
+    this.targetZoom = Math.max(0.55, Math.min(1.6, Math.min(zx, zy)));
+    this.targetCamX = (minX + maxX) / 2;
+    this.targetCamY = (minY + maxY) / 2;
+  }
+
+  fitView(immediate = false) {
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    for (const p of this.positions.values()) {
+      minX = Math.min(minX, p.x);
+      maxX = Math.max(maxX, p.x);
+      minY = Math.min(minY, p.y);
+      maxY = Math.max(maxY, p.y);
+    }
+    for (const c of this.sectionCenters.values()) {
+      minY = Math.min(minY, (c.minY ?? c.y) - 68);
+    }
+    const w = this.width || 800;
+    const h = this.height || 520;
+    const padX = w < 520 ? 96 : 160;
+    const padY = w < 520 ? 110 : 120;
+    const zx = w / Math.max(300, maxX - minX + padX);
+    const zy = h / Math.max(300, maxY - minY + padY);
+    this.targetZoom = Math.max(0.38, Math.min(1.25, Math.min(zx, zy)));
+    this.targetCamX = (minX + maxX) / 2;
+    this.targetCamY = (minY + maxY) / 2;
+    if (immediate) {
+      this.zoom = this.targetZoom;
+      this.camX = this.targetCamX;
+      this.camY = this.targetCamY;
+    }
+  }
+
+  zoomBy(factor) {
+    this.targetZoom = Math.max(0.35, Math.min(2.6, this.targetZoom * factor));
+  }
+
+  resize() {
+    const rect = this.canvas.parentElement?.getBoundingClientRect();
+    const w = Math.max(260, Math.floor(rect?.width || window.innerWidth));
+    const h = Math.max(300, Math.floor(rect?.height || 460));
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    this.width = w;
+    this.height = h;
+    this.canvas.width = Math.floor(w * dpr);
+    this.canvas.height = Math.floor(h * dpr);
+    this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    this.render();
+  }
+
+  screenToWorld(sx, sy) {
+    return {
+      x: (sx - this.width / 2) / this.zoom + this.camX,
+      y: (sy - this.height / 2) / this.zoom + this.camY
+    };
+  }
+
+  hitTest(sx, sy) {
+    const pt = this.screenToWorld(sx, sy);
+    let best = null;
+    let bestDist = Infinity;
+    for (const n of this.pack.nodes) {
+      const p = this.positions.get(n.id);
+      const r = (this.nodeRadii.get(n.id) || 10) + 12 / Math.max(0.6, this.zoom);
+      const d = Math.hypot(pt.x - p.x, pt.y - p.y);
+      if (d <= r && d < bestDist) {
+        best = n;
+        bestDist = d;
+      }
+    }
+    return best;
+  }
+
+  _bindEvents() {
+    this.ro = new ResizeObserver(() => this.resize());
+    if (this.canvas.parentElement) this.ro.observe(this.canvas.parentElement);
+
+    this.onReducedMotion = () => {
+      this.reducedMotion = Boolean(
+        window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      );
+    };
+    this.onReducedMotion();
+
+    this.canvas.addEventListener("pointerdown", (e) => {
+      this.canvas.setPointerCapture(e.pointerId);
+      const rect = this.canvas.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      this.pointers.set(e.pointerId, { x, y });
+      if (this.pointers.size === 1) {
+        this.isDragging = true;
+        this.dragMoved = false;
+        this.downPoint = { x, y };
+      } else if (this.pointers.size === 2) {
+        const pts = [...this.pointers.values()];
+        this.lastPinchDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+      }
+    });
+
+    this.canvas.addEventListener("pointermove", (e) => {
+      const rect = this.canvas.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+
+      if (this.pointers.has(e.pointerId)) {
+        const prev = this.pointers.get(e.pointerId);
+        this.pointers.set(e.pointerId, { x, y });
+
+        if (this.pointers.size === 2) {
+          const pts = [...this.pointers.values()];
+          const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+          if (this.lastPinchDist && dist > 10) {
+            const ratio = dist / this.lastPinchDist;
+            this.targetZoom = Math.max(0.35, Math.min(2.6, this.targetZoom * ratio));
+            this.zoom = this.targetZoom;
+          }
+          this.lastPinchDist = dist;
+          this.dragMoved = true;
+          return;
+        }
+
+        if (this.isDragging) {
+          const dx = x - prev.x;
+          const dy = y - prev.y;
+          if (this.downPoint && Math.hypot(x - this.downPoint.x, y - this.downPoint.y) > 5) {
+            this.dragMoved = true;
+          }
+          this.camX -= dx / this.zoom;
+          this.camY -= dy / this.zoom;
+          this.targetCamX = this.camX;
+          this.targetCamY = this.camY;
+          return;
+        }
+      }
+
+      const hit = this.hitTest(x, y);
+      const nextHover = hit ? hit.id : null;
+      if (nextHover !== this.hoveredId) {
+        this.hoveredId = nextHover;
+        this.canvas.style.cursor = hit ? "pointer" : "grab";
+        this.onHoverChange(hit, { x, y });
+      } else if (hit) {
+        this.onHoverChange(hit, { x, y });
+      }
+    });
+
+    const endPointer = (e) => {
+      if (this.pointers.has(e.pointerId)) {
+        const rect = this.canvas.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        this.pointers.delete(e.pointerId);
+        if (this.pointers.size < 2) this.lastPinchDist = null;
+        if (this.pointers.size === 0) {
+          if (this.isDragging && !this.dragMoved) {
+            const hit = this.hitTest(x, y);
+            if (hit) this.onNodeClick(hit);
+          }
+          this.isDragging = false;
+        }
+      }
+    };
+
+    this.canvas.addEventListener("pointerup", endPointer);
+    this.canvas.addEventListener("pointercancel", endPointer);
+    this.canvas.addEventListener("pointerleave", () => {
+      this.hoveredId = null;
+      this.onHoverChange(null, { x: 0, y: 0 });
+    });
+
+    this.canvas.addEventListener(
+      "wheel",
+      (e) => {
+        e.preventDefault();
+        const rect = this.canvas.getBoundingClientRect();
+        const mx = e.clientX - rect.left;
+        const my = e.clientY - rect.top;
+        const before = this.screenToWorld(mx, my);
+        const factor = e.deltaY < 0 ? 1.12 : 0.89;
+        this.targetZoom = Math.max(0.35, Math.min(2.6, this.targetZoom * factor));
+        this.zoom = this.targetZoom;
+        const after = this.screenToWorld(mx, my);
+        this.camX += before.x - after.x;
+        this.camY += before.y - after.y;
+        this.targetCamX = this.camX;
+        this.targetCamY = this.camY;
+      },
+      { passive: false }
+    );
+  }
+
+  _startLoop() {
+    const tick = (now) => {
+      const lerp = this.reducedMotion ? 1 : 0.16;
+      this.camX += (this.targetCamX - this.camX) * lerp;
+      this.camY += (this.targetCamY - this.camY) * lerp;
+      this.zoom += (this.targetZoom - this.zoom) * lerp;
+      this.render(now);
+      this.animFrame = requestAnimationFrame(tick);
+    };
+    this.animFrame = requestAnimationFrame(tick);
+  }
+
+  destroy() {
+    if (this.animFrame) cancelAnimationFrame(this.animFrame);
+    if (this.ro) this.ro.disconnect();
+  }
+
+  render(now = performance.now()) {
+    const ctx = this.ctx;
+    const w = this.width;
+    const h = this.height;
+    if (!w || !h) return;
+
+    const theme = this.theme;
+    const nowMs = Date.now();
+    const pulse = this.reducedMotion ? 0.5 : (Math.sin(now / 520) + 1) / 2;
+
+    // 1. Clean tinted background (radial soft glow, no grid/mesh)
+    ctx.fillStyle = theme.bg;
+    ctx.fillRect(0, 0, w, h);
+
+    ctx.save();
+    ctx.translate(w / 2, h / 2);
+    ctx.scale(this.zoom, this.zoom);
+    ctx.translate(-this.camX, -this.camY);
+
+    // Compute node visual states once per frame
+    const stateMap = new Map();
+    const chargeMap = new Map();
+    for (const n of this.pack.nodes) {
+      stateMap.set(n.id, getNodeVisualState(n.id, this.progress, this.pack, nowMs, this.adj));
+      chargeMap.set(n.id, getEffectiveCharge(this.progress[n.id], nowMs));
+    }
+
+    // 2. Soft biome halos
+    const secCounts = new Map();
+    this.pack.sections.forEach((s, idx) => {
+      const center = this.sectionCenters.get(s.id);
+      const dimmed = this.sectionFilter && this.sectionFilter !== s.id;
+      const col = theme.biomeColors[idx % theme.biomeColors.length];
+      const haloR = Math.max(130, center.radius || 160);
+      ctx.save();
+      ctx.globalAlpha = dimmed ? 0.04 : 0.09;
+      const grad = ctx.createRadialGradient(center.x, center.y, 18, center.x, center.y, haloR);
+      grad.addColorStop(0, col);
+      grad.addColorStop(1, "transparent");
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(center.x, center.y, haloR, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      secCounts.set(s.id, { x: center.x, minY: center.minY, title: s.shortTitle, col, dimmed });
+    });
+
+    // 3. Edges
+    const activeFocusId = this.hoveredId || this.selectedId;
+    for (const e of this.pack.edges) {
+      if (this.edgeFilter !== "all" && e.type !== this.edgeFilter) continue;
+
+      const a = this.positions.get(e.source);
+      const b = this.positions.get(e.target);
+      const sa = stateMap.get(e.source);
+      const sb = stateMap.get(e.target);
+      const aUnlocked = sa === "mastered" || sa === "learning" || sa === "fading";
+      const bUnlocked = sb === "mastered" || sb === "learning" || sb === "fading";
+      const touchesHover = activeFocusId && (e.source === activeFocusId || e.target === activeFocusId);
+
+      const nodeA = this.pack.nodes.find((x) => x.id === e.source);
+      const nodeB = this.pack.nodes.find((x) => x.id === e.target);
+      const secDim =
+        this.sectionFilter &&
+        nodeA?.section !== this.sectionFilter &&
+        nodeB?.section !== this.sectionFilter;
+
+      ctx.save();
+      if (touchesHover) {
+        ctx.strokeStyle =
+          e.type === "root"
+            ? theme.primary
+            : e.type === "collocation"
+              ? theme.success
+              : e.type === "confusable"
+                ? theme.error
+                : theme.fg;
+        ctx.lineWidth = 2.4;
+        ctx.globalAlpha = 0.92;
+      } else if (aUnlocked && bUnlocked) {
+        ctx.strokeStyle =
+          e.type === "root"
+            ? theme.primary
+            : e.type === "collocation"
+              ? theme.success
+              : e.type === "confusable"
+                ? theme.error
+                : theme.muted;
+        ctx.lineWidth = 1.65;
+        ctx.globalAlpha = secDim ? 0.14 : 0.62;
+      } else if (aUnlocked || bUnlocked) {
+        ctx.strokeStyle = theme.muted;
+        ctx.setLineDash([4, 4]);
+        ctx.lineWidth = 1.1;
+        ctx.globalAlpha = secDim ? 0.08 : 0.34;
+      } else {
+        ctx.strokeStyle = theme.edgeBase;
+        ctx.lineWidth = 0.9;
+        ctx.globalAlpha = secDim ? 0.05 : 0.38;
+      }
+
+      ctx.beginPath();
+      ctx.moveTo(a.x, a.y);
+      ctx.lineTo(b.x, b.y);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // 4. Ripple animations for newly unlocked nodes
+    this.ripples = this.ripples.filter((r) => now - r.start < r.duration);
+    for (const r of this.ripples) {
+      const t = (now - r.start) / r.duration;
+      const rad = 14 + t * 58;
+      ctx.save();
+      ctx.strokeStyle = theme.success;
+      ctx.lineWidth = 2.5 * (1 - t);
+      ctx.globalAlpha = (1 - t) * 0.85;
+      ctx.beginPath();
+      ctx.arc(r.x, r.y, rad, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // 5. Nodes (circles & rings first so labels sit cleanly above)
+    const nodeSecIndex = new Map(this.pack.sections.map((s, i) => [s.id, i]));
+    const labelCandidates = [];
+
+    for (const n of this.pack.nodes) {
+      const p = this.positions.get(n.id);
+      const r = this.nodeRadii.get(n.id) || 10;
+      const state = stateMap.get(n.id);
+      const charge = chargeMap.get(n.id);
+      const secCol = theme.biomeColors[(nodeSecIndex.get(n.section) || 0) % theme.biomeColors.length];
+      const secDim = this.sectionFilter && n.section !== this.sectionFilter;
+      const isHovered = this.hoveredId === n.id || this.selectedId === n.id;
+
+      ctx.save();
+      ctx.globalAlpha = secDim && !isHovered ? 0.2 : 1;
+
+      if (state === "fog") {
+        ctx.fillStyle = theme.fogNode;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, r * 0.72, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = theme.fogRing;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      } else if (state === "frontier") {
+        ctx.strokeStyle = secCol;
+        ctx.globalAlpha *= 0.28 + pulse * 0.26;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, r + 4 + pulse * 2.5, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.globalAlpha = secDim && !isHovered ? 0.2 : 0.92;
+        ctx.fillStyle = theme.card;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, r * 0.92, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.setLineDash([3, 3]);
+        ctx.strokeStyle = secCol;
+        ctx.lineWidth = 1.75;
+        ctx.stroke();
+        ctx.setLineDash([]);
+      } else if (state === "learning" || state === "fading") {
+        const ringColor = state === "fading" ? theme.warning : theme.primary;
+        if (state === "fading") {
+          ctx.strokeStyle = theme.warning;
+          ctx.globalAlpha *= 0.22 + pulse * 0.3;
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, r + 6 + pulse * 2, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+        ctx.globalAlpha = secDim && !isHovered ? 0.2 : 1;
+        ctx.fillStyle = theme.card;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = theme.border;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+        ctx.stroke();
+
+        const endAngle = -Math.PI / 2 + (Math.max(8, charge) / 100) * Math.PI * 2;
+        ctx.strokeStyle = ringColor;
+        ctx.lineWidth = 3.2;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, r, -Math.PI / 2, endAngle);
+        ctx.stroke();
+
+        ctx.fillStyle = ringColor;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, Math.max(3.5, r * 0.36), 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.fillStyle = theme.success;
+        ctx.globalAlpha *= 0.2;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, r + 6, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.globalAlpha = secDim && !isHovered ? 0.25 : 1;
+        ctx.fillStyle = theme.success;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = theme.card;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+
+      if (isHovered) {
+        ctx.strokeStyle = theme.fg;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, r + 5, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      const isStarter = Boolean(n.starter);
+      const priority = isHovered
+        ? 4
+        : isStarter
+          ? 3
+          : state === "mastered" || state === "learning" || state === "fading"
+            ? 2
+            : state === "frontier" && (this.zoom >= 0.72 || this.sectionFilter === n.section)
+              ? 1
+              : 0;
+
+      if (priority > 0 && !secDim) {
+        labelCandidates.push({ n, p, r, state, isHovered, isStarter, priority });
+      }
+    }
+
+    // 6. Placed biome titles (reserved boxes so node labels never overlap them)
+    const placedBoxes = [];
+    const biomeTitleFontPx = Math.max(12, Math.round(13 / Math.max(0.7, this.zoom)));
+
+    for (const info of secCounts.values()) {
+      ctx.save();
+      ctx.font = `700 ${biomeTitleFontPx}px system-ui, -apple-system, sans-serif`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "bottom";
+      const label = info.title.toUpperCase();
+      const tw = ctx.measureText(label).width;
+      const boxH = biomeTitleFontPx + 8;
+      const by = info.minY - 30;
+      const bx1 = info.x - tw / 2 - 9;
+      const by1 = by - boxH;
+      const bx2 = info.x + tw / 2 + 9;
+      const by2 = by;
+
+      placedBoxes.push({ x1: bx1 - 4, y1: by1 - 4, x2: bx2 + 4, y2: by2 + 6 });
+
+      ctx.globalAlpha = info.dimmed ? 0.28 : 0.96;
+      ctx.fillStyle = theme.bg;
+      ctx.beginPath();
+      ctx.roundRect ? ctx.roundRect(bx1, by1, bx2 - bx1, boxH, 6) : ctx.rect(bx1, by1, bx2 - bx1, boxH);
+      ctx.fill();
+      ctx.fillStyle = info.col;
+      ctx.fillText(label, info.x, by - 3);
+      ctx.restore();
+    }
+
+    // 7. Node labels with bounding-box collision suppression
+    labelCandidates.sort((a, b) => b.priority - a.priority);
+    const labelFontPx = Math.max(12, Math.round(12 / Math.max(0.85, this.zoom)));
+
+    for (const item of labelCandidates) {
+      const { n, p, r, state, isHovered, isStarter, priority } = item;
+      const displayLabel = n.lemma.includes(" / ") ? n.lemma.split(" / ")[1] : n.lemma;
+      const shortText = displayLabel.length > 18 ? displayLabel.slice(0, 17) + "…" : displayLabel;
+
+      ctx.font = `${isHovered || isStarter ? "700" : "500"} ${labelFontPx}px system-ui, -apple-system, sans-serif`;
+      const tw = ctx.measureText(shortText).width;
+      const padX = 6;
+      const boxH = labelFontPx + 6;
+      const yTop = p.y + r + 5;
+      const box = {
+        x1: p.x - tw / 2 - padX,
+        y1: yTop,
+        x2: p.x + tw / 2 + padX,
+        y2: yTop + boxH
+      };
+
+      const collides =
+        priority < 4 &&
+        placedBoxes.some(
+          (o) => !(box.x2 < o.x1 || box.x1 > o.x2 || box.y2 < o.y1 || box.y1 > o.y2)
+        );
+      if (collides) continue;
+
+      placedBoxes.push(box);
+      ctx.save();
+      ctx.textAlign = "center";
+      ctx.textBaseline = "top";
+      ctx.fillStyle = theme.bg;
+      ctx.globalAlpha = 0.88;
+      ctx.beginPath();
+      ctx.roundRect ? ctx.roundRect(box.x1, box.y1, box.x2 - box.x1, boxH, 5) : ctx.rect(box.x1, box.y1, box.x2 - box.x1, boxH);
+      ctx.fill();
+      ctx.globalAlpha = state === "fog" ? 0.5 : 0.96;
+      ctx.fillStyle = theme.fg;
+      ctx.fillText(shortText, p.x, yTop + 3);
+      ctx.restore();
+    }
+
+    ctx.restore();
+  }
+}

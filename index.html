@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="WortNetz — лексический граф и 5-минутные контекстные забеги по учебнику Linie 1 Beruf B1 (Kapitel 1: Neu am Arbeitsplatz) без карточек и долгов." />
+    <title>WortNetz · Kapitel 1: Neu am Arbeitsplatz | Linie 1 Beruf B1</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <a href="#main-view" class="skip-link visually-hidden">Перейти к содержимому</a>
+
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="brand-group">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <circle cx="6" cy="7" r="3" fill="var(--wn-success)" />
+              <circle cx="18" cy="6" r="2.5" fill="var(--wn-primary)" />
+              <circle cx="15" cy="18" r="3.2" fill="var(--wn-primary)" />
+              <path d="M6 7L18 6M6 7L15 18M18 6L15 18" stroke="var(--wn-fg)" stroke-width="1.8" stroke-linecap="round" opacity="0.7" />
+            </svg>
+          </div>
+          <div style="min-inline-size: 0">
+            <h1 class="brand-title">WortNetz</h1>
+            <p class="brand-sub">Linie 1 Beruf B1 · Глава 1: <span lang="de">Neu am Arbeitsplatz</span></p>
+          </div>
+        </div>
+
+        <nav class="nav-tabs" aria-label="Разделы">
+          <button type="button" class="nav-tab" data-view="map" aria-current="page">Карта</button>
+          <button type="button" class="nav-tab" data-view="sprint">Забег</button>
+          <button type="button" class="nav-tab" data-view="boss">Босс</button>
+          <button type="button" class="nav-tab" data-view="dict">Словарь</button>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" class="icon-btn" id="btn-campaign" aria-haspopup="dialog">Главы 1–8</button>
+          <button type="button" class="icon-btn" id="btn-sound" aria-pressed="true" aria-label="Звук включён">
+            <span aria-hidden="true" id="sound-icon" style="display:inline-flex;align-items:center">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            </span>
+          </button>
+          <button type="button" class="icon-btn" id="btn-theme" aria-label="Переключить тему">
+            <span aria-hidden="true" id="theme-icon">◐</span>
+          </button>
+        </div>
+      </header>
+
+      <main id="main-view" class="main-content" tabindex="-1">
+        <!-- MAP VIEW -->
+        <section id="view-map" class="view-panel map-layout" aria-label="Лексическая карта главы">
+          <div class="map-hud-top">
+            <div class="stat-strip">
+              <div class="stat-block">
+                <span class="stat-label">Узнавание главы</span>
+                <span class="stat-value accent" id="stat-recognition">0%</span>
+              </div>
+              <div class="stat-block">
+                <span class="stat-label">Открыто узлов</span>
+                <span class="stat-value" id="stat-unlocked">5 / 72</span>
+              </div>
+              <div class="stat-block">
+                <span class="stat-label">Закреплено</span>
+                <span class="stat-value" id="stat-mastered">0</span>
+              </div>
+              <div class="stat-block">
+                <span class="stat-label">Лучшее комбо</span>
+                <span class="stat-value" id="stat-best-combo">x1</span>
+              </div>
+            </div>
+
+            <div class="hud-cta-row">
+              <button type="button" class="secondary-btn" id="btn-open-boss">Босс главы</button>
+              <button type="button" class="primary-btn" id="btn-start-sprint">Начать забег · 10 задач</button>
+            </div>
+          </div>
+
+          <div class="biome-bar" id="biome-bar" role="group" aria-label="Разделы главы"></div>
+
+          <div class="canvas-stage" id="canvas-stage">
+            <canvas
+              id="graph-canvas"
+              class="graph-canvas"
+              role="img"
+              aria-label="Интерактивная карта 72 слов главы 1. Используйте вкладку Словарь для табличного просмотра."
+            ></canvas>
+
+            <div class="graph-filter-bar" role="group" aria-label="Фильтр связей">
+              <button type="button" class="filter-pill" data-edge-filter="all" aria-pressed="true">Все связи</button>
+              <button type="button" class="filter-pill" data-edge-filter="root" aria-pressed="false">Корни</button>
+              <button type="button" class="filter-pill" data-edge-filter="collocation" aria-pressed="false">Коллокации</button>
+              <button type="button" class="filter-pill" data-edge-filter="confusable" aria-pressed="false">Ловушки</button>
+            </div>
+
+            <div class="graph-tooltip" id="graph-tooltip" hidden></div>
+
+            <div class="graph-legend" aria-hidden="true">
+              <span class="legend-item"><span class="legend-swatch" style="background: var(--wn-success)"></span>Закреплено</span>
+              <span class="legend-item"><span class="legend-swatch" style="background: var(--wn-primary)"></span>В работе</span>
+              <span class="legend-item"><span class="legend-swatch" style="border: 2px dashed var(--wn-muted); background: var(--wn-surface)"></span>Рядом</span>
+              <span class="legend-item"><span class="legend-swatch" style="background: var(--wn-muted); opacity: 0.3"></span>Туман</span>
+            </div>
+
+            <div class="graph-controls" aria-label="Масштаб карты">
+              <button type="button" class="icon-btn" id="btn-zoom-in" aria-label="Приблизить">+</button>
+              <button type="button" class="icon-btn" id="btn-zoom-out" aria-label="Отдалить">−</button>
+              <button type="button" class="icon-btn" id="btn-zoom-fit" aria-label="Поместить всю карту">⌖</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- SPRINT VIEW -->
+        <section id="view-sprint" class="view-panel" aria-label="Пятиминутный забег" hidden>
+          <div class="arena-wrap" id="sprint-root"></div>
+        </section>
+
+        <!-- BOSS VIEW -->
+        <section id="view-boss" class="view-panel" aria-label="Босс главы 1" hidden>
+          <div class="arena-wrap" id="boss-root"></div>
+        </section>
+
+        <!-- DICTIONARY VIEW -->
+        <section id="view-dict" class="view-panel" aria-label="Словарь главы 1" hidden>
+          <div class="dict-wrap">
+            <div>
+              <h2 style="font-size: 1.3rem; font-weight: 800">Словарь · <span lang="de">Lernwortschatz</span> (72 слова)</h2>
+              <p style="color: var(--wn-muted); font-size: 0.9rem">Точный список со стр. 22 учебника <span lang="de">Linie 1 Beruf B1</span> — без счётчиков просроченных долгов.</p>
+            </div>
+            <div class="dict-controls">
+              <div class="field-group">
+                <label class="field-label" for="dict-search">Поиск (немецкий или русский)</label>
+                <input id="dict-search" type="search" class="text-input" placeholder="Например: Schlüssel, страховка, stellen..." />
+              </div>
+              <div class="field-group" style="max-inline-size: 260px">
+                <label class="field-label" for="dict-section">Раздел</label>
+                <select id="dict-section" class="select-input">
+                  <option value="">Все разделы (72)</option>
+                </select>
+              </div>
+              <button type="button" class="secondary-btn" id="btn-export">Экспорт JSON</button>
+              <button type="button" class="secondary-btn" id="btn-reset">Сбросить</button>
+            </div>
+            <div class="dict-grid" id="dict-grid"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Node Inspector Dialog -->
+    <dialog id="dialog-node" class="wn-dialog" closedby="any" aria-labelledby="dialog-node-title">
+      <div class="dialog-inner" id="dialog-node-body"></div>
+    </dialog>
+
+    <!-- Campaign Roadmap Dialog -->
+    <dialog id="dialog-campaign" class="wn-dialog" closedby="any" aria-labelledby="dialog-campaign-title">
+      <div class="dialog-inner" id="dialog-campaign-body"></div>
+    </dialog>
+
+    <!-- Centralized polite live region outside dialogs -->
+    <div id="live-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>

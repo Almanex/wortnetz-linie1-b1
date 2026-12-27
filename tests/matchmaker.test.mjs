@@ -1,0 +1,117 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+import {
+  createInitialProgress,
+  getEffectiveCharge,
+  getNodeVisualState,
+  buildSprint,
+  recordAnswer,
+  computeChapterStats
+} from "../src/matchmaker.js";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const pack = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../data/kapitel_01.json"), "utf8"));
+
+test("initial progress unlocks 5 starters and marks neighbors as frontier", () => {
+  const now = 1_700_000_000_000;
+  const progress = createInitialProgress(pack, now);
+  const stats = computeChapterStats(pack, progress, now);
+
+  assert.equal(stats.total, 72);
+  assert.equal(stats.unlocked, 5);
+  assert.ok(stats.frontier >= 10, `Expected >= 10 frontier nodes, got ${stats.frontier}`);
+  assert.equal(stats.unlocked + stats.frontier + stats.fog, 72);
+  assert.equal(getNodeVisualState("arbeitstag", progress, pack, now), "learning");
+  assert.equal(getNodeVisualState("krankenversicherung", progress, pack, now), "frontier");
+});
+
+test("soft exponential decay respects strength-scaled half-life and floor", () => {
+  const now = 1_700_000_000_000;
+  const fresh = { unlocked: true, strength: 80, lastSeenAt: now, seenCount: 4, avgResponseMs: 3000, mistakes: 0 };
+  assert.equal(getEffectiveCharge(fresh, now), 80);
+
+  const after1Day = getEffectiveCharge(fresh, now + 24 * 3600 * 1000);
+  assert.ok(after1Day < 80 && after1Day > 65, `Expected mild 24h decay, got ${after1Day}`);
+
+  const after1Year = getEffectiveCharge(fresh, now + 365 * 24 * 3600 * 1000);
+  assert.equal(after1Year, 12, "Soft floor must never drop learned word to 0 or create debt");
+});
+
+test("recordAnswer boosts strength faster on quick answers and unlocks neighbors at >= 45", () => {
+  const now = 1_700_000_000_000;
+  const progress = createInitialProgress(pack, now);
+  const challenge = pack.challenges.find((c) => c.nodeIds.includes("arbeitstag"));
+
+  const beforeUnlocked = computeChapterStats(pack, progress, now).unlocked;
+  const res = recordAnswer(progress, challenge, pack, { correct: true, responseMs: 2500, nowMs: now });
+
+  assert.equal(res.isFast, true);
+  assert.equal(progress.arbeitstag.strength, 57); // 25 + 32
+  assert.ok(res.newlyUnlockedIds.length >= 1, "Should unlock adjacent fog-of-war nodes");
+  const afterUnlocked = computeChapterStats(pack, progress, now).unlocked;
+  assert.ok(afterUnlocked > beforeUnlocked);
+});
+
+test("wrong answer drops charge mildly without removing unlock status", () => {
+  const now = 1_700_000_000_000;
+  const progress = createInitialProgress(pack, now);
+  const challenge = pack.challenges.find((c) => c.nodeIds.includes("arbeitstag"));
+
+  recordAnswer(progress, challenge, pack, { correct: false, responseMs: 5000, nowMs: now });
+  assert.equal(progress.arbeitstag.unlocked, true);
+  assert.equal(progress.arbeitstag.strength, 17); // 25 - 8
+  assert.equal(progress.arbeitstag.mistakes, 1);
+});
+
+test("buildSprint returns 10 unique items alternating modes and handles section/focus filters", () => {
+  const now = 1_700_000_000_000;
+  const progress = createInitialProgress(pack, now);
+
+  // Seed deterministic RNG
+  let seed = 42;
+  const rng = () => {
+    seed = (seed * 1664525 + 1013904223) % 4294967296;
+    return seed / 4294967296;
+  };
+
+  const sprint = buildSprint(pack, progress, { count: 10, nowMs: now, rng });
+  assert.equal(sprint.length, 10);
+  assert.equal(new Set(sprint.map((c) => c.id)).size, 10);
+
+  // Ensure modes vary across sprint
+  const modes = new Set(sprint.map((c) => c.mode));
+  assert.ok(modes.size >= 2, "Sprint should mix multiple game modes");
+
+  // Section filter
+  const s5Sprint = buildSprint(pack, progress, { count: 10, sectionFilter: "s5", nowMs: now, rng });
+  assert.equal(s5Sprint.length, 10);
+  const nodeMap = new Map(pack.nodes.map((n) => [n.id, n]));
+  assert.ok(
+    s5Sprint.every((c) => c.nodeIds.some((nid) => nodeMap.get(nid).section === "s5")),
+    "Section-filtered sprint must belong to s5"
+  );
+
+  // Focus node sprint
+  const focusSprint = buildSprint(pack, progress, { count: 6, focusNodeId: "spuelmaschine", nowMs: now, rng });
+  assert.equal(focusSprint.length, 6);
+  assert.ok(focusSprint.some((c) => c.nodeIds.includes("spuelmaschine")));
+});
+
+test("fading visual state triggers when previously mastered word decays below 65", () => {
+  const now = 1_700_000_000_000;
+  const progress = createInitialProgress(pack, now);
+  progress.arbeitstag = {
+    nodeId: "arbeitstag",
+    unlocked: true,
+    strength: 85,
+    lastSeenAt: now - 14 * 24 * 3600 * 1000,
+    seenCount: 5,
+    avgResponseMs: 2800,
+    mistakes: 0
+  };
+  assert.equal(getNodeVisualState("arbeitstag", progress, pack, now), "fading");
+});

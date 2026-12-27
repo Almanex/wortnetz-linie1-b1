@@ -1,0 +1,86 @@
+{
+  "bookTitle": "Linie 1 Beruf B1",
+  "publisher": "Ernst Klett Sprachen",
+  "chapters": [
+    {
+      "id": "kap_01",
+      "number": 1,
+      "titleDe": "1. Neu am Arbeitsplatz",
+      "titleRu": "Новый на рабочем месте",
+      "kursbuchPage": 9,
+      "lernwortschatzPage": 22,
+      "wordCount": 72,
+      "status": "active"
+    },
+    {
+      "id": "kap_02",
+      "number": 2,
+      "titleDe": "2. Arbeitsverhältnisse",
+      "titleRu": "Трудовые отношения",
+      "kursbuchPage": 33,
+      "lernwortschatzPage": 46,
+      "wordCount": null,
+      "status": "upcoming"
+    },
+    {
+      "id": "kap_03",
+      "number": 3,
+      "titleDe": "3. Rechte und Pflichten",
+      "titleRu": "Права и обязанности",
+      "kursbuchPage": 61,
+      "lernwortschatzPage": 74,
+      "wordCount": null,
+      "status": "upcoming"
+    },
+    {
+      "id": "kap_04",
+      "number": 4,
+      "titleDe": "4. Einen Betrieb kennenlernen",
+      "titleRu": "Знакомство с предприятием",
+      "kursbuchPage": 85,
+      "lernwortschatzPage": 98,
+      "wordCount": null,
+      "status": "upcoming"
+    },
+    {
+      "id": "kap_05",
+      "number": 5,
+      "titleDe": "5. Beruflich weiterkommen",
+      "titleRu": "Профессиональный рост",
+      "kursbuchPage": 113,
+      "lernwortschatzPage": 126,
+      "wordCount": null,
+      "status": "upcoming"
+    },
+    {
+      "id": "kap_06",
+      "number": 6,
+      "titleDe": "6. Probleme und Lösungen",
+      "titleRu": "Проблемы и решения",
+      "kursbuchPage": 137,
+      "lernwortschatzPage": 150,
+      "wordCount": null,
+      "status": "upcoming"
+    },
+    {
+      "id": "kap_07",
+      "number": 7,
+      "titleDe": "7. Service",
+      "titleRu": "Сервис и клиенты",
+      "kursbuchPage": 165,
+      "lernwortschatzPage": 178,
+      "wordCount": null,
+      "status": "upcoming"
+    },
+    {
+      "id": "kap_08",
+      "number": 8,
+      "titleDe": "8. Sich selbstständig machen",
+      "titleRu": "Открытие своего дела",
+      "kursbuchPage": 189,
+      "lernwortschatzPage": 202,
+      "wordCount": null,
+      "status": "upcoming"
+    }
+  ]
+}

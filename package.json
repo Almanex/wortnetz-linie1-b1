@@ -1,0 +1,12 @@
+{
+  "name": "wortnetz-linie1-b1",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Dopamine-driven anti-Anki German vocabulary graph & sprint trainer for Linie 1 Beruf B1",
+  "scripts": {
+    "validate": "node scripts/validate_pack.mjs data/kapitel_01.json",
+    "test": "node --test tests/matchmaker.test.mjs",
+    "build:artifact": "node scripts/build_artifact.mjs"
+  }
+}
