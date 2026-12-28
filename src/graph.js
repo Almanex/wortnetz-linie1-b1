@@ -84,6 +84,8 @@ export class LexicalGraph {
 
     // Effects
     this.ripples = [];
+    this.edgePulses = [];
+    this.particles = [];
     this.animFrame = null;
     this.reducedMotion = false;
 
@@ -295,6 +297,8 @@ export class LexicalGraph {
     this.hoveredId = null;
     this.selectedId = null;
     this.ripples = [];
+    this.edgePulses = [];
+    this.particles = [];
     this._computeLayout();
     this.fitView(true);
     this.render();
@@ -306,6 +310,86 @@ export class LexicalGraph {
       const pos = this.positions.get(id);
       if (pos) {
         this.ripples.push({ x: pos.x, y: pos.y, start: now, duration: 1500 });
+      }
+    }
+  }
+
+  focusNodes(nodeIds) {
+    const targetIds = new Set();
+    const unique = [...new Set(nodeIds || [])].filter((id) => this.positions.has(id));
+    if (unique.length === 0) return;
+    for (const id of unique) targetIds.add(id);
+    if (unique.length <= 2) {
+      for (const id of unique) {
+        for (const { neighbor } of this.adj.get(id) || []) {
+          if (this.positions.has(neighbor)) targetIds.add(neighbor);
+        }
+      }
+    }
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    for (const id of targetIds) {
+      const p = this.positions.get(id);
+      minX = Math.min(minX, p.x);
+      maxX = Math.max(maxX, p.x);
+      minY = Math.min(minY, p.y);
+      maxY = Math.max(maxY, p.y);
+    }
+    const w = this.width || 800;
+    const h = this.height || 520;
+    const pad = 170;
+    const zx = w / Math.max(240, maxX - minX + pad);
+    const zy = h / Math.max(240, maxY - minY + pad);
+    this.targetZoom = Math.max(0.62, Math.min(1.32, Math.min(zx, zy)));
+    this.targetCamX = (minX + maxX) / 2;
+    this.targetCamY = (minY + maxY) / 2;
+  }
+
+  triggerClusterReveal({ nodeIds = [], litEdges = [], masteredIds = [] } = {}) {
+    const uniqueNodes = [...new Set(nodeIds)].filter((id) => this.positions.has(id));
+    const masteredSet = new Set(masteredIds || []);
+    const now = performance.now();
+
+    this.triggerRipples(uniqueNodes);
+    if (this.reducedMotion) return;
+
+    if (uniqueNodes.length > 0) {
+      this.focusNodes(uniqueNodes);
+    }
+
+    const seenEdgeKeys = new Set();
+    let pulseIdx = 0;
+    for (const e of litEdges || []) {
+      const key = `${e.source}->${e.target}`;
+      if (seenEdgeKeys.has(key)) continue;
+      if (!this.positions.has(e.source) || !this.positions.has(e.target)) continue;
+      seenEdgeKeys.add(key);
+      this.edgePulses.push({
+        source: e.source,
+        target: e.target,
+        start: now + Math.min(9, pulseIdx) * 90,
+        duration: 850
+      });
+      pulseIdx += 1;
+    }
+
+    for (const id of uniqueNodes.slice(0, 12)) {
+      const pos = this.positions.get(id);
+      const isMastered = masteredSet.has(id);
+      const color = isMastered ? this.theme.warning : this.theme.success;
+      const count = isMastered ? 18 : 12;
+      for (let i = 0; i < count; i++) {
+        const ang = (Math.PI * 2 * i) / count + (hashStr(id + i) - 0.5) * 0.35;
+        const speed = (isMastered ? 2.1 : 1.5) + hashStr(id + "s" + i) * 1.9;
+        this.particles.push({
+          x: pos.x,
+          y: pos.y,
+          vx: Math.cos(ang) * speed,
+          vy: Math.sin(ang) * speed,
+          size: isMastered ? 3.2 : 2.5,
+          color,
+          start: now + hashStr(id + "d" + i) * 140,
+          duration: 780 + hashStr(id + "t" + i) * 420
+        });
       }
     }
   }
@@ -647,7 +731,7 @@ export class LexicalGraph {
       ctx.restore();
     }
 
-    // 4. Ripple animations for newly unlocked nodes
+    // 4. Ripple animations, edge energy comets & burst particles for newly unlocked nodes
     this.ripples = this.ripples.filter((r) => now - r.start < r.duration);
     for (const r of this.ripples) {
       const t = (now - r.start) / r.duration;
@@ -659,6 +743,48 @@ export class LexicalGraph {
       ctx.beginPath();
       ctx.arc(r.x, r.y, rad, 0, Math.PI * 2);
       ctx.stroke();
+      ctx.restore();
+    }
+
+    this.edgePulses = this.edgePulses.filter((ep) => now - ep.start < ep.duration);
+    for (const ep of this.edgePulses) {
+      if (now < ep.start) continue;
+      const a = this.positions.get(ep.source);
+      const b = this.positions.get(ep.target);
+      if (!a || !b) continue;
+      const t = Math.min(1, (now - ep.start) / ep.duration);
+      const px = a.x + (b.x - a.x) * t;
+      const py = a.y + (b.y - a.y) * t;
+      ctx.save();
+      ctx.strokeStyle = theme.primary;
+      ctx.lineWidth = 3 * (1 - t * 0.5);
+      ctx.globalAlpha = (1 - t * 0.65) * 0.85;
+      ctx.beginPath();
+      ctx.moveTo(a.x, a.y);
+      ctx.lineTo(px, py);
+      ctx.stroke();
+      ctx.fillStyle = theme.warning;
+      ctx.globalAlpha = (1 - t * 0.4) * 0.95;
+      ctx.beginPath();
+      ctx.arc(px, py, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    this.particles = this.particles.filter((pt) => now - pt.start < pt.duration);
+    for (const pt of this.particles) {
+      if (now < pt.start) continue;
+      const t = Math.min(1, (now - pt.start) / pt.duration);
+      const ease = 1 - Math.pow(1 - t, 2.2);
+      const dist = ease * 36;
+      const px = pt.x + pt.vx * dist;
+      const py = pt.y + pt.vy * dist;
+      ctx.save();
+      ctx.fillStyle = pt.color;
+      ctx.globalAlpha = (1 - t) * 0.9;
+      ctx.beginPath();
+      ctx.arc(px, py, pt.size * (1 - t * 0.45), 0, Math.PI * 2);
+      ctx.fill();
       ctx.restore();
     }
 
@@ -857,3 +983,246 @@ export class LexicalGraph {
     ctx.restore();
   }
 }
+
+export function renderMiniConstellation(canvas, pack, progress, focusNodeIds = [], anim = null) {
+  if (!canvas || !pack) return;
+  const rect = canvas.getBoundingClientRect();
+  const w = Math.max(240, Math.floor(rect.width || canvas.parentElement?.clientWidth || 560));
+  const h = Math.max(92, Math.floor(rect.height || 104));
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
+    canvas.width = Math.floor(w * dpr);
+    canvas.height = Math.floor(h * dpr);
+  }
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  const cs = getComputedStyle(document.documentElement);
+  const override = document.documentElement.getAttribute("data-theme");
+  const isLight =
+    override === "light"
+      ? true
+      : override === "dark"
+        ? false
+        : document.documentElement.classList.contains("light") ||
+          (!document.documentElement.classList.contains("dark") &&
+            window.matchMedia &&
+            !window.matchMedia("(prefers-color-scheme: dark)").matches);
+  const rc = (varName, fb) => resolveCanvasColor(readCssVar(cs, varName, fb), fb);
+  const surface2 = rc("--wn-surface2", isLight ? "#EEEBE4" : "#23272E");
+  const card = rc("--wn-surface", isLight ? "#FFFFFF" : "#1B1E23");
+  const fg = rc("--wn-fg", isLight ? "#17191C" : "#F2F0EB");
+  const muted = rc("--wn-muted", isLight ? "#5B626E" : "#9AA2AE");
+  const border = rc("--wn-border", isLight ? "#DED9CF" : "#2E333C");
+  const primary = rc("--wn-primary", isLight ? "#C86406" : "#F59E0B");
+  const success = rc("--wn-success", isLight ? "#0F766E" : "#2DD4BF");
+  const warning = rc("--wn-warning", isLight ? "#B45309" : "#FBBF24");
+
+  ctx.fillStyle = surface2;
+  ctx.fillRect(0, 0, w, h);
+
+  const primaryId = focusNodeIds[0];
+  const nodeMap = new Map(pack.nodes.map((n) => [n.id, n]));
+  const centerNode = nodeMap.get(primaryId);
+  if (!centerNode) return;
+
+  const adj = buildAdjacency(pack);
+  const rawNeighbors = (adj.get(primaryId) || []).slice(0, 6);
+  const cx = w / 2;
+  const cy = Math.round(h / 2) - 4;
+  const rx = Math.min(w * 0.38, 224);
+  const ry = Math.min(h * 0.27, 29);
+
+  const nowMs = Date.now();
+  const t = anim ? Math.max(0, Math.min(1, anim.progress01 ?? 1)) : 1;
+  const beforeCharge = anim?.beforeCharges?.[primaryId] ?? getEffectiveCharge(progress[primaryId], nowMs);
+  const afterCharge = anim?.afterCharges?.[primaryId] ?? getEffectiveCharge(progress[primaryId], nowMs);
+  const shownCharge = Math.round(beforeCharge + (afterCharge - beforeCharge) * t);
+  const newlyUnlocked = anim?.newlyUnlockedSet || new Set();
+  const newlyMastered = anim?.newlyMasteredSet || new Set();
+  const litEdgeKeys = anim?.litEdgeKeys || new Set();
+
+  const WING_SLOTS = {
+    1: [[0.82, 0]],
+    2: [[-0.84, 0], [0.84, 0]],
+    3: [[-0.86, 0], [0.80, -0.58], [0.80, 0.58]],
+    4: [[-0.82, -0.58], [0.82, -0.58], [0.82, 0.58], [-0.82, 0.58]],
+    5: [[-0.92, -0.60], [-0.56, -0.05], [-0.92, 0.62], [0.88, -0.56], [0.88, 0.56]],
+    6: [[-0.92, -0.60], [-0.56, -0.05], [-0.92, 0.62], [0.92, -0.60], [0.56, -0.05], [0.92, 0.62]]
+  };
+  const slots = WING_SLOTS[rawNeighbors.length] || WING_SLOTS[6];
+
+  const placedNeighbors = rawNeighbors.map((item, idx) => {
+    const [sx, sy] = slots[idx] || [0.84, 0];
+    const nx = cx + sx * rx;
+    const ny = Math.max(24, Math.min(h - 24, cy + sy * ry));
+    return {
+      id: item.neighbor,
+      edge: item.edge,
+      node: nodeMap.get(item.neighbor),
+      x: nx,
+      y: ny,
+      labelAbove: sy < 0
+    };
+  });
+
+  // Edges + animated lightning comets
+  for (const nb of placedNeighbors) {
+    if (!nb.node) continue;
+    const eKey1 = `${nb.edge.source}->${nb.edge.target}`;
+    const eKey2 = `${nb.edge.target}->${nb.edge.source}`;
+    const isLit = litEdgeKeys.has(eKey1) || litEdgeKeys.has(eKey2);
+    const isNbUnlocked = Boolean(progress[nb.id]?.unlocked);
+
+    ctx.save();
+    if (isLit) {
+      ctx.strokeStyle = success;
+      ctx.lineWidth = 2;
+      ctx.globalAlpha = 0.72;
+    } else if (isNbUnlocked) {
+      ctx.strokeStyle = muted;
+      ctx.lineWidth = 1.4;
+      ctx.globalAlpha = 0.45;
+    } else {
+      ctx.strokeStyle = muted;
+      ctx.setLineDash([4, 4]);
+      ctx.lineWidth = 1.1;
+      ctx.globalAlpha = 0.35;
+    }
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(nb.x, nb.y);
+    ctx.stroke();
+
+    if (anim && isLit && t < 1) {
+      const px = cx + (nb.x - cx) * t;
+      const py = cy + (nb.y - cy) * t;
+      ctx.setLineDash([]);
+      ctx.strokeStyle = primary;
+      ctx.lineWidth = 2.6;
+      ctx.globalAlpha = 0.9;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(px, py);
+      ctx.stroke();
+      ctx.fillStyle = warning;
+      ctx.beginPath();
+      ctx.arc(px, py, 3.8, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  // Neighbor nodes
+  for (const nb of placedNeighbors) {
+    if (!nb.node) continue;
+    const isNew = newlyUnlocked.has(nb.id);
+    const isUnlocked = Boolean(progress[nb.id]?.unlocked);
+    const nbCharge = getEffectiveCharge(progress[nb.id], nowMs);
+    const nbMastered = isUnlocked && nbCharge >= 70;
+    const nr = isNew ? 7.5 + (1 - Math.abs(t - 0.5) * 2) * 3.5 : 7;
+
+    ctx.save();
+    if (isNew && t > 0.25) {
+      ctx.strokeStyle = success;
+      ctx.lineWidth = 2;
+      ctx.globalAlpha = (1 - t) * 0.85;
+      ctx.beginPath();
+      ctx.arc(nb.x, nb.y, nr + 4 + t * 12, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+    if (nbMastered) {
+      ctx.fillStyle = success;
+      ctx.beginPath();
+      ctx.arc(nb.x, nb.y, nr, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (isUnlocked) {
+      ctx.fillStyle = card;
+      ctx.beginPath();
+      ctx.arc(nb.x, nb.y, nr, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = isNew ? success : primary;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    } else {
+      ctx.fillStyle = isLight ? "rgba(91,98,110,0.20)" : "rgba(154,162,174,0.20)";
+      ctx.beginPath();
+      ctx.arc(nb.x, nb.y, nr * 0.85, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.setLineDash([2.5, 2.5]);
+      ctx.strokeStyle = muted;
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    if (isUnlocked || w >= 420) {
+      const shortNb = nb.node.lemma.split(" / ")[0].replace(/\s*\([^)]*\)\s*$/g, "").trim();
+      const label = shortNb.length > 14 ? shortNb.slice(0, 13) + "…" : shortNb;
+      ctx.save();
+      ctx.font = `${isNew ? "700" : "500"} 11px system-ui, -apple-system, sans-serif`;
+      const tw = ctx.measureText(label).width;
+      const lx = Math.max(tw / 2 + 8, Math.min(w - tw / 2 - 8, nb.x));
+      ctx.textAlign = "center";
+      ctx.textBaseline = nb.labelAbove ? "bottom" : "top";
+      const ly = nb.labelAbove ? Math.max(15, nb.y - nr - 3) : Math.min(h - 15, nb.y + nr + 3);
+      ctx.fillStyle = isNew ? success : isUnlocked ? fg : muted;
+      ctx.globalAlpha = isUnlocked ? 0.92 : 0.62;
+      ctx.fillText(label, lx, ly);
+      ctx.restore();
+    }
+  }
+
+  // Center active node with animated charge arc
+  const cRad = 18;
+  const isCenterMastered = shownCharge >= 70;
+  const isNewMastered = newlyMastered.has(primaryId);
+  const ringCol = isCenterMastered ? success : primary;
+
+  ctx.save();
+  if (isNewMastered || (anim && t < 1 && afterCharge > beforeCharge)) {
+    ctx.strokeStyle = isNewMastered ? warning : ringCol;
+    ctx.lineWidth = 2.5;
+    ctx.globalAlpha = (1 - t) * 0.72;
+    ctx.beginPath();
+    ctx.arc(cx, cy, cRad + 4 + t * 18, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = card;
+  ctx.beginPath();
+  ctx.arc(cx, cy, cRad, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = border;
+  ctx.lineWidth = 3.5;
+  ctx.beginPath();
+  ctx.arc(cx, cy, cRad, 0, Math.PI * 2);
+  ctx.stroke();
+
+  if (shownCharge > 0) {
+    const endAng = -Math.PI / 2 + (Math.min(100, Math.max(4, shownCharge)) / 100) * Math.PI * 2;
+    ctx.strokeStyle = ringCol;
+    ctx.lineWidth = 4;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.arc(cx, cy, cRad, -Math.PI / 2, endAng);
+    ctx.stroke();
+  }
+
+  ctx.fillStyle = isCenterMastered ? success : fg;
+  ctx.font = "800 11px system-ui, -apple-system, sans-serif";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText(isNewMastered ? "★" : `${shownCharge}%`, cx, cy + 0.5);
+
+  const mainLabel = centerNode.lemma.split(" / ")[0].replace(/\s*\([^)]*\)\s*$/g, "").trim();
+  const shortMain = mainLabel.length > 20 ? mainLabel.slice(0, 19) + "…" : mainLabel;
+  ctx.font = "700 11px system-ui, -apple-system, sans-serif";
+  ctx.fillStyle = fg;
+  ctx.textBaseline = "top";
+  ctx.fillText(shortMain, cx, cy + cRad + 4);
+  ctx.restore();
+}
+

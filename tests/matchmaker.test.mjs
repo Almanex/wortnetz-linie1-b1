@@ -10,7 +10,10 @@ import {
   getNodeVisualState,
   buildSprint,
   recordAnswer,
-  computeChapterStats
+  computeChapterStats,
+  cleanNounLemma,
+  buildArticleBlitzPool,
+  computeCampaignTrophies
 } from "../src/matchmaker.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -387,4 +390,73 @@ test("kapitel_08 pack initializes 7 starters across 7 sections and handles s4, s
   const res = recordAnswer(progress, ch, pack8, { correct: true, responseMs: 2400, nowMs: now });
   assert.ok(res.newlyUnlockedIds.length >= 1);
 });
+
+test("recordAnswer overdrive (combo >= 5) hits one-shot mastery and triggers chain lightning", () => {
+  const now = 1_700_000_000_000;
+  const progress = createInitialProgress(pack, now);
+  const ch = pack.challenges.find((c) => c.nodeIds.includes("arbeitstag"));
+  const res = recordAnswer(progress, ch, pack, { correct: true, responseMs: 2100, nowMs: now, combo: 5 });
+
+  assert.equal(res.isOverdrive, true);
+  assert.equal(res.comboTier, "overdrive");
+  assert.equal(progress.arbeitstag.strength, 73); // 25 + 48 one-shot mastery!
+  assert.ok(res.newlyMasteredIds.includes("arbeitstag"));
+  assert.ok(res.newlyUnlockedIds.length >= 2);
+  assert.equal(res.beforeCharges.arbeitstag, 25);
+  assert.equal(res.afterCharges.arbeitstag, 73);
+});
+
+test("buildArticleBlitzPool filters out (Pl.) and dual-gender nouns and cleans parentheticals", () => {
+  const pack7 = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../data/kapitel_07.json"), "utf8"));
+  const pack8 = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../data/kapitel_08.json"), "utf8"));
+  assert.equal(cleanNounLemma("Verfügung (jdm. etw. zur Verfügung stellen)"), "Verfügung");
+  assert.equal(cleanNounLemma("Erzieher / Erzieherin"), "Erzieher");
+
+  let seed = 99;
+  const rng = () => {
+    seed = (seed * 1664525 + 1013904223) % 4294967296;
+    return seed / 4294967296;
+  };
+  const pool = buildArticleBlitzPool([pack7, pack8], {}, { rng });
+  const ids = new Set(pool.map((x) => x.nodeId));
+  assert.ok(!ids.has("kosten"));
+  assert.ok(!ids.has("hundehaare"));
+  assert.ok(!ids.has("soziale_netzwerke"));
+  assert.ok(!ids.has("erzieher"));
+  assert.ok(ids.has("hotelmanager") === false); // der/die
+  assert.ok(pool.every((x) => ["der", "die", "das"].includes(x.article)));
+  assert.ok(pool.length >= 65);
+});
+
+test("computeCampaignTrophies aggregates all 8 chapters (572 words, 54 biomes)", () => {
+  const campaign = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../data/campaign.json"), "utf8"));
+  const packsById = {};
+  for (const ch of campaign.chapters) {
+    packsById[ch.id] = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../data", ch.file), "utf8"));
+  }
+  const now = 1_700_000_000_000;
+  const p1 = createInitialProgress(packsById.kap_01, now);
+  const s1Sec = packsById.kap_01.sections[0].id;
+  for (const n of packsById.kap_01.nodes) {
+    if (n.section === s1Sec) {
+      p1[n.id].unlocked = true;
+      p1[n.id].strength = 85;
+      p1[n.id].seenCount = 3;
+    }
+  }
+
+  const trophies = computeCampaignTrophies(
+    campaign,
+    packsById,
+    { kap_01: { progress: p1, meta: { bossDone: true, bossBestRank: "S", blitzBest: 15 } } },
+    now
+  );
+  assert.equal(trophies.totalWords, 572);
+  assert.equal(trophies.totalBiomes, 54);
+  assert.ok(trophies.litBiomes >= 1);
+  assert.equal(trophies.bossesCleared, 1);
+  assert.equal(trophies.sRanks, 1);
+  assert.equal(trophies.perChapter.kap_01.blitzBest, 15);
+});
+
 

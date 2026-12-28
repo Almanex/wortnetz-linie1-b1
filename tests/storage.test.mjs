@@ -5,10 +5,11 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { createInitialProgress } from "../src/matchmaker.js";
-import { exportBackupJSON, importBackupJSON } from "../src/storage.js";
+import { exportBackupJSON, importBackupJSON, exportAllChaptersBackupJSON, importAnyBackupJSON } from "../src/storage.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const pack = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../data/kapitel_01.json"), "utf8"));
+const pack2 = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../data/kapitel_02.json"), "utf8"));
 const validIds = pack.nodes.map((n) => n.id);
 
 test("exportBackupJSON and importBackupJSON round-trip preserves progress, meta, and chapterId", () => {
@@ -169,3 +170,81 @@ test("partial progress backup merges cleanly over createInitialProgress and acce
   assert.equal(merged.arbeitstag.unlocked, true);
   assert.equal(merged.arbeitstag.strength, 25);
 });
+
+test("exportAllChaptersBackupJSON and importAnyBackupJSON handle multi-chapter v2 backups and prefs sanitization", () => {
+  const now = 1_700_000_000_000;
+  const p1 = createInitialProgress(pack, now);
+  p1.arbeitstag.strength = 84;
+  p1.arbeitstag.seenCount = 5;
+  const p2 = createInitialProgress(pack2, now);
+  p2.barbershop.strength = 60;
+  p2.barbershop.seenCount = 3;
+
+  const json = exportAllChaptersBackupJSON(
+    {
+      kap_01: { progress: p1, meta: { bestCombo: 6, sprintsDone: 2, blitzBest: 19, bossDone: true, bossBestRank: "S" } },
+      kap_02: { progress: p2, meta: { bestCombo: 3, sprintsDone: 1, blitzBest: 12, bossDone: false, bossBestRank: null } }
+    },
+    {
+      activeChapterId: "kap_02",
+      muted: false,
+      theme: "dark",
+      autoAdvance: true,
+      voiceURI: "Google Deutsch",
+      globalBlitzBest: 19,
+      dailySpark: { date: "2026-12-28", wordsLit: 12, runsDone: 2, activeDays: 4 }
+    }
+  );
+
+  const restored = importAnyBackupJSON(json, {
+    packsById: { kap_01: pack, kap_02: pack2 },
+    expectedChapterId: "kap_01"
+  });
+  assert.equal(restored.scope, "all");
+  assert.equal(restored.chapterCount, 2);
+  assert.equal(restored.chapters.kap_01.progress.arbeitstag.strength, 84);
+  assert.equal(restored.chapters.kap_01.meta.blitzBest, 19);
+  assert.equal(restored.chapters.kap_02.progress.barbershop.strength, 60);
+  assert.deepEqual(restored.prefs.dailySpark, { date: "2026-12-28", wordsLit: 12, runsDone: 2, activeDays: 4 });
+  assert.equal(restored.prefs.voiceURI, "Google Deutsch");
+  assert.equal(restored.prefs.globalBlitzBest, 19);
+
+  // Malicious prefs / prototype keys get sanitized cleanly
+  const badPrefsJson = JSON.stringify({
+    app: "WortNetz",
+    version: 2,
+    prefs: { activeChapterId: "bad/id!", globalBlitzBest: 99999, dailySpark: { date: "not-a-date", wordsLit: -4, runsDone: 1, activeDays: 2 } },
+    chapters: {
+      __proto__: { progress: {} },
+      kap_01: { progress: { arbeitstag: { unlocked: true, strength: 55 } }, meta: { blitzBest: -3 } }
+    }
+  });
+  const sanitized = importAnyBackupJSON(badPrefsJson, { packsById: { kap_01: pack } });
+  assert.equal(sanitized.chapterCount, 1);
+  assert.equal(sanitized.chapters.kap_01.meta.blitzBest, 0);
+  assert.equal(sanitized.prefs.activeChapterId, undefined);
+  assert.equal(sanitized.prefs.globalBlitzBest, 999);
+  assert.equal(sanitized.prefs.dailySpark.date, "");
+  assert.equal(sanitized.prefs.dailySpark.wordsLit, 0);
+});
+
+test("importAnyBackupJSON routes legacy v1 backup to matching loaded chapter or rejects when unavailable", () => {
+  const now = 1_700_000_000_000;
+  const p2 = createInitialProgress(pack2, now);
+  p2.barbershop.strength = 77;
+  const v1Kap2 = exportBackupJSON({ progress: p2, meta: { bestCombo: 5 } }, "kap_02");
+
+  const routed = importAnyBackupJSON(v1Kap2, {
+    packsById: { kap_01: pack, kap_02: pack2 },
+    expectedChapterId: "kap_01"
+  });
+  assert.equal(routed.scope, "chapter");
+  assert.equal(routed.chapterId, "kap_02");
+  assert.equal(routed.progress.barbershop.strength, 77);
+
+  assert.throws(
+    () => importAnyBackupJSON(v1Kap2, { packsById: { kap_01: pack }, expectedChapterId: "kap_01" }),
+    /другой главе/
+  );
+});
+

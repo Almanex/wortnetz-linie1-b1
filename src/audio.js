@@ -1,10 +1,16 @@
 /**
- * Procedural tactile Web Audio synthesizer + safe Web Speech German TTS.
+ * Procedural tactile Web Audio synthesizer + high-quality German (de-DE) TTS + safe mobile haptics.
  * Zero external audio files required; lazy AudioContext init on first user gesture.
  */
 
 let ctx = null;
+let masterBus = null;
 let muted = false;
+let preferredVoiceURI = "";
+let germanVoicesCache = [];
+let lastTtsIssue = null;
+let voiceListenersWired = false;
+const voiceChangeSubscribers = [];
 
 export function setMuted(value) {
   muted = Boolean(value);
@@ -14,7 +20,18 @@ export function isMuted() {
   return muted;
 }
 
-function getContext() {
+export function triggerHaptic(pattern = 12) {
+  if (muted) return;
+  try {
+    if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
+      navigator.vibrate(pattern);
+    }
+  } catch {
+    /* Ignore haptics errors on unsupported devices */
+  }
+}
+
+function getContextAndBus() {
   if (muted) return null;
   if (typeof window === "undefined") return null;
   const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -22,6 +39,21 @@ function getContext() {
   if (!ctx) {
     try {
       ctx = new AudioCtx();
+      const gain = ctx.createGain();
+      gain.gain.value = 0.85;
+      if (typeof ctx.createDynamicsCompressor === "function") {
+        const comp = ctx.createDynamicsCompressor();
+        comp.threshold.value = -16;
+        comp.knee.value = 18;
+        comp.ratio.value = 6;
+        comp.attack.value = 0.004;
+        comp.release.value = 0.12;
+        gain.connect(comp);
+        comp.connect(ctx.destination);
+      } else {
+        gain.connect(ctx.destination);
+      }
+      masterBus = gain;
     } catch {
       return null;
     }
@@ -29,80 +61,237 @@ function getContext() {
   if (ctx.state === "suspended") {
     ctx.resume().catch(() => {});
   }
-  return ctx;
+  return { c: ctx, dest: masterBus || ctx.destination };
 }
 
-function playTone(freq, duration = 0.11, type = "triangle", gainPeak = 0.09, delay = 0) {
-  const c = getContext();
-  if (!c) return;
+function playTone(freq, duration = 0.12, type = "triangle", gainPeak = 0.09, delay = 0, freqEnd = null) {
+  const audio = getContextAndBus();
+  if (!audio) return;
+  const { c, dest } = audio;
   try {
     const start = c.currentTime + delay;
     const osc = c.createOscillator();
     const gain = c.createGain();
     osc.type = type;
     osc.frequency.setValueAtTime(freq, start);
+    if (freqEnd && freqEnd !== freq) {
+      osc.frequency.exponentialRampToValueAtTime(Math.max(24, freqEnd), start + duration);
+    }
     gain.gain.setValueAtTime(0.0001, start);
-    gain.gain.exponentialRampToValueAtTime(gainPeak, start + 0.012);
+    gain.gain.exponentialRampToValueAtTime(gainPeak, start + 0.01);
     gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
     osc.connect(gain);
-    gain.connect(c.destination);
+    gain.connect(dest);
     osc.start(start);
-    osc.stop(start + duration + 0.02);
+    osc.stop(start + duration + 0.025);
   } catch {
-    // Ignore audio scheduling errors in restricted contexts
+    /* Ignore audio scheduling errors in restricted contexts */
   }
 }
 
 export function playClick() {
-  playTone(520, 0.045, "sine", 0.04);
+  playTone(760, 0.036, "triangle", 0.06, 0, 230);
+  playTone(1520, 0.018, "sine", 0.025, 0, 900);
 }
 
 export function playCorrect(combo = 1) {
-  // Pentatonic scale ascending with combo multiplier
-  const roots = [392, 440, 493.88, 587.33, 659.25];
-  const base = roots[Math.min(roots.length - 1, Math.max(0, combo - 1))];
-  playTone(base, 0.12, "triangle", 0.085, 0);
-  playTone(base * 1.25, 0.18, "sine", 0.075, 0.055);
+  const steps = [330, 370, 415.3, 440, 493.88, 554.37, 587.33, 659.25, 739.99, 880];
+  const idx = Math.min(steps.length - 1, Math.max(0, combo - 1));
+  const base = steps[idx];
+  playTone(base, 0.14, "triangle", 0.11, 0);
+  playTone(base * 2, 0.19, "sine", 0.055, 0.032);
   if (combo >= 3) {
-    playTone(base * 1.5, 0.22, "sine", 0.065, 0.11);
+    playTone(base * 1.25, 0.21, "sine", 0.07, 0.055);
+  }
+  if (combo >= 5) {
+    playTone(base * 1.5, 0.26, "triangle", 0.06, 0.09);
   }
 }
 
+export function playOverdrive() {
+  const notes = [523.25, 659.25, 783.99, 1046.5];
+  notes.forEach((f, i) => {
+    playTone(f, 0.18 + i * 0.04, i % 2 === 0 ? "sawtooth" : "triangle", 0.055, i * 0.052);
+    playTone(f * 2, 0.14, "sine", 0.035, i * 0.052 + 0.015);
+  });
+}
+
+export function playMastered() {
+  playTone(261.63, 0.34, "triangle", 0.11, 0);
+  playTone(523.25, 0.24, "sine", 0.075, 0.04);
+  playTone(659.25, 0.26, "sine", 0.07, 0.095);
+  playTone(783.99, 0.32, "triangle", 0.075, 0.15);
+  playTone(1046.5, 0.44, "sine", 0.08, 0.21);
+}
+
 export function playWrong() {
-  playTone(210, 0.13, "sine", 0.07, 0);
-  playTone(175, 0.16, "triangle", 0.055, 0.06);
+  playTone(215, 0.13, "sawtooth", 0.045, 0, 170);
+  playTone(164.81, 0.2, "triangle", 0.075, 0.065, 130);
 }
 
 export function playUnlock() {
-  playTone(523.25, 0.15, "sine", 0.06, 0);
-  playTone(659.25, 0.15, "sine", 0.06, 0.065);
-  playTone(783.99, 0.25, "triangle", 0.065, 0.13);
+  playTone(587.33, 0.16, "sine", 0.065, 0);
+  playTone(739.99, 0.18, "sine", 0.065, 0.055);
+  playTone(880, 0.22, "triangle", 0.07, 0.11);
+  playTone(1174.66, 0.3, "sine", 0.06, 0.165);
+}
+
+export function playTimeBonus() {
+  playTone(880, 0.1, "triangle", 0.08, 0);
+  playTone(1318.51, 0.18, "sine", 0.085, 0.07);
+}
+
+export function playBossStamp(rank = "S") {
+  playTone(125, 0.24, "sine", 0.18, 0, 42);
+  playTone(185, 0.18, "triangle", 0.09, 0.01, 70);
+  const chord =
+    rank === "S"
+      ? [392, 523.25, 659.25, 783.99, 1046.5]
+      : rank === "A"
+        ? [392, 493.88, 587.33, 783.99]
+        : [349.23, 440, 523.25];
+  chord.forEach((f, idx) => {
+    playTone(f, idx === chord.length - 1 ? 0.52 : 0.22, idx % 2 === 0 ? "triangle" : "sine", 0.075, 0.11 + idx * 0.065);
+  });
 }
 
 export function playVictory() {
   const notes = [392, 523.25, 659.25, 783.99, 1046.5];
   notes.forEach((f, idx) => {
-    playTone(f, idx === notes.length - 1 ? 0.42 : 0.16, idx % 2 === 0 ? "triangle" : "sine", 0.08, idx * 0.08);
+    playTone(f, idx === notes.length - 1 ? 0.48 : 0.17, idx % 2 === 0 ? "triangle" : "sine", 0.085, idx * 0.075);
   });
+}
+
+/* ====== High-Quality German (de-DE) Web Speech TTS ====== */
+function isGermanVoice(voice) {
+  if (!voice) return false;
+  const lang = String(voice.lang || "").trim();
+  const name = String(voice.name || "").trim();
+  if (/^ru([-_]|$)/i.test(lang)) return false;
+  return /^de([-_]|$)/i.test(lang) || /\b(deutsch|german)\b/i.test(name);
+}
+
+function rankGermanVoice(voice) {
+  let score = 0;
+  const lang = String(voice.lang || "").toLowerCase();
+  const name = String(voice.name || "").toLowerCase();
+  if (/natural|online|google deutsch|premium|enhanced|siri/.test(name)) score += 50;
+  if (lang === "de-de" || lang === "de_de") score += 30;
+  else if (lang.startsWith("de")) score += 18;
+  if (/katja|conrad|amala|killian|anna|helena|petra|stefan|markus|vicki/.test(name)) score += 15;
+  if (voice.localService === false && /google|microsoft/.test(name)) score += 8;
+  return score;
+}
+
+function refreshGermanVoices() {
+  if (!canSpeakGerman()) {
+    germanVoicesCache = [];
+    return germanVoicesCache;
+  }
+  try {
+    const all = window.speechSynthesis.getVoices?.() || [];
+    germanVoicesCache = all.filter(isGermanVoice).sort((a, b) => rankGermanVoice(b) - rankGermanVoice(a));
+  } catch {
+    germanVoicesCache = [];
+  }
+  return germanVoicesCache;
+}
+
+function ensureVoiceListener() {
+  if (voiceListenersWired || !canSpeakGerman()) return;
+  voiceListenersWired = true;
+  refreshGermanVoices();
+  const handler = () => {
+    const list = refreshGermanVoices();
+    for (const fn of voiceChangeSubscribers) {
+      try {
+        fn(list);
+      } catch {
+        /* Ignore listener errors */
+      }
+    }
+  };
+  try {
+    if (typeof window.speechSynthesis.addEventListener === "function") {
+      window.speechSynthesis.addEventListener("voiceschanged", handler);
+    } else if ("onvoiceschanged" in window.speechSynthesis) {
+      window.speechSynthesis.onvoiceschanged = handler;
+    }
+  } catch {
+    /* Ignore restricted environments */
+  }
 }
 
 export function canSpeakGerman() {
   return typeof window !== "undefined" && "speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined";
 }
 
+export function getGermanVoices() {
+  ensureVoiceListener();
+  return refreshGermanVoices().slice();
+}
+
+export function getPreferredVoiceURI() {
+  return preferredVoiceURI;
+}
+
+export function setPreferredVoiceURI(uri) {
+  preferredVoiceURI = typeof uri === "string" ? uri : "";
+}
+
+export function onGermanVoicesChanged(fn) {
+  if (typeof fn !== "function") return;
+  ensureVoiceListener();
+  voiceChangeSubscribers.push(fn);
+}
+
+export function getLastTtsIssue() {
+  return lastTtsIssue;
+}
+
+export function cleanGermanSpeechText(text) {
+  return String(text || "")
+    .replace(/\((?:Sg\.|Pl\.|¨|¨e|¨er|–|-e|-en|-n|-s)\)/gi, "")
+    .replace(/\s*\/\s*/g, ", ")
+    .replace(/\bjdm\./gi, "jemandem")
+    .replace(/\betw\./gi, "etwas")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+}
+
 export function speakGerman(text) {
-  if (!canSpeakGerman() || !text) return false;
+  if (!canSpeakGerman() || !text) {
+    lastTtsIssue = "unavailable";
+    return false;
+  }
+  ensureVoiceListener();
+  const cleaned = cleanGermanSpeechText(text);
+  if (!cleaned) return false;
   try {
+    const allVoices = window.speechSynthesis.getVoices?.() || [];
+    const deVoices = refreshGermanVoices();
+    if (allVoices.length > 0 && deVoices.length === 0) {
+      lastTtsIssue = "no_de_voice";
+      return false;
+    }
+    const selected =
+      (preferredVoiceURI && deVoices.find((v) => v.voiceURI === preferredVoiceURI)) ||
+      deVoices[0] ||
+      null;
     window.speechSynthesis.cancel();
-    const utter = new SpeechSynthesisUtterance(text);
-    utter.lang = "de-DE";
-    utter.rate = 0.94;
-    const voices = window.speechSynthesis.getVoices?.() || [];
-    const deVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("de"));
-    if (deVoice) utter.voice = deVoice;
+    const utter = new SpeechSynthesisUtterance(cleaned);
+    utter.lang = selected?.lang || "de-DE";
+    utter.rate = 0.95;
+    if (selected) utter.voice = selected;
+    lastTtsIssue = null;
     window.speechSynthesis.speak(utter);
     return true;
   } catch {
+    lastTtsIssue = "error";
     return false;
   }
+}
+
+if (typeof window !== "undefined") {
+  ensureVoiceListener();
 }

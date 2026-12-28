@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="description" content="WortNetz — лексический граф и 5-минутные контекстные забеги по учебнику Linie 1 Beruf B1 (главы 1–8) без карточек и долгов." />
+    <meta name="description" content="WortNetz — лексический граф, 5-минутные контекстные забеги и 30-секундный Артикль-Блиц по учебнику Linie 1 Beruf B1 (главы 1–8) без карточек и долгов." />
     <title>WortNetz · Linie 1 Beruf B1</title>
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="stylesheet" href="./src/styles.css" />
@@ -32,11 +32,19 @@
         <nav class="nav-tabs" aria-label="Разделы">
           <button type="button" class="nav-tab" data-view="map" aria-current="page">Карта</button>
           <button type="button" class="nav-tab" data-view="sprint">Забег</button>
+          <button type="button" class="nav-tab" data-view="blitz">Блиц</button>
           <button type="button" class="nav-tab" data-view="boss">Босс</button>
           <button type="button" class="nav-tab" data-view="dict">Словарь</button>
         </nav>
 
         <div class="header-actions">
+          <button type="button" class="icon-btn spark-btn" id="btn-spark" aria-haspopup="dialog" aria-label="Искра дня и трофеи">
+            <svg class="spark-ring" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+              <circle class="spark-track" cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2.5" opacity="0.22" />
+              <circle id="spark-arc" cx="12" cy="12" r="9.5" fill="none" stroke="var(--wn-primary)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="59.69" stroke-dashoffset="59.69" transform="rotate(-90 12 12)" />
+            </svg>
+            <span id="spark-label" class="spark-label">0 д.</span>
+          </button>
           <button type="button" class="icon-btn" id="btn-campaign" aria-haspopup="dialog">Главы 1–8</button>
           <button type="button" class="icon-btn" id="btn-sound" aria-pressed="true" aria-label="Звук включён">
             <span aria-hidden="true" id="sound-icon" style="display:inline-flex;align-items:center">
@@ -73,6 +81,7 @@
             </div>
 
             <div class="hud-cta-row">
+              <button type="button" class="secondary-btn" id="btn-open-blitz">⚡ Блиц · 30с</button>
               <button type="button" class="secondary-btn" id="btn-open-boss">Босс главы</button>
               <button type="button" class="primary-btn" id="btn-start-sprint">Начать забег · 10 задач</button>
             </div>
@@ -95,6 +104,8 @@
               <button type="button" class="filter-pill" data-edge-filter="confusable" aria-pressed="false">Ловушки</button>
             </div>
 
+            <div class="map-toast" id="map-toast" role="status" hidden></div>
+
             <div class="graph-tooltip" id="graph-tooltip" hidden></div>
 
             <div class="graph-legend" aria-hidden="true">
@@ -115,6 +126,11 @@
         <!-- SPRINT VIEW -->
         <section id="view-sprint" class="view-panel" aria-label="Пятиминутный забег" hidden>
           <div class="arena-wrap" id="sprint-root"></div>
+        </section>
+
+        <!-- ARTICLE BLITZ VIEW -->
+        <section id="view-blitz" class="view-panel" aria-label="Артикль-Блиц 30 секунд" hidden>
+          <div class="arena-wrap" id="blitz-root"></div>
         </section>
 
         <!-- BOSS VIEW -->
@@ -140,8 +156,12 @@
                   <option value="">Все разделы (72)</option>
                 </select>
               </div>
+              <div class="field-group" id="dict-voice-wrap" style="max-inline-size: 260px" hidden>
+                <label class="field-label" for="dict-voice">Немецкий голос (TTS)</label>
+                <select id="dict-voice" class="select-input"></select>
+              </div>
               <div class="dict-actions">
-                <button type="button" class="secondary-btn" id="btn-export">Экспорт JSON</button>
+                <button type="button" class="secondary-btn" id="btn-export">Экспорт JSON (все главы)</button>
                 <button type="button" class="secondary-btn" id="btn-import">Импорт JSON</button>
                 <input id="input-import" type="file" accept=".json,application/json" aria-label="Выбрать JSON-файл резервной копии" hidden />
                 <button type="button" class="secondary-btn" id="btn-reset">Сбросить</button>
@@ -159,10 +179,13 @@
       <div class="dialog-inner" id="dialog-node-body"></div>
     </dialog>
 
-    <!-- Campaign Roadmap Dialog -->
+    <!-- Campaign Roadmap & Trophy Hall Dialog -->
     <dialog id="dialog-campaign" class="wn-dialog" closedby="any" aria-labelledby="dialog-campaign-title">
       <div class="dialog-inner" id="dialog-campaign-body"></div>
     </dialog>
+
+    <!-- Non-blocking FX overlay (floating score badges + confetti particles) -->
+    <div id="fx-layer" class="fx-layer" aria-hidden="true"></div>
 
     <!-- Centralized polite live region outside dialogs -->
     <div id="live-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>

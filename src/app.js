@@ -5,23 +5,41 @@ import {
   getNodeVisualState,
   buildSprint,
   recordAnswer,
-  computeChapterStats
+  computeChapterStats,
+  buildArticleBlitzPool,
+  computeCampaignTrophies
 } from "./matchmaker.js";
-import { loadState, saveState, resetProgress, exportBackupJSON, importBackupJSON, chapterStateKey } from "./storage.js";
+import {
+  loadState,
+  saveState,
+  resetProgress,
+  exportAllChaptersBackupJSON,
+  importAnyBackupJSON,
+  chapterStateKey
+} from "./storage.js";
 import {
   setMuted,
   isMuted,
+  triggerHaptic,
   playClick,
   playCorrect,
+  playOverdrive,
+  playMastered,
   playWrong,
   playUnlock,
+  playTimeBonus,
+  playBossStamp,
   playVictory,
   canSpeakGerman,
+  getGermanVoices,
+  setPreferredVoiceURI,
+  onGermanVoicesChanged,
+  getLastTtsIssue,
   speakGerman
 } from "./audio.js";
-import { LexicalGraph } from "./graph.js";
+import { LexicalGraph, renderMiniConstellation } from "./graph.js";
 
-// ====== Modern Web Guidance: Dialog exit + Safari light-dismiss fallbacks ======
+/* ====== Modern Web Guidance: Dialog exit + Safari light-dismiss fallbacks ====== */
 let supportsDisplayTransition;
 function canTransitionDisplay() {
   if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
@@ -79,13 +97,29 @@ function wireDialogFallbacks(dialog) {
   }
 }
 
-// ====== Helpers ======
+/* ====== Helpers ====== */
 function esc(str) {
   return String(str ?? "")
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
+}
+
+function todayISO() {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+function prefersReducedMotion() {
+  return Boolean(
+    typeof window !== "undefined" &&
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
 }
 
 function articleBadge(article) {
@@ -110,11 +144,11 @@ function shuffleWithAnswer(options, answerIndex) {
   };
 }
 
-function stateLabelRu(state) {
-  if (state === "mastered") return "Закреплено";
-  if (state === "fading") return "Пора освежить";
-  if (state === "learning") return "В работе";
-  if (state === "frontier") return "На границе";
+function stateLabelRu(vState) {
+  if (vState === "mastered") return "Закреплено";
+  if (vState === "fading") return "Пора освежить";
+  if (vState === "learning") return "В работе";
+  if (vState === "frontier") return "На границе";
   return "В тумане";
 }
 
@@ -137,11 +171,37 @@ function defaultMeta() {
   return {
     bestCombo: 1,
     sprintsDone: 0,
+    blitzBest: 0,
     bossBestRank: null,
     bossDone: false,
     muted: false,
     theme: "auto"
   };
+}
+
+function defaultDailySpark() {
+  return {
+    date: todayISO(),
+    wordsLit: 0,
+    runsDone: 0,
+    activeDays: 0
+  };
+}
+
+function normalizeDailySpark(raw) {
+  const today = todayISO();
+  const base = defaultDailySpark();
+  if (!raw || typeof raw !== "object") return base;
+  const activeDays = Number.isFinite(raw.activeDays) && raw.activeDays >= 0 ? Math.round(raw.activeDays) : 0;
+  if (raw.date === today) {
+    return {
+      date: today,
+      wordsLit: Number.isFinite(raw.wordsLit) && raw.wordsLit >= 0 ? Math.round(raw.wordsLit) : 0,
+      runsDone: Number.isFinite(raw.runsDone) && raw.runsDone >= 0 ? Math.round(raw.runsDone) : 0,
+      activeDays
+    };
+  }
+  return { date: today, wordsLit: 0, runsDone: 0, activeDays };
 }
 
 function announce(text) {
@@ -153,7 +213,93 @@ function announce(text) {
   }, 40);
 }
 
-// ====== Main App State ======
+/* ====== FX Helpers (floating badges, confetti, map toast, TTS guard) ====== */
+let mapToastTimer = null;
+function showMapToast(text, durationMs = 3600) {
+  const el = document.getElementById("map-toast");
+  if (!el) return;
+  el.textContent = text;
+  el.hidden = false;
+  if (mapToastTimer) clearTimeout(mapToastTimer);
+  mapToastTimer = setTimeout(() => {
+    el.hidden = true;
+  }, durationMs);
+}
+
+function showTransferStatus(message, kind = "ok") {
+  const el = document.getElementById("dict-status");
+  if (!el) return;
+  el.textContent = message;
+  el.className = `transfer-status ${kind}`;
+  el.hidden = false;
+}
+
+function triggerSpeak(text) {
+  const ok = speakGerman(text);
+  if (!ok && getLastTtsIssue() === "no_de_voice") {
+    const msg = "В системе не найден немецкий голос (de-DE). Установите немецкий языковой пакет TTS в настройках ОС или выберите голос Chrome.";
+    if (state.activeView === "dict") {
+      showTransferStatus(msg, "err");
+    } else {
+      showMapToast("Нужен немецкий голос de-DE в системе", 4200);
+    }
+    announce(msg);
+  }
+  return ok;
+}
+
+function spawnFloatingBadge(text, kind = "ok", anchorEl = null) {
+  const layer = document.getElementById("fx-layer");
+  if (!layer) return;
+  const el = document.createElement("div");
+  el.className = `fx-float-badge ${kind}`;
+  el.textContent = text;
+  let x = window.innerWidth / 2;
+  let y = Math.min(window.innerHeight * 0.42, 300);
+  if (anchorEl && typeof anchorEl.getBoundingClientRect === "function") {
+    const r = anchorEl.getBoundingClientRect();
+    if (r.width > 0 && r.height > 0) {
+      x = Math.max(72, Math.min(window.innerWidth - 72, r.left + r.width / 2));
+      y = Math.max(72, Math.min(window.innerHeight - 72, r.top + 8));
+    }
+  }
+  el.style.insetInlineStart = `${x}px`;
+  el.style.insetBlockStart = `${y}px`;
+  layer.appendChild(el);
+  setTimeout(() => el.remove(), prefersReducedMotion() ? 700 : 960);
+}
+
+function spawnConfettiBurst(anchorEl = null, count = 20) {
+  if (prefersReducedMotion()) return;
+  const layer = document.getElementById("fx-layer");
+  if (!layer) return;
+  let cx = window.innerWidth / 2;
+  let cy = window.innerHeight * 0.38;
+  if (anchorEl && typeof anchorEl.getBoundingClientRect === "function") {
+    const r = anchorEl.getBoundingClientRect();
+    if (r.width > 0 && r.height > 0) {
+      cx = r.left + r.width / 2;
+      cy = r.top + r.height / 2;
+    }
+  }
+  const palette = ["var(--wn-primary)", "var(--wn-success)", "var(--wn-warning)", "var(--wn-c1)", "var(--wn-c2)", "var(--wn-c7)"];
+  for (let i = 0; i < count; i++) {
+    const p = document.createElement("span");
+    p.className = "fx-confetti";
+    const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
+    const dist = 56 + Math.random() * 94;
+    p.style.insetInlineStart = `${cx}px`;
+    p.style.insetBlockStart = `${cy}px`;
+    p.style.backgroundColor = palette[i % palette.length];
+    p.style.setProperty("--dx", `${Math.round(Math.cos(angle) * dist)}px`);
+    p.style.setProperty("--dy", `${Math.round(Math.sin(angle) * dist - 28)}px`);
+    p.style.setProperty("--rot", `${Math.round((Math.random() - 0.5) * 520)}deg`);
+    layer.appendChild(p);
+    setTimeout(() => p.remove(), 900);
+  }
+}
+
+/* ====== Main App State ====== */
 const state = {
   packs: {},
   activeChapterId: "kap_01",
@@ -167,18 +313,119 @@ const state = {
   prefs: {
     activeChapterId: "kap_01",
     muted: false,
-    theme: "auto"
+    theme: "auto",
+    autoAdvance: true,
+    voiceURI: "",
+    globalBlitzBest: 0,
+    dailySpark: defaultDailySpark()
   },
   activeView: "map",
   sectionFilter: null,
   edgeFilter: "all",
   graph: null,
   sprint: null,
+  blitz: {
+    phase: "ready",
+    scope: "chapter",
+    pool: [],
+    index: 0,
+    score: 0,
+    streak: 0,
+    bestStreak: 0,
+    remainingMs: 30000,
+    lastTickAt: 0,
+    rafId: null,
+    advanceTimer: null,
+    missed: [],
+    answered: false,
+    lastPicked: "",
+    lastCorrect: false,
+    isNewRecord: false
+  },
   boss: null,
-  pendingRipples: [],
+  pendingReveal: { nodeIds: [], litEdges: [], masteredIds: [] },
   speedRaf: null,
+  miniRadarRaf: null,
+  autoAdvanceTimer: null,
   resetConfirmTimer: null
 };
+
+function clearSprintTimers() {
+  if (state.speedRaf) {
+    cancelAnimationFrame(state.speedRaf);
+    state.speedRaf = null;
+  }
+  if (state.miniRadarRaf) {
+    cancelAnimationFrame(state.miniRadarRaf);
+    state.miniRadarRaf = null;
+  }
+  if (state.autoAdvanceTimer) {
+    clearTimeout(state.autoAdvanceTimer);
+    state.autoAdvanceTimer = null;
+  }
+}
+
+function stopBlitzTimers() {
+  if (state.blitz.rafId) {
+    cancelAnimationFrame(state.blitz.rafId);
+    state.blitz.rafId = null;
+  }
+  if (state.blitz.advanceTimer) {
+    clearTimeout(state.blitz.advanceTimer);
+    state.blitz.advanceTimer = null;
+  }
+}
+
+function queueReveal(outcome = {}, fallbackNodeIds = []) {
+  for (const id of [...(outcome.newlyUnlockedIds || []), ...fallbackNodeIds]) {
+    if (id && !state.pendingReveal.nodeIds.includes(id)) {
+      state.pendingReveal.nodeIds.push(id);
+    }
+  }
+  for (const id of outcome.newlyMasteredIds || []) {
+    if (id && !state.pendingReveal.masteredIds.includes(id)) {
+      state.pendingReveal.masteredIds.push(id);
+    }
+  }
+  for (const e of outcome.litEdges || []) {
+    state.pendingReveal.litEdges.push(e);
+  }
+}
+
+function recordDailySpark({ wordsDelta = 0, runCompleted = false } = {}) {
+  const ds = normalizeDailySpark(state.prefs.dailySpark);
+  const prevRuns = ds.runsDone;
+  if (wordsDelta > 0) ds.wordsLit += wordsDelta;
+  if (runCompleted) {
+    ds.runsDone += 1;
+    if (prevRuns === 0) ds.activeDays += 1;
+  }
+  state.prefs.dailySpark = ds;
+  renderSparkButton();
+}
+
+function renderSparkButton() {
+  const ds = normalizeDailySpark(state.prefs.dailySpark);
+  state.prefs.dailySpark = ds;
+  const arc = document.getElementById("spark-arc");
+  const label = document.getElementById("spark-label");
+  const btn = document.getElementById("btn-spark");
+  const ratio = Math.min(1, ds.runsDone >= 1 ? 1 : ds.wordsLit / 10);
+  const circumference = 59.69;
+  if (arc) {
+    arc.setAttribute("stroke-dashoffset", String((circumference * (1 - ratio)).toFixed(2)));
+    arc.setAttribute("stroke", ds.runsDone >= 1 ? "var(--wn-success)" : "var(--wn-primary)");
+  }
+  if (label) {
+    label.textContent = ds.runsDone >= 1 ? `★ ${ds.activeDays} д.` : `${ds.activeDays} д.`;
+  }
+  if (btn) {
+    btn.classList.toggle("lit", ds.runsDone >= 1);
+    btn.title = ds.runsDone >= 1
+      ? `Искра дня зажжена! Активных дней: ${ds.activeDays}`
+      : `Искра дня: пройдите 1 забег или Блиц (дней: ${ds.activeDays})`;
+  }
+}
 
 async function loadData() {
   if (window.__WORTNETZ_EMBEDDED_DATA__) {
@@ -215,6 +462,7 @@ async function loadData() {
 
 async function persist() {
   state.prefs = {
+    ...state.prefs,
     activeChapterId: state.activeChapterId,
     muted: Boolean(state.meta.muted),
     theme: state.meta.theme || "auto"
@@ -229,6 +477,30 @@ async function persist() {
     ),
     saveState(state.prefs, "app_prefs")
   ]);
+}
+
+function populateVoiceSelector() {
+  const wrap = document.getElementById("dict-voice-wrap");
+  const select = document.getElementById("dict-voice");
+  if (!wrap || !select) return;
+  const voices = getGermanVoices();
+  if (voices.length === 0) {
+    wrap.hidden = true;
+    return;
+  }
+  wrap.hidden = false;
+  select.innerHTML = "";
+  const autoOpt = document.createElement("option");
+  autoOpt.value = "";
+  autoOpt.textContent = `Авто (${voices[0].name})`;
+  select.appendChild(autoOpt);
+  for (const v of voices) {
+    const opt = document.createElement("option");
+    opt.value = v.voiceURI;
+    opt.textContent = `${v.name} (${v.lang})`;
+    select.appendChild(opt);
+  }
+  select.value = voices.some((v) => v.voiceURI === state.prefs.voiceURI) ? state.prefs.voiceURI : "";
 }
 
 function updateChapterChrome() {
@@ -295,12 +567,15 @@ function updateChapterChrome() {
       dictSearch.placeholder = `Например: ${hintParts.join(", ")}...`;
     }
   }
+  populateVoiceSelector();
 }
 
 async function activateChapter(chapterId, { persistPref = true, resetView = false } = {}) {
   const pack = state.packs[chapterId];
   if (!pack) return;
 
+  clearSprintTimers();
+  stopBlitzTimers();
   state.activeChapterId = chapterId;
   state.pack = pack;
   state.nodeMap = new Map(pack.nodes.map((n) => [n.id, n]));
@@ -335,7 +610,8 @@ async function activateChapter(chapterId, { persistPref = true, resetView = fals
   state.edgeFilter = "all";
   state.sprint = null;
   state.boss = null;
-  state.pendingRipples = [];
+  state.blitz.phase = "ready";
+  state.pendingReveal = { nodeIds: [], litEdges: [], masteredIds: [] };
 
   document.querySelectorAll("[data-edge-filter]").forEach((b) => {
     b.setAttribute("aria-pressed", String(b.dataset.edgeFilter === "all"));
@@ -354,6 +630,7 @@ async function activateChapter(chapterId, { persistPref = true, resetView = fals
   if (searchInput) searchInput.value = "";
 
   updateChapterChrome();
+  renderSparkButton();
 
   if (state.graph) {
     state.graph.setPack(state.pack, state.progress);
@@ -361,6 +638,7 @@ async function activateChapter(chapterId, { persistPref = true, resetView = fals
 
   if (persistPref) {
     state.prefs = {
+      ...state.prefs,
       activeChapterId: state.activeChapterId,
       muted: Boolean(state.meta.muted),
       theme: state.meta.theme || "auto"
@@ -376,6 +654,9 @@ async function activateChapter(chapterId, { persistPref = true, resetView = fals
   } else if (state.activeView === "sprint") {
     renderMapHud();
     startSprint({});
+  } else if (state.activeView === "blitz") {
+    renderMapHud();
+    renderBlitz();
   } else if (state.activeView === "boss") {
     renderMapHud();
     startBoss();
@@ -416,10 +697,8 @@ function updateSoundButton() {
 }
 
 function switchView(view) {
-  if (state.speedRaf) {
-    cancelAnimationFrame(state.speedRaf);
-    state.speedRaf = null;
-  }
+  clearSprintTimers();
+  stopBlitzTimers();
   state.activeView = view;
   document.querySelectorAll(".nav-tab").forEach((btn) => {
     if (btn.dataset.view === view) btn.setAttribute("aria-current", "page");
@@ -439,9 +718,16 @@ function switchView(view) {
           edgeFilter: state.edgeFilter,
           sectionFilter: state.sectionFilter
         });
-        if (state.pendingRipples.length > 0) {
-          state.graph.triggerRipples(state.pendingRipples);
-          state.pendingRipples = [];
+        if (state.pendingReveal.nodeIds.length > 0 || state.pendingReveal.litEdges.length > 0) {
+          const reveal = { ...state.pendingReveal };
+          const litCount = reveal.nodeIds.length;
+          const masteredCount = reveal.masteredIds.length;
+          state.graph.triggerClusterReveal(reveal);
+          state.pendingReveal = { nodeIds: [], litEdges: [], masteredIds: [] };
+          const msg = masteredCount > 0
+            ? `★ Закреплено: ${masteredCount} · подсвечено узлов: ${litCount}`
+            : `✦ Созвездие ожило: +${litCount} узл.`;
+          showMapToast(msg);
         }
       }
     }, 30);
@@ -451,6 +737,11 @@ function switchView(view) {
     } else {
       renderSprint();
     }
+  } else if (view === "blitz") {
+    if (state.blitz.phase === "running") {
+      state.blitz.phase = "ready";
+    }
+    renderBlitz();
   } else if (view === "boss") {
     if (!state.boss) {
       startBoss();
@@ -458,6 +749,7 @@ function switchView(view) {
       renderBoss();
     }
   } else if (view === "dict") {
+    populateVoiceSelector();
     renderDictionary();
   }
 }
@@ -522,7 +814,7 @@ function renderMapHud() {
   });
 }
 
-// ====== Node Inspector Dialog ======
+/* ====== Node Inspector Dialog ====== */
 function openNodeDialog(node) {
   playClick();
   const dialog = document.getElementById("dialog-node");
@@ -590,7 +882,7 @@ function openNodeDialog(node) {
         node.article && !["Pl.", "der/die", "die/der"].includes(node.article)
           ? `${node.article} ${node.lemma}`
           : node.lemma;
-      speakGerman(phrase);
+      triggerSpeak(phrase);
     });
   }
   body.querySelector("#btn-drill-node").addEventListener("click", async () => {
@@ -608,54 +900,58 @@ function openNodeDialog(node) {
   if (!dialog.open) dialog.showModal();
 }
 
-// ====== Campaign Dialog ======
+/* ====== Campaign Roadmap & Trophy Hall Dialog ====== */
 async function openCampaignDialog() {
   playClick();
   const dialog = document.getElementById("dialog-campaign");
   const body = document.getElementById("dialog-campaign-body");
 
   const activeReadyCount = state.campaign.chapters.filter((ch) => ch.status === "active").length;
-  const rows = await Promise.all(
+  const statesByChapter = {};
+  await Promise.all(
     state.campaign.chapters.map(async (ch) => {
-      const isActiveStatus = ch.status === "active";
-      const isLoaded = Boolean(state.packs[ch.id]);
-      const isCurrent = ch.id === state.activeChapterId;
-      let pct = 0;
-      let wordCount = ch.wordCount || (isLoaded ? state.packs[ch.id].nodes.length : 0);
-
-      if (isCurrent) {
-        const st = computeChapterStats(state.pack, state.progress);
-        pct = st.recognitionPct;
-        wordCount = st.total;
-      } else if (isLoaded) {
-        const chPack = state.packs[ch.id];
+      if (!state.packs[ch.id]) return;
+      if (ch.id === state.activeChapterId) {
+        statesByChapter[ch.id] = { progress: state.progress, meta: state.meta };
+      } else {
         const saved = await loadState(chapterStateKey(ch.id));
-        const merged = saved?.progress
-          ? { ...createInitialProgress(chPack), ...saved.progress }
-          : createInitialProgress(chPack);
-        const st = computeChapterStats(chPack, merged);
-        pct = st.recognitionPct;
-        wordCount = st.total;
+        if (saved) statesByChapter[ch.id] = saved;
       }
-
-      let actionHtml = `<span class="status-badge">Скоро</span>`;
-      if (isCurrent) {
-        actionHtml = `<span class="status-badge active">Текущая · ${pct}% · ${wordCount} сл.</span>`;
-      } else if (isLoaded) {
-        actionHtml = `<button type="button" class="secondary-btn" style="min-block-size:34px;padding:5px 12px;font-size:0.82rem" data-open-chapter="${ch.id}">Открыть · ${pct}%</button>`;
-      } else if (isActiveStatus) {
-        actionHtml = `<span class="status-badge">Готова · ${wordCount} сл.</span>`;
-      }
-
-      return `<div class="campaign-item ${isCurrent ? "active" : ""}">
-        <div style="min-inline-size:0">
-          <div style="font-weight:800;font-size:0.96rem" lang="de">${esc(ch.titleDe)}</div>
-          <div style="font-size:0.84rem;color:var(--wn-muted)">${esc(ch.titleRu)} · S. ${ch.kursbuchPage} (Wortschatz S. ${ch.lernwortschatzPage})${wordCount ? ` · ${wordCount} сл.` : ""}</div>
-        </div>
-        <div class="campaign-actions">${actionHtml}</div>
-      </div>`;
     })
   );
+
+  const trophies = computeCampaignTrophies(state.campaign, state.packs, statesByChapter);
+  const ds = normalizeDailySpark(state.prefs.dailySpark);
+
+  const rows = state.campaign.chapters.map((ch) => {
+    const isActiveStatus = ch.status === "active";
+    const isLoaded = Boolean(state.packs[ch.id]);
+    const isCurrent = ch.id === state.activeChapterId;
+    const chTrophy = trophies.perChapter[ch.id];
+    const pct = chTrophy ? chTrophy.stats.recognitionPct : 0;
+    const wordCount = chTrophy ? chTrophy.stats.total : ch.wordCount || 0;
+    const rankBadge = chTrophy?.bossBestRank
+      ? `<span class="rank-pill ${chTrophy.bossBestRank === "S" ? "rank-s" : ""}" title="Лучший ранг босса">${chTrophy.bossBestRank}</span>`
+      : "";
+    const biomeNote = chTrophy ? ` · биомы ${chTrophy.litBiomes}/${chTrophy.totalBiomes}` : "";
+
+    let actionHtml = `<span class="status-badge">Скоро</span>`;
+    if (isCurrent) {
+      actionHtml = `${rankBadge}<span class="status-badge active">Текущая · ${pct}% · ${wordCount} сл.</span>`;
+    } else if (isLoaded) {
+      actionHtml = `${rankBadge}<button type="button" class="secondary-btn" style="min-block-size:34px;padding:5px 12px;font-size:0.82rem" data-open-chapter="${ch.id}">Открыть · ${pct}%</button>`;
+    } else if (isActiveStatus) {
+      actionHtml = `<span class="status-badge">Готова · ${wordCount} сл.</span>`;
+    }
+
+    return `<div class="campaign-item ${isCurrent ? "active" : ""}">
+      <div style="min-inline-size:0">
+        <div style="font-weight:800;font-size:0.96rem" lang="de">${esc(ch.titleDe)}</div>
+        <div style="font-size:0.84rem;color:var(--wn-muted)">${esc(ch.titleRu)} · S. ${ch.kursbuchPage} (Wortschatz S. ${ch.lernwortschatzPage})${wordCount ? ` · ${wordCount} сл.` : ""}${biomeNote}</div>
+      </div>
+      <div class="campaign-actions">${actionHtml}</div>
+    </div>`;
+  });
 
   const nextUpcoming = state.campaign.chapters.find((c) => c.status !== "active");
   const footerNote = nextUpcoming
@@ -665,13 +961,31 @@ async function openCampaignDialog() {
   body.innerHTML = `
     <div class="dialog-head">
       <div>
-        <h2 id="dialog-campaign-title" style="font-size:1.3rem;font-weight:800">Кампания · Linie 1 Beruf B1</h2>
+        <h2 id="dialog-campaign-title" style="font-size:1.3rem;font-weight:800">Кампания и трофеи · Linie 1 Beruf B1</h2>
         <p style="font-size:0.86rem;color:var(--wn-muted)">8 глав из оглавления учебника. Готово: ${activeReadyCount} из 8. Прогресс каждой главы хранится независимо.</p>
       </div>
       <button type="button" class="icon-btn" id="btn-close-campaign" aria-label="Закрыть">✕</button>
     </div>
+    <div class="trophy-grid">
+      <div class="trophy-tile">
+        <span class="stat-label">Закреплено</span>
+        <span class="trophy-val accent">${trophies.masteredWords} / ${trophies.totalWords}</span>
+      </div>
+      <div class="trophy-tile">
+        <span class="stat-label">Печати биомов</span>
+        <span class="trophy-val">${trophies.litBiomes} / ${trophies.totalBiomes}</span>
+      </div>
+      <div class="trophy-tile">
+        <span class="stat-label">Боссы</span>
+        <span class="trophy-val">${trophies.bossesCleared} / ${activeReadyCount}</span>
+      </div>
+      <div class="trophy-tile">
+        <span class="stat-label">Дней в потоке</span>
+        <span class="trophy-val">${ds.activeDays}${ds.runsDone >= 1 ? " ★" : ""}</span>
+      </div>
+    </div>
     <div class="campaign-list">${rows.join("")}</div>
-    <p style="font-size:0.82rem;color:var(--wn-muted)">${footerNote}</p>
+    <p style="font-size:0.82rem;color:var(--wn-muted)">${footerNote} · Рекорд Блица: <strong>${state.prefs.globalBlitzBest || 0}</strong></p>
   `;
 
   body.querySelector("#btn-close-campaign").addEventListener("click", () => closeDialogSmooth(dialog));
@@ -688,8 +1002,9 @@ async function openCampaignDialog() {
   if (!dialog.open) dialog.showModal();
 }
 
-// ====== Sprint Engine ======
+/* ====== Sprint Engine ====== */
 function startSprint({ sectionFilter = null, focusNodeId = null, mistakesOnly = false, count = 10 }) {
+  clearSprintTimers();
   const rawList = buildSprint(state.pack, state.progress, {
     sectionFilter,
     focusNodeId,
@@ -722,6 +1037,7 @@ function startSprint({ sectionFilter = null, focusNodeId = null, mistakesOnly = 
     correctCount: 0,
     results: [],
     unlockedIds: [],
+    masteredIds: [],
     missedNodeIds: [],
     answered: false,
     lastFeedback: null,
@@ -747,6 +1063,44 @@ function startSpeedMeter() {
   state.speedRaf = requestAnimationFrame(tick);
 }
 
+function drawSprintMiniRadar(ch, fb = null) {
+  const canvas = document.getElementById("sprint-mini-canvas");
+  if (!canvas || !ch) return;
+  if (!fb || !fb.correct || prefersReducedMotion()) {
+    renderMiniConstellation(canvas, state.pack, state.progress, ch.nodeIds, fb ? {
+      progress01: 1,
+      beforeCharges: fb.beforeCharges,
+      afterCharges: fb.afterCharges,
+      newlyUnlockedSet: new Set(fb.newlyUnlockedIds || []),
+      newlyMasteredSet: new Set(fb.newlyMasteredIds || []),
+      litEdgeKeys: new Set((fb.litEdges || []).map((e) => `${e.source}->${e.target}`))
+    } : null);
+    return;
+  }
+
+  const start = performance.now();
+  const duration = 640;
+  const newlyUnlockedSet = new Set(fb.newlyUnlockedIds || []);
+  const newlyMasteredSet = new Set(fb.newlyMasteredIds || []);
+  const litEdgeKeys = new Set((fb.litEdges || []).map((e) => `${e.source}->${e.target}`));
+
+  const step = (now) => {
+    const t = Math.min(1, (now - start) / duration);
+    const liveCanvas = document.getElementById("sprint-mini-canvas");
+    if (!liveCanvas) return;
+    renderMiniConstellation(liveCanvas, state.pack, state.progress, ch.nodeIds, {
+      progress01: t,
+      beforeCharges: fb.beforeCharges,
+      afterCharges: fb.afterCharges,
+      newlyUnlockedSet,
+      newlyMasteredSet,
+      litEdgeKeys
+    });
+    if (t < 1) state.miniRadarRaf = requestAnimationFrame(step);
+  };
+  state.miniRadarRaf = requestAnimationFrame(step);
+}
+
 function renderSprint() {
   const root = document.getElementById("sprint-root");
   const sp = state.sprint;
@@ -756,6 +1110,7 @@ function renderSprint() {
     const accuracy = Math.round((sp.correctCount / Math.max(1, sp.items.length)) * 100);
     const stats = computeChapterStats(state.pack, state.progress);
     const uniqueUnlocked = [...new Set(sp.unlockedIds)].filter((id) => state.nodeMap.has(id));
+    const uniqueMastered = [...new Set(sp.masteredIds)].filter((id) => state.nodeMap.has(id));
     const unlockedChips = uniqueUnlocked
       .map((id) => {
         const n = state.nodeMap.get(id);
@@ -779,7 +1134,11 @@ function renderSprint() {
           </div>
           <div class="summary-tile">
             <span class="stat-label">Макс. комбо</span>
-            <span class="stat-value">x${Math.max(1, sp.maxCombo)}</span>
+            <span class="stat-value">x${Math.max(1, sp.maxCombo)}${sp.maxCombo >= 5 ? " ⚡" : ""}</span>
+          </div>
+          <div class="summary-tile">
+            <span class="stat-label">Закреплено</span>
+            <span class="stat-value">${uniqueMastered.length}</span>
           </div>
           <div class="summary-tile">
             <span class="stat-label">Узнавание главы</span>
@@ -818,6 +1177,9 @@ function renderSprint() {
         startSprint({ mistakesOnly: true, count: 6 });
       });
     }
+    if (accuracy >= 70) {
+      spawnConfettiBurst(root.querySelector(".challenge-card"), 22);
+    }
     return;
   }
 
@@ -830,7 +1192,11 @@ function renderSprint() {
     })
     .join("");
 
-  const mult = Math.min(5, Math.max(1, sp.combo));
+  const mult = Math.max(1, sp.combo);
+  const tierClass = sp.combo >= 5 ? "overdrive" : sp.combo >= 3 ? "warm" : "";
+  const comboText = sp.combo >= 5 ? `⚡ ОВЕРДРАЙВ x${mult}` : sp.combo >= 3 ? `🔥 Комбо x${mult}` : `Комбо x${mult}`;
+  const cardTierClass = sp.combo >= 5 ? "combo-overdrive" : sp.combo >= 3 ? "combo-warm" : "";
+  const shakeClass = sp.answered && sp.lastFeedback && !sp.lastFeedback.correct ? "shake-err" : "";
 
   let bodyHtml = "";
   if (ch.mode === "builder") {
@@ -909,14 +1275,27 @@ function renderSprint() {
           ? `${ch.before}${ch.options[ch.answerIndex]}${ch.after}`
           : ch.prompt.replace("___", ch.options[ch.answerIndex]);
     const unlockCount = fb.newlyUnlockedIds.length;
+    const chainName = fb.chainLightningId ? state.nodeMap.get(fb.chainLightningId)?.lemma : null;
+    const gainTitle = fb.correct
+      ? fb.isOverdrive
+        ? `⚡ ОВЕРДРАЙВ! +${fb.chargeDelta}%`
+        : fb.comboTier === "warm"
+          ? `🔥 Серия! +${fb.chargeDelta}%`
+          : fb.isFast
+            ? `Точно и быстро! +${fb.chargeDelta}%`
+            : `Верно! +${fb.chargeDelta}%`
+      : "Не страшно — вот правило";
+    const willAuto = Boolean(state.prefs.autoAdvance && fb.correct);
+
     feedbackHtml = `
       <div class="feedback-bar ${fb.correct ? "ok" : "err"}">
         <div class="feedback-head">
-          <span class="feedback-title">${fb.correct ? (fb.isFast ? "Точно и быстро! +32%" : "Верно! +24%") : "Не страшно — вот правило"}</span>
-          <span style="font-size:0.82rem;color:var(--wn-muted)">${fb.correct ? `Комбо x${mult}` : "Комбо сброшено"}</span>
+          <span class="feedback-title">${gainTitle}</span>
+          <span style="font-size:0.82rem;color:var(--wn-muted)">${fb.correct ? comboText : "Комбо сброшено"}</span>
         </div>
+        ${willAuto ? `<div class="auto-bar-track" aria-hidden="true"><div class="auto-bar-fill running"></div></div>` : ""}
         <p class="feedback-hint">${esc(ch.hint)}</p>
-        ${unlockCount > 0 ? `<p class="unlock-note">✦ Открыт${unlockCount > 1 ? "ы" : ""} нов${unlockCount > 1 ? "ые узлы" : "ый узел"}: ${fb.newlyUnlockedIds.map((id) => state.nodeMap.get(id)?.lemma).filter(Boolean).join(", ")}</p>` : ""}
+        ${unlockCount > 0 ? `<p class="unlock-note">✦ Открыт${unlockCount > 1 ? "ы" : ""} нов${unlockCount > 1 ? "ые узлы" : "ый узел"}: ${fb.newlyUnlockedIds.map((id) => state.nodeMap.get(id)?.lemma).filter(Boolean).join(", ")}${chainName ? ` (⚡ цепная молния → ${esc(chainName)})` : ""}</p>` : ""}
         <div class="feedback-actions">
           ${canSpeakGerman() ? `<button type="button" class="secondary-btn" id="btn-speak-fb">${ICON_SOUND_ON} Послушать</button>` : `<span></span>`}
           <button type="button" class="primary-btn" id="btn-next-q">${sp.index + 1 >= sp.items.length ? "Итоги забега →" : "Дальше (Enter) →"}</button>
@@ -925,7 +1304,17 @@ function renderSprint() {
     `;
     setTimeout(() => {
       const spk = document.getElementById("btn-speak-fb");
-      if (spk) spk.addEventListener("click", () => speakGerman(speakTarget));
+      if (spk) {
+        spk.addEventListener("click", () => {
+          if (state.autoAdvanceTimer) {
+            clearTimeout(state.autoAdvanceTimer);
+            state.autoAdvanceTimer = null;
+            const bar = root.querySelector(".auto-bar-fill");
+            if (bar) bar.classList.remove("running");
+          }
+          triggerSpeak(speakTarget);
+        });
+      }
       const nxt = document.getElementById("btn-next-q");
       if (nxt) {
         nxt.addEventListener("click", advanceSprint);
@@ -943,17 +1332,21 @@ function renderSprint() {
     <div class="arena-top">
       <button type="button" class="secondary-btn" id="btn-quit-sprint">← Карта</button>
       <div class="pip-bar" aria-label="Задача ${sp.index + 1} из ${sp.items.length}">${pips}</div>
-      <span class="combo-badge ${mult >= 2 ? "hot" : ""}">Комбо x${mult}</span>
+      <button type="button" class="flow-toggle" id="btn-auto-flow" aria-pressed="${Boolean(state.prefs.autoAdvance)}" title="Автоматический переход после верного ответа">⚡ Авто-ритм</button>
+      <span class="combo-badge ${tierClass}">${comboText}</span>
     </div>
 
     <div class="speed-track" aria-hidden="true">
       <div class="speed-fill" id="speed-fill" style="transform:scaleX(${sp.answered ? 0 : 1})"></div>
     </div>
 
-    <article class="challenge-card">
+    <article class="challenge-card ${cardTierClass} ${shakeClass}">
       <div class="mode-row">
         <span class="mode-tag">${modeLabelRu(ch.mode)} · ${sp.index + 1}/${sp.items.length}</span>
         <span class="context-tag">${esc(ch.contextTag || sp.label)}</span>
+      </div>
+      <div class="sprint-radar-wrap" aria-hidden="true">
+        <canvas id="sprint-mini-canvas" class="sprint-radar-canvas"></canvas>
       </div>
       <h2 class="challenge-prompt">${esc(promptText)}</h2>
       ${bodyHtml}
@@ -966,6 +1359,20 @@ function renderSprint() {
     switchView("map");
   });
 
+  root.querySelector("#btn-auto-flow").addEventListener("click", () => {
+    state.prefs.autoAdvance = !state.prefs.autoAdvance;
+    playClick();
+    if (!state.prefs.autoAdvance && state.autoAdvanceTimer) {
+      clearTimeout(state.autoAdvanceTimer);
+      state.autoAdvanceTimer = null;
+      const bar = root.querySelector(".auto-bar-fill");
+      if (bar) bar.classList.remove("running");
+    }
+    const flowBtn = document.getElementById("btn-auto-flow");
+    if (flowBtn) flowBtn.setAttribute("aria-pressed", String(state.prefs.autoAdvance));
+    saveState(state.prefs, "app_prefs");
+  });
+
   root.querySelectorAll("[data-opt-idx]").forEach((btn) => {
     btn.addEventListener("click", () => submitSprintAnswer(Number(btn.dataset.optIdx)));
   });
@@ -974,60 +1381,98 @@ function renderSprint() {
     btn.addEventListener("click", () => submitSprintAnswer(Number(btn.dataset.tokIdx)));
   });
 
+  drawSprintMiniRadar(ch, sp.answered ? sp.lastFeedback : null);
   if (!sp.answered) startSpeedMeter();
 }
 
 function submitSprintAnswer(pickedIndex) {
   const sp = state.sprint;
   if (!sp || sp.answered || sp.done) return;
-  if (state.speedRaf) {
-    cancelAnimationFrame(state.speedRaf);
-    state.speedRaf = null;
-  }
+  clearSprintTimers();
 
   const ch = sp.items[sp.index];
   const responseMs = performance.now() - sp.questionStartedAt;
   const correct =
     ch.mode === "bug_hunter" ? pickedIndex === ch.bugTokenIndex : pickedIndex === ch.answerIndex;
+  const nextCombo = correct ? sp.combo + 1 : 1;
 
   const outcome = recordAnswer(state.progress, ch, state.pack, {
     correct,
     responseMs,
-    nowMs: Date.now()
+    nowMs: Date.now(),
+    combo: nextCombo
   });
+
+  const anchorEl = document.querySelector(`[data-opt-idx="${pickedIndex}"], [data-tok-idx="${pickedIndex}"]`) ||
+    document.querySelector("#view-sprint .challenge-card");
 
   sp.answered = true;
   sp.results.push(correct);
   if (correct) {
     sp.correctCount += 1;
-    sp.combo += 1;
+    sp.combo = nextCombo;
     sp.maxCombo = Math.max(sp.maxCombo, sp.combo);
     state.meta.bestCombo = Math.max(state.meta.bestCombo || 1, sp.combo);
-    playCorrect(Math.min(5, sp.combo));
-    if (outcome.newlyUnlockedIds.length > 0) playUnlock();
+    recordDailySpark({ wordsDelta: 1 });
+
+    if (sp.combo === 5) {
+      playOverdrive();
+      triggerHaptic([18, 30, 26]);
+    } else if (outcome.newlyMasteredIds.length > 0) {
+      playMastered();
+      triggerHaptic([20, 28, 16]);
+    } else {
+      playCorrect(sp.combo);
+      triggerHaptic(12);
+    }
+    if (outcome.newlyUnlockedIds.length > 0 && sp.combo !== 5) playUnlock();
+
+    if (outcome.newlyMasteredIds.length > 0) {
+      spawnFloatingBadge(`★ ЗАКРЕПЛЕНО! +${outcome.chargeDelta}%`, "mastered", anchorEl);
+      spawnConfettiBurst(anchorEl, 18);
+    } else if (outcome.isOverdrive) {
+      spawnFloatingBadge(`+${outcome.chargeDelta}% ⚡ ОВЕРДРАЙВ!`, "overdrive", anchorEl);
+    } else if (outcome.isFast) {
+      spawnFloatingBadge(`+${outcome.chargeDelta}% ⚡ БЛИЦ!`, "ok", anchorEl);
+    } else {
+      spawnFloatingBadge(`+${outcome.chargeDelta}%`, "ok", anchorEl);
+    }
     announce(`Верно. Комбо ${sp.combo}. ${ch.hint}`);
   } else {
     sp.combo = 0;
     sp.missedNodeIds.push(...ch.nodeIds);
     playWrong();
+    triggerHaptic([32, 24, 32]);
     announce(`Неверно. ${ch.hint}`);
   }
 
   sp.unlockedIds.push(...outcome.newlyUnlockedIds);
-  state.pendingRipples.push(...outcome.newlyUnlockedIds, ...ch.nodeIds);
+  sp.masteredIds.push(...outcome.newlyMasteredIds);
+  queueReveal(outcome, ch.nodeIds);
   sp.lastFeedback = { correct, pickedIndex, ...outcome };
 
   persist();
   renderSprint();
+
+  if (correct && state.prefs.autoAdvance) {
+    state.autoAdvanceTimer = setTimeout(() => {
+      state.autoAdvanceTimer = null;
+      if (state.activeView === "sprint" && state.sprint && state.sprint.answered && !state.sprint.done) {
+        advanceSprint();
+      }
+    }, 950);
+  }
 }
 
 function advanceSprint() {
   const sp = state.sprint;
   if (!sp || sp.done) return;
+  clearSprintTimers();
   playClick();
   if (sp.index + 1 >= sp.items.length) {
     sp.done = true;
     state.meta.sprintsDone = (state.meta.sprintsDone || 0) + 1;
+    recordDailySpark({ runCompleted: true });
     persist();
     playVictory();
     announce(`Забег завершён. Верно ${sp.correctCount} из ${sp.items.length}.`);
@@ -1040,7 +1485,278 @@ function advanceSprint() {
   renderSprint();
 }
 
-// ====== Boss Raid Engine ======
+/* ====== 30-Second Article Blitz Mode ====== */
+function startBlitz(scope = state.blitz.scope) {
+  stopBlitzTimers();
+  const packsList = scope === "all" && Object.keys(state.packs).length > 1
+    ? Object.values(state.packs)
+    : [state.pack];
+  const progressByCh = { [state.activeChapterId]: state.progress };
+  const pool = buildArticleBlitzPool(packsList, progressByCh);
+
+  state.blitz = {
+    phase: "running",
+    scope,
+    pool,
+    index: 0,
+    score: 0,
+    streak: 0,
+    bestStreak: 0,
+    remainingMs: 30000,
+    lastTickAt: performance.now(),
+    rafId: null,
+    advanceTimer: null,
+    missed: [],
+    answered: false,
+    lastPicked: "",
+    lastCorrect: false,
+    isNewRecord: false
+  };
+  renderBlitz();
+  tickBlitzTimer();
+}
+
+function tickBlitzTimer() {
+  const bl = state.blitz;
+  if (bl.phase !== "running") return;
+  const now = performance.now();
+  const dt = Math.min(200, Math.max(0, now - bl.lastTickAt));
+  bl.lastTickAt = now;
+  bl.remainingMs = Math.max(0, bl.remainingMs - dt);
+
+  const timerEl = document.getElementById("blitz-timer");
+  const fillEl = document.getElementById("blitz-time-fill");
+  if (timerEl) {
+    timerEl.textContent = `${(bl.remainingMs / 1000).toFixed(1)}с`;
+    timerEl.classList.toggle("urgent", bl.remainingMs <= 5500);
+  }
+  if (fillEl) {
+    fillEl.style.transform = `scaleX(${Math.max(0, Math.min(1, bl.remainingMs / 30000))})`;
+  }
+
+  if (bl.remainingMs <= 0) {
+    finishBlitz();
+    return;
+  }
+  bl.rafId = requestAnimationFrame(tickBlitzTimer);
+}
+
+function finishBlitz() {
+  stopBlitzTimers();
+  const bl = state.blitz;
+  bl.phase = "done";
+  const prevBest = state.prefs.globalBlitzBest || 0;
+  bl.isNewRecord = bl.score > 0 && bl.score > prevBest;
+  if (bl.score > (state.meta.blitzBest || 0)) {
+    state.meta.blitzBest = bl.score;
+  }
+  if (bl.score > prevBest) {
+    state.prefs.globalBlitzBest = bl.score;
+  }
+  recordDailySpark({ runCompleted: bl.score > 0 });
+  persist();
+  playVictory();
+  announce(`Блиц завершён. Счёт ${bl.score}.`);
+  renderBlitz();
+}
+
+function submitBlitzAnswer(article) {
+  const bl = state.blitz;
+  if (bl.phase !== "running" || bl.answered || bl.pool.length === 0) return;
+  const item = bl.pool[bl.index % bl.pool.length];
+  const correct = article === item.article;
+  bl.answered = true;
+  bl.lastPicked = article;
+  bl.lastCorrect = correct;
+
+  const btnEl = document.querySelector(`[data-blitz-art="${article}"]`);
+
+  if (correct) {
+    bl.score += 1;
+    bl.streak += 1;
+    bl.bestStreak = Math.max(bl.bestStreak, bl.streak);
+    if (bl.streak % 5 === 0) {
+      bl.remainingMs = Math.min(35000, bl.remainingMs + 2000);
+      playTimeBonus();
+      spawnFloatingBadge("+2.0с ⚡ СЕРИЯ!", "overdrive", btnEl);
+    } else {
+      playCorrect(bl.streak);
+    }
+    triggerHaptic(10);
+    recordDailySpark({ wordsDelta: 1 });
+
+    // Mild real charge boost for nouns inside the active chapter
+    if (item.chapterId === state.activeChapterId && state.progress[item.nodeId]) {
+      const entry = state.progress[item.nodeId];
+      const before = getEffectiveCharge(entry);
+      const next = Math.min(100, Math.max(before, entry.strength || 0) + 12);
+      entry.unlocked = true;
+      entry.strength = next;
+      entry.lastSeenAt = Date.now();
+      entry.seenCount = (entry.seenCount || 0) + 1;
+      queueReveal({
+        newlyUnlockedIds: before === 0 ? [item.nodeId] : [],
+        newlyMasteredIds: before < 70 && next >= 70 ? [item.nodeId] : [],
+        litEdges: []
+      }, [item.nodeId]);
+    }
+  } else {
+    bl.streak = 0;
+    bl.missed.push(item);
+    playWrong();
+    triggerHaptic([28, 22, 28]);
+  }
+
+  renderBlitz();
+  bl.advanceTimer = setTimeout(() => {
+    bl.advanceTimer = null;
+    if (bl.phase !== "running") return;
+    bl.index += 1;
+    bl.answered = false;
+    bl.lastPicked = "";
+    renderBlitz();
+  }, correct ? 130 : 440);
+}
+
+function renderBlitz() {
+  const root = document.getElementById("blitz-root");
+  if (!root) return;
+  const bl = state.blitz;
+  const hasMultiplePacks = Object.keys(state.packs).length > 1;
+
+  if (bl.phase === "ready") {
+    const chCount = buildArticleBlitzPool([state.pack]).length;
+    const allCount = hasMultiplePacks ? buildArticleBlitzPool(Object.values(state.packs)).length : chCount;
+    root.innerHTML = `
+      <div class="challenge-card blitz-noun-card">
+        <span class="mode-tag">Аркадный режим · 30 секунд</span>
+        <h2 style="font-size:1.75rem;font-weight:900;letter-spacing:-0.025em">Der · Die · Das Блиц</h2>
+        <p style="color:var(--wn-muted);max-inline-size:480px">
+          Быстрый рефлекс на артикли: клавиши <strong>1 (der)</strong>, <strong>2 (die)</strong>, <strong>3 (das)</strong>.
+          За каждые 5 подряд — <strong>+2.0с ⚡</strong>. Лучший результат: <strong>${state.prefs.globalBlitzBest || 0}</strong>.
+        </p>
+        ${hasMultiplePacks ? `
+          <div class="blitz-scope-row" role="group" aria-label="Выбор слов для Блица">
+            <button type="button" class="filter-pill" data-blitz-scope="chapter" aria-pressed="${bl.scope === "chapter"}">Глава ${state.pack.number} (${chCount} сл.)</button>
+            <button type="button" class="filter-pill" data-blitz-scope="all" aria-pressed="${bl.scope === "all"}">Весь учебник 1–8 (${allCount} сл.)</button>
+          </div>
+        ` : ""}
+        <button type="button" class="primary-btn" id="btn-blitz-start" style="min-inline-size:210px">Поехали · 30.0с ⚡</button>
+      </div>
+    `;
+    root.querySelectorAll("[data-blitz-scope]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        bl.scope = btn.dataset.blitzScope;
+        playClick();
+        renderBlitz();
+      });
+    });
+    root.querySelector("#btn-blitz-start").addEventListener("click", () => {
+      playClick();
+      startBlitz(bl.scope);
+    });
+    return;
+  }
+
+  if (bl.phase === "done") {
+    const uniqueMissed = [...new Map(bl.missed.map((m) => [m.id, m])).values()];
+    const missedHtml = uniqueMissed.slice(0, 12).map((m) => `
+      <button type="button" class="word-chip" data-blitz-speak="${esc(m.article)} ${esc(m.cleanLemma)}">
+        ${articleBadge(m.article)} <span lang="de">${esc(m.cleanLemma)}</span>
+      </button>
+    `).join("");
+
+    root.innerHTML = `
+      <div class="challenge-card" style="align-items:center;text-align:center">
+        <span class="mode-tag">${bl.isNewRecord ? "🏆 НОВЫЙ РЕКОРД!" : "Блиц завершён"}</span>
+        <div class="rank-stamp slam" style="border-color:var(--wn-primary);color:var(--wn-primary)">${bl.score}</div>
+        <div class="summary-grid" style="inline-size:100%">
+          <div class="summary-tile">
+            <span class="stat-label">Верно</span>
+            <span class="stat-value accent">${bl.score}</span>
+          </div>
+          <div class="summary-tile">
+            <span class="stat-label">Макс. серия</span>
+            <span class="stat-value">x${Math.max(1, bl.bestStreak)}</span>
+          </div>
+          <div class="summary-tile">
+            <span class="stat-label">Рекорд</span>
+            <span class="stat-value">${state.prefs.globalBlitzBest || 0}</span>
+          </div>
+        </div>
+        ${uniqueMissed.length > 0 ? `
+          <div style="inline-size:100%;text-align:start">
+            <p style="font-size:0.84rem;font-weight:700;color:var(--wn-muted);margin-block-end:8px">Освежить артикли (нажмите, чтобы послушать):</p>
+            <div class="chip-list">${missedHtml}</div>
+          </div>
+        ` : `<p style="color:var(--wn-success);font-weight:700">Ни одного промаха! Чистая серия!</p>`}
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px">
+          <button type="button" class="primary-btn" id="btn-blitz-again">Ещё 30 секунд ⚡</button>
+          <button type="button" class="secondary-btn" id="btn-blitz-map">На карту</button>
+        </div>
+      </div>
+    `;
+    root.querySelector("#btn-blitz-again").addEventListener("click", () => {
+      playClick();
+      startBlitz(bl.scope);
+    });
+    root.querySelector("#btn-blitz-map").addEventListener("click", () => {
+      playClick();
+      switchView("map");
+    });
+    root.querySelectorAll("[data-blitz-speak]").forEach((btn) => {
+      btn.addEventListener("click", () => triggerSpeak(btn.dataset.blitzSpeak));
+    });
+    if (bl.isNewRecord) {
+      spawnConfettiBurst(root.querySelector(".rank-stamp"), 24);
+    }
+    return;
+  }
+
+  const item = bl.pool[bl.index % bl.pool.length];
+  const shakeClass = bl.answered && !bl.lastCorrect ? "shake-err" : "";
+  const tierClass = bl.streak >= 5 ? "overdrive" : bl.streak >= 3 ? "warm" : "";
+
+  root.innerHTML = `
+    <div class="blitz-top">
+      <button type="button" class="secondary-btn" id="btn-blitz-stop">← Стоп</button>
+      <span class="combo-badge ${tierClass}">Счёт ${bl.score} · x${Math.max(1, bl.streak)}</span>
+      <span class="blitz-timer ${bl.remainingMs <= 5500 ? "urgent" : ""}" id="blitz-timer">${(bl.remainingMs / 1000).toFixed(1)}с</span>
+    </div>
+    <div class="speed-track" aria-hidden="true">
+      <div class="speed-fill" id="blitz-time-fill" style="transform:scaleX(${Math.max(0, Math.min(1, bl.remainingMs / 30000))})"></div>
+    </div>
+    <article class="challenge-card blitz-noun-card ${shakeClass}">
+      <span class="context-tag">Глава ${item.chapterNumber} · ${bl.answered && !bl.lastCorrect ? `Верно: ${item.article} ${item.cleanLemma}` : "Выберите артикль"}</span>
+      <div class="blitz-lemma" lang="de">${esc(item.cleanLemma)}</div>
+      <div class="blitz-ru">${esc(item.ru)}</div>
+      <div class="blitz-keys">
+        ${["der", "die", "das"].map((art, idx) => {
+          let cls = "";
+          if (bl.answered) {
+            if (art === item.article) cls = "flash-ok";
+            else if (art === bl.lastPicked) cls = "flash-err";
+          }
+          return `<button type="button" class="blitz-key-btn blitz-key-${art} ${cls}" data-blitz-art="${art}" ${bl.answered ? "disabled" : ""}>
+            <span lang="de">${art}</span>
+            <span class="blitz-key-sub">[${idx + 1}]</span>
+          </button>`;
+        }).join("")}
+      </div>
+    </article>
+  `;
+
+  root.querySelector("#btn-blitz-stop").addEventListener("click", () => {
+    stopBlitzTimers();
+    bl.phase = "ready";
+    renderBlitz();
+  });
+  root.querySelectorAll("[data-blitz-art]").forEach((btn) => {
+    btn.addEventListener("click", () => submitBlitzAnswer(btn.dataset.blitzArt));
+  });
+}
+
+/* ====== Boss Raid Engine ====== */
 function startBoss() {
   const flatSteps = [];
   state.pack.boss.scenes.forEach((sc, scIdx) => {
@@ -1082,6 +1798,7 @@ function renderBoss() {
     if (!state.meta.bossBestRank || rankOrder[rank] > (rankOrder[state.meta.bossBestRank] || 0)) {
       state.meta.bossBestRank = rank;
     }
+    recordDailySpark({ runCompleted: true });
     persist();
 
     const victoryTitle = state.pack.boss.victoryTitle || `Глава ${state.pack.number} пройдена!`;
@@ -1092,7 +1809,7 @@ function renderBoss() {
     root.innerHTML = `
       <div class="challenge-card" style="align-items:center;text-align:center">
         <span class="mode-tag">Босс главы ${state.pack.number} пройден</span>
-        <div class="rank-stamp" aria-label="Ранг ${rank}">${rank}</div>
+        <div class="rank-stamp slam" aria-label="Ранг ${rank}">${rank}</div>
         <h2 style="font-size:1.5rem;font-weight:800">${esc(victoryTitle)}</h2>
         <p style="color:var(--wn-muted)">Верных ответов: <strong>${bs.correctCount} / ${bs.steps.length}</strong> (${pct}%). ${esc(victorySummary)}</p>
         <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding-block-start:8px">
@@ -1108,6 +1825,9 @@ function renderBoss() {
       renderBoss();
     });
     root.querySelector("#btn-boss-campaign").addEventListener("click", openCampaignDialog);
+    if (rank === "S" || rank === "A") {
+      spawnConfettiBurst(root.querySelector(".rank-stamp"), rank === "S" ? 28 : 16);
+    }
     return;
   }
 
@@ -1122,6 +1842,8 @@ function renderBoss() {
     })
     .join("");
 
+  const shakeClass = bs.answered && !bs.lastCorrect ? "shake-err" : "";
+
   root.innerHTML = `
     <div>
       <h2 style="font-size:1.3rem;font-weight:800">Босс главы: ${esc(state.pack.boss.title)}</h2>
@@ -1130,7 +1852,7 @@ function renderBoss() {
 
     <div class="boss-scenes-row">${scenesHtml}</div>
 
-    <article class="challenge-card">
+    <article class="challenge-card ${shakeClass}">
       <div class="mode-row">
         <span class="mode-tag">${esc(step.sceneTitle)} · Шаг ${bs.index + 1}/${bs.steps.length}</span>
         <span class="context-tag">${esc(step.speaker)}</span>
@@ -1179,15 +1901,18 @@ function renderBoss() {
       if (correct) {
         bs.correctCount += 1;
         playCorrect(4);
+        triggerHaptic(14);
       } else {
         playWrong();
+        triggerHaptic([28, 22, 28]);
       }
-      recordAnswer(state.progress, { nodeIds: step.nodeIds || [] }, state.pack, {
+      const outcome = recordAnswer(state.progress, { nodeIds: step.nodeIds || [] }, state.pack, {
         correct,
         responseMs: 3800,
-        nowMs: Date.now()
+        nowMs: Date.now(),
+        combo: correct ? 3 : 1
       });
-      state.pendingRipples.push(...(step.nodeIds || []));
+      queueReveal(outcome, step.nodeIds || []);
       persist();
       renderBoss();
     });
@@ -1198,7 +1923,10 @@ function renderBoss() {
     nxt.addEventListener("click", () => {
       if (bs.index + 1 >= bs.steps.length) {
         bs.done = true;
-        playVictory();
+        const pct = Math.round((bs.correctCount / bs.steps.length) * 100);
+        const rank = pct >= 90 ? "S" : pct >= 70 ? "A" : "B";
+        playBossStamp(rank);
+        triggerHaptic([30, 40, 50]);
       } else {
         bs.index += 1;
         bs.answered = false;
@@ -1209,7 +1937,7 @@ function renderBoss() {
   }
 }
 
-// ====== Dictionary View ======
+/* ====== Dictionary View ====== */
 function renderDictionary() {
   const secSelect = document.getElementById("dict-section");
   if (secSelect.options.length === 1) {
@@ -1272,7 +2000,7 @@ function renderDictionary() {
     btn.addEventListener("click", () => {
       const n = state.nodeMap.get(btn.dataset.dictSpeak);
       if (n) {
-        speakGerman(
+        triggerSpeak(
           n.article && !["Pl.", "der/die", "die/der"].includes(n.article)
             ? `${n.article} ${n.lemma}`
             : n.lemma
@@ -1289,7 +2017,7 @@ function renderDictionary() {
   });
 }
 
-// ====== Bootstrap ======
+/* ====== Bootstrap ====== */
 async function init() {
   const { campaign, packs, defaultChapterId } = await loadData();
   state.campaign = campaign;
@@ -1301,11 +2029,24 @@ async function init() {
     state.prefs = {
       activeChapterId: savedPrefs.activeChapterId || defaultChapterId,
       muted: Boolean(savedPrefs.muted),
-      theme: ["auto", "light", "dark"].includes(savedPrefs.theme) ? savedPrefs.theme : "auto"
+      theme: ["auto", "light", "dark"].includes(savedPrefs.theme) ? savedPrefs.theme : "auto",
+      autoAdvance: typeof savedPrefs.autoAdvance === "boolean" ? savedPrefs.autoAdvance : true,
+      voiceURI: typeof savedPrefs.voiceURI === "string" ? savedPrefs.voiceURI : "",
+      globalBlitzBest: Number.isFinite(savedPrefs.globalBlitzBest) ? savedPrefs.globalBlitzBest : 0,
+      dailySpark: normalizeDailySpark(savedPrefs.dailySpark)
     };
   } else {
-    state.prefs = { activeChapterId: defaultChapterId, muted: false, theme: "auto" };
+    state.prefs = {
+      activeChapterId: defaultChapterId,
+      muted: false,
+      theme: "auto",
+      autoAdvance: true,
+      voiceURI: "",
+      globalBlitzBest: 0,
+      dailySpark: defaultDailySpark()
+    };
   }
+  setPreferredVoiceURI(state.prefs.voiceURI);
 
   const urlChapter =
     typeof location !== "undefined" ? new URLSearchParams(location.search).get("chapter") : null;
@@ -1321,14 +2062,16 @@ async function init() {
   setMuted(Boolean(state.meta.muted));
   updateSoundButton();
   applyTheme(state.meta.theme || "auto");
+  renderSparkButton();
 
-  // Wire native dialogs
+  onGermanVoicesChanged(() => populateVoiceSelector());
+
   const nodeDialog = document.getElementById("dialog-node");
   const campDialog = document.getElementById("dialog-campaign");
   wireDialogFallbacks(nodeDialog);
   wireDialogFallbacks(campDialog);
 
-  // Navigation
+  /* Navigation */
   document.querySelectorAll(".nav-tab").forEach((btn) => {
     btn.addEventListener("click", () => {
       playClick();
@@ -1336,7 +2079,12 @@ async function init() {
     });
   });
 
+  document.getElementById("btn-spark").addEventListener("click", openCampaignDialog);
   document.getElementById("btn-campaign").addEventListener("click", openCampaignDialog);
+  document.getElementById("btn-open-blitz").addEventListener("click", () => {
+    playClick();
+    switchView("blitz");
+  });
   document.getElementById("btn-open-boss").addEventListener("click", () => {
     playClick();
     switchView("boss");
@@ -1362,7 +2110,6 @@ async function init() {
     persist();
   });
 
-  // Live OS theme change listener
   if (window.matchMedia) {
     window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
       window.dispatchEvent(new Event("themechange"));
@@ -1372,7 +2119,7 @@ async function init() {
     if (state.graph) state.graph.refreshTheme();
   });
 
-  // Edge filters
+  /* Edge filters */
   document.querySelectorAll("[data-edge-filter]").forEach((btn) => {
     btn.addEventListener("click", () => {
       playClick();
@@ -1384,29 +2131,47 @@ async function init() {
     });
   });
 
-  // Dictionary controls
+  /* Dictionary & TTS Voice Controls */
   document.getElementById("dict-search").addEventListener("input", renderDictionary);
   document.getElementById("dict-section").addEventListener("change", renderDictionary);
-
-  function showTransferStatus(message, kind = "ok") {
-    const el = document.getElementById("dict-status");
-    if (!el) return;
-    el.textContent = message;
-    el.className = `transfer-status ${kind}`;
-    el.hidden = false;
+  const voiceSelect = document.getElementById("dict-voice");
+  if (voiceSelect) {
+    voiceSelect.addEventListener("change", () => {
+      state.prefs.voiceURI = voiceSelect.value;
+      setPreferredVoiceURI(state.prefs.voiceURI);
+      saveState(state.prefs, "app_prefs");
+      triggerSpeak("Guten Tag! Das ist die deutsche Stimme.");
+    });
   }
 
-  document.getElementById("btn-export").addEventListener("click", () => {
-    const json = exportBackupJSON({ progress: state.progress, meta: state.meta }, state.pack.id);
+  /* Unified All-Chapters Export / Import JSON */
+  document.getElementById("btn-export").addEventListener("click", async () => {
+    const allChapters = {};
+    const packIds = Object.keys(state.packs);
+    await Promise.all(
+      packIds.map(async (id) => {
+        if (id === state.activeChapterId) {
+          allChapters[id] = { progress: state.progress, meta: state.meta };
+        } else {
+          const saved = await loadState(chapterStateKey(id));
+          allChapters[id] = {
+            progress: saved?.progress || createInitialProgress(state.packs[id]),
+            meta: { ...defaultMeta(), ...(saved?.meta || {}) }
+          };
+        }
+      })
+    );
+    const json = exportAllChaptersBackupJSON(allChapters, state.prefs);
     const blob = new Blob([json], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `wortnetz-kapitel-${state.pack.number}-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `wortnetz-backup-${todayISO()}.json`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    showTransferStatus("Резервная копия JSON сохранена. Её можно загрузить на другом устройстве.", "ok");
-    announce("Резервная копия прогресса экспортирована.");
+    const msg = `Резервная копия всех глав (${packIds.length}) сохранена. Загрузите этот файл на другом устройстве.`;
+    showTransferStatus(msg, "ok");
+    announce("Резервная копия всех глав экспортирована.");
   });
 
   const resetBtn = document.getElementById("btn-reset");
@@ -1420,12 +2185,12 @@ async function init() {
     const file = event.target.files?.[0];
     if (!file) return;
     try {
-      if (file.size > 2 * 1024 * 1024) {
-        throw new Error("Файл слишком большой для резервной копии WortNetz (максимум 2 МБ).");
+      if (file.size > 4 * 1024 * 1024) {
+        throw new Error("Файл слишком большой для резервной копии WortNetz (максимум 4 МБ).");
       }
       const text = await file.text();
-      const imported = importBackupJSON(text, {
-        validNodeIds: state.nodeMap.keys(),
+      const imported = importAnyBackupJSON(text, {
+        packsById: state.packs,
         expectedChapterId: state.pack.id
       });
 
@@ -1435,35 +2200,79 @@ async function init() {
         resetBtn.textContent = "Сбросить";
       }
 
-      state.progress = { ...createInitialProgress(state.pack), ...imported.progress };
-      state.meta = {
-        bestCombo: 1,
-        sprintsDone: 0,
-        bossBestRank: null,
-        bossDone: false,
-        muted: state.meta.muted,
-        theme: state.meta.theme,
-        ...imported.meta
-      };
+      if (imported.scope === "all") {
+        await Promise.all(
+          Object.entries(imported.chapters).map(([chId, chData]) =>
+            saveState(chData, chapterStateKey(chId))
+          )
+        );
+        if (imported.prefs && Object.keys(imported.prefs).length > 0) {
+          state.prefs = {
+            ...state.prefs,
+            ...imported.prefs,
+            dailySpark: imported.prefs.dailySpark
+              ? normalizeDailySpark(imported.prefs.dailySpark)
+              : state.prefs.dailySpark
+          };
+          setPreferredVoiceURI(state.prefs.voiceURI || "");
+          await saveState(state.prefs, "app_prefs");
+        }
+        const currentCh = imported.chapters[state.activeChapterId];
+        if (currentCh) {
+          state.progress = { ...createInitialProgress(state.pack), ...currentCh.progress };
+          state.meta = {
+            ...defaultMeta(),
+            ...currentCh.meta,
+            muted: state.prefs.muted,
+            theme: state.prefs.theme || "auto"
+          };
+        }
+        setMuted(Boolean(state.meta.muted));
+        updateSoundButton();
+        applyTheme(state.meta.theme || "auto");
+        renderSparkButton();
+        populateVoiceSelector();
+        state.sprint = null;
+        state.boss = null;
+        state.pendingReveal = { nodeIds: [], litEdges: [], masteredIds: [] };
+        if (state.graph) state.graph.setState({ progress: state.progress });
+        renderMapHud();
+        renderDictionary();
+        const msg = `Прогресс восстановлен: ${imported.chapterCount} глав (${wordsCountRu(imported.importedWords)}).`;
+        playUnlock();
+        showTransferStatus(msg, "ok");
+        announce(msg);
+      } else {
+        const targetId = imported.chapterId || state.activeChapterId;
+        const targetPack = state.packs[targetId] || state.pack;
+        const mergedProgress = { ...createInitialProgress(targetPack), ...imported.progress };
+        const mergedMeta = {
+          ...defaultMeta(),
+          muted: state.prefs.muted,
+          theme: state.prefs.theme || "auto",
+          ...imported.meta
+        };
+        await saveState({ progress: mergedProgress, meta: mergedMeta }, chapterStateKey(targetId));
 
-      setMuted(Boolean(state.meta.muted));
-      updateSoundButton();
-      applyTheme(state.meta.theme || "auto");
-
-      state.sprint = null;
-      state.boss = null;
-      state.pendingRipples = [];
-
-      await persist();
-      if (state.graph) state.graph.setState({ progress: state.progress });
-      renderMapHud();
-      renderDictionary();
-
-      const stats = computeChapterStats(state.pack, state.progress);
-      const msg = `Прогресс восстановлен: открыто ${stats.unlocked} из ${stats.total} слов, узнавание ${stats.recognitionPct}%.`;
-      playUnlock();
-      showTransferStatus(msg, "ok");
-      announce(msg);
+        if (targetId === state.activeChapterId) {
+          state.progress = mergedProgress;
+          state.meta = mergedMeta;
+          setMuted(Boolean(state.meta.muted));
+          updateSoundButton();
+          applyTheme(state.meta.theme || "auto");
+          state.sprint = null;
+          state.boss = null;
+          state.pendingReveal = { nodeIds: [], litEdges: [], masteredIds: [] };
+          if (state.graph) state.graph.setState({ progress: state.progress });
+          renderMapHud();
+          renderDictionary();
+        }
+        const stats = computeChapterStats(targetPack, mergedProgress);
+        const msg = `Прогресс восстановлен (глава ${targetPack.number}): открыто ${stats.unlocked} из ${stats.total} слов, узнавание ${stats.recognitionPct}%.`;
+        playUnlock();
+        showTransferStatus(msg, "ok");
+        announce(msg);
+      }
     } catch (err) {
       const msg = err?.message || "Не удалось прочитать файл резервной копии.";
       playWrong();
@@ -1490,6 +2299,7 @@ async function init() {
     state.progress = createInitialProgress(state.pack);
     state.meta.bestCombo = 1;
     state.meta.sprintsDone = 0;
+    state.meta.blitzBest = 0;
     state.meta.bossDone = false;
     state.meta.bossBestRank = null;
     state.sprint = null;
@@ -1501,7 +2311,7 @@ async function init() {
     announce("Прогресс главы сброшен.");
   });
 
-  // Init Canvas Graph
+  /* Init Canvas Graph */
   const canvas = document.getElementById("graph-canvas");
   const tooltip = document.getElementById("graph-tooltip");
   state.graph = new LexicalGraph(canvas, state.pack, {
@@ -1540,7 +2350,7 @@ async function init() {
     state.graph.fitView(false);
   });
 
-  // Global keyboard shortcuts for Sprint / Boss
+  /* Global keyboard shortcuts for Sprint / Blitz / Boss */
   window.addEventListener("keydown", (e) => {
     if (nodeDialog.open || campDialog.open) return;
     if (e.target && ["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) return;
@@ -1553,6 +2363,14 @@ async function init() {
       } else if (state.sprint.answered && e.key === "Enter") {
         e.preventDefault();
         advanceSprint();
+      }
+    } else if (state.activeView === "blitz") {
+      if (state.blitz.phase === "running" && !state.blitz.answered && ["1", "2", "3"].includes(e.key)) {
+        e.preventDefault();
+        submitBlitzAnswer(["der", "die", "das"][Number(e.key) - 1]);
+      } else if ((state.blitz.phase === "ready" || state.blitz.phase === "done") && e.key === "Enter") {
+        e.preventDefault();
+        startBlitz(state.blitz.scope);
       }
     } else if (state.activeView === "boss" && state.boss && !state.boss.done) {
       if (!state.boss.answered && ["1", "2", "3", "4"].includes(e.key)) {
@@ -1569,7 +2387,6 @@ async function init() {
 
   renderMapHud();
 
-  // Register SW when served over HTTP(S) (ignore in file/artifact contexts)
   if ("serviceWorker" in navigator && !window.__WORTNETZ_EMBEDDED_DATA__ && location.protocol.startsWith("http")) {
     navigator.serviceWorker.register("./sw.js").catch(() => {});
   }

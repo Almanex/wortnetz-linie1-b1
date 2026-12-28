@@ -228,14 +228,26 @@ function orderAlternatingModes(list, rng = Math.random) {
   return result;
 }
 
-export function recordAnswer(progress, challenge, pack, { correct, responseMs = 4500, nowMs = Date.now() }) {
+export function recordAnswer(progress, challenge, pack, { correct, responseMs = 4500, nowMs = Date.now(), combo = 1 }) {
   const adj = buildAdjacency(pack);
   const newlyUnlockedIds = [];
+  const newlyMasteredIds = [];
   const litEdges = [];
+  const beforeCharges = {};
+  const afterCharges = {};
+  let chainLightningId = null;
   let maxDelta = 0;
 
   const isFast = correct && responseMs < 6000;
-  const gain = isFast ? 32 : 24;
+  const comboTier = combo >= 5 ? "overdrive" : combo >= 3 ? "warm" : "normal";
+  const isOverdrive = comboTier === "overdrive";
+  const gain = isOverdrive
+    ? (isFast ? 48 : 38)
+    : comboTier === "warm"
+      ? (isFast ? 38 : 30)
+      : (isFast ? 32 : 24);
+  const maxNeighbors = isOverdrive ? 3 : 2;
+  const unlockStrength = isOverdrive ? 22 : 18;
 
   for (const nodeId of challenge.nodeIds || []) {
     const prev = progress[nodeId] || {
@@ -269,6 +281,9 @@ export function recordAnswer(progress, challenge, pack, { correct, responseMs = 
       nextUnlocked = true; // Encountering a word brings it out of pure fog into active learning
     }
 
+    beforeCharges[nodeId] = beforeCharge;
+    afterCharges[nodeId] = nextStrength;
+
     const delta = nextStrength - beforeCharge;
     if (Math.abs(delta) >= Math.abs(maxDelta)) maxDelta = delta;
 
@@ -285,13 +300,16 @@ export function recordAnswer(progress, challenge, pack, { correct, responseMs = 
     if (!wasUnlocked && nextUnlocked && !newlyUnlockedIds.includes(nodeId)) {
       newlyUnlockedIds.push(nodeId);
     }
+    if (correct && beforeCharge < 70 && nextStrength >= 70 && !newlyMasteredIds.includes(nodeId)) {
+      newlyMasteredIds.push(nodeId);
+    }
 
-    // Unlock up to 2 graph neighbors when a node becomes solidly familiar (>= 45)
+    // Unlock up to maxNeighbors graph neighbors when a node becomes solidly familiar (>= 45)
     if (correct && nextStrength >= 45) {
       const neighbors = adj.get(nodeId) || [];
       let unlockedCount = 0;
       for (const { neighbor, edge } of neighbors) {
-        if (!progress[neighbor]?.unlocked && unlockedCount < 2) {
+        if (!progress[neighbor]?.unlocked && unlockedCount < maxNeighbors) {
           progress[neighbor] = {
             ...(progress[neighbor] || {
               nodeId: neighbor,
@@ -301,7 +319,7 @@ export function recordAnswer(progress, challenge, pack, { correct, responseMs = 
             }),
             nodeId: neighbor,
             unlocked: true,
-            strength: 18,
+            strength: unlockStrength,
             lastSeenAt: nowMs
           };
           newlyUnlockedIds.push(neighbor);
@@ -311,10 +329,146 @@ export function recordAnswer(progress, challenge, pack, { correct, responseMs = 
           litEdges.push({ source: edge.source, target: edge.target });
         }
       }
+
+      // Chain Lightning during Overdrive (combo >= 5): jump 1 hop deeper into fog
+      if (isOverdrive && !chainLightningId) {
+        for (const { neighbor } of neighbors) {
+          if (!progress[neighbor]?.unlocked) continue;
+          const hop2List = adj.get(neighbor) || [];
+          const targetHop2 = hop2List.find(
+            (h) => h.neighbor !== nodeId && !progress[h.neighbor]?.unlocked
+          );
+          if (targetHop2) {
+            const hop2Id = targetHop2.neighbor;
+            progress[hop2Id] = {
+              ...(progress[hop2Id] || {
+                nodeId: hop2Id,
+                seenCount: 0,
+                avgResponseMs: 0,
+                mistakes: 0
+              }),
+              nodeId: hop2Id,
+              unlocked: true,
+              strength: 22,
+              lastSeenAt: nowMs
+            };
+            newlyUnlockedIds.push(hop2Id);
+            litEdges.push({ source: targetHop2.edge.source, target: targetHop2.edge.target });
+            chainLightningId = hop2Id;
+            break;
+          }
+        }
+      }
     }
   }
 
-  return { newlyUnlockedIds, litEdges, chargeDelta: maxDelta, isFast };
+  return {
+    newlyUnlockedIds,
+    newlyMasteredIds,
+    litEdges,
+    chargeDelta: maxDelta,
+    isFast,
+    isOverdrive,
+    comboTier,
+    chainLightningId,
+    beforeCharges,
+    afterCharges
+  };
+}
+
+export function cleanNounLemma(lemma) {
+  return String(lemma || "")
+    .split(" / ")[0]
+    .replace(/\s*\([^)]*\)\s*$/g, "")
+    .trim();
+}
+
+export function buildArticleBlitzPool(packsInput, progressByChapter = {}, options = {}) {
+  const { rng = Math.random } = options;
+  const packs = Array.isArray(packsInput) ? packsInput : [packsInput];
+  const pool = [];
+
+  for (const pack of packs) {
+    if (!pack || !Array.isArray(pack.nodes)) continue;
+    const chProgress = progressByChapter[pack.id] || {};
+    for (const n of pack.nodes) {
+      if (!["der", "die", "das"].includes(n.article)) continue;
+      if (String(n.plural || "").trim() === "(Pl.)") continue;
+      const unlocked = Boolean(chProgress[n.id]?.unlocked);
+      pool.push({
+        id: `${pack.id}:${n.id}`,
+        chapterId: pack.id,
+        chapterNumber: pack.number,
+        nodeId: n.id,
+        lemma: n.lemma,
+        cleanLemma: cleanNounLemma(n.lemma),
+        article: n.article,
+        ru: n.ru,
+        section: n.section,
+        _score: (unlocked ? 0 : 0.35) + rng()
+      });
+    }
+  }
+
+  pool.sort((a, b) => a._score - b._score);
+  return pool.map(({ _score, ...item }) => item);
+}
+
+export function computeCampaignTrophies(campaign, packsById, statesByChapter = {}, nowMs = Date.now()) {
+  let totalWords = 0;
+  let unlockedWords = 0;
+  let masteredWords = 0;
+  let totalBiomes = 0;
+  let litBiomes = 0;
+  let bossesCleared = 0;
+  let sRanks = 0;
+  const perChapter = {};
+
+  for (const ch of campaign?.chapters || []) {
+    const pack = packsById?.[ch.id];
+    if (!pack) continue;
+    const chState = statesByChapter?.[ch.id] || {};
+    const mergedProgress = chState.progress
+      ? { ...createInitialProgress(pack, nowMs), ...chState.progress }
+      : createInitialProgress(pack, nowMs);
+    const meta = chState.meta || {};
+    const stats = computeChapterStats(pack, mergedProgress, nowMs);
+
+    let chLitBiomes = 0;
+    for (const sec of Object.values(stats.bySection)) {
+      if (sec.pct >= 70 || (sec.total > 0 && sec.unlocked === sec.total)) {
+        chLitBiomes += 1;
+      }
+    }
+
+    totalWords += stats.total;
+    unlockedWords += stats.unlocked;
+    masteredWords += stats.mastered;
+    totalBiomes += pack.sections.length;
+    litBiomes += chLitBiomes;
+    if (meta.bossDone) bossesCleared += 1;
+    if (meta.bossBestRank === "S") sRanks += 1;
+
+    perChapter[ch.id] = {
+      stats,
+      litBiomes: chLitBiomes,
+      totalBiomes: pack.sections.length,
+      bossDone: Boolean(meta.bossDone),
+      bossBestRank: meta.bossBestRank || null,
+      blitzBest: Number.isFinite(meta.blitzBest) ? meta.blitzBest : 0
+    };
+  }
+
+  return {
+    totalWords,
+    unlockedWords,
+    masteredWords,
+    totalBiomes,
+    litBiomes,
+    bossesCleared,
+    sRanks,
+    perChapter
+  };
 }
 
 export function computeChapterStats(pack, progress, nowMs = Date.now()) {

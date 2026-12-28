@@ -1,4 +1,4 @@
-const CACHE_NAME = "wortnetz-v9";
+const CACHE_NAME = "wortnetz-v10";
 const ASSETS = [
   "./",
   "./index.html",
@@ -38,19 +38,18 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
+  const isSameOrigin = event.request.url.startsWith(self.location.origin);
+  if (!isSameOrigin) return;
+
   event.respondWith(
-    caches.match(event.request).then(
-      (cached) =>
-        cached ||
-        fetch(event.request)
-          .then((res) => {
-            if (res.ok && event.request.url.startsWith(self.location.origin)) {
-              const copy = res.clone();
-              caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy)).catch(() => {});
-            }
-            return res;
-          })
-          .catch(() => cached)
-    )
+    fetch(event.request)
+      .then((res) => {
+        if (res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy)).catch(() => {});
+        }
+        return res;
+      })
+      .catch(() => caches.match(event.request))
   );
 });
