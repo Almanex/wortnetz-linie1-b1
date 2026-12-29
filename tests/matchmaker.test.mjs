@@ -459,4 +459,23 @@ test("computeCampaignTrophies aggregates all 8 chapters (572 words, 54 biomes)",
   assert.equal(trophies.perChapter.kap_01.blitzBest, 15);
 });
 
+test("buildSprint prioritizes lowest-charge mastered words when all words are mastered", () => {
+  const now = 1_700_000_000_000;
+  const progress = createInitialProgress(pack, now);
+  for (const n of pack.nodes) {
+    progress[n.id].unlocked = true;
+    progress[n.id].strength = 100;
+    progress[n.id].lastSeenAt = now;
+    progress[n.id].seenCount = 3;
+  }
+  const targetId = pack.nodes[0].id;
+  progress[targetId].strength = 72; // lowest charge among all mastered words
+
+  const sprint = buildSprint(pack, progress, { count: 5, nowMs: now, rng: () => 0.5 });
+  assert.ok(
+    sprint.some((c) => c.nodeIds.includes(targetId)),
+    `Expected lowest-charge mastered node "${targetId}" to be prioritized in sprint`
+  );
+});
+
 

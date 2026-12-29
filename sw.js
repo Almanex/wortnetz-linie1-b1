@@ -1,4 +1,4 @@
-const CACHE_NAME = "wortnetz-v10";
+const CACHE_NAME = "wortnetz-v11";
 const ASSETS = [
   "./",
   "./index.html",

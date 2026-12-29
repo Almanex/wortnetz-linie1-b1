@@ -160,7 +160,8 @@ export function buildSprint(pack, progress, options = {}) {
     } else if (states.some((s) => s === "frontier")) {
       frontier.push({ c, score: rng() });
     } else if (states.every((s) => s === "mastered")) {
-      mastered.push({ c, score: rng() });
+      const minCharge = Math.min(...c.nodeIds.map((nid) => getEffectiveCharge(progress[nid], nowMs)));
+      mastered.push({ c, score: minCharge + rng() * 6 });
     } else {
       deepFog.push({ c, score: rng() });
     }

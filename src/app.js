@@ -1137,8 +1137,9 @@ function renderSprint() {
             <span class="stat-value">x${Math.max(1, sp.maxCombo)}${sp.maxCombo >= 5 ? " ⚡" : ""}</span>
           </div>
           <div class="summary-tile">
-            <span class="stat-label">Закреплено</span>
-            <span class="stat-value">${uniqueMastered.length}</span>
+            <span class="stat-label">Новых закреплено</span>
+            <span class="stat-value">+${uniqueMastered.length}</span>
+            <span style="font-size:0.74rem;color:var(--wn-muted)">всего ${stats.mastered} / ${stats.total}</span>
           </div>
           <div class="summary-tile">
             <span class="stat-label">Узнавание главы</span>
