@@ -1010,6 +1010,22 @@ button {
   font-weight: 900;
 }
 
+.rank-stamp.rank-label {
+  inline-size: auto;
+  min-inline-size: 132px;
+  block-size: auto;
+  padding: 12px 28px;
+  border-radius: 999px;
+  font-size: 1.45rem;
+  letter-spacing: -0.01em;
+}
+
+.rank-stamp.rank-s {
+  border-color: var(--wn-primary);
+  color: var(--wn-primary);
+  background: color-mix(in srgb, var(--wn-primary) 12%, transparent);
+}
+
 /* ====== DICTIONARY VIEW ====== */
 .dict-wrap {
   max-inline-size: 1080px;
@@ -1715,6 +1731,7 @@ dialog.wn-dialog:is([open]):where(:not([data-closing]))::backdrop {
   border-radius: 999px;
   font-size: 12px;
   font-weight: 900;
+  white-space: nowrap;
   border: 1px solid var(--wn-success);
   color: var(--wn-success);
   background: color-mix(in srgb, var(--wn-success) 12%, transparent);

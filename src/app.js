@@ -158,6 +158,13 @@ function modeLabelRu(mode) {
   return "Поиск бага";
 }
 
+function bossRankLabel(rank) {
+  if (rank === "S") return "Perfekt";
+  if (rank === "A") return "Gut";
+  if (rank === "B") return "Nicht schlecht";
+  return "";
+}
+
 function wordsCountRu(n) {
   const mod100 = n % 100;
   const mod10 = n % 10;
@@ -764,7 +771,7 @@ function renderMapHud() {
   const bossBtn = document.getElementById("btn-open-boss");
   if (bossBtn) {
     bossBtn.textContent = state.meta.bossDone
-      ? `Босс · Ранг ${state.meta.bossBestRank}`
+      ? `Босс · ${bossRankLabel(state.meta.bossBestRank)}`
       : stats.bossRecommended
         ? "Босс готов ★"
         : "Босс главы";
@@ -931,7 +938,7 @@ async function openCampaignDialog() {
     const pct = chTrophy ? chTrophy.stats.recognitionPct : 0;
     const wordCount = chTrophy ? chTrophy.stats.total : ch.wordCount || 0;
     const rankBadge = chTrophy?.bossBestRank
-      ? `<span class="rank-pill ${chTrophy.bossBestRank === "S" ? "rank-s" : ""}" title="Лучший ранг босса">${chTrophy.bossBestRank}</span>`
+      ? `<span class="rank-pill ${chTrophy.bossBestRank === "S" ? "rank-s" : ""}" lang="de" title="Лучший результат босса">${bossRankLabel(chTrophy.bossBestRank)}</span>`
       : "";
     const biomeNote = chTrophy ? ` · биомы ${chTrophy.litBiomes}/${chTrophy.totalBiomes}` : "";
 
@@ -1810,7 +1817,7 @@ function renderBoss() {
     root.innerHTML = `
       <div class="challenge-card" style="align-items:center;text-align:center">
         <span class="mode-tag">Босс главы ${state.pack.number} пройден</span>
-        <div class="rank-stamp slam" aria-label="Ранг ${rank}">${rank}</div>
+        <div class="rank-stamp rank-label slam ${rank === "S" ? "rank-s" : ""}" lang="de" aria-label="Результат ${bossRankLabel(rank)}">${bossRankLabel(rank)}</div>
         <h2 style="font-size:1.5rem;font-weight:800">${esc(victoryTitle)}</h2>
         <p style="color:var(--wn-muted)">Верных ответов: <strong>${bs.correctCount} / ${bs.steps.length}</strong> (${pct}%). ${esc(victorySummary)}</p>
         <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding-block-start:8px">
@@ -1883,7 +1890,7 @@ function renderBoss() {
             <p class="feedback-hint">${esc(step.hint)}</p>
             <div class="feedback-actions">
               <span></span>
-              <button type="button" class="primary-btn" id="btn-boss-next">${bs.index + 1 >= bs.steps.length ? "Получить ранг →" : "Следующая реплика →"}</button>
+              <button type="button" class="primary-btn" id="btn-boss-next">${bs.index + 1 >= bs.steps.length ? "Узнать результат →" : "Следующая реплика →"}</button>
             </div>
           </div>`
         : ""
