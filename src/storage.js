@@ -186,8 +186,11 @@ function sanitizePrefs(rawPrefs) {
   if (["auto", "light", "dark"].includes(rawPrefs.theme)) prefs.theme = rawPrefs.theme;
   if (typeof rawPrefs.autoAdvance === "boolean") prefs.autoAdvance = rawPrefs.autoAdvance;
   if (typeof rawPrefs.autoSpeak === "boolean") prefs.autoSpeak = rawPrefs.autoSpeak;
+  if (typeof rawPrefs.blindHoren === "boolean") prefs.blindHoren = rawPrefs.blindHoren;
+  if (typeof rawPrefs.typingMode === "boolean") prefs.typingMode = rawPrefs.typingMode;
   if (typeof rawPrefs.voiceURI === "string") prefs.voiceURI = rawPrefs.voiceURI.slice(0, 200);
   if (Number.isFinite(rawPrefs.globalBlitzBest)) prefs.globalBlitzBest = clampNum(rawPrefs.globalBlitzBest, 0, 999, 0);
+  if (Number.isFinite(rawPrefs.examBestPct)) prefs.examBestPct = clampNum(rawPrefs.examBestPct, 0, 100, 0);
   if (isPlainObject(rawPrefs.dailySpark)) {
     const ds = rawPrefs.dailySpark;
     const dateStr = typeof ds.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(ds.date) ? ds.date : "";
@@ -322,3 +325,70 @@ export function importAnyBackupJSON(jsonText, options = {}) {
   });
   return { scope: "chapter", chapterId: expectedChapterId, ...res };
 }
+
+function bytesToBase64Url(bytes) {
+  let bin = "";
+  const chunk = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunk) {
+    bin += String.fromCharCode(...bytes.subarray(i, i + chunk));
+  }
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+}
+
+function base64UrlToBytes(b64url) {
+  let b64 = String(b64url || "").replace(/-/g, "+").replace(/_/g, "/");
+  while (b64.length % 4 !== 0) b64 += "=";
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return bytes;
+}
+
+export async function encodeBackupCode(jsonText) {
+  const rawBytes = new TextEncoder().encode(String(jsonText || ""));
+  if (typeof CompressionStream !== "undefined") {
+    try {
+      const cs = new CompressionStream("gzip");
+      const writer = cs.writable.getWriter();
+      writer.write(rawBytes);
+      writer.close();
+      const buf = await new Response(cs.readable).arrayBuffer();
+      return `WN2:${bytesToBase64Url(new Uint8Array(buf))}`;
+    } catch {
+      /* Fallback to uncompressed base64 */
+    }
+  }
+  return `WN1:${bytesToBase64Url(rawBytes)}`;
+}
+
+export async function decodeBackupCode(codeText) {
+  const trimmed = String(codeText || "").trim();
+  if (!trimmed) throw new Error("Вставьте код резервной копии WortNetz.");
+  if (trimmed.startsWith("{")) return trimmed;
+  if (trimmed.startsWith("WN2:")) {
+    if (typeof DecompressionStream === "undefined") {
+      throw new Error("Браузер не поддерживает распаковку сжатого кода. Используйте файл JSON.");
+    }
+    try {
+      const bytes = base64UrlToBytes(trimmed.slice(4));
+      const ds = new DecompressionStream("gzip");
+      const writer = ds.writable.getWriter();
+      writer.write(bytes);
+      writer.close();
+      const buf = await new Response(ds.readable).arrayBuffer();
+      return new TextDecoder().decode(buf);
+    } catch {
+      throw new Error("Код резервной копии повреждён или обрезан.");
+    }
+  }
+  if (trimmed.startsWith("WN1:")) {
+    try {
+      const bytes = base64UrlToBytes(trimmed.slice(4));
+      return new TextDecoder().decode(bytes);
+    } catch {
+      throw new Error("Код резервной копии повреждён или обрезан.");
+    }
+  }
+  throw new Error("Неизвестный формат кода WortNetz (ожидается WN2:... или JSON).");
+}
+

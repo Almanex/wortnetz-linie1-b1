@@ -5,7 +5,14 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { createInitialProgress } from "../src/matchmaker.js";
-import { exportBackupJSON, importBackupJSON, exportAllChaptersBackupJSON, importAnyBackupJSON } from "../src/storage.js";
+import {
+  exportBackupJSON,
+  importBackupJSON,
+  exportAllChaptersBackupJSON,
+  importAnyBackupJSON,
+  encodeBackupCode,
+  decodeBackupCode
+} from "../src/storage.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const pack = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../data/kapitel_01.json"), "utf8"));
@@ -249,4 +256,38 @@ test("importAnyBackupJSON routes legacy v1 backup to matching loaded chapter or 
     /другой главе/
   );
 });
+
+test("encodeBackupCode and decodeBackupCode round-trip v2 backup with new prefs", async () => {
+  const now = 1_700_000_000_000;
+  const p1 = createInitialProgress(pack, now);
+  p1.arbeitstag.strength = 91;
+  const json = exportAllChaptersBackupJSON(
+    { kap_01: { progress: p1, meta: { bestCombo: 5, sprintsDone: 2, bossDone: true, bossBestRank: "S" } } },
+    {
+      activeChapterId: "kap_01",
+      blindHoren: true,
+      typingMode: true,
+      examBestPct: 95
+    }
+  );
+
+  const code = await encodeBackupCode(json);
+  assert.ok(code.startsWith("WN2:") || code.startsWith("WN1:"), `Unexpected backup code prefix: ${code.slice(0, 8)}`);
+
+  const decodedJson = await decodeBackupCode(`  ${code}\n`);
+  const restored = importAnyBackupJSON(decodedJson, { packsById: { kap_01: pack }, expectedChapterId: "kap_01" });
+  assert.equal(restored.scope, "all");
+  assert.equal(restored.chapters.kap_01.progress.arbeitstag.strength, 91);
+  assert.equal(restored.prefs.blindHoren, true);
+  assert.equal(restored.prefs.typingMode, true);
+  assert.equal(restored.prefs.examBestPct, 95);
+
+  // Raw JSON passthrough also works
+  const rawPass = await decodeBackupCode(json);
+  assert.equal(rawPass, json);
+
+  await assert.rejects(() => decodeBackupCode(""), /Вставьте код/);
+  await assert.rejects(() => decodeBackupCode("WN2:!!!invalid!!!"), /повреждён или обрезан/);
+});
+
 

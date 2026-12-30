@@ -91,6 +91,7 @@ export function buildSprint(pack, progress, options = {}) {
     count = 10,
     sectionFilter = null,
     focusNodeId = null,
+    targetNodeIds = null,
     mistakesOnly = false,
     nowMs = Date.now(),
     rng = Math.random
@@ -106,6 +107,40 @@ export function buildSprint(pack, progress, options = {}) {
       c.nodeIds.some((nid) => nodeMap.get(nid)?.section === sectionFilter)
     );
     if (sectionPool.length > 0) pool = sectionPool;
+  }
+
+  if (Array.isArray(targetNodeIds) && targetNodeIds.length > 0) {
+    const targetSet = new Set(targetNodeIds);
+    const matched = pool
+      .filter((c) => c.nodeIds.some((nid) => targetSet.has(nid)))
+      .map((c) => {
+        const minCharge = Math.min(...c.nodeIds.map((nid) => getEffectiveCharge(progress[nid], nowMs)));
+        const hasMistake = c.nodeIds.some((nid) => (progress[nid]?.mistakes || 0) > 0) ? -12 : 0;
+        return { c, score: minCharge + hasMistake + rng() * 8 };
+      })
+      .sort((a, b) => a.score - b.score);
+    if (matched.length > 0) {
+      const chosen = [];
+      const used = new Set();
+      const usedPrimary = new Set();
+      for (const item of matched) {
+        if (chosen.length >= count) break;
+        const p = item.c.nodeIds[0];
+        if (!usedPrimary.has(p)) {
+          chosen.push(item.c);
+          used.add(item.c.id);
+          usedPrimary.add(p);
+        }
+      }
+      for (const item of matched) {
+        if (chosen.length >= count) break;
+        if (!used.has(item.c.id)) {
+          chosen.push(item.c);
+          used.add(item.c.id);
+        }
+      }
+      return orderAlternatingModes(chosen, rng);
+    }
   }
 
   if (focusNodeId) {
@@ -229,7 +264,7 @@ function orderAlternatingModes(list, rng = Math.random) {
   return result;
 }
 
-export function recordAnswer(progress, challenge, pack, { correct, responseMs = 4500, nowMs = Date.now(), combo = 1 }) {
+export function recordAnswer(progress, challenge, pack, { correct, responseMs = 4500, nowMs = Date.now(), combo = 1, bonusGain = 0 }) {
   const adj = buildAdjacency(pack);
   const newlyUnlockedIds = [];
   const newlyMasteredIds = [];
@@ -242,11 +277,12 @@ export function recordAnswer(progress, challenge, pack, { correct, responseMs = 
   const isFast = correct && responseMs < 6000;
   const comboTier = combo >= 5 ? "overdrive" : combo >= 3 ? "warm" : "normal";
   const isOverdrive = comboTier === "overdrive";
-  const gain = isOverdrive
+  const extra = Number.isFinite(bonusGain) && bonusGain > 0 ? Math.round(bonusGain) : 0;
+  const gain = (isOverdrive
     ? (isFast ? 48 : 38)
     : comboTier === "warm"
       ? (isFast ? 38 : 30)
-      : (isFast ? 32 : 24);
+      : (isFast ? 32 : 24)) + extra;
   const maxNeighbors = isOverdrive ? 3 : 2;
   const unlockStrength = isOverdrive ? 22 : 18;
 
@@ -535,3 +571,159 @@ export function computeChapterStats(pack, progress, nowMs = Date.now()) {
     bySection
   };
 }
+
+function foldGermanAscii(str) {
+  return str
+    .replace(/ä/g, "ae")
+    .replace(/ö/g, "oe")
+    .replace(/ü/g, "ue")
+    .replace(/ß/g, "ss");
+}
+
+function levenshtein(a, b) {
+  const m = a.length;
+  const n = b.length;
+  if (m === 0) return n;
+  if (n === 0) return m;
+  let prev = new Array(n + 1);
+  let curr = new Array(n + 1);
+  for (let j = 0; j <= n; j++) prev[j] = j;
+  for (let i = 1; i <= m; i++) {
+    curr[0] = i;
+    for (let j = 1; j <= n; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      curr[j] = Math.min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + cost);
+    }
+    [prev, curr] = [curr, prev];
+  }
+  return prev[n];
+}
+
+export function evaluateTypedAnswer(input, expected) {
+  const rawIn = String(input || "").trim().replace(/\s+/g, " ").toLowerCase();
+  const rawExp = String(expected || "").trim().replace(/\s+/g, " ").toLowerCase();
+  if (!rawIn || !rawExp) {
+    return { correct: false, exact: false, nearMiss: false };
+  }
+  if (rawIn === rawExp || foldGermanAscii(rawIn) === foldGermanAscii(rawExp)) {
+    return { correct: true, exact: true, nearMiss: false };
+  }
+  const dist = Math.min(
+    levenshtein(rawIn, rawExp),
+    levenshtein(foldGermanAscii(rawIn), foldGermanAscii(rawExp))
+  );
+  if (dist === 1 && rawExp.length >= 5) {
+    return { correct: true, exact: false, nearMiss: true };
+  }
+  return { correct: false, exact: false, nearMiss: false };
+}
+
+function normalizeGermanTokens(phrase) {
+  return String(phrase || "")
+    .toLowerCase()
+    .replace(/[„“".,!?;:()–—]/g, " ")
+    .replace(/-/g, " ")
+    .split(/\s+/)
+    .filter(Boolean);
+}
+
+export function scorePronunciation(expectedPhrase, transcripts) {
+  const rawWords = String(expectedPhrase || "")
+    .replace(/[„“"]/g, "")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+  const candidates = Array.isArray(transcripts) ? transcripts : [String(transcripts || "")];
+  let best = null;
+
+  for (const cand of candidates) {
+    const heardTokens = normalizeGermanTokens(cand);
+    const heardFolded = heardTokens.map(foldGermanAscii);
+    let matchedCount = 0;
+    const wordMatches = rawWords.map((displayWord) => {
+      const cleanParts = normalizeGermanTokens(displayWord);
+      if (cleanParts.length === 0) return { word: displayWord, ok: true };
+      const ok = cleanParts.every((part) => {
+        const partFold = foldGermanAscii(part);
+        return heardTokens.includes(part) ||
+          heardFolded.includes(partFold) ||
+          (part.length >= 5 && heardFolded.some((h) => levenshtein(h, partFold) <= 1));
+      });
+      if (ok) matchedCount += 1;
+      return { word: displayWord, ok };
+    });
+    const totalCount = Math.max(1, rawWords.length);
+    const pct = Math.round((matchedCount / totalCount) * 100);
+    if (!best || pct > best.pct) {
+      best = { pct, matchedCount, totalCount: rawWords.length, bestTranscript: String(cand || "").trim(), wordMatches };
+    }
+  }
+
+  return best || { pct: 0, matchedCount: 0, totalCount: rawWords.length, bestTranscript: "", wordMatches: [] };
+}
+
+export function buildCampaignMixSprint(packsById, statesByChapter = {}, options = {}) {
+  const {
+    count = 12,
+    mode = "mix",
+    nowMs = Date.now(),
+    rng = Math.random
+  } = options;
+
+  const packList = Object.values(packsById || {}).sort((a, b) => (a.number || 0) - (b.number || 0));
+  if (packList.length === 0) return [];
+
+  const scoredByChapter = new Map();
+  for (const pack of packList) {
+    const chState = statesByChapter?.[pack.id] || {};
+    const mergedProgress = chState.progress
+      ? { ...createInitialProgress(pack, nowMs), ...chState.progress }
+      : createInitialProgress(pack, nowMs);
+    const adj = buildAdjacency(pack);
+    const items = (pack.challenges || []).map((c) => {
+      const tagged = { ...c, _chapterId: pack.id, _chapterNumber: pack.number };
+      if (mode === "exam") {
+        return { c: tagged, score: rng() };
+      }
+      const states = c.nodeIds.map((nid) => getNodeVisualState(nid, mergedProgress, pack, nowMs, adj));
+      const minCharge = Math.min(...c.nodeIds.map((nid) => getEffectiveCharge(mergedProgress[nid], nowMs)));
+      const hasFading = states.includes("fading");
+      const hasMistake = c.nodeIds.some((nid) => (mergedProgress[nid]?.mistakes || 0) > 0);
+      const isLearning = states.includes("learning");
+      let urgency = 50 + minCharge * 0.5;
+      if (hasFading) urgency = 0 + minCharge * 0.2;
+      else if (hasMistake) urgency = 10 + minCharge * 0.25;
+      else if (isLearning) urgency = 25 + Math.abs(minCharge - 40) * 0.4;
+      return { c: tagged, score: urgency + rng() * 12 };
+    });
+    items.sort((a, b) => a.score - b.score);
+    scoredByChapter.set(pack.id, items);
+  }
+
+  const chosen = [];
+  const usedKeys = new Set();
+  const chapterOrder = shuffleInPlace(packList.map((p) => p.id), rng);
+  let cursor = 0;
+  let stalled = 0;
+
+  while (chosen.length < count && stalled < chapterOrder.length) {
+    const chId = chapterOrder[cursor % chapterOrder.length];
+    cursor += 1;
+    const bucket = scoredByChapter.get(chId) || [];
+    let picked = false;
+    while (bucket.length > 0) {
+      const next = bucket.shift();
+      const key = `${chId}:${next.c.id}`;
+      if (!usedKeys.has(key)) {
+        usedKeys.add(key);
+        chosen.push(next.c);
+        picked = true;
+        break;
+      }
+    }
+    stalled = picked ? 0 : stalled + 1;
+  }
+
+  return orderAlternatingModes(chosen, rng);
+}
+

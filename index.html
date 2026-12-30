@@ -163,8 +163,25 @@
               <div class="dict-actions">
                 <button type="button" class="secondary-btn" id="btn-export">Экспорт JSON (все главы)</button>
                 <button type="button" class="secondary-btn" id="btn-import">Импорт JSON</button>
+                <button type="button" class="secondary-btn" id="btn-copy-backup" title="Скопировать компактный код прогресса всех 8 глав в буфер обмена">📋 Код бэкапа</button>
+                <button type="button" class="secondary-btn" id="btn-paste-backup" title="Вставить код резервной копии из Telegram/буфера обмена">📥 Вставить код</button>
                 <input id="input-import" type="file" accept=".json,application/json" aria-label="Выбрать JSON-файл резервной копии" hidden />
                 <button type="button" class="secondary-btn" id="btn-reset">Сбросить</button>
+              </div>
+            </div>
+            <div class="dict-weak-bar" role="group" aria-label="Фильтр слабых мест">
+              <button type="button" class="filter-pill" data-dict-weak="all" aria-pressed="true">Все</button>
+              <button type="button" class="filter-pill" data-dict-weak="mistakes" aria-pressed="false">С ошибками</button>
+              <button type="button" class="filter-pill" data-dict-weak="fading" aria-pressed="false">Пора освежить</button>
+              <button type="button" class="filter-pill" data-dict-weak="weak" aria-pressed="false">&lt; 70%</button>
+              <button type="button" class="primary-btn" id="btn-drill-filtered" style="margin-inline-start:auto;min-block-size:36px;padding:6px 14px;font-size:0.84rem" hidden>🎯 Тренировать список</button>
+            </div>
+            <div id="backup-code-box" class="backup-code-box" hidden>
+              <label class="field-label" for="backup-code-input">Вставьте код резервной копии (начинается с WN2: или WN1:)</label>
+              <textarea id="backup-code-input" class="backup-code-area" rows="3" placeholder="WN2:..."></textarea>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end">
+                <button type="button" class="secondary-btn" id="btn-cancel-backup-code">Отмена</button>
+                <button type="button" class="primary-btn" id="btn-apply-backup-code">Восстановить прогресс</button>
               </div>
             </div>
             <div id="dict-status" class="transfer-status" hidden></div>

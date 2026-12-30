@@ -13,7 +13,10 @@ import {
   computeChapterStats,
   cleanNounLemma,
   buildArticleBlitzPool,
-  computeCampaignTrophies
+  computeCampaignTrophies,
+  evaluateTypedAnswer,
+  scorePronunciation,
+  buildCampaignMixSprint
 } from "../src/matchmaker.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -477,5 +480,104 @@ test("buildSprint prioritizes lowest-charge mastered words when all words are ma
     `Expected lowest-charge mastered node "${targetId}" to be prioritized in sprint`
   );
 });
+
+test("evaluateTypedAnswer handles exact matches, umlaut fallbacks, 1-char typos, and mismatches", () => {
+  const exact = evaluateTypedAnswer("  Krankenversicherung  ", "Krankenversicherung");
+  assert.equal(exact.correct, true);
+  assert.equal(exact.exact, true);
+  assert.equal(exact.nearMiss, false);
+
+  const umlautAscii = evaluateTypedAnswer("Spuelmaschine", "Spülmaschine");
+  assert.equal(umlautAscii.correct, true);
+  assert.equal(umlautAscii.exact, true);
+
+  const eszettAscii = evaluateTypedAnswer("Strasse", "Straße");
+  assert.equal(eszettAscii.correct, true);
+  assert.equal(eszettAscii.exact, true);
+
+  const typo = evaluateTypedAnswer("Arbeitstog", "Arbeitstag");
+  assert.equal(typo.correct, true);
+  assert.equal(typo.exact, false);
+  assert.equal(typo.nearMiss, true);
+
+  const shortTypo = evaluateTypedAnswer("dem", "der");
+  assert.equal(shortTypo.correct, false);
+
+  const wrong = evaluateTypedAnswer("Urlaub", "Arbeitstag");
+  assert.equal(wrong.correct, false);
+});
+
+test("scorePronunciation compares spoken German phrase word-by-word and returns percentage", () => {
+  const perfect = scorePronunciation("Ich beginne meinen Arbeitstag um acht Uhr.", [
+    "ich beginne meinen arbeitstag um acht uhr"
+  ]);
+  assert.equal(perfect.pct, 100);
+  assert.equal(perfect.matchedCount, 7);
+  assert.equal(perfect.wordMatches.every((w) => w.ok), true);
+
+  const partial = scorePronunciation("Die Spülmaschine ist leider kaputt.", [
+    "die spuelmaschine ist heute fertig"
+  ]);
+  assert.equal(partial.matchedCount, 3);
+  assert.equal(partial.totalCount, 5);
+  assert.equal(partial.pct, 60);
+
+  const empty = scorePronunciation("Guten Tag", []);
+  assert.equal(empty.pct, 0);
+});
+
+test("buildSprint supports targetNodeIds filter and recordAnswer applies bonusGain", () => {
+  const now = 1_700_000_000_000;
+  const progress = createInitialProgress(pack, now);
+  const targets = ["arbeitstag", "pausenraum"];
+  const sprint = buildSprint(pack, progress, { count: 4, targetNodeIds: targets, nowMs: now, rng: () => 0.4 });
+  assert.ok(sprint.length >= 2);
+  assert.ok(
+    sprint.every((c) => c.nodeIds.some((nid) => targets.includes(nid))),
+    "All targeted sprint challenges should touch targetNodeIds"
+  );
+
+  const ch = pack.challenges.find((c) => c.nodeIds.includes("arbeitstag"));
+  recordAnswer(progress, ch, pack, {
+    correct: true,
+    responseMs: 2500,
+    nowMs: now,
+    bonusGain: 15
+  });
+  assert.equal(progress.arbeitstag.strength, 72); // 25 + 32 (fast) + 15 (bonus)
+});
+
+test("buildCampaignMixSprint builds cross-chapter mix prioritizing mistakes/fading and 20-item B1 exam", () => {
+  const campaign = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../data/campaign.json"), "utf8"));
+  const packsById = {};
+  const statesByChapter = {};
+  const now = 1_700_000_000_000;
+  for (const ch of campaign.chapters) {
+    const p = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../data", ch.file), "utf8"));
+    packsById[ch.id] = p;
+    statesByChapter[ch.id] = { progress: createInitialProgress(p, now), meta: {} };
+  }
+  // Mark a fading word with mistakes in kap_01
+  statesByChapter.kap_01.progress.arbeitstag.strength = 80;
+  statesByChapter.kap_01.progress.arbeitstag.lastSeenAt = now - 20 * 24 * 3600 * 1000;
+  statesByChapter.kap_01.progress.arbeitstag.mistakes = 3;
+
+  let seed = 777;
+  const rng = () => {
+    seed = (seed * 1664525 + 1013904223) % 4294967296;
+    return seed / 4294967296;
+  };
+
+  const mix = buildCampaignMixSprint(packsById, statesByChapter, { count: 12, mode: "mix", nowMs: now, rng });
+  assert.equal(mix.length, 12);
+  assert.ok(mix.every((c) => typeof c._chapterId === "string" && c._chapterNumber >= 1));
+  assert.ok(new Set(mix.map((c) => c._chapterId)).size >= 4, "Mix should span multiple chapters");
+  assert.ok(mix.some((c) => c._chapterId === "kap_01" && c.nodeIds.includes("arbeitstag")));
+
+  const exam = buildCampaignMixSprint(packsById, statesByChapter, { count: 20, mode: "exam", nowMs: now, rng });
+  assert.equal(exam.length, 20);
+  assert.ok(new Set(exam.map((c) => c._chapterId)).size >= 6, "Exam should draw broadly across chapters");
+});
+
 
 

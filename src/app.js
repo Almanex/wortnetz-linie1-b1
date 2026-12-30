@@ -7,7 +7,10 @@ import {
   recordAnswer,
   computeChapterStats,
   buildArticleBlitzPool,
-  computeCampaignTrophies
+  computeCampaignTrophies,
+  evaluateTypedAnswer,
+  scorePronunciation,
+  buildCampaignMixSprint
 } from "./matchmaker.js";
 import {
   loadState,
@@ -15,6 +18,8 @@ import {
   resetProgress,
   exportAllChaptersBackupJSON,
   importAnyBackupJSON,
+  encodeBackupCode,
+  decodeBackupCode,
   chapterStateKey
 } from "./storage.js";
 import {
@@ -37,7 +42,10 @@ import {
   getLastTtsIssue,
   speakGerman,
   speakGermanWithGap,
-  stopGermanSpeech
+  stopGermanSpeech,
+  canRecognizeGerman,
+  listenGermanSpeech,
+  stopGermanRecognition
 } from "./audio.js";
 import { LexicalGraph, renderMiniConstellation } from "./graph.js";
 
@@ -307,6 +315,92 @@ function toggleAutoSpeak() {
   saveState(state.prefs, "app_prefs");
 }
 
+function toggleBlindHoren() {
+  state.prefs.blindHoren = !state.prefs.blindHoren;
+  playClick();
+  if (state.prefs.blindHoren && !state.prefs.autoSpeak) {
+    state.prefs.autoSpeak = true;
+    document.querySelectorAll("[data-auto-speak-toggle]").forEach((btn) => {
+      btn.setAttribute("aria-pressed", "true");
+    });
+  }
+  document.querySelectorAll("[data-blind-horen-toggle]").forEach((btn) => {
+    btn.setAttribute("aria-pressed", String(state.prefs.blindHoren));
+  });
+  saveState(state.prefs, "app_prefs");
+}
+
+function toggleTypingMode() {
+  state.prefs.typingMode = !state.prefs.typingMode;
+  playClick();
+  document.querySelectorAll("[data-typing-mode-toggle]").forEach((btn) => {
+    btn.setAttribute("aria-pressed", String(state.prefs.typingMode));
+  });
+  saveState(state.prefs, "app_prefs");
+}
+
+function runShadowingCheck(targetPhrase, outEl, btnEl, onPassBonus = null) {
+  if (!outEl || !btnEl) return;
+  if (btnEl.classList.contains("listening")) {
+    stopGermanRecognition();
+    btnEl.classList.remove("listening");
+    btnEl.textContent = "🎤 Повторить";
+    return;
+  }
+  if (state.autoAdvanceTimer) {
+    clearTimeout(state.autoAdvanceTimer);
+    state.autoAdvanceTimer = null;
+  }
+  if (state.speechDelayTimer) {
+    clearTimeout(state.speechDelayTimer);
+    state.speechDelayTimer = null;
+  }
+  if (state.sprint?.lastFeedback) state.sprint.lastFeedback.waitingForSpeech = false;
+  document.querySelectorAll(".auto-bar-fill").forEach((b) => b.classList.remove("running", "speaking"));
+
+  btnEl.classList.add("listening");
+  btnEl.textContent = "🎙 Слушаю...";
+  outEl.hidden = false;
+  outEl.innerHTML = `<span style="color:var(--wn-muted)">Произнесите по-немецки: <strong lang="de">${esc(targetPhrase)}</strong></span>`;
+
+  listenGermanSpeech({
+    onResult: (alts) => {
+      const score = scorePronunciation(targetPhrase, alts);
+      const wordsHtml = score.wordMatches
+        .map((w) => `<span class="shadow-word ${w.ok ? "ok" : "miss"}" lang="de">${esc(w.word)}</span>`)
+        .join("");
+      const passed = score.pct >= 70;
+      const bonusNote = passed && typeof onPassBonus === "function" && onPassBonus() ? " · +8% к заряду!" : "";
+      outEl.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <strong style="color:${passed ? "var(--wn-success)" : "var(--wn-primary)"}">${passed ? "Отличное произношение!" : "Почти — попробуйте ещё раз"} (${score.pct}%)${bonusNote}</strong>
+          <span style="font-size:0.78rem;color:var(--wn-muted)" lang="de">Услышано: «${esc(score.bestTranscript || "—")}»</span>
+        </div>
+        <div class="shadow-words">${wordsHtml}</div>
+      `;
+      if (passed) {
+        playUnlock();
+        triggerHaptic(14);
+      } else {
+        playClick();
+      }
+    },
+    onError: (code) => {
+      const msg =
+        code === "not-allowed" || code === "service-not-allowed"
+          ? "Доступ к микрофону запрещён в браузере."
+          : code === "no-speech"
+            ? "Речь не распознана — попробуйте чуть громче."
+            : "Не удалось запустить распознавание речи.";
+      outEl.innerHTML = `<span style="color:var(--wn-error)">${msg}</span>`;
+    },
+    onEnd: () => {
+      btnEl.classList.remove("listening");
+      btnEl.textContent = "🎤 Повторить";
+    }
+  });
+}
+
 function spawnFloatingBadge(text, kind = "ok", anchorEl = null) {
   const layer = document.getElementById("fx-layer");
   if (!layer) return;
@@ -375,13 +469,17 @@ const state = {
     theme: "auto",
     autoAdvance: true,
     autoSpeak: true,
+    blindHoren: false,
+    typingMode: false,
     voiceURI: "",
     globalBlitzBest: 0,
+    examBestPct: 0,
     dailySpark: defaultDailySpark()
   },
   activeView: "map",
   sectionFilter: null,
   edgeFilter: "all",
+  dictWeakFilter: "all",
   graph: null,
   sprint: null,
   blitz: {
@@ -430,6 +528,7 @@ function clearSprintTimers() {
     state.speechDelayTimer = null;
   }
   stopGermanSpeech();
+  stopGermanRecognition();
 }
 
 function stopBlitzTimers() {
@@ -936,36 +1035,116 @@ function openNodeDialog(node) {
       <div class="chip-list">${linksHtml}</div>
     </div>
 
+    <div id="node-shadow-out" class="shadow-result" hidden></div>
+
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-block-start:4px">
-      ${ttsOk ? `<button type="button" class="secondary-btn" id="btn-speak-node">${ICON_SOUND_ON} Произнести</button>` : `<span></span>`}
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        ${ttsOk ? `<button type="button" class="secondary-btn" id="btn-speak-node">${ICON_SOUND_ON} Произнести</button>` : ""}
+        ${canRecognizeGerman() ? `<button type="button" class="secondary-btn shadow-btn" id="btn-shadow-node">🎤 Повторить</button>` : ""}
+      </div>
       <button type="button" class="primary-btn" id="btn-drill-node">Отработать слово</button>
     </div>
   `;
 
-  body.querySelector("#btn-close-node").addEventListener("click", () => closeDialogSmooth(dialog));
+  const nodePhrase =
+    node.article && !["Pl.", "der/die", "die/der"].includes(node.article)
+      ? `${node.article} ${node.lemma}`
+      : node.lemma;
+
+  body.querySelector("#btn-close-node").addEventListener("click", () => {
+    stopGermanRecognition();
+    closeDialogSmooth(dialog);
+  });
   const speakBtn = body.querySelector("#btn-speak-node");
   if (speakBtn) {
-    speakBtn.addEventListener("click", () => {
-      const phrase =
-        node.article && !["Pl.", "der/die", "die/der"].includes(node.article)
-          ? `${node.article} ${node.lemma}`
-          : node.lemma;
-      triggerSpeak(phrase);
+    speakBtn.addEventListener("click", () => triggerSpeak(nodePhrase));
+  }
+  const shadowBtn = body.querySelector("#btn-shadow-node");
+  const shadowOut = body.querySelector("#node-shadow-out");
+  if (shadowBtn && shadowOut) {
+    let bonusGiven = false;
+    shadowBtn.addEventListener("click", () => {
+      runShadowingCheck(nodePhrase, shadowOut, shadowBtn, () => {
+        if (bonusGiven || !state.progress[node.id]) return false;
+        bonusGiven = true;
+        const e = state.progress[node.id];
+        e.unlocked = true;
+        e.strength = Math.min(100, Math.max(getEffectiveCharge(e), e.strength || 0) + 8);
+        e.lastSeenAt = Date.now();
+        persist();
+        renderMapHud();
+        return true;
+      });
     });
   }
   body.querySelector("#btn-drill-node").addEventListener("click", async () => {
+    stopGermanRecognition();
     await closeDialogSmooth(dialog);
     startSprint({ focusNodeId: node.id, count: 6 });
     switchView("sprint");
   });
   body.querySelectorAll("[data-jump-node]").forEach((btn) => {
     btn.addEventListener("click", () => {
+      stopGermanRecognition();
       const next = state.nodeMap.get(btn.dataset.jumpNode);
       if (next) openNodeDialog(next);
     });
   });
 
   if (!dialog.open) dialog.showModal();
+}
+
+async function startCampaignMixSprint(mode = "mix") {
+  clearSprintTimers();
+  const statesByChapter = {};
+  await Promise.all(
+    Object.keys(state.packs).map(async (chId) => {
+      if (chId === state.activeChapterId) {
+        statesByChapter[chId] = { progress: state.progress, meta: state.meta };
+      } else {
+        const saved = await loadState(chapterStateKey(chId));
+        statesByChapter[chId] = saved || {
+          progress: createInitialProgress(state.packs[chId]),
+          meta: defaultMeta()
+        };
+      }
+    })
+  );
+  const count = mode === "exam" ? 20 : 12;
+  const rawList = buildCampaignMixSprint(state.packs, statesByChapter, { count, mode });
+  const items = rawList.map((ch) => {
+    if (ch.mode === "builder" || ch.mode === "sniper") {
+      const sh = shuffleWithAnswer(ch.options, ch.answerIndex);
+      return { ...ch, options: sh.options, answerIndex: sh.answerIndex };
+    }
+    return { ...ch };
+  });
+
+  state.sprint = {
+    label: mode === "exam" ? "🎓 Экзамен B1 · Главы 1–8" : "🌍 Микс 1–8 · Освежить всё",
+    modeKind: mode,
+    crossChapter: true,
+    chapterStates: statesByChapter,
+    items,
+    index: 0,
+    combo: 0,
+    maxCombo: 0,
+    correctCount: 0,
+    results: [],
+    unlockedIds: [],
+    masteredIds: [],
+    missedNodeIds: [],
+    answered: false,
+    lastFeedback: null,
+    questionStartedAt: performance.now(),
+    spokenIndex: -1,
+    revealedPrompt: false,
+    hintChars: 0,
+    forceOptions: false,
+    shadowBonusGiven: false,
+    done: false
+  };
+  switchView("sprint");
 }
 
 /* ====== Campaign Roadmap & Trophy Hall Dialog ====== */
@@ -990,6 +1169,7 @@ async function openCampaignDialog() {
 
   const trophies = computeCampaignTrophies(state.campaign, state.packs, statesByChapter);
   const ds = normalizeDailySpark(state.prefs.dailySpark);
+  const hasMultiPacks = Object.keys(state.packs).length > 1;
 
   const rows = state.campaign.chapters.map((ch) => {
     const isActiveStatus = ch.status === "active";
@@ -1052,11 +1232,33 @@ async function openCampaignDialog() {
         <span class="trophy-val">${ds.activeDays}${ds.runsDone >= 1 ? " ★" : ""}</span>
       </div>
     </div>
+    ${hasMultiPacks ? `
+      <div class="campaign-mix-row">
+        <button type="button" class="primary-btn" id="btn-campaign-mix">🌍 Микс 1–8 · 12 задач</button>
+        <button type="button" class="secondary-btn" id="btn-campaign-exam">🎓 Экзамен B1 · 20 задач${state.prefs.examBestPct ? ` (${state.prefs.examBestPct}%)` : ""}</button>
+      </div>
+    ` : ""}
     <div class="campaign-list">${rows.join("")}</div>
     <p style="font-size:0.82rem;color:var(--wn-muted)">${footerNote} · Рекорд Блица: <strong>${state.prefs.globalBlitzBest || 0}</strong></p>
   `;
 
   body.querySelector("#btn-close-campaign").addEventListener("click", () => closeDialogSmooth(dialog));
+  const mixBtn = body.querySelector("#btn-campaign-mix");
+  if (mixBtn) {
+    mixBtn.addEventListener("click", async () => {
+      playClick();
+      await closeDialogSmooth(dialog);
+      await startCampaignMixSprint("mix");
+    });
+  }
+  const examBtn = body.querySelector("#btn-campaign-exam");
+  if (examBtn) {
+    examBtn.addEventListener("click", async () => {
+      playClick();
+      await closeDialogSmooth(dialog);
+      await startCampaignMixSprint("exam");
+    });
+  }
   body.querySelectorAll("[data-open-chapter]").forEach((btn) => {
     btn.addEventListener("click", async () => {
       const targetId = btn.dataset.openChapter;
@@ -1071,11 +1273,43 @@ async function openCampaignDialog() {
 }
 
 /* ====== Sprint Engine ====== */
-function startSprint({ sectionFilter = null, focusNodeId = null, mistakesOnly = false, count = 10 }) {
+function getSprintItemContext(ch) {
+  const sp = state.sprint;
+  if (sp?.crossChapter && ch?._chapterId && state.packs[ch._chapterId]) {
+    const chId = ch._chapterId;
+    const itemPack = state.packs[chId];
+    const chState = sp.chapterStates?.[chId];
+    const itemProgress = chId === state.activeChapterId
+      ? state.progress
+      : (chState?.progress || createInitialProgress(itemPack));
+    const itemNodeMap = new Map(itemPack.nodes.map((n) => [n.id, n]));
+    return { pack: itemPack, progress: itemProgress, nodeMap: itemNodeMap, chapterId: chId };
+  }
+  return { pack: state.pack, progress: state.progress, nodeMap: state.nodeMap, chapterId: state.activeChapterId };
+}
+
+function getSprintFullSpeechTextFor(ch, nodeMap) {
+  if (!ch) return "";
+  if (ch.mode === "bug_hunter") {
+    return ch.tokens.map((t, i) => (i === ch.bugTokenIndex ? ch.correction : t)).join(" ");
+  }
+  if (ch.mode === "builder") {
+    const assembled = `${ch.before}${ch.options[ch.answerIndex]}${ch.after}`;
+    const primaryNode = nodeMap?.get(ch.nodeIds?.[0]);
+    if (primaryNode?.article && ["der", "die", "das"].includes(primaryNode.article)) {
+      return `${primaryNode.article} ${assembled}`;
+    }
+    return assembled;
+  }
+  return ch.prompt.replace(/_{2,}/, ch.options[ch.answerIndex]);
+}
+
+function startSprint({ sectionFilter = null, focusNodeId = null, targetNodeIds = null, customLabel = "", mistakesOnly = false, count = 10 }) {
   clearSprintTimers();
   const rawList = buildSprint(state.pack, state.progress, {
     sectionFilter,
     focusNodeId,
+    targetNodeIds,
     mistakesOnly,
     count
   });
@@ -1088,16 +1322,21 @@ function startSprint({ sectionFilter = null, focusNodeId = null, mistakesOnly = 
     return { ...ch };
   });
 
-  const label = focusNodeId
-    ? `Фокус: ${state.nodeMap.get(focusNodeId)?.lemma || ""}`
-    : sectionFilter
-      ? state.pack.sections.find((s) => s.id === sectionFilter)?.titleRu || ""
-      : mistakesOnly
-        ? "Работа над ошибками"
-        : `5-минутный забег · Глава ${state.pack.number}`;
+  const label = customLabel
+    ? customLabel
+    : focusNodeId
+      ? `Фокус: ${state.nodeMap.get(focusNodeId)?.lemma || ""}`
+      : sectionFilter
+        ? state.pack.sections.find((s) => s.id === sectionFilter)?.titleRu || ""
+        : mistakesOnly
+          ? "Работа над ошибками"
+          : `5-минутный забег · Глава ${state.pack.number}`;
 
   state.sprint = {
     label,
+    modeKind: "sprint",
+    crossChapter: false,
+    chapterStates: null,
     items,
     index: 0,
     combo: 0,
@@ -1111,6 +1350,10 @@ function startSprint({ sectionFilter = null, focusNodeId = null, mistakesOnly = 
     lastFeedback: null,
     questionStartedAt: performance.now(),
     spokenIndex: -1,
+    revealedPrompt: false,
+    hintChars: 0,
+    forceOptions: false,
+    shadowBonusGiven: false,
     done: false
   };
 
@@ -1135,8 +1378,9 @@ function startSpeedMeter() {
 function drawSprintMiniRadar(ch, fb = null) {
   const canvas = document.getElementById("sprint-mini-canvas");
   if (!canvas || !ch) return;
+  const { pack: itemPack, progress: itemProgress } = getSprintItemContext(ch);
   if (!fb || !fb.correct || prefersReducedMotion()) {
-    renderMiniConstellation(canvas, state.pack, state.progress, ch.nodeIds, fb ? {
+    renderMiniConstellation(canvas, itemPack, itemProgress, ch.nodeIds, fb ? {
       progress01: 1,
       beforeCharges: fb.beforeCharges,
       afterCharges: fb.afterCharges,
@@ -1157,7 +1401,7 @@ function drawSprintMiniRadar(ch, fb = null) {
     const t = Math.min(1, (now - start) / duration);
     const liveCanvas = document.getElementById("sprint-mini-canvas");
     if (!liveCanvas) return;
-    renderMiniConstellation(liveCanvas, state.pack, state.progress, ch.nodeIds, {
+    renderMiniConstellation(liveCanvas, itemPack, itemProgress, ch.nodeIds, {
       progress01: t,
       beforeCharges: fb.beforeCharges,
       afterCharges: fb.afterCharges,
@@ -1177,9 +1421,39 @@ function renderSprint() {
 
   if (sp.done) {
     const accuracy = Math.round((sp.correctCount / Math.max(1, sp.items.length)) * 100);
+    if (sp.modeKind === "exam") {
+      const rank = accuracy >= 90 ? "S" : accuracy >= 70 ? "A" : "B";
+      if (accuracy > (state.prefs.examBestPct || 0)) {
+        state.prefs.examBestPct = accuracy;
+        saveState(state.prefs, "app_prefs");
+      }
+      root.innerHTML = `
+        <div class="challenge-card" style="align-items:center;text-align:center">
+          <span class="mode-tag">🎓 Пробный экзамен B1 · Главы 1–8</span>
+          <div class="rank-stamp rank-label slam ${rank === "S" ? "rank-s" : ""}" lang="de">${bossRankLabel(rank)}</div>
+          <h2 style="font-size:1.5rem;font-weight:800">Результат: ${sp.correctCount} / ${sp.items.length} (${accuracy}%)</h2>
+          <p style="color:var(--wn-muted)">Лучший результат экзамена: <strong>${state.prefs.examBestPct || accuracy}%</strong>. Прогресс всех затронутых глав обновлён.</p>
+          <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding-block-start:6px">
+            <button type="button" class="primary-btn" id="btn-sprint-again">Пройти экзамен снова</button>
+            <button type="button" class="secondary-btn" id="btn-sprint-map">На карту</button>
+          </div>
+        </div>
+      `;
+      root.querySelector("#btn-sprint-map").addEventListener("click", () => {
+        playClick();
+        switchView("map");
+      });
+      root.querySelector("#btn-sprint-again").addEventListener("click", () => {
+        playClick();
+        startCampaignMixSprint("exam");
+      });
+      if (accuracy >= 70) spawnConfettiBurst(root.querySelector(".rank-stamp"), rank === "S" ? 28 : 18);
+      return;
+    }
+
     const stats = computeChapterStats(state.pack, state.progress);
     const uniqueUnlocked = [...new Set(sp.unlockedIds)].filter((id) => state.nodeMap.has(id));
-    const uniqueMastered = [...new Set(sp.masteredIds)].filter((id) => state.nodeMap.has(id));
+    const uniqueMastered = [...new Set(sp.masteredIds)];
     const unlockedChips = uniqueUnlocked
       .map((id) => {
         const n = state.nodeMap.get(id);
@@ -1208,11 +1482,11 @@ function renderSprint() {
           <div class="summary-tile">
             <span class="stat-label">Новых закреплено</span>
             <span class="stat-value">+${uniqueMastered.length}</span>
-            <span style="font-size:0.74rem;color:var(--wn-muted)">всего ${stats.mastered} / ${stats.total}</span>
+            ${sp.crossChapter ? "" : `<span style="font-size:0.74rem;color:var(--wn-muted)">всего ${stats.mastered} / ${stats.total}</span>`}
           </div>
           <div class="summary-tile">
-            <span class="stat-label">Узнавание главы</span>
-            <span class="stat-value">${stats.recognitionPct}%</span>
+            <span class="stat-label">${sp.crossChapter ? "Охват" : "Узнавание главы"}</span>
+            <span class="stat-value">${sp.crossChapter ? "Главы 1–8" : `${stats.recognitionPct}%`}</span>
           </div>
         </div>
 
@@ -1226,8 +1500,8 @@ function renderSprint() {
 
         <div style="display:flex;flex-wrap:wrap;gap:8px;padding-block-start:6px">
           <button type="button" class="primary-btn" id="btn-sprint-map">Смотреть на карте</button>
-          <button type="button" class="secondary-btn" id="btn-sprint-again">Ещё забег</button>
-          ${sp.missedNodeIds.length > 0 ? `<button type="button" class="secondary-btn" id="btn-sprint-retry">Разобрать ошибки</button>` : ""}
+          <button type="button" class="secondary-btn" id="btn-sprint-again">${sp.crossChapter ? "Ещё Микс 1–8" : "Ещё забег"}</button>
+          ${!sp.crossChapter && sp.missedNodeIds.length > 0 ? `<button type="button" class="secondary-btn" id="btn-sprint-retry">Разобрать ошибки</button>` : ""}
         </div>
       </div>
     `;
@@ -1238,7 +1512,8 @@ function renderSprint() {
     });
     root.querySelector("#btn-sprint-again").addEventListener("click", () => {
       playClick();
-      startSprint({});
+      if (sp.crossChapter) startCampaignMixSprint(sp.modeKind || "mix");
+      else startSprint({});
     });
     const retryBtn = root.querySelector("#btn-sprint-retry");
     if (retryBtn) {
@@ -1254,6 +1529,7 @@ function renderSprint() {
   }
 
   const ch = sp.items[sp.index];
+  const { pack: itemPack, progress: itemProgress, nodeMap: itemNodeMap, chapterId: itemChapterId } = getSprintItemContext(ch);
   const pips = sp.items
     .map((_, i) => {
       if (i < sp.results.length) return `<span class="pip ${sp.results[i] ? "ok" : "miss"}"></span>`;
@@ -1268,8 +1544,39 @@ function renderSprint() {
   const cardTierClass = sp.combo >= 5 ? "combo-overdrive" : sp.combo >= 3 ? "combo-warm" : "";
   const shakeClass = sp.answered && sp.lastFeedback && !sp.lastFeedback.correct ? "shake-err" : "";
 
+  const isTypingActive = Boolean(state.prefs.typingMode && !sp.forceOptions && (ch.mode === "sniper" || ch.mode === "builder"));
+  const expectedWord = ch.mode === "bug_hunter" ? ch.correction : ch.options[ch.answerIndex];
+  const isBlindMasked = Boolean(state.prefs.blindHoren && canSpeakGerman() && ch.mode === "sniper" && !sp.answered && !sp.revealedPrompt);
+
   let bodyHtml = "";
-  if (ch.mode === "builder") {
+  if (isTypingActive && !sp.answered) {
+    const hintPrefix = sp.hintChars > 0 ? expectedWord.slice(0, sp.hintChars) : "";
+    const builderHeader = ch.mode === "builder"
+      ? `<div class="builder-word" lang="de">
+           <span>${esc(ch.before)}</span>
+           <span class="builder-slot">${esc(hintPrefix ? `${hintPrefix}…` : "____")}</span>
+           <span>${esc(ch.after)}</span>
+         </div>`
+      : "";
+    bodyHtml = `
+      ${builderHeader}
+      <form class="typing-box" id="sprint-type-form" autocomplete="off">
+        <div class="typing-input-row">
+          <input id="sprint-type-input" type="text" class="text-input" lang="de" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" value="${esc(hintPrefix)}" placeholder="${ch.mode === "builder" ? "Допишите часть слова..." : "Введите пропущенное слово..."}" />
+          <button type="submit" class="primary-btn" id="btn-type-submit">Проверить</button>
+        </div>
+        <div class="typing-aux-row">
+          <div class="umlaut-bar" aria-label="Немецкие буквы">
+            ${["ä", "ö", "ü", "ß"].map((sym) => `<button type="button" class="umlaut-btn" data-umlaut="${sym}" lang="de">${sym}</button>`).join("")}
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button type="button" class="secondary-btn" id="btn-type-hint" style="min-block-size:34px;padding:4px 10px;font-size:0.8rem">💡 Буква</button>
+            <button type="button" class="secondary-btn" id="btn-type-fallback" style="min-block-size:34px;padding:4px 10px;font-size:0.8rem">Варианты</button>
+          </div>
+        </div>
+      </form>
+    `;
+  } else if (ch.mode === "builder") {
     const slotText = sp.answered ? ch.options[ch.answerIndex] : "____";
     const slotClass = sp.answered ? "filled-ok" : "";
     bodyHtml = `
@@ -1336,21 +1643,26 @@ function renderSprint() {
   }
 
   let feedbackHtml = "";
+  const speakTarget = getSprintFullSpeechTextFor(ch, itemNodeMap);
   if (sp.answered && sp.lastFeedback) {
     const fb = sp.lastFeedback;
-    const speakTarget = getSprintFullSpeechText(ch);
     const unlockCount = fb.newlyUnlockedIds.length;
-    const chainName = fb.chainLightningId ? state.nodeMap.get(fb.chainLightningId)?.lemma : null;
+    const chainName = fb.chainLightningId ? itemNodeMap.get(fb.chainLightningId)?.lemma : null;
+    const bonusNote = fb.bonusLabel ? ` (${fb.bonusLabel})` : "";
     const gainTitle = fb.correct
-      ? fb.isOverdrive
-        ? `⚡ ОВЕРДРАЙВ! +${fb.chargeDelta}%`
-        : fb.comboTier === "warm"
-          ? `🔥 Серия! +${fb.chargeDelta}%`
-          : fb.isFast
-            ? `Точно и быстро! +${fb.chargeDelta}%`
-            : `Верно! +${fb.chargeDelta}%`
-      : "Не страшно — вот правило";
-    const willAuto = Boolean(state.prefs.autoAdvance && fb.correct);
+      ? fb.nearMiss
+        ? `Зачтено с мелкой опечаткой! Верно: ${expectedWord} · +${fb.chargeDelta}%`
+        : fb.isOverdrive
+          ? `⚡ ОВЕРДРАЙВ! +${fb.chargeDelta}%${bonusNote}`
+          : fb.comboTier === "warm"
+            ? `🔥 Серия! +${fb.chargeDelta}%${bonusNote}`
+            : fb.isFast
+              ? `Точно и быстро! +${fb.chargeDelta}%${bonusNote}`
+              : `Верно! +${fb.chargeDelta}%${bonusNote}`
+      : fb.typedInput
+        ? `Не совпало («${esc(fb.typedInput)}») — верно: ${esc(expectedWord)}`
+        : "Не страшно — вот правило";
+    const willAuto = Boolean(state.prefs.autoAdvance && fb.correct && sp.modeKind !== "exam");
     const barClass = fb.waitingForSpeech ? "speaking" : "running";
 
     feedbackHtml = `
@@ -1361,10 +1673,14 @@ function renderSprint() {
         </div>
         ${willAuto ? `<div class="auto-bar-track" aria-hidden="true"><div class="auto-bar-fill ${barClass}"></div></div>` : ""}
         <p class="feedback-hint">${esc(ch.hint)}</p>
-        ${unlockCount > 0 ? `<p class="unlock-note">✦ Открыт${unlockCount > 1 ? "ы" : ""} нов${unlockCount > 1 ? "ые узлы" : "ый узел"}: ${fb.newlyUnlockedIds.map((id) => state.nodeMap.get(id)?.lemma).filter(Boolean).join(", ")}${chainName ? ` (⚡ цепная молния → ${esc(chainName)})` : ""}</p>` : ""}
+        ${unlockCount > 0 ? `<p class="unlock-note">✦ Открыт${unlockCount > 1 ? "ы" : ""} нов${unlockCount > 1 ? "ые узлы" : "ый узел"}: ${fb.newlyUnlockedIds.map((id) => itemNodeMap.get(id)?.lemma).filter(Boolean).join(", ")}${chainName ? ` (⚡ цепная молния → ${esc(chainName)})` : ""}</p>` : ""}
+        <div id="sprint-shadow-out" class="shadow-result" hidden></div>
         <div class="feedback-actions">
-          ${canSpeakGerman() ? `<button type="button" class="secondary-btn" id="btn-speak-fb">${ICON_SOUND_ON} Послушать</button>` : `<span></span>`}
-          <button type="button" class="primary-btn" id="btn-next-q">${sp.index + 1 >= sp.items.length ? "Итоги забега →" : "Дальше (Enter) →"}</button>
+          <div style="display:flex;flex-wrap:wrap;gap:6px">
+            ${canSpeakGerman() ? `<button type="button" class="secondary-btn" id="btn-speak-fb">${ICON_SOUND_ON} Послушать</button>` : ""}
+            ${canRecognizeGerman() ? `<button type="button" class="secondary-btn shadow-btn" id="btn-shadow-fb">🎤 Повторить</button>` : ""}
+          </div>
+          <button type="button" class="primary-btn" id="btn-next-q">${sp.index + 1 >= sp.items.length ? (sp.modeKind === "exam" ? "Результаты экзамена →" : "Итоги забега →") : "Дальше (Enter) →"}</button>
         </div>
       </div>
     `;
@@ -1386,6 +1702,26 @@ function renderSprint() {
           triggerSpeak(speakTarget);
         });
       }
+      const shBtn = document.getElementById("btn-shadow-fb");
+      const shOut = document.getElementById("sprint-shadow-out");
+      if (shBtn && shOut) {
+        shBtn.addEventListener("click", () => {
+          runShadowingCheck(speakTarget, shOut, shBtn, () => {
+            if (sp.shadowBonusGiven) return false;
+            sp.shadowBonusGiven = true;
+            const nid = ch.nodeIds?.[0];
+            if (nid && itemProgress[nid]) {
+              const e = itemProgress[nid];
+              e.unlocked = true;
+              e.strength = Math.min(100, Math.max(getEffectiveCharge(e), e.strength || 0) + 8);
+              e.lastSeenAt = Date.now();
+              if (itemChapterId === state.activeChapterId) persist();
+              else saveState({ progress: itemProgress, meta: sp.chapterStates?.[itemChapterId]?.meta || defaultMeta() }, chapterStateKey(itemChapterId));
+            }
+            return true;
+          });
+        });
+      }
       const nxt = document.getElementById("btn-next-q");
       if (nxt) {
         nxt.addEventListener("click", advanceSprint);
@@ -1400,12 +1736,15 @@ function renderSprint() {
       : ch.prompt;
   const showPromptSpeak = canSpeakGerman() && (ch.mode === "sniper" || ch.mode === "bug_hunter");
   const promptSpeakLabel = ch.mode === "bug_hunter" && !sp.answered ? "Проверить на слух" : "Послушать задание";
+  const chapterTag = sp.crossChapter && ch._chapterNumber ? `Глава ${ch._chapterNumber} · ` : "";
 
   root.innerHTML = `
     <div class="arena-top">
       <button type="button" class="secondary-btn" id="btn-quit-sprint">← Карта</button>
       <div class="pip-bar" aria-label="Задача ${sp.index + 1} из ${sp.items.length}">${pips}</div>
-      ${canSpeakGerman() ? `<button type="button" class="flow-toggle" id="btn-auto-speak" data-auto-speak-toggle aria-pressed="${Boolean(state.prefs.autoSpeak)}" title="Немецкий диктор: озвучка заданий (с сигналом на месте пропуска) и верных ответов">🎧 Диктор</button>` : ""}
+      ${canSpeakGerman() ? `<button type="button" class="flow-toggle" id="btn-auto-speak" data-auto-speak-toggle aria-pressed="${Boolean(state.prefs.autoSpeak)}" title="Немецкий диктор: озвучка заданий и верных ответов">🎧 Диктор</button>` : ""}
+      ${canSpeakGerman() ? `<button type="button" class="flow-toggle" id="btn-blind-horen" data-blind-horen-toggle aria-pressed="${Boolean(state.prefs.blindHoren)}" title="Скрывать текст до ответа (+15% к заряду за ответ на слух)">🙈 На слух</button>` : ""}
+      <button type="button" class="flow-toggle" id="btn-typing-mode" data-typing-mode-toggle aria-pressed="${Boolean(state.prefs.typingMode)}" title="Ввод ответа с клавиатуры (+15% к заряду за точное написание)">✍️ Ввод</button>
       <button type="button" class="flow-toggle" id="btn-auto-flow" aria-pressed="${Boolean(state.prefs.autoAdvance)}" title="Автоматический переход после верного ответа">⚡ Авто-ритм</button>
       <span class="combo-badge ${tierClass}">${comboText}</span>
     </div>
@@ -1416,14 +1755,17 @@ function renderSprint() {
 
     <article class="challenge-card ${cardTierClass} ${shakeClass}">
       <div class="mode-row">
-        <span class="mode-tag">${modeLabelRu(ch.mode)} · ${sp.index + 1}/${sp.items.length}</span>
+        <span class="mode-tag">${chapterTag}${modeLabelRu(ch.mode)} · ${sp.index + 1}/${sp.items.length}</span>
         <span class="context-tag">${esc(ch.contextTag || sp.label)}</span>
       </div>
       <div class="sprint-radar-wrap" aria-hidden="true">
         <canvas id="sprint-mini-canvas" class="sprint-radar-canvas"></canvas>
       </div>
       <div class="prompt-row">
-        <h2 class="challenge-prompt">${esc(promptText)}</h2>
+        <div class="blind-wrap">
+          <h2 class="challenge-prompt ${isBlindMasked ? "blind-masked" : ""}">${esc(promptText)}</h2>
+          ${isBlindMasked ? `<button type="button" class="secondary-btn blind-reveal-btn" id="btn-reveal-prompt">👁 Показать текст</button>` : ""}
+        </div>
         ${showPromptSpeak ? `<button type="button" class="icon-btn prompt-speak-btn" id="btn-speak-prompt" aria-label="${promptSpeakLabel}" title="${promptSpeakLabel}">${ICON_SOUND_ON}</button>` : ""}
       </div>
       ${bodyHtml}
@@ -1447,6 +1789,37 @@ function renderSprint() {
     });
   }
 
+  const blindBtn = root.querySelector("#btn-blind-horen");
+  if (blindBtn) {
+    blindBtn.addEventListener("click", () => {
+      toggleBlindHoren();
+      if (state.prefs.blindHoren && !sp.answered && ch.mode === "sniper") {
+        sp.revealedPrompt = false;
+        sp.spokenIndex = sp.index;
+        triggerSpeakGap(ch.prompt);
+      }
+      renderSprint();
+    });
+  }
+
+  const typingBtn = root.querySelector("#btn-typing-mode");
+  if (typingBtn) {
+    typingBtn.addEventListener("click", () => {
+      toggleTypingMode();
+      sp.forceOptions = false;
+      renderSprint();
+    });
+  }
+
+  const revealBtn = root.querySelector("#btn-reveal-prompt");
+  if (revealBtn) {
+    revealBtn.addEventListener("click", () => {
+      playClick();
+      sp.revealedPrompt = true;
+      renderSprint();
+    });
+  }
+
   root.querySelector("#btn-auto-flow").addEventListener("click", () => {
     state.prefs.autoAdvance = !state.prefs.autoAdvance;
     playClick();
@@ -1465,13 +1838,53 @@ function renderSprint() {
   if (speakPromptBtn) {
     speakPromptBtn.addEventListener("click", () => {
       if (sp.answered) {
-        triggerSpeak(getSprintFullSpeechText(ch));
+        triggerSpeak(speakTarget);
       } else if (ch.mode === "sniper") {
         triggerSpeakGap(ch.prompt);
       } else if (ch.mode === "bug_hunter") {
         triggerSpeak(ch.tokens.join(" "));
       }
     });
+  }
+
+  const typeForm = root.querySelector("#sprint-type-form");
+  const typeInput = root.querySelector("#sprint-type-input");
+  if (typeForm && typeInput) {
+    typeForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = typeInput.value.trim();
+      if (!val) return;
+      const ev = evaluateTypedAnswer(val, expectedWord);
+      submitSprintAnswer(ev.correct ? ch.answerIndex : -1, { typedEval: { ...ev, input: val } });
+    });
+    root.querySelectorAll("[data-umlaut]").forEach((ub) => {
+      ub.addEventListener("click", () => {
+        const chSym = ub.dataset.umlaut;
+        const start = typeInput.selectionStart ?? typeInput.value.length;
+        const end = typeInput.selectionEnd ?? typeInput.value.length;
+        typeInput.value = typeInput.value.slice(0, start) + chSym + typeInput.value.slice(end);
+        typeInput.focus();
+        typeInput.setSelectionRange(start + chSym.length, start + chSym.length);
+      });
+    });
+    const hintBtn = root.querySelector("#btn-type-hint");
+    if (hintBtn) {
+      hintBtn.addEventListener("click", () => {
+        playClick();
+        sp.hintChars = Math.min(expectedWord.length - 1, Math.max(1, sp.hintChars + 1));
+        typeInput.value = expectedWord.slice(0, sp.hintChars);
+        typeInput.focus();
+      });
+    }
+    const fallbackBtn = root.querySelector("#btn-type-fallback");
+    if (fallbackBtn) {
+      fallbackBtn.addEventListener("click", () => {
+        playClick();
+        sp.forceOptions = true;
+        renderSprint();
+      });
+    }
+    setTimeout(() => typeInput.focus(), 0);
   }
 
   root.querySelectorAll("[data-opt-idx]").forEach((btn) => {
@@ -1485,32 +1898,51 @@ function renderSprint() {
   drawSprintMiniRadar(ch, sp.answered ? sp.lastFeedback : null);
   if (!sp.answered) {
     startSpeedMeter();
-    if (sp.spokenIndex !== sp.index && ch.mode === "sniper" && canAutoNarrate()) {
+    if (sp.spokenIndex !== sp.index && ch.mode === "sniper" && (canAutoNarrate() || isBlindMasked)) {
       sp.spokenIndex = sp.index;
       triggerSpeakGap(ch.prompt, { silentAuto: true });
     }
   }
 }
 
-function submitSprintAnswer(pickedIndex) {
+function submitSprintAnswer(pickedIndex, { typedEval = null } = {}) {
   const sp = state.sprint;
   if (!sp || sp.answered || sp.done) return;
   clearSprintTimers();
 
   const ch = sp.items[sp.index];
+  const { pack: itemPack, progress: itemProgress, nodeMap: itemNodeMap, chapterId: itemChapterId } = getSprintItemContext(ch);
   const responseMs = performance.now() - sp.questionStartedAt;
-  const correct =
-    ch.mode === "bug_hunter" ? pickedIndex === ch.bugTokenIndex : pickedIndex === ch.answerIndex;
+  const correct = typedEval
+    ? Boolean(typedEval.correct)
+    : ch.mode === "bug_hunter"
+      ? pickedIndex === ch.bugTokenIndex
+      : pickedIndex === ch.answerIndex;
   const nextCombo = correct ? sp.combo + 1 : 1;
 
-  const outcome = recordAnswer(state.progress, ch, state.pack, {
+  const blindWin = Boolean(correct && state.prefs.blindHoren && ch.mode === "sniper" && !sp.revealedPrompt);
+  const typingWin = Boolean(correct && typedEval?.exact);
+  let bonusGain = 0;
+  const bonusParts = [];
+  if (blindWin) {
+    bonusGain += 15;
+    bonusParts.push("🎧 +15% на слух");
+  }
+  if (typingWin) {
+    bonusGain += 15;
+    bonusParts.push("✍️ +15% ввод");
+  }
+  const bonusLabel = bonusParts.join(" · ");
+
+  const outcome = recordAnswer(itemProgress, ch, itemPack, {
     correct,
     responseMs,
     nowMs: Date.now(),
-    combo: nextCombo
+    combo: nextCombo,
+    bonusGain
   });
 
-  const anchorEl = document.querySelector(`[data-opt-idx="${pickedIndex}"], [data-tok-idx="${pickedIndex}"]`) ||
+  const anchorEl = document.querySelector(`[data-opt-idx="${pickedIndex}"], [data-tok-idx="${pickedIndex}"], #sprint-type-input`) ||
     document.querySelector("#view-sprint .challenge-card");
 
   sp.answered = true;
@@ -1537,6 +1969,8 @@ function submitSprintAnswer(pickedIndex) {
     if (outcome.newlyMasteredIds.length > 0) {
       spawnFloatingBadge(`★ ЗАКРЕПЛЕНО! +${outcome.chargeDelta}%`, "mastered", anchorEl);
       spawnConfettiBurst(anchorEl, 18);
+    } else if (bonusGain > 0) {
+      spawnFloatingBadge(`+${outcome.chargeDelta}% ${blindWin ? "🎧 НА СЛУХ!" : "✍️ ВВОД!"}`, "overdrive", anchorEl);
     } else if (outcome.isOverdrive) {
       spawnFloatingBadge(`+${outcome.chargeDelta}% ⚡ ОВЕРДРАЙВ!`, "overdrive", anchorEl);
     } else if (outcome.isFast) {
@@ -1555,20 +1989,34 @@ function submitSprintAnswer(pickedIndex) {
 
   sp.unlockedIds.push(...outcome.newlyUnlockedIds);
   sp.masteredIds.push(...outcome.newlyMasteredIds);
-  queueReveal(outcome, ch.nodeIds);
+  if (itemChapterId === state.activeChapterId) {
+    queueReveal(outcome, ch.nodeIds);
+  }
   const willNarratePost = canAutoNarrate();
+  const autoAllowed = Boolean(correct && state.prefs.autoAdvance && sp.modeKind !== "exam");
   sp.lastFeedback = {
     correct,
     pickedIndex,
-    waitingForSpeech: Boolean(correct && state.prefs.autoAdvance && willNarratePost),
+    nearMiss: Boolean(typedEval?.nearMiss),
+    typedInput: typedEval?.input || "",
+    bonusLabel,
+    waitingForSpeech: Boolean(autoAllowed && willNarratePost),
     ...outcome
   };
 
-  persist();
+  if (itemChapterId === state.activeChapterId) {
+    persist();
+  } else {
+    saveState(
+      { progress: itemProgress, meta: sp.chapterStates?.[itemChapterId]?.meta || defaultMeta() },
+      chapterStateKey(itemChapterId)
+    );
+    saveState(state.prefs, "app_prefs");
+  }
   renderSprint();
 
   const scheduleFastAdvance = (delayMs = 950) => {
-    if (!correct || !state.prefs.autoAdvance) return;
+    if (!autoAllowed) return;
     state.autoAdvanceTimer = setTimeout(() => {
       state.autoAdvanceTimer = null;
       if (state.activeView === "sprint" && state.sprint && state.sprint.answered && !state.sprint.done) {
@@ -1578,14 +2026,14 @@ function submitSprintAnswer(pickedIndex) {
   };
 
   if (willNarratePost) {
-    const targetPhrase = getSprintFullSpeechText(ch);
+    const targetPhrase = getSprintFullSpeechTextFor(ch, itemNodeMap);
     state.speechDelayTimer = setTimeout(() => {
       state.speechDelayTimer = null;
       if (state.activeView !== "sprint" || !state.sprint || !state.sprint.answered || state.sprint.done) return;
       const started = triggerSpeak(targetPhrase, {
         silentAuto: true,
         onEnd: () => {
-          if (correct && state.prefs.autoAdvance && state.sprint?.lastFeedback?.waitingForSpeech) {
+          if (autoAllowed && state.sprint?.lastFeedback?.waitingForSpeech) {
             scheduleFastAdvance(360);
           }
         }
@@ -1610,13 +2058,22 @@ function advanceSprint() {
     state.meta.sprintsDone = (state.meta.sprintsDone || 0) + 1;
     recordDailySpark({ runCompleted: true });
     persist();
-    playVictory();
+    if (sp.modeKind === "exam") {
+      const accuracy = Math.round((sp.correctCount / Math.max(1, sp.items.length)) * 100);
+      playBossStamp(accuracy >= 90 ? "S" : accuracy >= 70 ? "A" : "B");
+    } else {
+      playVictory();
+    }
     announce(`Забег завершён. Верно ${sp.correctCount} из ${sp.items.length}.`);
   } else {
     sp.index += 1;
     sp.answered = false;
     sp.lastFeedback = null;
     sp.questionStartedAt = performance.now();
+    sp.revealedPrompt = false;
+    sp.hintChars = 0;
+    sp.forceOptions = false;
+    sp.shadowBonusGiven = false;
   }
   renderSprint();
 }
@@ -1999,6 +2456,7 @@ function renderBoss() {
     .join("");
 
   const shakeClass = bs.answered && !bs.lastCorrect ? "shake-err" : "";
+  const isBossBlind = Boolean(state.prefs.blindHoren && canSpeakGerman() && !bs.answered && !bs.revealedPrompt);
 
   root.innerHTML = `
     <div style="display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:10px">
@@ -2006,7 +2464,10 @@ function renderBoss() {
         <h2 style="font-size:1.3rem;font-weight:800">Босс главы: ${esc(state.pack.boss.title)}</h2>
         <p style="font-size:0.88rem;color:var(--wn-muted)">${esc(state.pack.boss.subtitle)}</p>
       </div>
-      ${canSpeakGerman() ? `<button type="button" class="flow-toggle" id="btn-boss-auto-speak" data-auto-speak-toggle aria-pressed="${Boolean(state.prefs.autoSpeak)}" title="Немецкий диктор: озвучка реплик (с сигналом на месте пропуска) и верных ответов">🎧 Диктор</button>` : ""}
+      <div style="display:flex;flex-wrap:wrap;gap:6px">
+        ${canSpeakGerman() ? `<button type="button" class="flow-toggle" id="btn-boss-auto-speak" data-auto-speak-toggle aria-pressed="${Boolean(state.prefs.autoSpeak)}" title="Немецкий диктор: озвучка реплик (с сигналом на месте пропуска) и верных ответов">🎧 Диктор</button>` : ""}
+        ${canSpeakGerman() ? `<button type="button" class="flow-toggle" id="btn-boss-blind" data-blind-horen-toggle aria-pressed="${Boolean(state.prefs.blindHoren)}" title="Скрывать текст реплики до ответа">🙈 На слух</button>` : ""}
+      </div>
     </div>
 
     <div class="boss-scenes-row">${scenesHtml}</div>
@@ -2018,7 +2479,10 @@ function renderBoss() {
       </div>
       <p style="font-size:0.84rem;color:var(--wn-muted)">📍 ${esc(step.setting)}</p>
       <div class="prompt-row">
-        <h3 class="challenge-prompt" lang="de">${esc(step.prompt)}</h3>
+        <div class="blind-wrap">
+          <h3 class="challenge-prompt ${isBossBlind ? "blind-masked" : ""}" lang="de">${esc(step.prompt)}</h3>
+          ${isBossBlind ? `<button type="button" class="secondary-btn blind-reveal-btn" id="btn-boss-reveal">👁 Показать текст</button>` : ""}
+        </div>
         ${canSpeakGerman() ? `<button type="button" class="icon-btn prompt-speak-btn" id="btn-speak-boss-prompt" aria-label="Послушать реплику" title="Послушать реплику">${ICON_SOUND_ON}</button>` : ""}
       </div>
 
@@ -2042,8 +2506,12 @@ function renderBoss() {
         ? `<div class="feedback-bar ${bs.lastCorrect ? "ok" : "err"}">
             <span class="feedback-title">${bs.lastCorrect ? "Отличная реакция!" : "Стоп — запомните этот нюанс"}</span>
             <p class="feedback-hint">${esc(step.hint)}</p>
+            <div id="boss-shadow-out" class="shadow-result" hidden></div>
             <div class="feedback-actions">
-              ${canSpeakGerman() ? `<button type="button" class="secondary-btn" id="btn-boss-speak-fb">${ICON_SOUND_ON} Послушать</button>` : `<span></span>`}
+              <div style="display:flex;flex-wrap:wrap;gap:6px">
+                ${canSpeakGerman() ? `<button type="button" class="secondary-btn" id="btn-boss-speak-fb">${ICON_SOUND_ON} Послушать</button>` : ""}
+                ${canRecognizeGerman() ? `<button type="button" class="secondary-btn shadow-btn" id="btn-boss-shadow-fb">🎤 Повторить</button>` : ""}
+              </div>
               <button type="button" class="primary-btn" id="btn-boss-next">${bs.index + 1 >= bs.steps.length ? "Узнать результат →" : "Следующая реплика →"}</button>
             </div>
           </div>`
@@ -2063,6 +2531,28 @@ function renderBoss() {
     });
   }
 
+  const bossBlindBtn = root.querySelector("#btn-boss-blind");
+  if (bossBlindBtn) {
+    bossBlindBtn.addEventListener("click", () => {
+      toggleBlindHoren();
+      if (state.prefs.blindHoren && !bs.answered) {
+        bs.revealedPrompt = false;
+        bs.spokenIndex = bs.index;
+        triggerSpeakGap(step.prompt);
+      }
+      renderBoss();
+    });
+  }
+
+  const bossRevealBtn = root.querySelector("#btn-boss-reveal");
+  if (bossRevealBtn) {
+    bossRevealBtn.addEventListener("click", () => {
+      playClick();
+      bs.revealedPrompt = true;
+      renderBoss();
+    });
+  }
+
   const bossPromptSpk = root.querySelector("#btn-speak-boss-prompt");
   if (bossPromptSpk) {
     bossPromptSpk.addEventListener("click", () => {
@@ -2079,11 +2569,21 @@ function renderBoss() {
     bossFbSpk.addEventListener("click", () => triggerSpeak(getBossFullSpeechText(step)));
   }
 
+  const bossShadowBtn = root.querySelector("#btn-boss-shadow-fb");
+  const bossShadowOut = root.querySelector("#boss-shadow-out");
+  if (bossShadowBtn && bossShadowOut) {
+    bossShadowBtn.addEventListener("click", () => {
+      runShadowingCheck(getBossFullSpeechText(step), bossShadowOut, bossShadowBtn);
+    });
+  }
+
   root.querySelectorAll("[data-boss-opt]").forEach((btn) => {
     btn.addEventListener("click", () => {
       stopGermanSpeech();
+      stopGermanRecognition();
       const idx = Number(btn.dataset.bossOpt);
       const correct = idx === step.answerIndex;
+      const blindWin = Boolean(correct && state.prefs.blindHoren && !bs.revealedPrompt);
       bs.answered = true;
       bs.lastCorrect = correct;
       bs.lastPicked = idx;
@@ -2100,7 +2600,8 @@ function renderBoss() {
         correct,
         responseMs: 3800,
         nowMs: Date.now(),
-        combo: correct ? 3 : 1
+        combo: correct ? 3 : 1,
+        bonusGain: blindWin ? 15 : 0
       });
       queueReveal(outcome, step.nodeIds || []);
       persist();
@@ -2121,6 +2622,7 @@ function renderBoss() {
   if (nxt) {
     nxt.addEventListener("click", () => {
       stopGermanSpeech();
+      stopGermanRecognition();
       if (bs.index + 1 >= bs.steps.length) {
         bs.done = true;
         const pct = Math.round((bs.correctCount / bs.steps.length) * 100);
@@ -2130,13 +2632,14 @@ function renderBoss() {
       } else {
         bs.index += 1;
         bs.answered = false;
+        bs.revealedPrompt = false;
       }
       renderBoss();
     });
     nxt.focus();
   }
 
-  if (!bs.answered && bs.spokenIndex !== bs.index && canAutoNarrate()) {
+  if (!bs.answered && bs.spokenIndex !== bs.index && (canAutoNarrate() || isBossBlind)) {
     bs.spokenIndex = bs.index;
     triggerSpeakGap(step.prompt, { silentAuto: true });
   }
@@ -2156,11 +2659,18 @@ function renderDictionary() {
 
   const query = (document.getElementById("dict-search").value || "").trim().toLowerCase();
   const secFilter = secSelect.value;
+  const weakFilter = state.dictWeakFilter || "all";
   const grid = document.getElementById("dict-grid");
   const ttsOk = canSpeakGerman();
 
   const matches = state.pack.nodes.filter((n) => {
     if (secFilter && n.section !== secFilter) return false;
+    const entry = state.progress[n.id];
+    const charge = getEffectiveCharge(entry);
+    const vState = getNodeVisualState(n.id, state.progress, state.pack);
+    if (weakFilter === "mistakes" && !(entry && entry.mistakes > 0)) return false;
+    if (weakFilter === "fading" && vState !== "fading") return false;
+    if (weakFilter === "weak" && charge >= 70) return false;
     if (!query) return true;
     return (
       n.lemma.toLowerCase().includes(query) ||
@@ -2170,8 +2680,19 @@ function renderDictionary() {
     );
   });
 
+  state.lastFilteredDictIds = matches.map((n) => n.id);
+  const drillFilteredBtn = document.getElementById("btn-drill-filtered");
+  if (drillFilteredBtn) {
+    const isFiltered = weakFilter !== "all" || Boolean(secFilter) || Boolean(query);
+    drillFilteredBtn.hidden = !(isFiltered && matches.length > 0);
+    drillFilteredBtn.textContent = `🎯 Тренировать (${matches.length})`;
+  }
+
   if (matches.length === 0) {
-    grid.innerHTML = `<p class="empty-state" style="grid-column:1/-1">Ничего не найдено по запросу «${esc(query)}».</p>`;
+    const emptyMsg = query
+      ? `Ничего не найдено по запросу «${esc(query)}».`
+      : "По этому фильтру слов нет — отличный результат!";
+    grid.innerHTML = `<p class="empty-state" style="grid-column:1/-1">${emptyMsg}</p>`;
     return;
   }
 
@@ -2179,6 +2700,7 @@ function renderDictionary() {
     .map((n) => {
       const charge = getEffectiveCharge(state.progress[n.id]);
       const vState = getNodeVisualState(n.id, state.progress, state.pack);
+      const mistakes = state.progress[n.id]?.mistakes || 0;
       return `<article class="dict-card">
         <div class="dict-head">
           <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
@@ -2191,7 +2713,7 @@ function renderDictionary() {
         <p class="dict-example" lang="de">${esc(n.example)}</p>
         <div class="charge-bar"><div class="charge-fill ${charge >= 70 ? "mastered" : ""}" style="inline-size:${charge}%"></div></div>
         <div class="dict-footer">
-          <span style="font-size:0.78rem;color:var(--wn-muted)">${stateLabelRu(vState)}</span>
+          <span style="font-size:0.78rem;color:var(--wn-muted)">${stateLabelRu(vState)}${mistakes > 0 ? ` · ошибок: ${mistakes}` : ""}</span>
           <div style="display:flex;gap:6px">
             ${ttsOk ? `<button type="button" class="icon-btn" data-dict-speak="${n.id}" aria-label="Произнести ${esc(n.lemma)}">${ICON_SOUND_ON}</button>` : ""}
             <button type="button" class="secondary-btn" style="min-block-size:34px;padding:4px 10px;font-size:0.8rem" data-dict-drill="${n.id}">Тренировать</button>
@@ -2237,8 +2759,11 @@ async function init() {
       theme: ["auto", "light", "dark"].includes(savedPrefs.theme) ? savedPrefs.theme : "auto",
       autoAdvance: typeof savedPrefs.autoAdvance === "boolean" ? savedPrefs.autoAdvance : true,
       autoSpeak: typeof savedPrefs.autoSpeak === "boolean" ? savedPrefs.autoSpeak : true,
+      blindHoren: typeof savedPrefs.blindHoren === "boolean" ? savedPrefs.blindHoren : false,
+      typingMode: typeof savedPrefs.typingMode === "boolean" ? savedPrefs.typingMode : false,
       voiceURI: typeof savedPrefs.voiceURI === "string" ? savedPrefs.voiceURI : "",
       globalBlitzBest: Number.isFinite(savedPrefs.globalBlitzBest) ? savedPrefs.globalBlitzBest : 0,
+      examBestPct: Number.isFinite(savedPrefs.examBestPct) ? savedPrefs.examBestPct : 0,
       dailySpark: normalizeDailySpark(savedPrefs.dailySpark)
     };
   } else {
@@ -2248,8 +2773,11 @@ async function init() {
       theme: "auto",
       autoAdvance: true,
       autoSpeak: true,
+      blindHoren: false,
+      typingMode: false,
       voiceURI: "",
       globalBlitzBest: 0,
+      examBestPct: 0,
       dailySpark: defaultDailySpark()
     };
   }
@@ -2339,9 +2867,33 @@ async function init() {
     });
   });
 
-  /* Dictionary & TTS Voice Controls */
+  /* Dictionary, Weak-Word Filters & TTS Voice Controls */
   document.getElementById("dict-search").addEventListener("input", renderDictionary);
   document.getElementById("dict-section").addEventListener("change", renderDictionary);
+  document.querySelectorAll("[data-dict-weak]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      playClick();
+      state.dictWeakFilter = btn.dataset.dictWeak || "all";
+      document.querySelectorAll("[data-dict-weak]").forEach((b) => {
+        b.setAttribute("aria-pressed", String(b === btn));
+      });
+      renderDictionary();
+    });
+  });
+  const drillFilteredBtn = document.getElementById("btn-drill-filtered");
+  if (drillFilteredBtn) {
+    drillFilteredBtn.addEventListener("click", () => {
+      playClick();
+      const ids = state.lastFilteredDictIds || [];
+      if (ids.length === 0) return;
+      startSprint({
+        targetNodeIds: ids,
+        customLabel: `Слабые места · Глава ${state.pack.number}`,
+        count: Math.min(10, Math.max(4, ids.length))
+      });
+      switchView("sprint");
+    });
+  }
   const voiceSelect = document.getElementById("dict-voice");
   if (voiceSelect) {
     voiceSelect.addEventListener("change", () => {
@@ -2352,8 +2904,8 @@ async function init() {
     });
   }
 
-  /* Unified All-Chapters Export / Import JSON */
-  document.getElementById("btn-export").addEventListener("click", async () => {
+  /* Unified All-Chapters Export / Import JSON + Clipboard Code */
+  async function buildAllChaptersBackup() {
     const allChapters = {};
     const packIds = Object.keys(state.packs);
     await Promise.all(
@@ -2369,7 +2921,100 @@ async function init() {
         }
       })
     );
-    const json = exportAllChaptersBackupJSON(allChapters, state.prefs);
+    return { json: exportAllChaptersBackupJSON(allChapters, state.prefs), packCount: packIds.length };
+  }
+
+  const resetBtn = document.getElementById("btn-reset");
+
+  async function applyImportedBackupText(text) {
+    const imported = importAnyBackupJSON(text, {
+      packsById: state.packs,
+      expectedChapterId: state.pack.id
+    });
+
+    if (state.resetConfirmTimer) {
+      clearTimeout(state.resetConfirmTimer);
+      state.resetConfirmTimer = null;
+      resetBtn.textContent = "Сбросить";
+    }
+
+    if (imported.scope === "all") {
+      await Promise.all(
+        Object.entries(imported.chapters).map(([chId, chData]) =>
+          saveState(chData, chapterStateKey(chId))
+        )
+      );
+      if (imported.prefs && Object.keys(imported.prefs).length > 0) {
+        state.prefs = {
+          ...state.prefs,
+          ...imported.prefs,
+          dailySpark: imported.prefs.dailySpark
+            ? normalizeDailySpark(imported.prefs.dailySpark)
+            : state.prefs.dailySpark
+        };
+        setPreferredVoiceURI(state.prefs.voiceURI || "");
+        await saveState(state.prefs, "app_prefs");
+      }
+      const currentCh = imported.chapters[state.activeChapterId];
+      if (currentCh) {
+        state.progress = { ...createInitialProgress(state.pack), ...currentCh.progress };
+        state.meta = {
+          ...defaultMeta(),
+          ...currentCh.meta,
+          muted: state.prefs.muted,
+          theme: state.prefs.theme || "auto"
+        };
+      }
+      setMuted(Boolean(state.meta.muted));
+      updateSoundButton();
+      applyTheme(state.meta.theme || "auto");
+      renderSparkButton();
+      populateVoiceSelector();
+      state.sprint = null;
+      state.boss = null;
+      state.pendingReveal = { nodeIds: [], litEdges: [], masteredIds: [] };
+      if (state.graph) state.graph.setState({ progress: state.progress });
+      renderMapHud();
+      renderDictionary();
+      const msg = `Прогресс восстановлен: ${imported.chapterCount} глав (${wordsCountRu(imported.importedWords)}).`;
+      playUnlock();
+      showTransferStatus(msg, "ok");
+      announce(msg);
+    } else {
+      const targetId = imported.chapterId || state.activeChapterId;
+      const targetPack = state.packs[targetId] || state.pack;
+      const mergedProgress = { ...createInitialProgress(targetPack), ...imported.progress };
+      const mergedMeta = {
+        ...defaultMeta(),
+        muted: state.prefs.muted,
+        theme: state.prefs.theme || "auto",
+        ...imported.meta
+      };
+      await saveState({ progress: mergedProgress, meta: mergedMeta }, chapterStateKey(targetId));
+
+      if (targetId === state.activeChapterId) {
+        state.progress = mergedProgress;
+        state.meta = mergedMeta;
+        setMuted(Boolean(state.meta.muted));
+        updateSoundButton();
+        applyTheme(state.meta.theme || "auto");
+        state.sprint = null;
+        state.boss = null;
+        state.pendingReveal = { nodeIds: [], litEdges: [], masteredIds: [] };
+        if (state.graph) state.graph.setState({ progress: state.progress });
+        renderMapHud();
+        renderDictionary();
+      }
+      const stats = computeChapterStats(targetPack, mergedProgress);
+      const msg = `Прогресс восстановлен (глава ${targetPack.number}): открыто ${stats.unlocked} из ${stats.total} слов, узнавание ${stats.recognitionPct}%.`;
+      playUnlock();
+      showTransferStatus(msg, "ok");
+      announce(msg);
+    }
+  }
+
+  document.getElementById("btn-export").addEventListener("click", async () => {
+    const { json, packCount } = await buildAllChaptersBackup();
     const blob = new Blob([json], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -2377,12 +3022,71 @@ async function init() {
     a.download = `wortnetz-backup-${todayISO()}.json`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    const msg = `Резервная копия всех глав (${packIds.length}) сохранена. Загрузите этот файл на другом устройстве.`;
+    const msg = `Резервная копия всех глав (${packCount}) сохранена. Загрузите этот файл на другом устройстве.`;
     showTransferStatus(msg, "ok");
     announce("Резервная копия всех глав экспортирована.");
   });
 
-  const resetBtn = document.getElementById("btn-reset");
+  const backupCodeBox = document.getElementById("backup-code-box");
+  const backupCodeInput = document.getElementById("backup-code-input");
+  const copyBackupBtn = document.getElementById("btn-copy-backup");
+  if (copyBackupBtn) {
+    copyBackupBtn.addEventListener("click", async () => {
+      playClick();
+      try {
+        const { json, packCount } = await buildAllChaptersBackup();
+        const code = await encodeBackupCode(json);
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          await navigator.clipboard.writeText(code);
+          showTransferStatus(`Код бэкапа (${packCount} глав, ${code.length} симв.) скопирован в буфер! Отправьте его себе в Telegram/WhatsApp.`, "ok");
+        } else {
+          if (backupCodeBox && backupCodeInput) {
+            backupCodeInput.value = code;
+            backupCodeBox.hidden = false;
+            backupCodeInput.select();
+          }
+          showTransferStatus("Скопируйте код из поля ниже.", "ok");
+        }
+      } catch {
+        showTransferStatus("Не удалось скопировать код — используйте Экспорт JSON.", "err");
+      }
+    });
+  }
+
+  const pasteBackupBtn = document.getElementById("btn-paste-backup");
+  if (pasteBackupBtn && backupCodeBox && backupCodeInput) {
+    pasteBackupBtn.addEventListener("click", () => {
+      playClick();
+      backupCodeBox.hidden = !backupCodeBox.hidden;
+      if (!backupCodeBox.hidden) {
+        backupCodeInput.value = "";
+        backupCodeInput.focus();
+      }
+    });
+  }
+  const cancelCodeBtn = document.getElementById("btn-cancel-backup-code");
+  if (cancelCodeBtn && backupCodeBox) {
+    cancelCodeBtn.addEventListener("click", () => {
+      backupCodeBox.hidden = true;
+    });
+  }
+  const applyCodeBtn = document.getElementById("btn-apply-backup-code");
+  if (applyCodeBtn && backupCodeInput && backupCodeBox) {
+    applyCodeBtn.addEventListener("click", async () => {
+      try {
+        const decodedJson = await decodeBackupCode(backupCodeInput.value);
+        await applyImportedBackupText(decodedJson);
+        backupCodeBox.hidden = true;
+        backupCodeInput.value = "";
+      } catch (err) {
+        const msg = err?.message || "Не удалось прочитать код резервной копии.";
+        playWrong();
+        showTransferStatus(msg, "err");
+        announce(msg);
+      }
+    });
+  }
+
   const importInput = document.getElementById("input-import");
   document.getElementById("btn-import").addEventListener("click", () => {
     playClick();
@@ -2397,90 +3101,7 @@ async function init() {
         throw new Error("Файл слишком большой для резервной копии WortNetz (максимум 4 МБ).");
       }
       const text = await file.text();
-      const imported = importAnyBackupJSON(text, {
-        packsById: state.packs,
-        expectedChapterId: state.pack.id
-      });
-
-      if (state.resetConfirmTimer) {
-        clearTimeout(state.resetConfirmTimer);
-        state.resetConfirmTimer = null;
-        resetBtn.textContent = "Сбросить";
-      }
-
-      if (imported.scope === "all") {
-        await Promise.all(
-          Object.entries(imported.chapters).map(([chId, chData]) =>
-            saveState(chData, chapterStateKey(chId))
-          )
-        );
-        if (imported.prefs && Object.keys(imported.prefs).length > 0) {
-          state.prefs = {
-            ...state.prefs,
-            ...imported.prefs,
-            dailySpark: imported.prefs.dailySpark
-              ? normalizeDailySpark(imported.prefs.dailySpark)
-              : state.prefs.dailySpark
-          };
-          setPreferredVoiceURI(state.prefs.voiceURI || "");
-          await saveState(state.prefs, "app_prefs");
-        }
-        const currentCh = imported.chapters[state.activeChapterId];
-        if (currentCh) {
-          state.progress = { ...createInitialProgress(state.pack), ...currentCh.progress };
-          state.meta = {
-            ...defaultMeta(),
-            ...currentCh.meta,
-            muted: state.prefs.muted,
-            theme: state.prefs.theme || "auto"
-          };
-        }
-        setMuted(Boolean(state.meta.muted));
-        updateSoundButton();
-        applyTheme(state.meta.theme || "auto");
-        renderSparkButton();
-        populateVoiceSelector();
-        state.sprint = null;
-        state.boss = null;
-        state.pendingReveal = { nodeIds: [], litEdges: [], masteredIds: [] };
-        if (state.graph) state.graph.setState({ progress: state.progress });
-        renderMapHud();
-        renderDictionary();
-        const msg = `Прогресс восстановлен: ${imported.chapterCount} глав (${wordsCountRu(imported.importedWords)}).`;
-        playUnlock();
-        showTransferStatus(msg, "ok");
-        announce(msg);
-      } else {
-        const targetId = imported.chapterId || state.activeChapterId;
-        const targetPack = state.packs[targetId] || state.pack;
-        const mergedProgress = { ...createInitialProgress(targetPack), ...imported.progress };
-        const mergedMeta = {
-          ...defaultMeta(),
-          muted: state.prefs.muted,
-          theme: state.prefs.theme || "auto",
-          ...imported.meta
-        };
-        await saveState({ progress: mergedProgress, meta: mergedMeta }, chapterStateKey(targetId));
-
-        if (targetId === state.activeChapterId) {
-          state.progress = mergedProgress;
-          state.meta = mergedMeta;
-          setMuted(Boolean(state.meta.muted));
-          updateSoundButton();
-          applyTheme(state.meta.theme || "auto");
-          state.sprint = null;
-          state.boss = null;
-          state.pendingReveal = { nodeIds: [], litEdges: [], masteredIds: [] };
-          if (state.graph) state.graph.setState({ progress: state.progress });
-          renderMapHud();
-          renderDictionary();
-        }
-        const stats = computeChapterStats(targetPack, mergedProgress);
-        const msg = `Прогресс восстановлен (глава ${targetPack.number}): открыто ${stats.unlocked} из ${stats.total} слов, узнавание ${stats.recognitionPct}%.`;
-        playUnlock();
-        showTransferStatus(msg, "ok");
-        announce(msg);
-      }
+      await applyImportedBackupText(text);
     } catch (err) {
       const msg = err?.message || "Не удалось прочитать файл резервной копии.";
       playWrong();
@@ -2565,7 +3186,8 @@ async function init() {
 
     if (state.activeView === "sprint" && state.sprint && !state.sprint.done) {
       const ch = state.sprint.items[state.sprint.index];
-      if (!state.sprint.answered && ch.mode !== "bug_hunter" && ["1", "2", "3", "4"].includes(e.key)) {
+      const typingActive = state.prefs.typingMode && !state.sprint.showTypingFallback && (ch.mode === "sniper" || ch.mode === "builder");
+      if (!state.sprint.answered && !typingActive && ch.mode !== "bug_hunter" && ["1", "2", "3", "4"].includes(e.key)) {
         e.preventDefault();
         submitSprintAnswer(Number(e.key) - 1);
       } else if (state.sprint.answered && e.key === "Enter") {

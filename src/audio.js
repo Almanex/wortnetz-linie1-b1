@@ -403,3 +403,75 @@ if (typeof window !== "undefined") {
   ensureVoiceListener();
 }
 
+/* ====== German Speech Recognition (Shadowing / Sprechen) ====== */
+let activeRecognition = null;
+
+export function canRecognizeGerman() {
+  return typeof window !== "undefined" && Boolean(window.SpeechRecognition || window.webkitSpeechRecognition);
+}
+
+export function stopGermanRecognition() {
+  if (!activeRecognition) return;
+  const rec = activeRecognition;
+  activeRecognition = null;
+  try {
+    rec.abort();
+  } catch {
+    try {
+      rec.stop();
+    } catch {
+      /* Ignore stop errors */
+    }
+  }
+}
+
+export function listenGermanSpeech({ onResult, onEnd, onError } = {}) {
+  if (!canRecognizeGerman()) {
+    if (typeof onError === "function") onError("unsupported");
+    return false;
+  }
+  stopGermanSpeech();
+  stopGermanRecognition();
+  try {
+    const RecCtor = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const rec = new RecCtor();
+    rec.lang = "de-DE";
+    rec.interimResults = false;
+    rec.maxAlternatives = 3;
+    rec.continuous = false;
+    activeRecognition = rec;
+    let settled = false;
+
+    rec.onresult = (event) => {
+      if (settled) return;
+      settled = true;
+      const alts = [];
+      const res0 = event.results?.[0];
+      if (res0) {
+        for (let i = 0; i < res0.length; i++) {
+          const t = String(res0[i]?.transcript || "").trim();
+          if (t) alts.push(t);
+        }
+      }
+      if (typeof onResult === "function") onResult(alts);
+    };
+    rec.onerror = (event) => {
+      if (settled) return;
+      settled = true;
+      const code = event?.error || "error";
+      if (typeof onError === "function") onError(code);
+    };
+    rec.onend = () => {
+      if (activeRecognition === rec) activeRecognition = null;
+      if (typeof onEnd === "function") onEnd(settled);
+    };
+    rec.start();
+    return true;
+  } catch {
+    activeRecognition = null;
+    if (typeof onError === "function") onError("error");
+    return false;
+  }
+}
+
+
