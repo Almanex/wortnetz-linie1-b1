@@ -185,6 +185,7 @@ function sanitizePrefs(rawPrefs) {
   if (typeof rawPrefs.muted === "boolean") prefs.muted = rawPrefs.muted;
   if (["auto", "light", "dark"].includes(rawPrefs.theme)) prefs.theme = rawPrefs.theme;
   if (typeof rawPrefs.autoAdvance === "boolean") prefs.autoAdvance = rawPrefs.autoAdvance;
+  if (typeof rawPrefs.autoSpeak === "boolean") prefs.autoSpeak = rawPrefs.autoSpeak;
   if (typeof rawPrefs.voiceURI === "string") prefs.voiceURI = rawPrefs.voiceURI.slice(0, 200);
   if (Number.isFinite(rawPrefs.globalBlitzBest)) prefs.globalBlitzBest = clampNum(rawPrefs.globalBlitzBest, 0, 999, 0);
   if (isPlainObject(rawPrefs.dailySpark)) {

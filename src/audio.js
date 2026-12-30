@@ -11,6 +11,8 @@ let germanVoicesCache = [];
 let lastTtsIssue = null;
 let voiceListenersWired = false;
 const voiceChangeSubscribers = [];
+let speechToken = 0;
+let gapTimerIds = [];
 
 export function setMuted(value) {
   muted = Boolean(value);
@@ -162,6 +164,10 @@ export function playVictory() {
   });
 }
 
+export function playGapBeep() {
+  playTone(540, 0.11, "sine", 0.065, 0, 660);
+}
+
 /* ====== High-Quality German (de-DE) Web Speech TTS ====== */
 function isGermanVoice(voice) {
   if (!voice) return false;
@@ -251,6 +257,7 @@ export function getLastTtsIssue() {
 
 export function cleanGermanSpeechText(text) {
   return String(text || "")
+    .replace(/[„“"]/g, "")
     .replace(/\((?:Sg\.|Pl\.|¨|¨e|¨er|–|-e|-en|-n|-s)\)/gi, "")
     .replace(/\s*\/\s*/g, ", ")
     .replace(/\bjdm\./gi, "jemandem")
@@ -259,7 +266,62 @@ export function cleanGermanSpeechText(text) {
     .trim();
 }
 
-export function speakGerman(text) {
+function clearGapTimers() {
+  for (const id of gapTimerIds) clearTimeout(id);
+  gapTimerIds = [];
+}
+
+export function stopGermanSpeech() {
+  speechToken += 1;
+  clearGapTimers();
+  if (!canSpeakGerman()) return;
+  try {
+    window.speechSynthesis.cancel();
+  } catch {
+    /* Ignore restricted environments */
+  }
+}
+
+function selectGermanVoice() {
+  const allVoices = window.speechSynthesis.getVoices?.() || [];
+  const deVoices = refreshGermanVoices();
+  if (allVoices.length > 0 && deVoices.length === 0) {
+    lastTtsIssue = "no_de_voice";
+    return { blocked: true, voice: null };
+  }
+  const voice =
+    (preferredVoiceURI && deVoices.find((v) => v.voiceURI === preferredVoiceURI)) ||
+    deVoices[0] ||
+    null;
+  return { blocked: false, voice };
+}
+
+function speakSegment(cleaned, { voice, rate = 0.95, token, onDone = null }) {
+  const utter = new SpeechSynthesisUtterance(cleaned);
+  utter.lang = voice?.lang || "de-DE";
+  utter.rate = rate;
+  if (voice) utter.voice = voice;
+
+  let finished = false;
+  const estMs = Math.max(1800, Math.min(9000, cleaned.length * 105 + 1100));
+  let fallbackId = null;
+  const done = () => {
+    if (finished) return;
+    finished = true;
+    if (fallbackId) clearTimeout(fallbackId);
+    if (token === speechToken && typeof onDone === "function") {
+      onDone();
+    }
+  };
+  utter.onend = done;
+  utter.onerror = done;
+  fallbackId = setTimeout(done, estMs);
+  gapTimerIds.push(fallbackId);
+  window.speechSynthesis.speak(utter);
+}
+
+export function speakGerman(text, options = {}) {
+  const { rate = 0.95, onEnd = null } = options || {};
   if (!canSpeakGerman() || !text) {
     lastTtsIssue = "unavailable";
     return false;
@@ -268,23 +330,68 @@ export function speakGerman(text) {
   const cleaned = cleanGermanSpeechText(text);
   if (!cleaned) return false;
   try {
-    const allVoices = window.speechSynthesis.getVoices?.() || [];
-    const deVoices = refreshGermanVoices();
-    if (allVoices.length > 0 && deVoices.length === 0) {
-      lastTtsIssue = "no_de_voice";
-      return false;
-    }
-    const selected =
-      (preferredVoiceURI && deVoices.find((v) => v.voiceURI === preferredVoiceURI)) ||
-      deVoices[0] ||
-      null;
-    window.speechSynthesis.cancel();
-    const utter = new SpeechSynthesisUtterance(cleaned);
-    utter.lang = selected?.lang || "de-DE";
-    utter.rate = 0.95;
-    if (selected) utter.voice = selected;
+    const { blocked, voice } = selectGermanVoice();
+    if (blocked) return false;
+    stopGermanSpeech();
+    const token = speechToken;
     lastTtsIssue = null;
-    window.speechSynthesis.speak(utter);
+    speakSegment(cleaned, { voice, rate, token, onDone: onEnd });
+    return true;
+  } catch {
+    lastTtsIssue = "error";
+    return false;
+  }
+}
+
+export function speakGermanWithGap(sentence, options = {}) {
+  const { rate = 0.95, onEnd = null } = options || {};
+  if (!canSpeakGerman() || !sentence) {
+    lastTtsIssue = "unavailable";
+    return false;
+  }
+  if (!/_{2,}/.test(sentence)) {
+    return speakGerman(sentence, options);
+  }
+  ensureVoiceListener();
+  const parts = String(sentence).split(/_{2,}/);
+  const before = cleanGermanSpeechText(parts[0] || "");
+  const after = cleanGermanSpeechText(parts.slice(1).join(" "));
+  if (!before && !after) return false;
+
+  try {
+    const { blocked, voice } = selectGermanVoice();
+    if (blocked) return false;
+    stopGermanSpeech();
+    const token = speechToken;
+    lastTtsIssue = null;
+
+    const finishAfterBeep = () => {
+      if (token !== speechToken) return;
+      playGapBeep();
+      const tAfter = setTimeout(() => {
+        if (token !== speechToken) return;
+        if (after) {
+          speakSegment(after, { voice, rate, token, onDone: onEnd });
+        } else if (typeof onEnd === "function") {
+          onEnd();
+        }
+      }, 230);
+      gapTimerIds.push(tAfter);
+    };
+
+    if (before) {
+      speakSegment(before, {
+        voice,
+        rate,
+        token,
+        onDone: () => {
+          const tPre = setTimeout(finishAfterBeep, 110);
+          gapTimerIds.push(tPre);
+        }
+      });
+    } else {
+      finishAfterBeep();
+    }
     return true;
   } catch {
     lastTtsIssue = "error";
@@ -295,3 +402,4 @@ export function speakGerman(text) {
 if (typeof window !== "undefined") {
   ensureVoiceListener();
 }
+

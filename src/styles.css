@@ -1524,14 +1524,38 @@ dialog.wn-dialog:is([open]):where(:not([data-closing]))::backdrop {
   background: var(--wn-success);
   transform-origin: left center;
 }
+.prompt-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.prompt-row .challenge-prompt {
+  flex: 1;
+  min-inline-size: 0;
+}
+.prompt-speak-btn {
+  flex: 0 0 auto;
+  min-inline-size: 38px;
+  min-block-size: 38px;
+  padding: 0;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .auto-bar-fill.running {
     animation: wn-drain-left 0.95s linear forwards;
+  }
+  .auto-bar-fill.speaking {
+    animation: wn-speak-pulse 1.1s ease-in-out infinite;
   }
 }
 @keyframes wn-drain-left {
   from { transform: scaleX(1); }
   to { transform: scaleX(0); }
+}
+@keyframes wn-speak-pulse {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
 }
 
 /* FX overlay: floating badges & confetti */

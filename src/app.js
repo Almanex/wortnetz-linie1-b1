@@ -35,7 +35,9 @@ import {
   setPreferredVoiceURI,
   onGermanVoicesChanged,
   getLastTtsIssue,
-  speakGerman
+  speakGerman,
+  speakGermanWithGap,
+  stopGermanSpeech
 } from "./audio.js";
 import { LexicalGraph, renderMiniConstellation } from "./graph.js";
 
@@ -241,18 +243,68 @@ function showTransferStatus(message, kind = "ok") {
   el.hidden = false;
 }
 
-function triggerSpeak(text) {
-  const ok = speakGerman(text);
-  if (!ok && getLastTtsIssue() === "no_de_voice") {
-    const msg = "В системе не найден немецкий голос (de-DE). Установите немецкий языковой пакет TTS в настройках ОС или выберите голос Chrome.";
-    if (state.activeView === "dict") {
-      showTransferStatus(msg, "err");
-    } else {
-      showMapToast("Нужен немецкий голос de-DE в системе", 4200);
-    }
-    announce(msg);
+let autoTtsWarningShown = false;
+
+function handleTtsIssue(silentAuto = false) {
+  if (getLastTtsIssue() !== "no_de_voice") return;
+  if (silentAuto && autoTtsWarningShown) return;
+  if (silentAuto) autoTtsWarningShown = true;
+  const msg = "В системе не найден немецкий голос (de-DE). Установите немецкий языковой пакет TTS в настройках ОС или выберите голос Chrome.";
+  if (state.activeView === "dict") {
+    showTransferStatus(msg, "err");
+  } else {
+    showMapToast("Нужен немецкий голос de-DE в системе", 4200);
   }
+  announce(msg);
+}
+
+function triggerSpeak(text, options = {}) {
+  const { silentAuto = false, ...speechOpts } = options || {};
+  const ok = speakGerman(text, speechOpts);
+  if (!ok) handleTtsIssue(silentAuto);
   return ok;
+}
+
+function triggerSpeakGap(text, options = {}) {
+  const { silentAuto = false, ...speechOpts } = options || {};
+  const ok = speakGermanWithGap(text, speechOpts);
+  if (!ok) handleTtsIssue(silentAuto);
+  return ok;
+}
+
+function canAutoNarrate() {
+  return Boolean(state.prefs.autoSpeak && !isMuted() && canSpeakGerman());
+}
+
+function getSprintFullSpeechText(ch) {
+  if (!ch) return "";
+  if (ch.mode === "bug_hunter") {
+    return ch.tokens.map((t, i) => (i === ch.bugTokenIndex ? ch.correction : t)).join(" ");
+  }
+  if (ch.mode === "builder") {
+    const assembled = `${ch.before}${ch.options[ch.answerIndex]}${ch.after}`;
+    const primaryNode = state.nodeMap.get(ch.nodeIds?.[0]);
+    if (primaryNode?.article && ["der", "die", "das"].includes(primaryNode.article)) {
+      return `${primaryNode.article} ${assembled}`;
+    }
+    return assembled;
+  }
+  return ch.prompt.replace(/_{2,}/, ch.options[ch.answerIndex]);
+}
+
+function getBossFullSpeechText(step) {
+  if (!step) return "";
+  return step.prompt.replace(/_{2,}/, step.options[step.answerIndex]);
+}
+
+function toggleAutoSpeak() {
+  state.prefs.autoSpeak = !state.prefs.autoSpeak;
+  playClick();
+  if (!state.prefs.autoSpeak) stopGermanSpeech();
+  document.querySelectorAll("[data-auto-speak-toggle]").forEach((btn) => {
+    btn.setAttribute("aria-pressed", String(state.prefs.autoSpeak));
+  });
+  saveState(state.prefs, "app_prefs");
 }
 
 function spawnFloatingBadge(text, kind = "ok", anchorEl = null) {
@@ -322,6 +374,7 @@ const state = {
     muted: false,
     theme: "auto",
     autoAdvance: true,
+    autoSpeak: true,
     voiceURI: "",
     globalBlitzBest: 0,
     dailySpark: defaultDailySpark()
@@ -347,13 +400,15 @@ const state = {
     answered: false,
     lastPicked: "",
     lastCorrect: false,
-    isNewRecord: false
+    isNewRecord: false,
+    spokenIndex: -1
   },
   boss: null,
   pendingReveal: { nodeIds: [], litEdges: [], masteredIds: [] },
   speedRaf: null,
   miniRadarRaf: null,
   autoAdvanceTimer: null,
+  speechDelayTimer: null,
   resetConfirmTimer: null
 };
 
@@ -370,6 +425,11 @@ function clearSprintTimers() {
     clearTimeout(state.autoAdvanceTimer);
     state.autoAdvanceTimer = null;
   }
+  if (state.speechDelayTimer) {
+    clearTimeout(state.speechDelayTimer);
+    state.speechDelayTimer = null;
+  }
+  stopGermanSpeech();
 }
 
 function stopBlitzTimers() {
@@ -381,6 +441,7 @@ function stopBlitzTimers() {
     clearTimeout(state.blitz.advanceTimer);
     state.blitz.advanceTimer = null;
   }
+  stopGermanSpeech();
 }
 
 function queueReveal(outcome = {}, fallbackNodeIds = []) {
@@ -1049,6 +1110,7 @@ function startSprint({ sectionFilter = null, focusNodeId = null, mistakesOnly = 
     answered: false,
     lastFeedback: null,
     questionStartedAt: performance.now(),
+    spokenIndex: -1,
     done: false
   };
 
@@ -1276,12 +1338,7 @@ function renderSprint() {
   let feedbackHtml = "";
   if (sp.answered && sp.lastFeedback) {
     const fb = sp.lastFeedback;
-    const speakTarget =
-      ch.mode === "bug_hunter"
-        ? ch.tokens.map((t, i) => (i === ch.bugTokenIndex ? ch.correction : t)).join(" ")
-        : ch.mode === "builder"
-          ? `${ch.before}${ch.options[ch.answerIndex]}${ch.after}`
-          : ch.prompt.replace("___", ch.options[ch.answerIndex]);
+    const speakTarget = getSprintFullSpeechText(ch);
     const unlockCount = fb.newlyUnlockedIds.length;
     const chainName = fb.chainLightningId ? state.nodeMap.get(fb.chainLightningId)?.lemma : null;
     const gainTitle = fb.correct
@@ -1294,6 +1351,7 @@ function renderSprint() {
             : `Верно! +${fb.chargeDelta}%`
       : "Не страшно — вот правило";
     const willAuto = Boolean(state.prefs.autoAdvance && fb.correct);
+    const barClass = fb.waitingForSpeech ? "speaking" : "running";
 
     feedbackHtml = `
       <div class="feedback-bar ${fb.correct ? "ok" : "err"}">
@@ -1301,7 +1359,7 @@ function renderSprint() {
           <span class="feedback-title">${gainTitle}</span>
           <span style="font-size:0.82rem;color:var(--wn-muted)">${fb.correct ? comboText : "Комбо сброшено"}</span>
         </div>
-        ${willAuto ? `<div class="auto-bar-track" aria-hidden="true"><div class="auto-bar-fill running"></div></div>` : ""}
+        ${willAuto ? `<div class="auto-bar-track" aria-hidden="true"><div class="auto-bar-fill ${barClass}"></div></div>` : ""}
         <p class="feedback-hint">${esc(ch.hint)}</p>
         ${unlockCount > 0 ? `<p class="unlock-note">✦ Открыт${unlockCount > 1 ? "ы" : ""} нов${unlockCount > 1 ? "ые узлы" : "ый узел"}: ${fb.newlyUnlockedIds.map((id) => state.nodeMap.get(id)?.lemma).filter(Boolean).join(", ")}${chainName ? ` (⚡ цепная молния → ${esc(chainName)})` : ""}</p>` : ""}
         <div class="feedback-actions">
@@ -1317,9 +1375,14 @@ function renderSprint() {
           if (state.autoAdvanceTimer) {
             clearTimeout(state.autoAdvanceTimer);
             state.autoAdvanceTimer = null;
-            const bar = root.querySelector(".auto-bar-fill");
-            if (bar) bar.classList.remove("running");
           }
+          if (state.speechDelayTimer) {
+            clearTimeout(state.speechDelayTimer);
+            state.speechDelayTimer = null;
+          }
+          if (sp.lastFeedback) sp.lastFeedback.waitingForSpeech = false;
+          const bar = root.querySelector(".auto-bar-fill");
+          if (bar) bar.classList.remove("running", "speaking");
           triggerSpeak(speakTarget);
         });
       }
@@ -1335,11 +1398,14 @@ function renderSprint() {
     ch.mode === "bug_hunter"
       ? "Найдите и исправьте «баг» в предложении:"
       : ch.prompt;
+  const showPromptSpeak = canSpeakGerman() && (ch.mode === "sniper" || ch.mode === "bug_hunter");
+  const promptSpeakLabel = ch.mode === "bug_hunter" && !sp.answered ? "Проверить на слух" : "Послушать задание";
 
   root.innerHTML = `
     <div class="arena-top">
       <button type="button" class="secondary-btn" id="btn-quit-sprint">← Карта</button>
       <div class="pip-bar" aria-label="Задача ${sp.index + 1} из ${sp.items.length}">${pips}</div>
+      ${canSpeakGerman() ? `<button type="button" class="flow-toggle" id="btn-auto-speak" data-auto-speak-toggle aria-pressed="${Boolean(state.prefs.autoSpeak)}" title="Немецкий диктор: озвучка заданий (с сигналом на месте пропуска) и верных ответов">🎧 Диктор</button>` : ""}
       <button type="button" class="flow-toggle" id="btn-auto-flow" aria-pressed="${Boolean(state.prefs.autoAdvance)}" title="Автоматический переход после верного ответа">⚡ Авто-ритм</button>
       <span class="combo-badge ${tierClass}">${comboText}</span>
     </div>
@@ -1356,7 +1422,10 @@ function renderSprint() {
       <div class="sprint-radar-wrap" aria-hidden="true">
         <canvas id="sprint-mini-canvas" class="sprint-radar-canvas"></canvas>
       </div>
-      <h2 class="challenge-prompt">${esc(promptText)}</h2>
+      <div class="prompt-row">
+        <h2 class="challenge-prompt">${esc(promptText)}</h2>
+        ${showPromptSpeak ? `<button type="button" class="icon-btn prompt-speak-btn" id="btn-speak-prompt" aria-label="${promptSpeakLabel}" title="${promptSpeakLabel}">${ICON_SOUND_ON}</button>` : ""}
+      </div>
       ${bodyHtml}
       ${feedbackHtml}
     </article>
@@ -1367,6 +1436,17 @@ function renderSprint() {
     switchView("map");
   });
 
+  const autoSpeakBtn = root.querySelector("#btn-auto-speak");
+  if (autoSpeakBtn) {
+    autoSpeakBtn.addEventListener("click", () => {
+      toggleAutoSpeak();
+      if (state.prefs.autoSpeak && !isMuted() && !sp.answered && ch.mode === "sniper") {
+        sp.spokenIndex = sp.index;
+        triggerSpeakGap(ch.prompt);
+      }
+    });
+  }
+
   root.querySelector("#btn-auto-flow").addEventListener("click", () => {
     state.prefs.autoAdvance = !state.prefs.autoAdvance;
     playClick();
@@ -1374,12 +1454,25 @@ function renderSprint() {
       clearTimeout(state.autoAdvanceTimer);
       state.autoAdvanceTimer = null;
       const bar = root.querySelector(".auto-bar-fill");
-      if (bar) bar.classList.remove("running");
+      if (bar) bar.classList.remove("running", "speaking");
     }
     const flowBtn = document.getElementById("btn-auto-flow");
     if (flowBtn) flowBtn.setAttribute("aria-pressed", String(state.prefs.autoAdvance));
     saveState(state.prefs, "app_prefs");
   });
+
+  const speakPromptBtn = root.querySelector("#btn-speak-prompt");
+  if (speakPromptBtn) {
+    speakPromptBtn.addEventListener("click", () => {
+      if (sp.answered) {
+        triggerSpeak(getSprintFullSpeechText(ch));
+      } else if (ch.mode === "sniper") {
+        triggerSpeakGap(ch.prompt);
+      } else if (ch.mode === "bug_hunter") {
+        triggerSpeak(ch.tokens.join(" "));
+      }
+    });
+  }
 
   root.querySelectorAll("[data-opt-idx]").forEach((btn) => {
     btn.addEventListener("click", () => submitSprintAnswer(Number(btn.dataset.optIdx)));
@@ -1390,7 +1483,13 @@ function renderSprint() {
   });
 
   drawSprintMiniRadar(ch, sp.answered ? sp.lastFeedback : null);
-  if (!sp.answered) startSpeedMeter();
+  if (!sp.answered) {
+    startSpeedMeter();
+    if (sp.spokenIndex !== sp.index && ch.mode === "sniper" && canAutoNarrate()) {
+      sp.spokenIndex = sp.index;
+      triggerSpeakGap(ch.prompt, { silentAuto: true });
+    }
+  }
 }
 
 function submitSprintAnswer(pickedIndex) {
@@ -1457,18 +1556,47 @@ function submitSprintAnswer(pickedIndex) {
   sp.unlockedIds.push(...outcome.newlyUnlockedIds);
   sp.masteredIds.push(...outcome.newlyMasteredIds);
   queueReveal(outcome, ch.nodeIds);
-  sp.lastFeedback = { correct, pickedIndex, ...outcome };
+  const willNarratePost = canAutoNarrate();
+  sp.lastFeedback = {
+    correct,
+    pickedIndex,
+    waitingForSpeech: Boolean(correct && state.prefs.autoAdvance && willNarratePost),
+    ...outcome
+  };
 
   persist();
   renderSprint();
 
-  if (correct && state.prefs.autoAdvance) {
+  const scheduleFastAdvance = (delayMs = 950) => {
+    if (!correct || !state.prefs.autoAdvance) return;
     state.autoAdvanceTimer = setTimeout(() => {
       state.autoAdvanceTimer = null;
       if (state.activeView === "sprint" && state.sprint && state.sprint.answered && !state.sprint.done) {
         advanceSprint();
       }
-    }, 950);
+    }, delayMs);
+  };
+
+  if (willNarratePost) {
+    const targetPhrase = getSprintFullSpeechText(ch);
+    state.speechDelayTimer = setTimeout(() => {
+      state.speechDelayTimer = null;
+      if (state.activeView !== "sprint" || !state.sprint || !state.sprint.answered || state.sprint.done) return;
+      const started = triggerSpeak(targetPhrase, {
+        silentAuto: true,
+        onEnd: () => {
+          if (correct && state.prefs.autoAdvance && state.sprint?.lastFeedback?.waitingForSpeech) {
+            scheduleFastAdvance(360);
+          }
+        }
+      });
+      if (!started) {
+        if (sp.lastFeedback) sp.lastFeedback.waitingForSpeech = false;
+        scheduleFastAdvance(750);
+      }
+    }, 220);
+  } else {
+    scheduleFastAdvance(950);
   }
 }
 
@@ -1518,7 +1646,8 @@ function startBlitz(scope = state.blitz.scope) {
     answered: false,
     lastPicked: "",
     lastCorrect: false,
-    isNewRecord: false
+    isNewRecord: false,
+    spokenIndex: -1
   };
   renderBlitz();
   tickBlitzTimer();
@@ -1613,9 +1742,13 @@ function submitBlitzAnswer(article) {
     bl.missed.push(item);
     playWrong();
     triggerHaptic([28, 22, 28]);
+    if (canAutoNarrate()) {
+      triggerSpeak(`${item.article} ${item.cleanLemma}`, { rate: 1.05, silentAuto: true });
+    }
   }
 
   renderBlitz();
+  const missDelay = canAutoNarrate() ? 680 : 440;
   bl.advanceTimer = setTimeout(() => {
     bl.advanceTimer = null;
     if (bl.phase !== "running") return;
@@ -1623,7 +1756,7 @@ function submitBlitzAnswer(article) {
     bl.answered = false;
     bl.lastPicked = "";
     renderBlitz();
-  }, correct ? 130 : 440);
+  }, correct ? 130 : missDelay);
 }
 
 function renderBlitz() {
@@ -1649,7 +1782,10 @@ function renderBlitz() {
             <button type="button" class="filter-pill" data-blitz-scope="all" aria-pressed="${bl.scope === "all"}">Весь учебник 1–8 (${allCount} сл.)</button>
           </div>
         ` : ""}
-        <button type="button" class="primary-btn" id="btn-blitz-start" style="min-inline-size:210px">Поехали · 30.0с ⚡</button>
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;align-items:center">
+          <button type="button" class="primary-btn" id="btn-blitz-start" style="min-inline-size:210px">Поехали · 30.0с ⚡</button>
+          ${canSpeakGerman() ? `<button type="button" class="flow-toggle" id="btn-blitz-auto-speak" data-auto-speak-toggle aria-pressed="${Boolean(state.prefs.autoSpeak)}" title="Произносить существительное без артикля во время Блица">🎧 Диктор</button>` : ""}
+        </div>
       </div>
     `;
     root.querySelectorAll("[data-blitz-scope]").forEach((btn) => {
@@ -1659,6 +1795,8 @@ function renderBlitz() {
         renderBlitz();
       });
     });
+    const blitzSpeakBtn = root.querySelector("#btn-blitz-auto-speak");
+    if (blitzSpeakBtn) blitzSpeakBtn.addEventListener("click", toggleAutoSpeak);
     root.querySelector("#btn-blitz-start").addEventListener("click", () => {
       playClick();
       startBlitz(bl.scope);
@@ -1729,6 +1867,7 @@ function renderBlitz() {
     <div class="blitz-top">
       <button type="button" class="secondary-btn" id="btn-blitz-stop">← Стоп</button>
       <span class="combo-badge ${tierClass}">Счёт ${bl.score} · x${Math.max(1, bl.streak)}</span>
+      ${canSpeakGerman() ? `<button type="button" class="flow-toggle" id="btn-blitz-auto-speak" data-auto-speak-toggle aria-pressed="${Boolean(state.prefs.autoSpeak)}" title="Произносить существительное без артикля">🎧 Диктор</button>` : ""}
       <span class="blitz-timer ${bl.remainingMs <= 5500 ? "urgent" : ""}" id="blitz-timer">${(bl.remainingMs / 1000).toFixed(1)}с</span>
     </div>
     <div class="speed-track" aria-hidden="true">
@@ -1759,13 +1898,21 @@ function renderBlitz() {
     bl.phase = "ready";
     renderBlitz();
   });
+  const blitzSpeakBtn = root.querySelector("#btn-blitz-auto-speak");
+  if (blitzSpeakBtn) blitzSpeakBtn.addEventListener("click", toggleAutoSpeak);
   root.querySelectorAll("[data-blitz-art]").forEach((btn) => {
     btn.addEventListener("click", () => submitBlitzAnswer(btn.dataset.blitzArt));
   });
+
+  if (!bl.answered && bl.spokenIndex !== bl.index && canAutoNarrate()) {
+    bl.spokenIndex = bl.index;
+    triggerSpeak(item.cleanLemma, { rate: 1.05, silentAuto: true });
+  }
 }
 
 /* ====== Boss Raid Engine ====== */
 function startBoss() {
+  stopGermanSpeech();
   const flatSteps = [];
   state.pack.boss.scenes.forEach((sc, scIdx) => {
     sc.steps.forEach((st) => {
@@ -1788,6 +1935,7 @@ function startBoss() {
     lastCorrect: false,
     lastPicked: -1,
     results: [],
+    spokenIndex: -1,
     done: false
   };
   if (state.activeView === "boss") renderBoss();
@@ -1853,9 +2001,12 @@ function renderBoss() {
   const shakeClass = bs.answered && !bs.lastCorrect ? "shake-err" : "";
 
   root.innerHTML = `
-    <div>
-      <h2 style="font-size:1.3rem;font-weight:800">Босс главы: ${esc(state.pack.boss.title)}</h2>
-      <p style="font-size:0.88rem;color:var(--wn-muted)">${esc(state.pack.boss.subtitle)}</p>
+    <div style="display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:10px">
+      <div style="min-inline-size:0;flex:1">
+        <h2 style="font-size:1.3rem;font-weight:800">Босс главы: ${esc(state.pack.boss.title)}</h2>
+        <p style="font-size:0.88rem;color:var(--wn-muted)">${esc(state.pack.boss.subtitle)}</p>
+      </div>
+      ${canSpeakGerman() ? `<button type="button" class="flow-toggle" id="btn-boss-auto-speak" data-auto-speak-toggle aria-pressed="${Boolean(state.prefs.autoSpeak)}" title="Немецкий диктор: озвучка реплик (с сигналом на месте пропуска) и верных ответов">🎧 Диктор</button>` : ""}
     </div>
 
     <div class="boss-scenes-row">${scenesHtml}</div>
@@ -1866,7 +2017,10 @@ function renderBoss() {
         <span class="context-tag">${esc(step.speaker)}</span>
       </div>
       <p style="font-size:0.84rem;color:var(--wn-muted)">📍 ${esc(step.setting)}</p>
-      <h3 class="challenge-prompt" lang="de">${esc(step.prompt)}</h3>
+      <div class="prompt-row">
+        <h3 class="challenge-prompt" lang="de">${esc(step.prompt)}</h3>
+        ${canSpeakGerman() ? `<button type="button" class="icon-btn prompt-speak-btn" id="btn-speak-boss-prompt" aria-label="Послушать реплику" title="Послушать реплику">${ICON_SOUND_ON}</button>` : ""}
+      </div>
 
       <div class="options-grid">
         ${step.options
@@ -1889,7 +2043,7 @@ function renderBoss() {
             <span class="feedback-title">${bs.lastCorrect ? "Отличная реакция!" : "Стоп — запомните этот нюанс"}</span>
             <p class="feedback-hint">${esc(step.hint)}</p>
             <div class="feedback-actions">
-              <span></span>
+              ${canSpeakGerman() ? `<button type="button" class="secondary-btn" id="btn-boss-speak-fb">${ICON_SOUND_ON} Послушать</button>` : `<span></span>`}
               <button type="button" class="primary-btn" id="btn-boss-next">${bs.index + 1 >= bs.steps.length ? "Узнать результат →" : "Следующая реплика →"}</button>
             </div>
           </div>`
@@ -1898,8 +2052,36 @@ function renderBoss() {
     </article>
   `;
 
+  const bossAutoSpeak = root.querySelector("#btn-boss-auto-speak");
+  if (bossAutoSpeak) {
+    bossAutoSpeak.addEventListener("click", () => {
+      toggleAutoSpeak();
+      if (state.prefs.autoSpeak && !isMuted() && !bs.answered) {
+        bs.spokenIndex = bs.index;
+        triggerSpeakGap(step.prompt);
+      }
+    });
+  }
+
+  const bossPromptSpk = root.querySelector("#btn-speak-boss-prompt");
+  if (bossPromptSpk) {
+    bossPromptSpk.addEventListener("click", () => {
+      if (bs.answered) {
+        triggerSpeak(getBossFullSpeechText(step));
+      } else {
+        triggerSpeakGap(step.prompt);
+      }
+    });
+  }
+
+  const bossFbSpk = root.querySelector("#btn-boss-speak-fb");
+  if (bossFbSpk) {
+    bossFbSpk.addEventListener("click", () => triggerSpeak(getBossFullSpeechText(step)));
+  }
+
   root.querySelectorAll("[data-boss-opt]").forEach((btn) => {
     btn.addEventListener("click", () => {
+      stopGermanSpeech();
       const idx = Number(btn.dataset.bossOpt);
       const correct = idx === step.answerIndex;
       bs.answered = true;
@@ -1923,12 +2105,22 @@ function renderBoss() {
       queueReveal(outcome, step.nodeIds || []);
       persist();
       renderBoss();
+      if (canAutoNarrate()) {
+        const fullPhrase = getBossFullSpeechText(step);
+        state.speechDelayTimer = setTimeout(() => {
+          state.speechDelayTimer = null;
+          if (state.activeView === "boss" && state.boss && state.boss.answered && !state.boss.done) {
+            triggerSpeak(fullPhrase, { silentAuto: true });
+          }
+        }, 240);
+      }
     });
   });
 
   const nxt = root.querySelector("#btn-boss-next");
   if (nxt) {
     nxt.addEventListener("click", () => {
+      stopGermanSpeech();
       if (bs.index + 1 >= bs.steps.length) {
         bs.done = true;
         const pct = Math.round((bs.correctCount / bs.steps.length) * 100);
@@ -1942,6 +2134,11 @@ function renderBoss() {
       renderBoss();
     });
     nxt.focus();
+  }
+
+  if (!bs.answered && bs.spokenIndex !== bs.index && canAutoNarrate()) {
+    bs.spokenIndex = bs.index;
+    triggerSpeakGap(step.prompt, { silentAuto: true });
   }
 }
 
@@ -2039,6 +2236,7 @@ async function init() {
       muted: Boolean(savedPrefs.muted),
       theme: ["auto", "light", "dark"].includes(savedPrefs.theme) ? savedPrefs.theme : "auto",
       autoAdvance: typeof savedPrefs.autoAdvance === "boolean" ? savedPrefs.autoAdvance : true,
+      autoSpeak: typeof savedPrefs.autoSpeak === "boolean" ? savedPrefs.autoSpeak : true,
       voiceURI: typeof savedPrefs.voiceURI === "string" ? savedPrefs.voiceURI : "",
       globalBlitzBest: Number.isFinite(savedPrefs.globalBlitzBest) ? savedPrefs.globalBlitzBest : 0,
       dailySpark: normalizeDailySpark(savedPrefs.dailySpark)
@@ -2049,6 +2247,7 @@ async function init() {
       muted: false,
       theme: "auto",
       autoAdvance: true,
+      autoSpeak: true,
       voiceURI: "",
       globalBlitzBest: 0,
       dailySpark: defaultDailySpark()
@@ -2106,6 +2305,7 @@ async function init() {
   document.getElementById("btn-sound").addEventListener("click", () => {
     setMuted(!isMuted());
     state.meta.muted = isMuted();
+    if (isMuted()) stopGermanSpeech();
     updateSoundButton();
     if (!isMuted()) playClick();
     persist();

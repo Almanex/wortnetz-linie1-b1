@@ -190,6 +190,7 @@ test("exportAllChaptersBackupJSON and importAnyBackupJSON handle multi-chapter v
       muted: false,
       theme: "dark",
       autoAdvance: true,
+      autoSpeak: false,
       voiceURI: "Google Deutsch",
       globalBlitzBest: 19,
       dailySpark: { date: "2026-12-28", wordsLit: 12, runsDone: 2, activeDays: 4 }
@@ -206,6 +207,7 @@ test("exportAllChaptersBackupJSON and importAnyBackupJSON handle multi-chapter v
   assert.equal(restored.chapters.kap_01.meta.blitzBest, 19);
   assert.equal(restored.chapters.kap_02.progress.barbershop.strength, 60);
   assert.deepEqual(restored.prefs.dailySpark, { date: "2026-12-28", wordsLit: 12, runsDone: 2, activeDays: 4 });
+  assert.equal(restored.prefs.autoSpeak, false);
   assert.equal(restored.prefs.voiceURI, "Google Deutsch");
   assert.equal(restored.prefs.globalBlitzBest, 19);
 
